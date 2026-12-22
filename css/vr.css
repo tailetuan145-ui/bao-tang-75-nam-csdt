@@ -1,0 +1,503 @@
+/* =====================================================================
+   CSS TRANG BẢO TÀNG THỰC TẾ ẢO VR 3D (vr.html)
+   Tông màu đồng bộ: Đỏ đô (#8B1E24), Xanh Navy (#1B365D), Vàng kim (#C59B27), Kem (#FAF8F5)
+   ===================================================================== */
+
+:root {
+  --cand-red: #8B1E24;
+  --cand-red-dark: #661217;
+  --cand-navy: #1B365D;
+  --cand-navy-dark: #102340;
+  --cand-gold: #C59B27;
+  --cand-gold-light: #E5C466;
+  --cand-tech: #0EA5E9;
+  --cand-cream: #FAF8F5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--cand-navy-dark);
+  color: #FFFFFF;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+#vrStage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  background: radial-gradient(circle at 50% 35%, #23416e 0%, #102340 72%, #0a1528 100%);
+}
+
+#vrCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+#vrCanvas.is-dragging {
+  cursor: grabbing;
+}
+
+#vrCanvas.is-hovering-exhibit {
+  cursor: pointer;
+}
+
+/* -------------------- ĐƯỜNG CHIA MÀN HÌNH SBS VR -------------------- */
+#sbsDivider {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: rgba(229, 196, 102, 0.55);
+  pointer-events: none;
+  z-index: 15;
+}
+
+#sbsBadge {
+  position: fixed;
+  top: 4.3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(16, 35, 64, 0.88);
+  border: 1px solid rgba(229, 196, 102, 0.55);
+  color: var(--cand-gold-light);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* -------------------- MÀN HÌNH CHÀO (LANDING OVERLAY) -------------------- */
+#vrLanding {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background:
+    radial-gradient(circle at 50% 18%, rgba(197, 155, 39, 0.22) 0%, transparent 55%),
+    linear-gradient(135deg, rgba(16, 35, 64, 0.94) 0%, rgba(27, 54, 93, 0.9) 50%, rgba(102, 18, 23, 0.92) 100%);
+  backdrop-filter: blur(8px);
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+#vrLanding.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.landing-card {
+  position: relative;
+  max-width: 640px;
+  width: 100%;
+  padding: 2rem 1.75rem;
+  border-radius: 1.5rem;
+  background: rgba(16, 35, 64, 0.76);
+  border: 1.5px solid rgba(229, 196, 102, 0.52);
+  box-shadow: 0 28px 64px -18px rgba(0, 0, 0, 0.65);
+  text-align: center;
+  overflow: hidden;
+}
+
+.landing-card::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 420px;
+  height: 420px;
+  transform: translate(-50%, -50%);
+  background: url('../assets/images/dong-son-drum.svg') center / contain no-repeat;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.landing-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.loading-track {
+  width: 100%;
+  max-width: 340px;
+  height: 4px;
+  margin: 1.25rem auto 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.loading-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--cand-gold), var(--cand-gold-light));
+  transition: width 0.25s ease;
+}
+
+/* -------------------- THANH HUD TRÊN -------------------- */
+#vrTopBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem 0.9rem;
+  pointer-events: none;
+}
+
+#vrTopBar > * {
+  pointer-events: auto;
+}
+
+.hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.85rem;
+  background: rgba(16, 35, 64, 0.82);
+  border: 1px solid rgba(229, 196, 102, 0.4);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.hud-pill:hover {
+  background: rgba(139, 30, 36, 0.9);
+  border-color: var(--cand-gold-light);
+}
+
+.hud-pill.is-active {
+  background: var(--cand-gold);
+  color: var(--cand-navy-dark);
+  border-color: var(--cand-gold-light);
+}
+
+.hud-icon-btn {
+  padding: 0.5rem 0.65rem;
+}
+
+/* -------------------- MINI-MAP 2D (GÓC TRÊN PHẢI) -------------------- */
+#miniMapBox {
+  position: fixed;
+  top: 4.1rem;
+  right: 0.9rem;
+  z-index: 28;
+  width: 158px;
+  padding: 0.55rem;
+  border-radius: 1rem;
+  background: rgba(16, 35, 64, 0.84);
+  border: 1px solid rgba(229, 196, 102, 0.42);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.55);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#miniMapBox.is-collapsed {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.95);
+  pointer-events: none;
+}
+
+#miniMapCanvas {
+  display: block;
+  width: 140px;
+  height: 178px;
+  margin: 0 auto;
+  border-radius: 0.55rem;
+}
+
+/* -------------------- NHÃN HOVER HIỆN VẬT -------------------- */
+#hoverTooltip {
+  position: fixed;
+  bottom: 5.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 26;
+  max-width: min(90vw, 420px);
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(16, 35, 64, 0.92);
+  border: 1px solid var(--cand-gold-light);
+  color: var(--cand-gold-light);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+  pointer-events: none;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* -------------------- DOCK ĐIỀU HƯỚNG CẠNH DƯỚI -------------------- */
+#vrDock {
+  position: fixed;
+  bottom: 0.85rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: calc(100vw - 1.25rem);
+  padding: 0.4rem;
+  border-radius: 1.1rem;
+  background: rgba(16, 35, 64, 0.86);
+  border: 1px solid rgba(229, 196, 102, 0.45);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.65);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+#vrDock::-webkit-scrollbar {
+  display: none;
+}
+
+.dock-btn {
+  flex: 0 0 auto;
+  padding: 0.48rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #E2E8F0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.dock-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+.dock-btn.is-active {
+  background: var(--cand-gold);
+  color: var(--cand-navy-dark);
+  font-weight: 800;
+}
+
+.dock-btn-tour {
+  background: rgba(139, 30, 36, 0.9);
+  border-color: rgba(229, 196, 102, 0.55);
+  color: var(--cand-gold-light);
+}
+
+.dock-btn-tour.is-playing {
+  background: var(--cand-tech);
+  border-color: #BAE6FD;
+  color: #FFFFFF;
+}
+
+/* -------------------- CẦN GẠT ẢO MOBILE (VIRTUAL JOYSTICK) -------------------- */
+#joystickZone {
+  position: fixed;
+  bottom: 4.9rem;
+  left: 0.95rem;
+  z-index: 28;
+  width: 108px;
+  height: 108px;
+  border-radius: 999px;
+  background: rgba(16, 35, 64, 0.55);
+  border: 1.5px solid rgba(229, 196, 102, 0.55);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+
+#joystickKnob {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 35%, var(--cand-gold-light), var(--cand-gold));
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  transform: translate(0px, 0px);
+}
+
+@media (hover: none) and (pointer: coarse), (max-width: 900px) {
+  #joystickZone.is-enabled {
+    display: flex;
+  }
+}
+
+/* -------------------- DRAWER / MODAL THÔNG TIN HIỆN VẬT -------------------- */
+#exhibitModal {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(7, 14, 28, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+#exhibitModal.is-open {
+  display: flex;
+}
+
+.exhibit-panel {
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: var(--cand-cream);
+  color: #1E293B;
+  border: 2px solid rgba(197, 155, 39, 0.65);
+  box-shadow: 0 28px 70px -16px rgba(0, 0, 0, 0.75);
+  user-select: text;
+}
+
+.exhibit-image-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--cand-navy-dark);
+  overflow: hidden;
+}
+
+.exhibit-image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* -------------------- CHẾ ĐỘ DỰ PHÒNG 2D (CAROUSEL) -------------------- */
+#fallback2D {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  flex-direction: column;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(197, 155, 39, 0.16) 0%, transparent 55%),
+    linear-gradient(135deg, #102340 0%, #1B365D 55%, #5A1216 100%);
+  overflow-y: auto;
+  user-select: text;
+}
+
+#fallback2D.is-active {
+  display: flex;
+}
+
+/* -------------------- TOAST -------------------- */
+#vrToast {
+  position: fixed;
+  top: 6.65rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 70;
+  padding: 0.55rem 1rem;
+  border-radius: 0.85rem;
+  background: rgba(16, 35, 64, 0.94);
+  border: 1px solid var(--cand-gold-light);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 600;
+  box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.55);
+  text-align: center;
+  max-width: 90vw;
+}
+
+/* -------------------- RESPONSIVE MOBILE -------------------- */
+@media (max-width: 640px) {
+  .landing-card {
+    padding: 1.5rem 1.15rem;
+  }
+
+  .hud-pill {
+    padding: 0.45rem 0.68rem;
+    font-size: 0.72rem;
+  }
+
+  .hud-label-hide-sm {
+    display: none;
+  }
+
+  #miniMapBox {
+    width: 136px;
+    top: 3.85rem;
+    right: 0.6rem;
+  }
+
+  #miniMapCanvas {
+    width: 120px;
+    height: 152px;
+  }
+
+  #joystickZone {
+    width: 96px;
+    height: 96px;
+    bottom: 4.65rem;
+    left: 0.7rem;
+  }
+
+  #hoverTooltip {
+    bottom: 11.4rem;
+    max-width: calc(100vw - 1.5rem);
+    font-size: 0.74rem;
+  }
+
+  #joystickKnob {
+    width: 38px;
+    height: 38px;
+  }
+
+  #vrDock {
+    bottom: 0.65rem;
+    padding: 0.32rem;
+  }
+
+  .dock-btn {
+    padding: 0.44rem 0.62rem;
+    font-size: 0.7rem;
+  }
+}
+
+.hidden {
+  display: none !important;
+}

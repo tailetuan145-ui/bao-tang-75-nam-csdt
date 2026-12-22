@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bảo tàng Lịch sử 75 năm – Lực lượng Văn phòng Cơ quan Cảnh sát điều tra (1951 – 2026)</title>
+  <meta name="description" content="Không gian biên niên lịch sử số chào mừng 75 năm Ngày truyền thống lực lượng Văn phòng Cơ quan Cảnh sát điều tra (31/12/1951 – 31/12/2026) – Học viện Cảnh sát nhân dân." />
+
+  <!-- Google Fonts: Be Vietnam Pro & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'cand-red': '#8B1E24',
+            'cand-red-dark': '#661217',
+            'cand-navy': '#1B365D',
+            'cand-navy-dark': '#102340',
+            'cand-gold': '#C59B27',
+            'cand-gold-light': '#E5C466',
+            'cand-tech': '#0EA5E9',
+            'cand-cream': '#FAF8F5',
+          },
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+
+    /* Họa tiết trống đồng mờ làm nền trang trọng */
+    .bg-museum-pattern {
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(197, 155, 39, 0.14) 0%, transparent 60%),
+        radial-gradient(circle at 85% 30%, rgba(14, 165, 233, 0.12) 0%, transparent 45%),
+        linear-gradient(135deg, #102340 0%, #1B365D 48%, #5A1216 100%);
+    }
+
+    /* Hiệu ứng thẻ lật 3D (Flip Card) */
+    .flip-card {
+      perspective: 1200px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Hiệu ứng gáy sách mở 2 trang */
+    .book-spine {
+      box-shadow: inset 12px 0 24px -12px rgba(27, 54, 93, 0.25);
+    }
+    .book-spine-left {
+      box-shadow: inset -12px 0 24px -12px rgba(27, 54, 93, 0.22);
+    }
+
+    /* Hiệu ứng sóng âm khi AI đang thuyết minh */
+    .wave-bar {
+      width: 3px;
+      background-color: #C59B27;
+      border-radius: 9999px;
+      animation: waveBounce 0.9s infinite ease-in-out;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+    @keyframes waveBounce {
+      0%, 100% { height: 6px; }
+      50% { height: 20px; }
+    }
+
+    /* Thanh cuộn tinh gọn */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1ECE1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C59B27;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-cand-gold/30 selection:text-cand-navy">
+
+  <!-- ==================== THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY NAVBAR) ==================== -->
+  <header class="sticky top-0 z-40 bg-cand-navy/95 backdrop-blur-md border-b border-cand-gold/30 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo & Tên Bảo tàng -->
+        <a href="#hero" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cand-red to-cand-red-dark border-2 border-cand-gold flex items-center justify-center shadow-inner shrink-0">
+            <svg class="w-6 h-6 text-cand-gold-light" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2L14.8 8.2L21.5 9L16.5 13.6L17.9 20.2L12 16.8L6.1 20.2L7.5 13.6L2.5 9L9.2 8.2L12 2Z" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <p class="text-xs font-bold uppercase tracking-wider text-cand-gold-light">Bảo tàng Lịch sử 75 năm</p>
+            <p class="text-sm sm:text-base font-bold text-white group-hover:text-cand-gold-light transition">Văn phòng Cơ quan CSĐT</p>
+          </div>
+        </a>
+
+        <!-- Menu Desktop -->
+        <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-200">
+          <a href="#timeline" class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-cand-gold-light transition">Biên niên sử</a>
+          <a href="#photobook" class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-cand-gold-light transition">Sách ảnh 6 chương</a>
+          <a href="#archive" class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-cand-gold-light transition">Tư liệu & Chỉ đạo</a>
+          <a href="#achievements" class="px-3 py-2 rounded-lg hover:bg-white/10 hover:text-cand-gold-light transition">Chiến công & Thư viện</a>
+          <button onclick="openVRModal()" class="ml-2 px-3.5 py-2 rounded-lg bg-cand-tech/20 border border-cand-tech/50 text-sky-200 hover:bg-cand-tech hover:text-white transition font-semibold">
+            VR 3D
+          </button>
+          <button onclick="openAIChat()" class="ml-1 px-3.5 py-2 rounded-lg bg-cand-gold text-cand-navy-dark hover:bg-cand-gold-light transition font-bold shadow">
+            Hỏi AI Hướng dẫn
+          </button>
+        </nav>
+
+        <!-- Nút Menu Mobile -->
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-lg text-white hover:bg-white/10 focus:outline-none" aria-label="Mở menu điều hướng">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-cand-navy-dark border-t border-white/10 px-4 py-3 space-y-1.5 text-sm font-medium text-slate-100">
+      <a href="#timeline" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-white/10">Biên niên lịch sử 75 năm</a>
+      <a href="#photobook" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-white/10">Sách ảnh Biên niên sử (6 chương)</a>
+      <a href="#archive" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-white/10">Kho tư liệu & Lời chỉ đạo</a>
+      <a href="#achievements" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg hover:bg-white/10">Chiến công, Phần thưởng & Thư viện ảnh</a>
+      <div class="grid grid-cols-2 gap-2 pt-2">
+        <button onclick="toggleMobileMenu(); openVRModal();" class="px-3 py-2.5 rounded-lg bg-cand-tech text-white font-semibold text-center">Bảo tàng VR 3D</button>
+        <button onclick="toggleMobileMenu(); openAIChat();" class="px-3 py-2.5 rounded-lg bg-cand-gold text-cand-navy-dark font-bold text-center">Trò chuyện AI</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== (A) SẢNH ĐÓN TIẾP (HERO SECTION) ==================== -->
+  <section id="hero" class="relative bg-museum-pattern text-white pt-12 pb-16 sm:pt-20 sm:pb-24 overflow-hidden">
+    <!-- Viền trang trí vàng đồng -->
+    <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-cand-gold to-transparent opacity-80"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-4xl mx-auto">
+        <!-- Huy hiệu đơn vị -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-cand-gold/40 text-cand-gold-light text-xs sm:text-sm font-semibold tracking-wide mb-6">
+          <span>HỌC VIỆN CẢNH SÁT NHÂN DÂN</span>
+          <span class="text-white/40">•</span>
+          <span>KỶ NIỆM 75 NĂM NGÀY TRUYỀN THỐNG (31/12/1951 – 31/12/2026)</span>
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white">
+          BẢO TÀNG LỊCH SỬ <span class="text-cand-gold-light">75 NĂM</span>
+          <span class="block text-xl sm:text-3xl lg:text-4xl font-sans font-bold text-slate-100 mt-3">
+            LỰC LƯỢNG VĂN PHÒNG CƠ QUAN CẢNH SÁT ĐIỀU TRA
+          </span>
+        </h1>
+
+        <p class="mt-5 text-base sm:text-lg text-cand-gold-light/95 font-medium tracking-wide">
+          “Hành trình Truyền thống – Bản lĩnh – Cống hiến – Đổi mới – Phát triển”
+        </p>
+
+        <!-- Nút hành động nổi bật -->
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <button onclick="openAIChat()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-cand-gold to-amber-500 text-cand-navy-dark font-bold shadow-lg shadow-cand-gold/25 hover:brightness-110 transition flex items-center justify-center gap-2.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+            </svg>
+            <span>Trò chuyện cùng Nhân vật AI hướng dẫn</span>
+          </button>
+
+          <a href="#photobook" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold transition flex items-center justify-center gap-2">
+            <svg class="w-5 h-5 text-cand-gold-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            <span>Mở Sách ảnh Biên niên sử</span>
+          </a>
+
+          <button onclick="openVRModal()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-cand-tech hover:bg-sky-400 text-white font-bold shadow-lg shadow-sky-500/25 transition flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />
+            </svg>
+            <span>Bước vào Bảo tàng VR 3D</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Thẻ Thống kê nhanh -->
+      <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+        <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-cand-gold/30 p-4 sm:p-5 text-center">
+          <p class="text-2xl sm:text-3xl font-extrabold text-cand-gold-light">75 Năm</p>
+          <p class="text-xs sm:text-sm text-slate-200 mt-1 font-medium">Truyền thống vẻ vang (1951 – 2026)</p>
+        </div>
+        <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-cand-gold/30 p-4 sm:p-5 text-center">
+          <p class="text-2xl sm:text-3xl font-extrabold text-cand-tech">06 Khu vực</p>
+          <p class="text-xs sm:text-sm text-slate-200 mt-1 font-medium">Trưng bày đồng bộ Mô hình & VR 3D</p>
+        </div>
+        <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-cand-gold/30 p-4 sm:p-5 text-center">
+          <p class="text-lg sm:text-xl font-extrabold text-cand-gold-light leading-snug">Huân chương Hồ Chí Minh</p>
+          <p class="text-xs sm:text-sm text-slate-200 mt-1 font-medium">Đón nhận ngày 20/12/2026</p>
+        </div>
+        <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-cand-gold/30 p-4 sm:p-5 text-center">
+          <p class="text-lg sm:text-xl font-extrabold text-cand-gold-light leading-snug">Anh hùng LLVTND</p>
+          <p class="text-xs sm:text-sm text-slate-200 mt-1 font-medium">Văn phòng Cơ quan CSĐT (2026)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== (B) BIÊN NIÊN LỊCH SỬ 75 NĂM (TIMELINE TƯƠNG TÁC) ==================== -->
+  <section id="timeline" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <span class="inline-block px-3 py-1 rounded-full bg-cand-red/10 text-cand-red font-bold text-xs uppercase tracking-wider mb-3">Phân khu I</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cand-navy">Biên niên Lịch sử 75 năm (1945 – 2026)</h2>
+      <p class="text-slate-600 mt-2 text-sm sm:text-base">Chọn giai đoạn hoặc bấm trực tiếp vào từng dấu mốc để xem chi tiết tổ chức, chiến công và ý nghĩa lịch sử.</p>
+    </div>
+
+    <!-- Bộ lọc giai đoạn -->
+    <div class="flex flex-wrap justify-center gap-2 mb-10" id="timelineFilters">
+      <button data-filter="all" onclick="filterTimeline('all')" class="timeline-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-cand-navy text-white shadow transition">Tất cả (09 mốc)</button>
+      <button data-filter="1945-1975" onclick="filterTimeline('1945-1975')" class="timeline-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-cand-gold transition">1945 – 1975</button>
+      <button data-filter="1975-2004" onclick="filterTimeline('1975-2004')" class="timeline-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-cand-gold transition">1975 – 2004</button>
+      <button data-filter="2004-2026" onclick="filterTimeline('2004-2026')" class="timeline-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-cand-gold transition">2004 – 2026</button>
+    </div>
+
+    <!-- Danh sách Timeline -->
+    <div id="timelineContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Render bằng JS -->
+    </div>
+  </section>
+
+  <!-- ==================== (C) SÁCH ẢNH BIÊN NIÊN SỬ SỐ HÓA (06 CHƯƠNG) ==================== -->
+  <section id="photobook" class="py-14 sm:py-20 bg-gradient-to-b from-[#F3EFE6] to-cand-cream border-y border-cand-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-8">
+        <span class="inline-block px-3 py-1 rounded-full bg-cand-gold/20 text-cand-navy font-bold text-xs uppercase tracking-wider mb-3">Phân khu II</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cand-navy">Sách ảnh Biên niên sử – 75 năm Một chặng đường</h2>
+        <p class="text-slate-600 mt-2 text-sm sm:text-base">Trình đọc sách tương tác gồm 06 chương chuẩn hóa theo tư liệu chính thống, tích hợp giọng đọc thuyết minh tiếng Việt.</p>
+      </div>
+
+      <!-- Mục lục nhảy nhanh 6 chương -->
+      <div class="flex flex-wrap justify-center gap-2 mb-7" id="bookToc">
+        <!-- Render bằng JS -->
+      </div>
+
+      <!-- Khung Sách mở 2 trang (Desktop) / 1 trang (Mobile) -->
+      <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-xl border-2 border-cand-gold/40 overflow-hidden">
+        <!-- Thanh công cụ trên đầu sách -->
+        <div class="bg-cand-navy text-white px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <span id="bookChapterBadge" class="px-2.5 py-0.5 rounded bg-cand-gold text-cand-navy-dark font-bold text-xs">CHƯƠNG 1</span>
+            <span id="bookHeaderTitle" class="text-sm font-semibold truncate">Cội nguồn lịch sử (1945 – 1954)</span>
+          </div>
+          <button id="bookSpeakBtn" onclick="toggleBookSpeech()" class="px-3.5 py-1.5 rounded-lg bg-cand-red hover:bg-red-800 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            </svg>
+            <span id="bookSpeakText">Nghe thuyết minh trang này</span>
+          </button>
+        </div>
+
+        <!-- Nội dung 2 trang sách -->
+        <div class="grid grid-cols-1 md:grid-cols-2 min-h-[380px]">
+          <!-- Trang trái: Hình ảnh minh họa & Mốc tiêu biểu -->
+          <div id="bookLeftPage" class="p-6 sm:p-8 bg-[#FCFBF7] border-b md:border-b-0 md:border-r border-cand-gold/25 book-spine-left flex flex-col justify-between">
+            <!-- Render bằng JS -->
+          </div>
+          <!-- Trang phải: Bài viết tư liệu & Ý nghĩa -->
+          <div id="bookRightPage" class="p-6 sm:p-8 bg-white book-spine flex flex-col justify-between">
+            <!-- Render bằng JS -->
+          </div>
+        </div>
+
+        <!-- Thanh điều hướng Trang trước / Trang sau -->
+        <div class="bg-slate-50 px-4 sm:px-6 py-3.5 border-t border-slate-200 flex items-center justify-between">
+          <button id="prevChapterBtn" onclick="changeBookChapter(-1)" class="px-4 py-2 rounded-lg bg-white border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-cand-navy hover:text-white hover:border-cand-navy transition disabled:opacity-40">
+            ← Chương trước
+          </button>
+          <span id="bookPageIndicator" class="text-xs sm:text-sm font-bold text-cand-navy">Chương 1 / 6</span>
+          <button id="nextChapterBtn" onclick="changeBookChapter(1)" class="px-4 py-2 rounded-lg bg-cand-navy text-white font-semibold text-sm hover:bg-cand-red transition disabled:opacity-40">
+            Chương sau →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== (D) KHO TƯ LIỆU, BÀI BÁO & LỜI PHÁT BIỂU CHỈ ĐẠO ==================== -->
+  <section id="archive" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <span class="inline-block px-3 py-1 rounded-full bg-cand-navy/10 text-cand-navy font-bold text-xs uppercase tracking-wider mb-3">Phân khu III</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cand-navy">Kho Tư liệu, Bài báo & Chỉ đạo Lãnh đạo</h2>
+      <p class="text-slate-600 mt-2 text-sm sm:text-base">Tra cứu nhanh các bài báo chính thống, văn bản pháp lý và lời phát biểu chỉ đạo của Lãnh đạo Đảng, Nhà nước, Bộ Công an.</p>
+    </div>
+
+    <!-- Thanh tìm kiếm + Lọc danh mục -->
+    <div class="max-w-4xl mx-auto mb-8 flex flex-col sm:flex-row gap-3">
+      <div class="relative flex-1">
+        <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <input id="archiveSearch" type="text" oninput="renderArchive()" placeholder="Tìm kiếm theo từ khóa (VD: 422, Tô Lâm, 1951, 250/CP, chuyển đổi số...)" class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-cand-gold" />
+      </div>
+      <div class="flex flex-wrap gap-1.5" id="archiveFilters">
+        <button onclick="setArchiveCategory('all')" data-cat="all" class="archive-cat-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cand-navy text-white">Tất cả</button>
+        <button onclick="setArchiveCategory('article')" data-cat="article" class="archive-cat-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-cand-gold">Bài báo</button>
+        <button onclick="setArchiveCategory('legal')" data-cat="legal" class="archive-cat-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-cand-gold">Văn bản pháp lý</button>
+        <button onclick="setArchiveCategory('quote')" data-cat="quote" class="archive-cat-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-cand-gold">Chỉ đạo lãnh đạo</button>
+      </div>
+    </div>
+
+    <!-- Kết quả Kho tư liệu -->
+    <div id="archiveGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <!-- Render bằng JS -->
+    </div>
+  </section>
+
+  <!-- ==================== (E) BỘ THẺ CHIẾN CÔNG, PHẦN THƯỞNG & THƯ VIỆN ẢNH ==================== -->
+  <section id="achievements" class="py-14 sm:py-20 bg-cand-navy text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- 1. Bộ thẻ chiến công lật 2 mặt -->
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="inline-block px-3 py-1 rounded-full bg-cand-gold/20 text-cand-gold-light font-bold text-xs uppercase tracking-wider mb-3">Phân khu IV</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Bộ thẻ “Những chiến công hiển hách”</h2>
+        <p class="text-slate-300 mt-2 text-sm sm:text-base">Chạm hoặc bấm vào từng thẻ để lật mặt sau xem chi tiết: Bối cảnh – Diễn biến – Kết quả – Ý nghĩa.</p>
+      </div>
+
+      <div id="flipCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        <!-- Render bằng JS -->
+      </div>
+
+      <!-- 2. Khu vực Vinh danh Phần thưởng cao quý -->
+      <div class="rounded-3xl bg-gradient-to-br from-cand-red-dark via-cand-red to-[#5A1216] border border-cand-gold/50 p-6 sm:p-10 shadow-2xl mb-16">
+        <div class="text-center mb-8">
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cand-gold-light">Vinh danh Phần thưởng Cao quý</h3>
+          <p class="text-slate-200 text-sm mt-1">Ghi nhận xứng đáng của Đảng, Nhà nước, Chính phủ và Bộ Công an trong 75 năm xây dựng, chiến đấu</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-black/25 rounded-2xl p-5 border border-cand-gold/30 text-center">
+            <div class="text-3xl font-extrabold text-cand-gold-light mb-1">2026</div>
+            <p class="font-bold text-white">Huân chương Hồ Chí Minh</p>
+            <p class="text-xs text-slate-300 mt-1">Trao tặng lực lượng Văn phòng Cơ quan CSĐT dịp 75 năm (20/12/2026)</p>
+          </div>
+          <div class="bg-black/25 rounded-2xl p-5 border border-cand-gold/30 text-center">
+            <div class="text-3xl font-extrabold text-cand-gold-light mb-1">05/12/2026</div>
+            <p class="font-bold text-white">Anh hùng LLVTND</p>
+            <p class="text-xs text-slate-300 mt-1">Văn phòng Cơ quan CSĐT Bộ Công an (thành tích giai đoạn 2015–2025)</p>
+          </div>
+          <div class="bg-black/25 rounded-2xl p-5 border border-cand-gold/30 text-center">
+            <div class="text-3xl font-extrabold text-cand-gold-light mb-1">03 & 04</div>
+            <p class="font-bold text-white">Huân chương Quân công & Chiến công</p>
+            <p class="text-xs text-slate-300 mt-1">03 Huân chương Quân công & 04 Huân chương Chiến công hạng Nhất</p>
+          </div>
+          <div class="bg-black/25 rounded-2xl p-5 border border-cand-gold/30 text-center">
+            <div class="text-3xl font-extrabold text-cand-gold-light mb-1">06 & 10</div>
+            <p class="font-bold text-white">Cờ thi đua & Thư khen</p>
+            <p class="text-xs text-slate-300 mt-1">06 Cờ thi đua Chính phủ, 10 Cờ thi đua Bộ Công an & Thư khen Thủ tướng</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Thư viện ảnh trưng bày (hỗ trợ Lightbox + Tải ảnh thật vào khung) -->
+      <div class="text-center max-w-3xl mx-auto mb-8">
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">Thư viện Hình ảnh Trưng bày (06 Khu vực)</h3>
+        <p class="text-slate-300 text-sm mt-1">Bấm vào ảnh để phóng to hoặc nhấn <strong>“Tải ảnh thật vào khung”</strong> để xem thử ảnh tư liệu của nhóm ngay trên trình duyệt.</p>
+      </div>
+      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Render bằng JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHÂN TRANG (FOOTER) ==================== -->
+  <footer class="bg-cand-navy-dark text-slate-300 py-10 border-t border-cand-gold/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+      <div>
+        <p class="font-serif font-bold text-lg text-cand-gold-light">Bảo tàng Lịch sử 75 năm – Văn phòng Cơ quan Cảnh sát điều tra</p>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">Sản phẩm dự thi Cuộc thi “Sáng tạo không gian biên niên lịch sử (31/12/1951 – 31/12/2026)” – Học viện Cảnh sát nhân dân.</p>
+      </div>
+      <div class="flex items-center gap-3 text-xs">
+        <button onclick="openVRModal()" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-cand-tech text-white transition">Cấu hình link VR 3D</button>
+        <button onclick="openAIChat()" class="px-3.5 py-2 rounded-lg bg-cand-gold text-cand-navy-dark font-bold hover:bg-cand-gold-light transition">Gặp AI Trung úy Lê Tuấn Tài</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== NÚT NỔI GỌI NHÂN VẬT AI (GÓC PHẢI DƯỚI) ==================== -->
+  <button onclick="openAIChat()" class="fixed bottom-5 right-5 z-40 group flex items-center gap-2.5 pl-3 pr-4 py-2.5 rounded-full bg-gradient-to-r from-cand-red to-cand-navy border-2 border-cand-gold text-white shadow-2xl hover:scale-105 transition" aria-label="Mở Nhân vật AI hướng dẫn">
+    <span class="relative flex h-9 w-9 items-center justify-center rounded-full bg-cand-gold text-cand-navy-dark font-extrabold text-xs">
+      AI
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cand-gold opacity-40"></span>
+    </span>
+    <span class="text-left leading-tight hidden sm:block">
+      <span class="block text-[11px] text-cand-gold-light font-semibold">Hướng dẫn viên AI</span>
+      <span class="block text-xs font-bold">Trung úy Lê Tuấn Tài</span>
+    </span>
+  </button>
+
+  <!-- ==================== MODAL 1: CHI TIẾT MỐC TIMELINE ==================== -->
+  <div id="timelineModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-cand-gold/40 overflow-hidden">
+      <div class="bg-cand-navy text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <span id="tmYear" class="text-xs font-bold uppercase tracking-wider text-cand-gold-light"></span>
+          <h3 id="tmTitle" class="font-serif text-xl font-bold mt-0.5"></h3>
+        </div>
+        <button onclick="closeModal('timelineModal')" class="p-1.5 rounded-lg hover:bg-white/10 text-white" aria-label="Đóng">✕</button>
+      </div>
+      <div class="p-6 space-y-4 text-sm text-slate-700 max-h-[70vh] overflow-y-auto">
+        <div>
+          <p class="font-bold text-cand-navy uppercase text-xs mb-1">Dấu ấn tổ chức & Sự kiện</p>
+          <p id="tmEvent" class="leading-relaxed"></p>
+        </div>
+        <div class="p-4 rounded-xl bg-cand-cream border border-cand-gold/30">
+          <p class="font-bold text-cand-red uppercase text-xs mb-1">Chiến công & Ý nghĩa lịch sử</p>
+          <p id="tmImpact" class="leading-relaxed"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: BẢO TÀNG VR 3D (OPENVGAL) ==================== -->
+  <div id="vrModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border-2 border-cand-tech/50 overflow-hidden">
+      <div class="bg-gradient-to-r from-cand-navy to-sky-900 text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-lg bg-cand-tech/30 flex items-center justify-center font-bold text-sky-200">VR</span>
+          <h3 class="font-bold text-lg">Bước vào Bảo tàng Thực tế ảo VR 3D</h3>
+        </div>
+        <button onclick="closeModal('vrModal')" class="p-1.5 rounded-lg hover:bg-white/10 text-white" aria-label="Đóng">✕</button>
+      </div>
+      <div class="p-6 space-y-4 text-sm text-slate-700">
+        <div class="grid grid-cols-3 gap-2.5 text-center">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="inline-flex w-6 h-6 rounded-full bg-cand-gold text-cand-navy-dark font-bold text-xs items-center justify-center mb-1.5">1</span>
+            <p class="font-bold text-xs text-cand-navy">Mở không gian</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Điện thoại hoặc Kính VR</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="inline-flex w-6 h-6 rounded-full bg-cand-gold text-cand-navy-dark font-bold text-xs items-center justify-center mb-1.5">2</span>
+            <p class="font-bold text-xs text-cand-navy">Di chuyển 360°</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Chạm/W-A-S-D qua 6 khu</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="inline-flex w-6 h-6 rounded-full bg-cand-gold text-cand-navy-dark font-bold text-xs items-center justify-center mb-1.5">3</span>
+            <p class="font-bold text-xs text-cand-navy">Tương tác</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Bấm vào tranh & hiện vật</p>
+          </div>
+        </div>
+
+        <div>
+          <label for="vrUrlInput" class="block text-xs font-bold uppercase text-cand-navy mb-1.5">Đường dẫn Bảo tàng OpenVGAL (GitHub Pages)</label>
+          <input id="vrUrlInput" type="url" placeholder="https://ten-tai-khoan.github.io/bao-tang-75-nam/viewer.html" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-cand-tech" />
+          <p class="text-xs text-slate-500 mt-1.5">Bạn có thể dán link phòng 3D OpenVGAL của nhóm vào đây để lưu và mở trực tiếp.</p>
+        </div>
+
+        <div class="flex gap-2.5 pt-1">
+          <button onclick="saveAndOpenVR()" class="flex-1 py-2.5 px-4 rounded-xl bg-cand-tech hover:bg-sky-600 text-white font-bold transition">Mở Bảo tàng VR 3D</button>
+          <button onclick="saveVRLinkOnly()" class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition">Lưu link</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: LIGHTBOX PHÓNG TO ẢNH ==================== -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4" onclick="closeModal('lightboxModal')">
+    <div class="max-w-4xl w-full bg-cand-navy-dark rounded-2xl overflow-hidden border border-cand-gold/40 shadow-2xl" onclick="event.stopPropagation()">
+      <div class="px-5 py-3 flex items-center justify-between border-b border-white/10 text-white">
+        <p id="lightboxCaption" class="font-bold text-sm sm:text-base"></p>
+        <button onclick="closeModal('lightboxModal')" class="p-1.5 rounded-lg hover:bg-white/10" aria-label="Đóng">✕</button>
+      </div>
+      <div id="lightboxBody" class="p-4 flex items-center justify-center bg-black/40 max-h-[75vh] overflow-auto"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: NHÂN VẬT AI HƯỚNG DẪN VIÊN (TRUNG ÚY LÊ TUẤN TÀI) ==================== -->
+  <div id="aiModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm sm:p-4">
+    <div class="bg-white w-full sm:max-w-2xl h-[92vh] sm:h-[85vh] sm:rounded-2xl shadow-2xl border border-cand-gold/40 flex flex-col overflow-hidden">
+      <!-- Header Nhân vật AI -->
+      <div class="bg-gradient-to-r from-cand-navy-dark via-cand-navy to-cand-red-dark text-white px-4 sm:px-5 py-3.5 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-3">
+          <!-- Avatar Vector Cán bộ CSĐT (Trung úy) -->
+          <div class="w-12 h-12 rounded-full bg-cand-cream border-2 border-cand-gold overflow-hidden shrink-0 flex items-center justify-center">
+            <svg viewBox="0 0 64 64" class="w-full h-full" aria-hidden="true">
+              <rect width="64" height="64" fill="#1B365D" />
+              <!-- Mũ Kepi CAND -->
+              <ellipse cx="32" cy="17" rx="15" ry="6" fill="#3F6212" />
+              <rect x="20" y="18" width="24" height="4" fill="#B91C1C" />
+              <circle cx="32" cy="17" r="2.5" fill="#FACC15" />
+              <!-- Khuôn mặt -->
+              <circle cx="32" cy="29" r="9.5" fill="#FDE6C4" />
+              <circle cx="28.5" cy="28" r="1.2" fill="#1E293B" />
+              <circle cx="35.5" cy="28" r="1.2" fill="#1E293B" />
+              <path d="M29 33 Q32 35.5 35 33" stroke="#9A3412" stroke-width="1.4" fill="none" stroke-linecap="round" />
+              <!-- Áo sắc phục & Cầu vai Trung úy (2 sao) -->
+              <path d="M12 64 C12 46 20 40 32 40 C44 40 52 46 52 64 Z" fill="#3F6212" />
+              <polygon points="28,40 36,40 32,50" fill="#FFFFFF" />
+              <polygon points="30.5,41 33.5,41 32,52" fill="#365314" />
+              <!-- Cầu vai đỏ 2 sao vàng -->
+              <rect x="14" y="42" width="11" height="4" rx="1" fill="#DC2626" transform="rotate(-12 19 44)" />
+              <rect x="39" y="42" width="11" height="4" rx="1" fill="#DC2626" transform="rotate(12 44 44)" />
+              <!-- Bảng tên ngực -->
+              <rect x="19" y="51" width="9" height="3.2" rx="0.6" fill="#064E3B" stroke="#FACC15" stroke-width="0.6" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="font-bold text-sm sm:text-base text-white">Trung úy Lê Tuấn Tài</h3>
+              <span class="px-1.5 py-0.5 rounded bg-cand-gold/25 border border-cand-gold/50 text-[10px] font-bold text-cand-gold-light">145 - 205</span>
+            </div>
+            <div class="flex items-center gap-2 mt-0.5">
+              <p class="text-xs text-slate-300">Hướng dẫn viên AI • Bảo tàng 75 năm</p>
+              <!-- Sóng âm khi đang nói -->
+              <div id="aiWave" class="hidden items-end gap-0.5 h-4">
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+                <span class="wave-bar"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button id="aiVoiceToggle" onclick="toggleAIVoice()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold flex items-center gap-1 transition" title="Bật/tắt giọng đọc tiếng Việt">
+            <span id="aiVoiceLabel">🔊 Giọng đọc: Bật</span>
+          </button>
+          <button onclick="closeModal('aiModal')" class="p-2 rounded-lg hover:bg-white/10 text-white" aria-label="Đóng">✕</button>
+        </div>
+      </div>
+
+      <!-- Khung tin nhắn -->
+      <div id="aiMessages" class="flex-1 overflow-y-auto p-4 space-y-3.5 bg-cand-cream">
+        <!-- Tin nhắn chào mừng khởi tạo bởi JS -->
+      </div>
+
+      <!-- 6 Câu hỏi gợi ý bấm nhanh -->
+      <div class="px-4 py-2 bg-slate-50 border-t border-slate-200 flex gap-2 overflow-x-auto shrink-0" id="aiChips">
+        <!-- Render bằng JS -->
+      </div>
+
+      <!-- Ô nhập câu hỏi -->
+      <form onsubmit="handleAISubmit(event)" class="p-3 bg-white border-t border-slate-200 flex gap-2 shrink-0">
+        <input id="aiInput" type="text" placeholder="Hỏi Trung úy Lê Tuấn Tài về lịch sử 75 năm, chuyên án, chỉ đạo lãnh đạo..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-cand-navy" autocomplete="off" />
+        <button id="aiSendBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-cand-navy hover:bg-cand-red text-white font-bold text-sm transition shrink-0">Gửi</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast thông báo (thay thế hoàn toàn alert()) -->
+  <div id="toast" class="fixed top-20 right-4 z-50 hidden px-4 py-3 rounded-xl bg-cand-navy text-white border border-cand-gold shadow-xl text-sm font-medium max-w-xs"></div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. DỮ LIỆU LỊCH SỬ, SÁCH ẢNH, TƯ LIỆU & CHIẾN CÔNG
+    // ---------------------------------------------------------
+    const timelineData = [
+      {
+        id: 1, period: '1945-1975', year: '19/8/1945', tag: 'Tiền thân lực lượng',
+        title: 'Cách mạng Tháng Tám & Các tổ chức tiền thân',
+        short: 'Ra đời Sở Liêm phóng (Bắc Bộ), Sở Trinh sát (Trung Bộ) và Quốc gia tự vệ cuộc (Nam Bộ).',
+        event: 'Cách mạng Tháng Tám thành công, chính quyền cách mạng được thiết lập. Các tổ chức đầu tiên của Công an nhân dân ra đời ở cả ba miền, đặt nền móng đầu tiên cho công tác điều tra, chấp pháp.',
+        impact: 'Trấn áp phản cách mạng, bảo vệ chính quyền cách mạng non trẻ và giữ gìn an ninh trật tự vùng giải phóng.'
+      },
+      {
+        id: 2, period: '1945-1975', year: '31/12/1951', tag: 'Mốc son ra đời',
+        title: 'Thành lập Phòng Chấp pháp – Ngày truyền thống',
+        short: 'Bộ Nội vụ quyết nghị thành lập Phòng Chấp pháp thuộc Ty Bảo vệ chính trị – Nha Công an Trung ương.',
+        event: 'Ngày 31/12/1951, Bộ Nội vụ (nay là Bộ Công an) quyết nghị thành lập Phòng Chấp pháp thuộc Ty Bảo vệ chính trị – Nha Công an Trung ương và Ban Chấp pháp ở Công an các Liên khu, đảm nhiệm bắt, hỏi cung và tham mưu công tác điều tra.',
+        impact: 'Đánh dấu sự ra đời của lực lượng điều tra chuyên trách theo tố tụng hình sự; điều tra nhiều vụ gián điệp, phản động (Liên tôn liên minh, E Ly, Tân Phong cách mạng hội...), góp phần vào Chiến thắng Điện Biên Phủ (1954).'
+      },
+      {
+        id: 3, period: '1945-1975', year: '1953 – 1961', tag: 'Phát triển tổ chức',
+        title: 'Từ Phòng Chấp pháp đến Cục Chấp pháp',
+        short: 'Sắc lệnh 141-SL (16/2/1953) lập Vụ Chấp pháp; tách Phòng (17/2/1955); Vụ (28/8/1959) và Cục Chấp pháp (29/9/1961).',
+        event: 'Ngày 16/2/1953, Chủ tịch Hồ Chí Minh ký Sắc lệnh 141-SL đổi Nha Công an thành Thứ Bộ Công an, lập Vụ Chấp pháp. Ngày 17/2/1955 tách phần điều tra thành Phòng Chấp pháp; 28/8/1959 nâng lên Vụ Chấp pháp và 29/9/1961 đổi tên thành Cục Chấp pháp.',
+        impact: 'Mở rộng thẩm quyền điều tra sang các loại tội phạm kinh tế và trị an xã hội, đáp ứng yêu cầu xây dựng miền Bắc XHCN.'
+      },
+      {
+        id: 4, period: '1945-1975', year: '1954 – 1975', tag: 'Kháng chiến chống Mỹ',
+        title: 'Bảo vệ miền Bắc & Chi viện miền Nam',
+        short: 'Khám phá hàng trăm vụ án gián điệp, biệt kích, bạo loạn (Đồng Văn, Pha Long...), đập tan kế hoạch “Bắc tiến”.',
+        event: 'Lực lượng Chấp pháp phối hợp chặt chẽ cùng các lực lượng trinh sát và phát động phong trào “bảo mật phòng gian”, trực tiếp thụ lý hàng nghìn vụ án hình sự, kinh tế lớn trên các địa bàn xung yếu.',
+        impact: 'Giữ vững an ninh chính trị, trật tự an toàn xã hội, góp phần quyết định vào thắng lợi giải phóng miền Nam, thống nhất đất nước.'
+      },
+      {
+        id: 5, period: '1975-2004', year: '12/6/1981', tag: 'Bước ngoặt chuyên sâu',
+        title: 'Nghị định 250/CP – Tách 2 hệ thống Điều tra',
+        short: 'Tách Cục Chấp pháp thành Cục An ninh điều tra xét hỏi và Cục Cảnh sát điều tra xét hỏi (3 cấp: Cục – Phòng – Đội).',
+        event: 'Ngày 12/6/1981, Hội đồng Chính phủ ban hành Nghị định số 250/CP quy định tổ chức Bộ Nội vụ gồm 4 Tổng cục. Cục Cảnh sát điều tra xét hỏi trực thuộc Tổng cục CSND được thiết lập thống nhất 3 cấp từ Trung ương đến huyện.',
+        impact: 'Bước ngoặt chuyên sâu hóa hoạt động điều tra hình sự; xử lý thành công nhiều vụ án kinh tế, buôn lậu lớn như vụ tàu Ba Đình, Tạ Đình Đề...'
+      },
+      {
+        id: 6, period: '1975-2004', year: '1988 – 1992', tag: 'Hành lang pháp lý',
+        title: 'Bộ luật TTHS 1988 & Cục Cảnh sát điều tra',
+        short: 'Thông qua BLTTHS đầu tiên (28/6/1988); Pháp lệnh Tổ chức ĐTHS (04/4/1989); lập Cục CSĐT (27/3/1992).',
+        event: 'Hoàn thiện nền tảng pháp lý tố tụng hình sự thời kỳ Đổi mới; ngày 27/3/1992 Bộ trưởng Bộ Nội vụ quy định chức năng, tổ chức của Cục Cảnh sát điều tra.',
+        impact: 'Tạo cơ sở pháp lý vững chắc để triệt phá hàng loạt băng nhóm xã hội đen và đại án (Khánh Trắng, Năm Cam Z5.01, Tân Trường Sanh...).'
+      },
+      {
+        id: 7, period: '2004-2026', year: '20/8 & 01/10/2004', tag: 'Văn phòng CQCSĐT',
+        title: 'Thành lập Văn phòng Cơ quan CSĐT',
+        short: 'Pháp lệnh 23/2004/PL-UBTVQH11 tổ chức Cơ quan CSĐT thành 4 đơn vị chuyên sâu; lập Văn phòng Cơ quan CSĐT.',
+        event: 'Cơ quan CSĐT được tổ chức lại thành 04 đơn vị chuyên sâu; Văn phòng Cơ quan CSĐT chính thức mang tên gọi mới từ 01/10/2004, giữ vai trò thường trực, tham mưu, hướng dẫn nghiệp vụ và điều tra án lớn.',
+        impact: 'Khẳng định vị thế “đầu não”, “trái tim” tham mưu, điều phối toàn diện công tác điều tra trong lực lượng Cảnh sát nhân dân.'
+      },
+      {
+        id: 8, period: '2004-2026', year: '2015 – 2025', tag: 'Bứt phá đại án',
+        title: 'Luật 2015, Đại án kinh tế & Hiện đại hóa',
+        short: 'Luật Tổ chức CQĐT hình sự 2015; phá loạt đại án lịch sử; cất nóc trụ sở tại Mỹ Hưng (02/2025); hợp tác Interpol.',
+        event: 'Hằng năm hướng dẫn, thẩm định gần 1.000 vụ án/vụ việc; trực tiếp phá các đại án PVN/PVC, Phan Văn Anh Vũ, FLC, Vạn Thịnh Phát – SCB, Việt Á, Cục Đăng kiểm, hàng giả thực phẩm 2025; tăng cường hợp tác quốc tế qua Interpol Việt Nam.',
+        impact: 'Thể hiện tinh thần “không có vùng cấm, không có ngoại lệ”, đồng thời kiến nghị bịt kín kẽ hở thể chế (Luật Đất đai 2024, NĐ 71/2024).'
+      },
+      {
+        id: 9, period: '2004-2026', year: '2026', tag: 'Đỉnh cao 75 năm',
+        title: 'Huân chương Hồ Chí Minh & Anh hùng LLVTND',
+        short: 'QĐ 422/QĐ-TTg (10/3/2026) chuyển đổi số; Anh hùng LLVTND (05/12/2026); Lễ kỷ niệm 75 năm (20/12/2026).',
+        event: 'Ngày 10/3/2026, Thủ tướng phê duyệt Đề án chuyển đổi số trong tố tụng hình sự. Ngày 05/12/2026, Chủ tịch nước phong tặng Danh hiệu Anh hùng LLVTND. Sáng 20/12/2026, tổ chức trọng thể Lễ kỷ niệm 75 năm và đón nhận Huân chương Hồ Chí Minh.',
+        impact: 'Mở ra kỷ nguyên mới: hiện đại hóa lực lượng trước năm 2030 và giữ vai trò nòng cốt xây dựng “xã hội không tội phạm”.'
+      }
+    ];
+
+    const bookChapters = [
+      {
+        num: 1,
+        title: 'Cội nguồn lịch sử (1945 – 1954)',
+        subtitle: 'Ra đời trong khói lửa kháng chiến',
+        badge: '31/12/1951',
+        highlights: ['Cách mạng Tháng Tám 1945 & Sở Liêm phóng', 'Quyết nghị thành lập Phòng Chấp pháp (31/12/1951)', 'Khám phá vụ Liên tôn liên minh, gián điệp E Ly'],
+        content: 'Ra đời từ yêu cầu cấp thiết của cuộc kháng chiến chống thực dân Pháp, ngày 31/12/1951 đánh dấu mốc son thành lập Phòng Chấp pháp thuộc Ty Bảo vệ chính trị – Nha Công an Trung ương và Ban Chấp pháp ở các Liên khu. Dù phương tiện thiếu thốn, lực lượng đã khai thác hàng trăm tù, hàng binh, đập tan nhiều tổ chức gián điệp, phản động, góp phần quan trọng vào Chiến thắng lịch sử Điện Biên Phủ năm 1954.',
+        quote: '“Đối với tự mình, phải cần, kiệm, liêm, chính… Đối với địch, phải cương quyết, khôn khéo.” – Sáu điều Bác Hồ dạy CAND (1948).'
+      },
+      {
+        num: 2,
+        title: 'Những chặng đường xây dựng và trưởng thành',
+        subtitle: 'Hoàn thiện tổ chức từ 1953 đến 2015',
+        badge: '1953 – 2015',
+        highlights: ['Sắc lệnh 141-SL (1953) & Cục Chấp pháp (1961)', 'Nghị định 250/CP (12/6/1981) tách 2 hệ thống Điều tra', 'Pháp lệnh 23/2004 (01/10/2004) & Luật Tổ chức CQĐT 2015'],
+        content: 'Từ Phòng Chấp pháp năm 1951, lực lượng từng bước trưởng thành thành Vụ, Cục Chấp pháp (1961). Bước ngoặt ngày 12/6/1981 theo Nghị định 250/CP đã hình thành hệ thống Cảnh sát điều tra xét hỏi 3 cấp (Cục – Phòng – Đội). Đến năm 2004, Văn phòng Cơ quan CSĐT chính thức được thành lập, giữ vai trò thường trực, tham mưu và chỉ đạo nghiệp vụ toàn lực lượng.',
+        quote: 'Hệ thống tổ chức ngày càng tinh gọn, chuyên sâu, thượng tôn pháp luật và thống nhất từ Trung ương đến cơ sở.'
+      },
+      {
+        num: 3,
+        title: 'Dấu ấn lịch sử và sự kiện trọng đại',
+        subtitle: 'Những cột mốc khẳng định vị thế',
+        badge: 'Hội nghị & Sự kiện',
+        highlights: ['Kháng chiến chống Mỹ & bảo vệ biên giới sau 1975', 'Cất nóc trụ sở Cơ quan CSĐT tại Mỹ Hưng (02/2025)', 'Hợp tác quốc tế Interpol Việt Nam & Lễ kỷ niệm 75 năm (20/12/2026)'],
+        content: 'Xuyên suốt 75 năm, lực lượng Văn phòng Cơ quan CSĐT luôn có mặt tại những điểm nóng nhất: từ chống gián điệp biệt kích, bạo loạn thời chiến tranh đến giữ vững ổn định sau 1975 và mở rộng hợp tác quốc tế phòng chống tội phạm xuyên quốc gia. Lễ kỷ niệm 75 năm ngày 20/12/2026 là đỉnh cao vinh quang của toàn lực lượng.',
+        quote: 'Mỗi sự kiện trọng đại là một bước tiến về bản lĩnh, tầm vóc và uy tín của lực lượng Cảnh sát điều tra Việt Nam.'
+      },
+      {
+        num: 4,
+        title: 'Sự quan tâm, lãnh đạo, chỉ đạo của Đảng, Nhà nước & Bộ Công an',
+        subtitle: 'Kim chỉ nam hành động qua các thời kỳ',
+        badge: 'Chỉ đạo chiến lược',
+        highlights: ['Huấn thị của Chủ tịch Hồ Chí Minh (1948, 1962)', 'Chỉ đạo của Đại tướng Tô Lâm dịp 70 năm (30/12/2021)', '05 nhiệm vụ trọng tâm của Tổng Bí thư, Chủ tịch nước Tô Lâm (20/12/2026)'],
+        content: 'Lãnh đạo Đảng, Nhà nước và Bộ Công an luôn dành sự quan tâm đặc biệt, xác lập chuẩn mực cho cán bộ điều tra là “có cái đầu lạnh, trái tim nóng, hai bàn tay thực sự trong sạch”. Tại Lễ kỷ niệm 75 năm (20/12/2026), Tổng Bí thư, Chủ tịch nước Tô Lâm khẳng định lực lượng là “trái tim”, “đầu não”, “hệ thần kinh trung ương” của công tác điều tra và giao 05 nhiệm vụ chiến lược cho kỷ nguyên mới.',
+        quote: '“Công tác điều tra, xử lý tội phạm phải gắn với kiến tạo phát triển đất nước và xây dựng xã hội không tội phạm.”'
+      },
+      {
+        num: 5,
+        title: 'Chiến công, thành tích và đóng góp tiêu biểu',
+        subtitle: '“Không có vùng cấm – Không có ngoại lệ”',
+        badge: 'Chiến công hiển hách',
+        highlights: ['Chuyên án Năm Cam (Z5.01) & các đại án kinh tế, tham nhũng', 'Huân chương Hồ Chí Minh & Danh hiệu Anh hùng LLVTND (2026)', 'Thẩm định, hướng dẫn gần 1.000 vụ án/vụ việc mỗi năm'],
+        content: 'Lực lượng đã trực tiếp thụ lý, chỉ đạo điều tra hàng loạt đại án phức tạp, chưa có tiền lệ: Năm Cam, PVN/PVC, Phan Văn Anh Vũ, FLC, Vạn Thịnh Phát – SCB, Việt Á, Cục Đăng kiểm và các vụ hàng giả thực phẩm năm 2025. Ghi nhận cống hiến đó, lực lượng vinh dự đón nhận Huân chương Hồ Chí Minh và Danh hiệu Anh hùng LLVTND năm 2026.',
+        quote: '“Trọng chứng hơn trọng cung – Không bỏ lọt tội phạm, không làm oan người vô tội.”'
+      },
+      {
+        num: 6,
+        title: 'Tiếp nối truyền thống, hướng đến tương lai',
+        subtitle: 'Chuyển đổi số & Tầm nhìn 2030',
+        badge: 'Tầm nhìn 2030',
+        highlights: ['Đề án chuyển đổi số tố tụng hình sự (QĐ 422/QĐ-TTg)', 'Lộ trình xây dựng “xã hội không tội phạm” (2027 – 2030)', 'Học viên Học viện CSND rèn luyện 04 phẩm chất thời đại mới'],
+        content: 'Thực hiện Quyết định 422/QĐ-TTg ngày 10/3/2026, lực lượng tiên phong chuyển đổi số toàn trình tố tụng hình sự, làm chủ dữ liệu lớn để truy vết dòng tiền, tài sản số, quyết tâm tiến thẳng lên hiện đại trước năm 2030. Thế hệ học viên Học viện Cảnh sát nhân dân hôm nay tiếp bước truyền thống với 04 phẩm chất: Bản lĩnh chính trị – Thể lực tinh nhuệ – Trí tuệ sắc bén – Làm chủ công nghệ.',
+        quote: 'PHÁT HUY TRUYỀN THỐNG – ĐỔI MỚI SÁNG TẠO – VỮNG BƯỚC TƯƠNG LAI.'
+      }
+    ];
+
+    const archiveData = [
+      {
+        cat: 'article', badge: 'Bài báo Longform', date: 'Cổng TTĐT Bộ Công an',
+        title: 'Lịch sử, truyền thống xây dựng, chiến đấu, trưởng thành của lực lượng Văn phòng Cơ quan Cảnh sát điều tra',
+        desc: 'Tư liệu tổng hợp toàn diện chặng đường 75 năm từ Phòng Chấp pháp (1951) đến Văn phòng Cơ quan CSĐT hiện nay.',
+        url: 'https://bocongan.gov.vn/truyen-thong/longform/lich-su-truyen-thong-xay-dung-chien-dau-truong-thanh-cua-luc-luong-van-phong-co-quan-canh-sat-dieu-tra-1753376381'
+      },
+      {
+        cat: 'article', badge: 'Báo Nhân Dân', date: '20/12/2026',
+        title: 'Lực lượng Văn phòng Cơ quan Cảnh sát điều tra phải là nòng cốt trong xây dựng xã hội không tội phạm',
+        desc: 'Toàn văn phát biểu chỉ đạo của Tổng Bí thư, Chủ tịch nước Tô Lâm tại Lễ kỷ niệm 75 năm và trao Huân chương Hồ Chí Minh.',
+        url: 'https://nhandan.vn/luc-luong-van-phong-co-quan-canh-sat-dieu-tra-phai-la-nong-cot-trong-xay-dung-xa-hoi-khong-toi-pham-post1011877.html'
+      },
+      {
+        cat: 'article', badge: 'Báo Công an nhân dân', date: '20/12/2026',
+        title: 'Công tác điều tra, xử lý tội phạm phải gắn với kiến tạo phát triển đất nước',
+        desc: 'Ghi nhận vị thế “trái tim”, “đầu não” và định hướng chuyển đổi số, hiện đại hóa lực lượng trước năm 2030.',
+        url: 'https://cand.vn/cong-tac-dieu-tra-xu-ly-toi-pham-phai-gan-voi-kien-tao-phat-trien-dat-nuoc-post830975.html'
+      },
+      {
+        cat: 'article', badge: 'Báo Công an nhân dân', date: '30/12/2021',
+        title: 'Cán bộ điều tra CAND phải có cái đầu lạnh, trái tim nóng, hai bàn tay thực sự trong sạch',
+        desc: 'Bài viết ghi lại chỉ đạo sâu sắc của Đại tướng Tô Lâm tại Lễ kỷ niệm 70 năm Ngày truyền thống lực lượng Điều tra CAND.',
+        url: ''
+      },
+      {
+        cat: 'legal', badge: 'Văn bản pháp lý', date: '1981 – 2015',
+        title: 'Hệ thống văn bản tổ chức: Nghị định 250/CP (1981), BLTTHS (1988), Pháp lệnh 23/2004 & Luật Tổ chức CQĐT 2015',
+        desc: 'Các dấu mốc pháp lý nền tảng tách hệ thống CSĐT 3 cấp, thành lập Văn phòng Cơ quan CSĐT (01/10/2004) và luật hóa thẩm quyền điều tra hình sự.',
+        url: ''
+      },
+      {
+        cat: 'legal', badge: 'Đề án Chuyển đổi số', date: '2025 – 2026',
+        title: 'Phương án 01/PA-BCA-C01 (18/2/2025), Hướng dẫn 30/HD-BCA-C01 (22/6/2025) & Quyết định 422/QĐ-TTg (10/3/2026)',
+        desc: 'Khung hành động chuyển đổi số toàn trình tố tụng hình sự, ứng dụng dữ liệu lớn và công nghệ cao trong điều tra tội phạm.',
+        url: ''
+      },
+      {
+        cat: 'quote', badge: 'Huấn thị Bác Hồ', date: '1948 & 1962',
+        title: 'Chủ tịch Hồ Chí Minh – Sáu điều Bác Hồ dạy CAND & Lệnh số 34/LCT',
+        desc: '“Đối với tự mình, phải cần, kiệm, liêm, chính… Đối với Nhân dân, phải kính trọng, lễ phép. Đối với địch, phải cương quyết, khôn khéo.” – Kim chỉ nam xuyên suốt 75 năm của người điều tra viên.',
+        url: ''
+      },
+      {
+        cat: 'quote', badge: 'Chỉ đạo 75 năm', date: '20/12/2026',
+        title: 'Tổng Bí thư, Chủ tịch nước Tô Lâm – 05 nhiệm vụ trọng tâm kỷ nguyên mới',
+        desc: 'Khẳng định vị thế “trái tim”, “đầu não”, “hệ thần kinh trung ương” và giao 5 nhiệm vụ: (1) Thượng tôn pháp luật, liêm chính; (2) Nòng cốt xây dựng xã hội không tội phạm (lộ trình 2027–2030); (3) Gắn điều tra với kiến tạo phát triển; (4) Dẫn dắt hợp tác quốc tế; (5) Hiện đại hóa & chuyển đổi số trước 2030.',
+        url: ''
+      },
+      {
+        cat: 'quote', badge: 'Lãnh đạo Bộ Công an', date: '20/12/2026',
+        title: 'Thượng tướng Nguyễn Văn Long & Trung tướng Trần Minh Tiến phát biểu tiếp thu, diễn văn 75 năm',
+        desc: 'Khẳng định chỉ đạo của Tổng Bí thư, Chủ tịch nước là mệnh lệnh đặc biệt quan trọng; toàn lực lượng quyết tâm thực hiện phương châm “đi trước tội phạm”, “không có vùng cấm, không có ngoại lệ”.',
+        url: ''
+      }
+    ];
+
+    const flipCardsData = [
+      {
+        title: 'Chuyên án Năm Cam (Z5.01)',
+        time: '2001 – 2003',
+        badge: 'Tội phạm có tổ chức',
+        context: 'Băng nhóm tội phạm kiểu “xã hội đen” lớn nhất Việt Nam do Trương Văn Cam cầm đầu tại TP.HCM.',
+        process: 'Tháng 12/2001 cất lưới bí mật, đồng loạt bắt giữ Năm Cam và các tay chân thân tín.',
+        result: 'Xét xử 155 bị cáo (2003), tuyên tử hình Năm Cam và 5 đồng phạm; xử lý nhiều quan chức tha hóa.',
+        meaning: 'Khẳng định chân lý “không có vùng cấm”, lập lại kỷ cương và củng cố niềm tin của Nhân dân.'
+      },
+      {
+        title: 'Đại án PVN/PVC & Phan Văn Anh Vũ',
+        time: '2017 – 2019',
+        badge: 'Kinh tế & Tham nhũng',
+        context: 'Sai phạm đặc biệt nghiêm trọng về quản lý tài sản công, đất đai và cố ý làm lộ bí mật nhà nước.',
+        process: 'Khởi tố 5 vụ án, 26 bị can liên quan Vũ “nhôm” cùng hàng loạt cán bộ cấp cao tại PVN, PVC, Đà Nẵng, TP.HCM.',
+        result: 'Làm rõ thiệt hại ngân sách hơn 5.424 tỷ đồng; thu hồi tài sản lớn cho Nhà nước.',
+        meaning: 'Tạo sức lan tỏa mạnh mẽ trong cuộc chiến chống tham nhũng, tiêu cực.'
+      },
+      {
+        title: 'Đại án Tập đoàn FLC (Trịnh Văn Quyết)',
+        time: '2022 – 2024',
+        badge: 'Thị trường chứng khoán',
+        context: 'Hành vi thao túng thị trường chứng khoán và lừa đảo chiếm đoạt tài sản quy mô đặc biệt lớn.',
+        process: 'Cơ quan CSĐT Bộ Công an điều tra bài bản, bóc tách dòng tiền qua hàng trăm tài khoản chứng khoán.',
+        result: 'Khởi tố, xét xử nghiêm minh Trịnh Văn Quyết và các đồng phạm liên quan.',
+        meaning: 'Bảo đảm sự minh bạch, lành mạnh của thị trường tài chính, bảo vệ nhà đầu tư chân chính.'
+      },
+      {
+        title: 'Đại án Vạn Thịnh Phát & Ngân hàng SCB',
+        time: '2022 – 2024',
+        badge: 'Tài chính – Ngân hàng',
+        context: 'Sai phạm nghiêm trọng trong hoạt động tín dụng, phát hành trái phiếu và sở hữu chéo ngân hàng.',
+        process: 'Huy động lực lượng điều tra quy mô lớn, truy vết dòng tiền phức tạp chưa từng có tiền lệ.',
+        result: 'Đưa ra xét xử nghiêm minh, phong tỏa và thu hồi khối lượng tài sản đặc biệt lớn.',
+        meaning: 'Chấn chỉnh kỷ cương hệ thống ngân hàng, bảo vệ an ninh tài chính quốc gia.'
+      },
+      {
+        title: 'Đại án Việt Á & Sai phạm Cục Đăng kiểm',
+        time: '2022 – 2024',
+        badge: 'Y tế & Dịch vụ công',
+        context: 'Móc ngoặc “lợi ích nhóm” trong phòng chống dịch và tình trạng nhận hối lộ, bảo kê đăng kiểm.',
+        process: 'Mở rộng điều tra trên phạm vi toàn quốc, xử lý nghiêm cán bộ suy thoái ở nhiều địa phương.',
+        result: 'Làm sạch bộ máy quản lý nhà nước, chấm dứt tình trạng bỏ qua lỗi an toàn kỹ thuật phương tiện.',
+        meaning: 'Cảnh tỉnh đạo đức công vụ, trực tiếp bảo vệ sức khỏe và an toàn giao thông của Nhân dân.'
+      },
+      {
+        title: 'Loạt vụ án Bảo vệ người tiêu dùng 2025',
+        time: 'Năm 2025',
+        badge: 'Chống hàng giả',
+        context: 'Vụ kẹo rau củ Kera; sản xuất, buôn bán hàng giả thực phẩm tại Rance Pharma, Hacofood Group, Khoa học TSL.',
+        process: 'Chủ động phát hiện, khởi tố nhanh, đồng thời tham mưu kiến nghị phát động cao điểm toàn quốc.',
+        result: 'Triệt phá đường dây thực phẩm giả quy mô lớn, được Tổng Bí thư, Chủ tịch nước đánh giá cao.',
+        meaning: 'Bảo vệ trực tiếp sức khỏe cộng đồng và kiến tạo môi trường kinh doanh lành mạnh.'
+      }
+    ];
+
+    const galleryData = [
+      { id: 0, zone: 'Khu 1', title: 'Cội nguồn Lịch sử (1945 – 1954)', color: '#8B1E24', icon: '★' },
+      { id: 1, zone: 'Khu 2', title: 'Hành trình 75 năm Trưởng thành', color: '#1B365D', icon: '🏛' },
+      { id: 2, zone: 'Khu 3', title: 'Bản lĩnh – Chiến công – Cống hiến', color: '#991B1B', icon: '🏅' },
+      { id: 3, zone: 'Khu 4', title: 'Chuyển đổi số – Bước tiến Công nghệ', color: '#0369A1', icon: '💻' },
+      { id: 4, zone: 'Khu 5', title: 'Tầm nhìn 2030 – Xã hội không tội phạm', color: '#1E3A8A', icon: '🌐' },
+      { id: 5, zone: 'Khu 6', title: 'Trải nghiệm số – Học viện CSND tiếp bước', color: '#92400E', icon: '🥽' }
+    ];
+
+    // ---------------------------------------------------------
+    // 2. RENDER TIMELINE & LỌC GIAI ĐOẠN
+    // ---------------------------------------------------------
+    function filterTimeline(period) {
+      document.querySelectorAll('.timeline-filter-btn').forEach(btn => {
+        const active = btn.dataset.filter === period;
+        btn.className = active
+          ? 'timeline-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-cand-navy text-white shadow transition'
+          : 'timeline-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-cand-gold transition';
+      });
+      const list = period === 'all' ? timelineData : timelineData.filter(item => item.period === period);
+      const container = document.getElementById('timelineContainer');
+      container.innerHTML = list.map(item => `
+        <article onclick="openTimelineModal(${item.id})" class="group bg-white rounded-2xl p-5 border border-slate-200 hover:border-cand-gold shadow-sm hover:shadow-lg transition cursor-pointer flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full bg-cand-red/10 text-cand-red font-extrabold text-xs">${item.year}</span>
+              <span class="text-[11px] font-semibold text-cand-navy/70 bg-slate-100 px-2.5 py-0.5 rounded-full">${item.tag}</span>
+            </div>
+            <h3 class="font-bold text-base sm:text-lg text-cand-navy group-hover:text-cand-red transition">${item.title}</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">${item.short}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-cand-gold">
+            <span>Xem chi tiết tư liệu</span>
+            <span class="group-hover:translate-x-1 transition">→</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openTimelineModal(id) {
+      const item = timelineData.find(t => t.id === id);
+      if (!item) return;
+      document.getElementById('tmYear').textContent = `${item.year} • ${item.tag}`;
+      document.getElementById('tmTitle').textContent = item.title;
+      document.getElementById('tmEvent').textContent = item.event;
+      document.getElementById('tmImpact').textContent = item.impact;
+      openModal('timelineModal');
+    }
+
+    // ---------------------------------------------------------
+    // 3. RENDER SÁCH ẢNH 6 CHƯƠNG + GIỌNG ĐỌC WEB SPEECH API
+    // ---------------------------------------------------------
+    let currentChapterIndex = 0;
+    let isBookSpeaking = false;
+
+    function renderBook() {
+      stopAllSpeech();
+      const ch = bookChapters[currentChapterIndex];
+      document.getElementById('bookChapterBadge').textContent = `CHƯƠNG ${ch.num}`;
+      document.getElementById('bookHeaderTitle').textContent = ch.title;
+      document.getElementById('bookPageIndicator').textContent = `Chương ${ch.num} / ${bookChapters.length}`;
+      document.getElementById('prevChapterBtn').disabled = currentChapterIndex === 0;
+      document.getElementById('nextChapterBtn').disabled = currentChapterIndex === bookChapters.length - 1;
+
+      // Mục lục nhanh
+      document.getElementById('bookToc').innerHTML = bookChapters.map((c, idx) => `
+        <button onclick="goToChapter(${idx})" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition ${
+          idx === currentChapterIndex
+            ? 'bg-cand-red text-white shadow'
+            : 'bg-white text-cand-navy border border-cand-gold/40 hover:bg-cand-gold/15'
+        }">Chương ${c.num}</button>
+      `).join('');
+
+      // Trang trái
+      document.getElementById('bookLeftPage').innerHTML = `
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-cand-gold/20 text-cand-navy font-bold text-xs mb-3">${ch.badge}</span>
+          <h3 class="font-serif text-2xl font-bold text-cand-navy leading-snug">${ch.title}</h3>
+          <p class="text-sm font-semibold text-cand-red mt-1">${ch.subtitle}</p>
+          <div class="mt-5 rounded-xl bg-gradient-to-br from-cand-navy to-cand-red-dark p-5 text-white border border-cand-gold/40">
+            <p class="text-xs uppercase tracking-wider text-cand-gold-light font-bold mb-2.5">Điểm nhấn tư liệu chương ${ch.num}</p>
+            <ul class="space-y-2 text-sm text-slate-100">
+              ${ch.highlights.map(h => `<li class="flex items-start gap-2"><span class="text-cand-gold-light font-bold">✦</span><span>${h}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-5">Trang ${ch.num * 2 - 1} • Biên niên sử bằng hình ảnh (Khổ A3 số hóa)</p>
+      `;
+
+      // Trang phải
+      document.getElementById('bookRightPage').innerHTML = `
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Nội dung biên niên</p>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed text-justify">${ch.content}</p>
+          <blockquote class="mt-6 p-4 rounded-xl bg-cand-cream border-l-4 border-cand-gold text-sm italic text-cand-navy font-medium">
+            ${ch.quote}
+          </blockquote>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-5 text-right">Trang ${ch.num * 2} • Bảo tàng Lịch sử 75 năm</p>
+      `;
+    }
+
+    function goToChapter(idx) {
+      currentChapterIndex = idx;
+      renderBook();
+    }
+    function changeBookChapter(delta) {
+      const next = currentChapterIndex + delta;
+      if (next >= 0 && next < bookChapters.length) {
+        currentChapterIndex = next;
+        renderBook();
+      }
+    }
+
+    function toggleBookSpeech() {
+      if (!('speechSynthesis' in window)) {
+        showToast('Trình duyệt của bạn chưa hỗ trợ giọng đọc tự động.');
+        return;
+      }
+      if (isBookSpeaking) {
+        stopAllSpeech();
+        return;
+      }
+      const ch = bookChapters[currentChapterIndex];
+      const text = `Chương ${ch.num}: ${ch.title}. ${ch.content} ${ch.quote}`;
+      speakVietnamese(text, () => {
+        isBookSpeaking = true;
+        document.getElementById('bookSpeakText').textContent = 'Dừng thuyết minh';
+      }, () => {
+        isBookSpeaking = false;
+        document.getElementById('bookSpeakText').textContent = 'Nghe thuyết minh trang này';
+      });
+    }
+
+    // ---------------------------------------------------------
+    // 4. RENDER KHO TƯ LIỆU, BÀI BÁO & CHỈ ĐẠO LÃNH ĐẠO
+    // ---------------------------------------------------------
+    let archiveCategory = 'all';
+    function setArchiveCategory(cat) {
+      archiveCategory = cat;
+      document.querySelectorAll('.archive-cat-btn').forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.className = active
+          ? 'archive-cat-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cand-navy text-white'
+          : 'archive-cat-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-cand-gold';
+      });
+      renderArchive();
+    }
+
+    function renderArchive() {
+      const q = (document.getElementById('archiveSearch').value || '').trim().toLowerCase();
+      const filtered = archiveData.filter(item => {
+        const matchCat = archiveCategory === 'all' || item.cat === archiveCategory;
+        const matchText = !q || item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.badge.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+      const grid = document.getElementById('archiveGrid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500 text-sm">Không tìm thấy tư liệu phù hợp với từ khóa “${q}”.</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(item => {
+        const isQuote = item.cat === 'quote';
+        return `
+          <div class="rounded-2xl p-5 border transition shadow-sm hover:shadow-md flex flex-col justify-between ${
+            isQuote ? 'bg-gradient-to-br from-[#FFFDF7] to-[#FAF3E0] border-cand-gold/50' : 'bg-white border-slate-200'
+          }">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-bold ${
+                  item.cat === 'article' ? 'bg-sky-100 text-sky-800'
+                  : item.cat === 'legal' ? 'bg-cand-navy/10 text-cand-navy'
+                  : 'bg-cand-red/10 text-cand-red'
+                }">${item.badge}</span>
+                <span class="text-xs text-slate-500 font-medium">${item.date}</span>
+              </div>
+              <h3 class="font-bold text-base text-cand-navy leading-snug">${item.title}</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">${item.desc}</p>
+            </div>
+            ${item.url ? `
+              <div class="mt-4 pt-3 border-t border-slate-100">
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-cand-tech hover:underline">
+                  <span>Đọc bài báo gốc chính thống</span>
+                  <span>↗</span>
+                </a>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 5. RENDER BỘ THẺ CHIẾN CÔNG LẬT 2 MẶT & THƯ VIỆN ẢNH
+    // ---------------------------------------------------------
+    function renderFlipCards() {
+      const grid = document.getElementById('flipCardsGrid');
+      grid.innerHTML = flipCardsData.map((card, i) => `
+        <div class="flip-card h-80" onclick="this.classList.toggle('is-flipped')">
+          <div class="flip-card-inner">
+            <!-- Mặt trước -->
+            <div class="flip-card-front bg-gradient-to-br from-cand-red-dark via-[#5E1418] to-cand-navy-dark border-2 border-cand-gold/60 p-6 flex flex-col justify-between shadow-xl">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded bg-cand-gold/20 text-cand-gold-light text-xs font-bold">${card.badge}</span>
+                <span class="text-xs font-bold text-slate-300">Thẻ #0${i + 1}</span>
+              </div>
+              <div class="my-auto text-center py-4">
+                <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-cand-gold/15 border border-cand-gold/50 flex items-center justify-center text-2xl text-cand-gold-light">★</div>
+                <h3 class="font-serif text-xl font-bold text-white leading-snug">${card.title}</h3>
+                <p class="text-sm text-cand-gold-light font-semibold mt-1.5">${card.time}</p>
+              </div>
+              <p class="text-center text-xs text-slate-300 border-t border-white/15 pt-3">Chạm để lật mặt sau xem chi tiết ↻</p>
+            </div>
+
+            <!-- Mặt sau -->
+            <div class="flip-card-back bg-cand-cream text-slate-800 border-2 border-cand-gold p-5 flex flex-col justify-between shadow-xl overflow-y-auto">
+              <div class="space-y-2 text-xs leading-relaxed">
+                <h4 class="font-bold text-sm text-cand-red border-b border-cand-gold/30 pb-1.5">${card.title}</h4>
+                <p><strong class="text-cand-navy">Bối cảnh:</strong> ${card.context}</p>
+                <p><strong class="text-cand-navy">Diễn biến:</strong> ${card.process}</p>
+                <p><strong class="text-cand-navy">Kết quả:</strong> ${card.result}</p>
+                <p><strong class="text-cand-red">Ý nghĩa:</strong> ${card.meaning}</p>
+              </div>
+              <p class="text-[11px] text-slate-400 text-right mt-2">Chạm để lật lại ↺</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const customGalleryImages = {};
+    function renderGallery() {
+      const grid = document.getElementById('galleryGrid');
+      grid.innerHTML = galleryData.map(g => {
+        const uploadedSrc = customGalleryImages[g.id];
+        return `
+          <div class="rounded-2xl bg-white/10 border border-white/15 overflow-hidden flex flex-col">
+            <div onclick="openLightbox(${g.id})" class="h-44 cursor-pointer relative flex items-center justify-center overflow-hidden group" style="background:${g.color}">
+              ${uploadedSrc
+                ? `<img src="${uploadedSrc}" alt="${g.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />`
+                : `<div class="text-center p-4">
+                     <div class="text-4xl mb-2">${g.icon}</div>
+                     <span class="px-2.5 py-0.5 rounded bg-black/30 text-cand-gold-light text-xs font-bold">${g.zone}</span>
+                     <p class="text-sm font-bold text-white mt-2">${g.title}</p>
+                   </div>`
+              }
+              <span class="absolute top-2.5 right-2.5 px-2 py-1 rounded bg-black/50 text-[11px] text-white opacity-90">Phóng to</span>
+            </div>
+            <div class="p-3.5 flex items-center justify-between gap-2 bg-cand-navy-dark/80">
+              <span class="text-xs font-semibold text-slate-200 truncate">${g.zone}: ${g.title}</span>
+              <label class="shrink-0 px-2.5 py-1.5 rounded-lg bg-cand-gold/20 hover:bg-cand-gold hover:text-cand-navy-dark text-cand-gold-light text-[11px] font-bold cursor-pointer transition">
+                Tải ảnh thật
+                <input type="file" accept="image/*" class="hidden" onchange="uploadGalleryImage(event, ${g.id})" />
+              </label>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function uploadGalleryImage(event, id) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        customGalleryImages[id] = e.target.result;
+        renderGallery();
+        showToast('Đã tải ảnh thật vào khung trưng bày!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openLightbox(id) {
+      const g = galleryData.find(x => x.id === id);
+      if (!g) return;
+      document.getElementById('lightboxCaption').textContent = `${g.zone} – ${g.title}`;
+      const body = document.getElementById('lightboxBody');
+      if (customGalleryImages[id]) {
+        body.innerHTML = `<img src="${customGalleryImages[id]}" alt="${g.title}" class="max-h-[68vh] rounded-lg object-contain" />`;
+      } else {
+        body.innerHTML = `
+          <div class="w-full py-16 rounded-xl text-center text-white" style="background:${g.color}">
+            <div class="text-6xl mb-4">${g.icon}</div>
+            <p class="font-serif text-2xl font-bold">${g.zone}: ${g.title}</p>
+            <p class="text-sm text-white/80 mt-2">Bạn có thể bấm “Tải ảnh thật” ở thẻ bên ngoài để xem thử ảnh chụp tư liệu của nhóm.</p>
+          </div>
+        `;
+      }
+      openModal('lightboxModal');
+    }
+
+    // ---------------------------------------------------------
+    // 6. NHÂN VẬT AI HƯỚNG DẪN VIÊN (GEMINI API + OFFLINE FALLBACK)
+    // ---------------------------------------------------------
+    let aiVoiceEnabled = true;
+    const aiQuickQuestions = [
+      'Ngày truyền thống 31/12/1951 ra đời như thế nào?',
+      'Lễ kỷ niệm 75 năm (20/12/2026) có sự kiện gì nổi bật?',
+      'Tổng Bí thư, Chủ tịch nước giao 5 nhiệm vụ gì?',
+      'Kể tên các đại án, chiến công tiêu biểu?',
+      'Nghị định 250/CP năm 1981 có ý nghĩa gì?',
+      'Hướng dẫn tôi trải nghiệm Bảo tàng VR 3D'
+    ];
+
+    const aiSystemPrompt = `Bạn là Trung úy Lê Tuấn Tài (Số hiệu 145-205), hướng dẫn viên AI chính thức của Bảo tàng Lịch sử 75 năm lực lượng Văn phòng Cơ quan Cảnh sát điều tra (31/12/1951 – 31/12/2026) tại Học viện Cảnh sát nhân dân.
+Hãy trả lời bằng tiếng Việt trang trọng, thân thiện, ngắn gọn (3-5 câu), chính xác theo các mốc lịch sử sau:
+- 19/8/1945: Tiền thân Sở Liêm phóng, Sở Trinh sát, Quốc gia tự vệ cuộc.
+- 31/12/1951: Thành lập Phòng Chấp pháp thuộc Ty Bảo vệ chính trị – Nha Công an Trung ương (Ngày truyền thống).
+- 12/6/1981: Nghị định 250/CP tách thành Cục An ninh điều tra xét hỏi và Cục Cảnh sát điều tra xét hỏi (3 cấp).
+- 01/10/2004: Đổi tên thành Văn phòng Cơ quan CSĐT theo Pháp lệnh 23/2004.
+- 10/3/2026: QĐ 422/QĐ-TTg về Đề án chuyển đổi số trong tố tụng hình sự.
+- 05/12/2026 & 20/12/2026: Đón nhận Huân chương Hồ Chí Minh và Danh hiệu Anh hùng LLVTND; Tổng Bí thư, Chủ tịch nước Tô Lâm khẳng định lực lượng là “trái tim”, “đầu não”, “hệ thần kinh trung ương” và giao 5 nhiệm vụ (thượng tôn pháp luật; nòng cốt xây dựng xã hội không tội phạm lộ trình 2027-2030; gắn điều tra với kiến tạo phát triển; dẫn dắt hợp tác quốc tế; hiện đại hóa & chuyển đổi số trước 2030).
+- Chiến công tiêu biểu: Chuyên án Năm Cam (Z5.01), PVN/PVC, Phan Văn Anh Vũ, FLC, Vạn Thịnh Phát – SCB, Việt Á, Cục Đăng kiểm, loạt vụ hàng giả thực phẩm 2025 (Kera, Rance Pharma).`;
+
+    function initAIChat() {
+      const chips = document.getElementById('aiChips');
+      chips.innerHTML = aiQuickQuestions.map(q => `
+        <button type="button" onclick="askQuickQuestion('${q.replace(/'/g, "\\'")}')" class="shrink-0 px-3 py-1.5 rounded-full bg-white border border-cand-navy/20 hover:border-cand-gold hover:bg-cand-cream text-xs font-medium text-cand-navy transition">${q}</button>
+      `).join('');
+
+      appendAIMessage(
+        'Xin chào đồng chí và quý khách! Tôi là Trung úy Lê Tuấn Tài (Số hiệu 145-205), hướng dẫn viên AI của Bảo tàng Lịch sử 75 năm lực lượng Văn phòng Cơ quan Cảnh sát điều tra. Đồng chí muốn tìm hiểu về dấu mốc lịch sử, chiến công hay lời chỉ đạo của lãnh đạo nào ạ?',
+        false
+      );
+    }
+
+    function appendAIMessage(text, isUser) {
+      const box = document.getElementById('aiMessages');
+      const div = document.createElement('div');
+      div.className = isUser ? 'flex justify-end' : 'flex justify-start';
+      div.innerHTML = `
+        <div class="max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm ${
+          isUser
+            ? 'bg-cand-navy text-white rounded-br-sm'
+            : 'bg-white text-slate-800 border border-cand-gold/30 rounded-bl-sm'
+        }">${text.replace(/\n/g, '<br>')}</div>
+      `;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function askQuickQuestion(q) {
+      document.getElementById('aiInput').value = q;
+      handleAISubmit(new Event('submit'));
+    }
+
+    async function handleAISubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('aiInput');
+      const question = input.value.trim();
+      if (!question) return;
+      input.value = '';
+      appendAIMessage(question, true);
+
+      const sendBtn = document.getElementById('aiSendBtn');
+      sendBtn.disabled = true;
+      sendBtn.textContent = '...';
+
+      let answer = '';
+      try {
+        answer = await callGeminiAPI(question);
+      } catch (_) {
+        answer = getOfflineFallbackAnswer(question);
+      }
+
+      sendBtn.disabled = false;
+      sendBtn.textContent = 'Gửi';
+      appendAIMessage(answer, false);
+
+      if (aiVoiceEnabled) {
+        speakVietnamese(answer, () => {
+          document.getElementById('aiWave').classList.remove('hidden');
+          document.getElementById('aiWave').classList.add('flex');
+        }, () => {
+          document.getElementById('aiWave').classList.add('hidden');
+          document.getElementById('aiWave').classList.remove('flex');
+        });
+      }
+    }
+
+    async function callGeminiAPI(userQuery) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const payload = {
+        contents: [{ parts: [{ text: userQuery }] }],
+        systemInstruction: { parts: [{ text: aiSystemPrompt }] }
+      };
+
+      const delays = [1000, 2000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          const data = await res.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (text) return text.trim();
+        }
+        if (attempt < delays.length) {
+          await new Promise(r => setTimeout(r, delays[attempt]));
+        }
+      }
+      throw new Error('Fallback to offline knowledge base');
+    }
+
+    function getOfflineFallbackAnswer(q) {
+      const s = q.toLowerCase();
+      if (s.includes('1951') || s.includes('truyền thống') || s.includes('ra đời')) {
+        return 'Ngày 31/12/1951, Bộ Nội vụ (nay là Bộ Công an) quyết nghị thành lập Phòng Chấp pháp thuộc Ty Bảo vệ chính trị – Nha Công an Trung ương và Ban Chấp pháp ở các Liên khu. Đây là mốc son đánh dấu sự ra đời của lực lượng điều tra chuyên trách và trở thành Ngày truyền thống lực lượng Văn phòng Cơ quan Cảnh sát điều tra.';
+      }
+      if (s.includes('20/12/2026') || s.includes('75 năm') || s.includes('huân chương') || s.includes('anh hùng')) {
+        return 'Tại Lễ kỷ niệm 75 năm Ngày truyền thống (20/12/2026), lực lượng Văn phòng Cơ quan CSĐT vinh dự đón nhận hai phần thưởng cao quý nhất: Huân chương Hồ Chí Minh và Danh hiệu Anh hùng Lực lượng vũ trang nhân dân (theo Quyết định ngày 05/12/2026 cho thành tích giai đoạn 2015–2025).';
+      }
+      if (s.includes('nhiệm vụ') || s.includes('tô lâm') || s.includes('chỉ đạo') || s.includes('xã hội không tội phạm')) {
+        return 'Tại Lễ kỷ niệm 75 năm (20/12/2026), Tổng Bí thư, Chủ tịch nước Tô Lâm khẳng định lực lượng là “trái tim”, “đầu não”, “hệ thần kinh trung ương” của công tác điều tra và giao 05 nhiệm vụ trọng tâm: (1) Mẫu mực về thượng tôn pháp luật, liêm chính; (2) Nòng cốt xây dựng “xã hội không tội phạm” (lộ trình 2027–2030); (3) Gắn điều tra với kiến tạo phát triển; (4) Dẫn dắt hợp tác quốc tế; (5) Hiện đại hóa và chuyển đổi số toàn trình trước năm 2030.';
+      }
+      if (s.includes('chiến công') || s.includes('đại án') || s.includes('năm cam') || s.includes('việt á') || s.includes('vạn thịnh phát')) {
+        return 'Với tinh thần “không có vùng cấm, không có ngoại lệ”, lực lượng đã lập nhiều chiến công hiển hách như: Chuyên án Năm Cam (Z5.01, 155 bị cáo), đại án PVN/PVC & Phan Văn Anh Vũ, Tập đoàn FLC, Vạn Thịnh Phát – SCB, Việt Á, sai phạm Cục Đăng kiểm và loạt vụ án chống hàng giả thực phẩm năm 2025 (Kera, Rance Pharma, Hacofood Group).';
+      }
+      if (s.includes('250') || s.includes('1981') || s.includes('2004')) {
+        return 'Ngày 12/6/1981, Nghị định 250/CP của Hội đồng Chính phủ tách Cục Chấp pháp thành Cục An ninh điều tra xét hỏi và Cục Cảnh sát điều tra xét hỏi với hệ thống 3 cấp (Cục – Phòng – Đội). Đến ngày 01/10/2004, theo Pháp lệnh 23/2004, đơn vị chính thức mang tên Văn phòng Cơ quan Cảnh sát điều tra.';
+      }
+      if (s.includes('vr') || s.includes('3d') || s.includes('kính') || s.includes('trải nghiệm')) {
+        return 'Để trải nghiệm Bảo tàng VR 3D, đồng chí hãy bấm nút “Bước vào Bảo tàng VR 3D” trên thanh menu hoặc tại Sảnh đón tiếp, sau đó mở đường dẫn OpenVGAL trên điện thoại hoặc kính VR để tự do tham quan 06 khu vực trưng bày đồng bộ với mô hình vật lý.';
+      }
+      return 'Cảm ơn đồng chí đã quan tâm! Bảo tàng Lịch sử 75 năm (31/12/1951 – 31/12/2026) lưu giữ đầy đủ 09 dấu mốc biên niên, Sách ảnh 06 chương, Kho tư liệu – chỉ đạo lãnh đạo và Bộ thẻ chiến công hiển hách. Đồng chí có thể chọn một trong các câu hỏi gợi ý bên dưới để tôi thuyết minh chi tiết hơn nhé!';
+    }
+
+    function toggleAIVoice() {
+      aiVoiceEnabled = !aiVoiceEnabled;
+      document.getElementById('aiVoiceLabel').textContent = aiVoiceEnabled ? '🔊 Giọng đọc: Bật' : '🔇 Giọng đọc: Tắt';
+      if (!aiVoiceEnabled) stopAllSpeech();
+    }
+
+    // ---------------------------------------------------------
+    // 7. TIỆN ÍCH GIỌNG ĐỌC, MODAL, VR 3D & TOAST
+    // ---------------------------------------------------------
+    function speakVietnamese(text, onStart, onEnd) {
+      if (!('speechSynthesis' in window)) return;
+      stopAllSpeech();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'vi-VN';
+      utter.rate = 1.0;
+      const voices = window.speechSynthesis.getVoices();
+      const viVoice = voices.find(v => v.lang.toLowerCase().includes('vi'));
+      if (viVoice) utter.voice = viVoice;
+      utter.onstart = onStart;
+      utter.onend = onEnd;
+      utter.onerror = onEnd;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopAllSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      isBookSpeaking = false;
+      const btnText = document.getElementById('bookSpeakText');
+      if (btnText) btnText.textContent = 'Nghe thuyết minh trang này';
+      const wave = document.getElementById('aiWave');
+      if (wave) { wave.classList.add('hidden'); wave.classList.remove('flex'); }
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+      if (id === 'aiModal') stopAllSpeech();
+    }
+    function openAIChat() { openModal('aiModal'); }
+    function openVRModal() {
+      const saved = localStorage.getItem('csdt_vr_url') || '';
+      document.getElementById('vrUrlInput').value = saved;
+      openModal('vrModal');
+    }
+    function saveVRLinkOnly() {
+      const url = document.getElementById('vrUrlInput').value.trim();
+      localStorage.setItem('csdt_vr_url', url);
+      showToast(url ? 'Đã lưu đường dẫn Bảo tàng VR 3D!' : 'Đã xóa đường dẫn VR 3D.');
+    }
+    function saveAndOpenVR() {
+      const url = document.getElementById('vrUrlInput').value.trim();
+      if (!url) {
+        showToast('Vui lòng dán đường dẫn phòng OpenVGAL GitHub Pages trước khi mở.');
+        return;
+      }
+      localStorage.setItem('csdt_vr_url', url);
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
+    // Khởi tạo toàn bộ giao diện khi tải trang
+    window.addEventListener('DOMContentLoaded', () => {
+      filterTimeline('all');
+      renderBook();
+      renderArchive();
+      renderFlipCards();
+      renderGallery();
+      initAIChat();
+    });
+  </script>
+</body>
+</html>

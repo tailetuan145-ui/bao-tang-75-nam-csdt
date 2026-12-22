@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bảo tàng Thực tế ảo VR 3D – Lịch sử 75 năm Văn phòng Cơ quan CSĐT (1951 – 2026)</title>
+  <meta name="description" content="Không gian Bảo tàng Thực tế ảo 3D tái hiện 06 khu vực trưng bày, bục lục giác 75 năm, sách ảnh A3 và 04 phần thưởng cao quý của lực lượng Văn phòng Cơ quan Cảnh sát điều tra." />
+
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Bảo tàng VR 3D – Lịch sử 75 năm Văn phòng Cơ quan CSĐT" />
+  <meta property="og:description" content="Tham quan không gian 3D 360° trực tiếp trên trình duyệt với thuyết minh tiếng Việt và hướng dẫn viên AI." />
+  <meta property="og:image" content="./assets/images/og-cover.jpg" />
+  <meta name="theme-color" content="#102340" />
+
+  <!-- Google Fonts: Be Vietnam Pro & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN (dùng cho layout Drawer & Fallback 2D) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'cand-red': '#8B1E24',
+            'cand-red-dark': '#661217',
+            'cand-navy': '#1B365D',
+            'cand-navy-dark': '#102340',
+            'cand-gold': '#C59B27',
+            'cand-gold-light': '#E5C466',
+            'cand-tech': '#0EA5E9',
+            'cand-cream': '#FAF8F5',
+          },
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="./css/vr.css" />
+
+  <!-- Import map ghim phiên bản Three.js ổn định từ jsDelivr (không cần npm/build) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- ==================== SÂN KHẤU WEBGL 3D ==================== -->
+  <div id="vrStage" aria-label="Không gian Bảo tàng Thực tế ảo 3D">
+    <canvas id="vrCanvas"></canvas>
+  </div>
+
+  <!-- Vạch chia & nhãn khi bật chế độ Kính VR (SBS) -->
+  <div id="sbsDivider" class="hidden" aria-hidden="true"></div>
+  <div id="sbsBadge" class="hidden">Chế độ Kính VR (SBS) • Chạm “Kính VR” để thoát</div>
+
+  <!-- ==================== THANH HUD PHÍA TRÊN ==================== -->
+  <header id="vrTopBar">
+    <div class="flex items-center gap-2">
+      <a href="./index.html" class="hud-pill" title="Quay về trang tư liệu chính">
+        <span aria-hidden="true">←</span>
+        <span>Về Web Tư liệu</span>
+      </a>
+      <span id="currentZonePill" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cand-red/85 border border-cand-gold/50 text-cand-gold-light text-xs font-bold backdrop-blur-md">
+        Sảnh trung tâm
+      </span>
+    </div>
+
+    <div class="flex items-center gap-1.5">
+      <a id="topAiLink" href="./ai-huong-dan.html" class="hud-pill" title="Hỏi AI Trung úy Lê Tuấn Tài">
+        <span aria-hidden="true">💬</span>
+        <span class="hud-label-hide-sm">Hỏi AI</span>
+      </a>
+      <button id="toggleMapBtn" type="button" class="hud-pill hud-icon-btn is-active" title="Ẩn/hiện bản đồ mặt bằng" aria-label="Ẩn/hiện bản đồ mặt bằng">
+        <span aria-hidden="true">🗺</span>
+        <span class="hud-label-hide-sm">Bản đồ</span>
+      </button>
+      <button id="toggleSbsBtn" type="button" class="hud-pill hud-icon-btn" title="Chế độ chia đôi màn hình cho kính VR" aria-label="Chế độ Kính VR">
+        <span aria-hidden="true">🥽</span>
+        <span class="hud-label-hide-sm">Kính VR</span>
+      </button>
+      <button id="toggleFsBtn" type="button" class="hud-pill hud-icon-btn" title="Bật/tắt toàn màn hình" aria-label="Toàn màn hình">
+        <span aria-hidden="true">⛶</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MINI-MAP MẶT BẰNG 2D ==================== -->
+  <aside id="miniMapBox" aria-label="Bản đồ mặt bằng bảo tàng">
+    <div class="flex items-center justify-between mb-1 px-1">
+      <span class="text-[10px] font-bold uppercase tracking-wider text-cand-gold-light">Mặt bằng 2D</span>
+      <span class="text-[9px] text-slate-300">20×26m</span>
+    </div>
+    <canvas id="miniMapCanvas" width="280" height="356"></canvas>
+  </aside>
+
+  <!-- ==================== NHÃN GỢI Ý KHI HOVER HIỆN VẬT ==================== -->
+  <div id="hoverTooltip" class="hidden" role="status"></div>
+
+  <!-- ==================== CẦN GẠT ẢO CHO ĐIỆN THOẠI ==================== -->
+  <div id="joystickZone" aria-label="Cần gạt di chuyển">
+    <div id="joystickKnob"></div>
+  </div>
+
+  <!-- ==================== DOCK ĐIỀU HƯỚNG NHANH (CẠNH DƯỚI) ==================== -->
+  <nav id="vrDock" aria-label="Điều hướng nhanh các khu vực trưng bày">
+    <button type="button" data-tp="lobby" class="dock-btn is-active">Sảnh</button>
+    <button type="button" data-tp="khu-1" class="dock-btn">Khu 1</button>
+    <button type="button" data-tp="khu-2" class="dock-btn">Khu 2</button>
+    <button type="button" data-tp="khu-3" class="dock-btn">Khu 3</button>
+    <button type="button" data-tp="khu-4" class="dock-btn">Khu 4</button>
+    <button type="button" data-tp="khu-5" class="dock-btn">Khu 5</button>
+    <button type="button" data-tp="khu-6" class="dock-btn">Khu 6</button>
+    <button type="button" id="autoTourBtn" class="dock-btn dock-btn-tour">▶ Tự động tham quan</button>
+  </nav>
+
+  <!-- ==================== MÀN HÌNH CHÀO (LANDING OVERLAY) ==================== -->
+  <div id="vrLanding" role="dialog" aria-modal="true" aria-labelledby="vrLandingTitle">
+    <div class="landing-card">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cand-red/80 border border-cand-gold/55 text-cand-gold-light text-[11px] font-bold tracking-wide uppercase mb-4">
+        <span>Học viện Cảnh sát nhân dân</span>
+        <span class="opacity-50">•</span>
+        <span>31/12/1951 – 31/12/2026</span>
+      </div>
+
+      <h1 id="vrLandingTitle" class="font-serif text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+        Không gian Thực tế ảo 3D
+        <span class="block text-cand-gold-light text-xl sm:text-2xl mt-2">Bảo tàng Lịch sử 75 năm</span>
+      </h1>
+      <p class="mt-2 text-xs sm:text-sm text-slate-200 font-medium">
+        Lực lượng Văn phòng Cơ quan Cảnh sát điều tra
+      </p>
+
+      <div class="loading-track" aria-hidden="true">
+        <div id="vrLoadingBar" class="loading-bar"></div>
+      </div>
+      <p id="vrLoadingStatus" class="text-xs text-cand-gold-light/95 font-medium">Đang khởi tạo không gian 3D bảo tàng...</p>
+
+      <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <button id="startVrBtn" type="button" disabled class="w-full sm:w-auto px-7 py-3 rounded-xl bg-gradient-to-r from-cand-gold to-amber-500 text-cand-navy-dark font-extrabold text-sm shadow-lg hover:brightness-110 transition disabled:opacity-55 disabled:cursor-wait">
+          Bắt đầu tham quan 3D
+        </button>
+        <a href="./index.html" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm transition text-center">
+          Trang tư liệu (index.html)
+        </a>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-white/15 grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] text-slate-200">
+        <div class="rounded-lg bg-black/20 px-3 py-2">🖱️ Kéo chuột / vuốt để xoay 360°</div>
+        <div class="rounded-lg bg-black/20 px-3 py-2">⌨️ W/A/S/D hoặc cần gạt để đi</div>
+        <div class="rounded-lg bg-black/20 px-3 py-2">🖼️ Chạm vào tranh để xem tư liệu</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL / DRAWER CHI TIẾT HIỆN VẬT ==================== -->
+  <div id="exhibitModal" role="dialog" aria-modal="true" aria-labelledby="exhibitTitle">
+    <div class="exhibit-panel">
+      <div class="bg-gradient-to-r from-cand-navy-dark via-cand-navy to-cand-red-dark text-white px-5 py-3.5 flex items-center justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <span id="exhibitBadge" class="inline-block px-2 py-0.5 rounded bg-cand-gold text-cand-navy-dark text-[10px] font-extrabold uppercase"></span>
+          <h2 id="exhibitTitle" class="font-serif text-lg sm:text-xl font-bold mt-0.5 leading-snug truncate"></h2>
+        </div>
+        <button id="closeExhibitBtn" type="button" class="p-1.5 rounded-lg hover:bg-white/15 text-white shrink-0" aria-label="Đóng">✕</button>
+      </div>
+
+      <div class="overflow-y-auto flex-1">
+        <div class="exhibit-image-box">
+          <img id="exhibitImg" src="" alt="" />
+        </div>
+        <div class="p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span id="exhibitPeriod" class="font-bold text-cand-red"></span>
+            <span id="exhibitCounter" class="font-semibold text-slate-500"></span>
+          </div>
+
+          <p id="exhibitDesc" class="text-sm sm:text-base text-slate-700 leading-relaxed"></p>
+          <div id="exhibitHighlights" class="hidden rounded-xl bg-white border border-cand-gold/40 p-4 space-y-1.5 text-xs sm:text-sm text-slate-700"></div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <button id="exhibitSpeakBtn" type="button" class="px-4 py-2 rounded-xl bg-cand-red hover:bg-red-800 text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+              <span aria-hidden="true">🔊</span>
+              <span id="exhibitSpeakLabel">Nghe thuyết minh</span>
+            </button>
+            <a id="exhibitAskAiBtn" href="./ai-huong-dan.html" class="px-4 py-2 rounded-xl bg-cand-navy hover:bg-cand-navy-dark text-cand-gold-light border border-cand-gold/50 text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+              <span aria-hidden="true">💬</span>
+              <span>Hỏi AI Trung úy Lê Tuấn Tài</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3 bg-white border-t border-slate-200 flex items-center justify-between gap-2 shrink-0">
+        <button id="exhibitPrevBtn" type="button" class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-cand-navy hover:text-white text-slate-700 text-xs sm:text-sm font-semibold transition">
+          ← Khu trước
+        </button>
+        <button id="exhibitCloseFooterBtn" type="button" class="px-3.5 py-2 rounded-lg bg-cand-cream border border-slate-200 text-slate-600 text-xs font-semibold hover:bg-slate-100 transition">
+          Tiếp tục tham quan 3D
+        </button>
+        <button id="exhibitNextBtn" type="button" class="px-3.5 py-2 rounded-lg bg-cand-navy hover:bg-cand-red text-white text-xs sm:text-sm font-semibold transition">
+          Khu tiếp →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CHẾ ĐỘ DỰ PHÒNG 2D (CAROUSEL KHI KHÔNG CÓ WEBGL/CDN) ==================== -->
+  <section id="fallback2D" aria-label="Chế độ tham quan 2D dự phòng">
+    <div class="sticky top-0 z-10 bg-cand-navy-dark/95 border-b border-cand-gold/40 px-4 py-3 flex items-center justify-between gap-3">
+      <a href="./index.html" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-cand-gold-light border border-cand-gold/40">
+        ← Về Web Tư liệu
+      </a>
+      <span class="text-xs font-semibold text-slate-200 truncate">Chế độ tham quan 2D (dự phòng)</span>
+      <a href="./ai-huong-dan.html" class="px-3 py-1.5 rounded-lg bg-cand-gold text-cand-navy-dark text-xs font-bold">
+        Hỏi AI
+      </a>
+    </div>
+
+    <div class="max-w-4xl w-full mx-auto px-4 py-6 flex-1 flex flex-col justify-center">
+      <div class="text-center mb-5">
+        <span class="inline-block px-3 py-1 rounded-full bg-cand-gold/20 border border-cand-gold/50 text-cand-gold-light text-[11px] font-bold uppercase tracking-wider">
+          Bảo tàng Lịch sử 75 năm (1951 – 2026)
+        </span>
+        <p id="fallbackNotice" class="text-xs text-slate-200 mt-2">
+          Thiết bị hiện không bật WebGL hoặc kết nối Three.js tạm gián đoạn. Hệ thống tự chuyển sang chế độ tham quan trượt 2D để bạn trải nghiệm đầy đủ tư liệu.
+        </p>
+      </div>
+
+      <div class="bg-cand-cream text-slate-800 rounded-2xl overflow-hidden border-2 border-cand-gold shadow-2xl">
+        <div class="relative aspect-[16/9] bg-cand-navy-dark overflow-hidden">
+          <img id="fbImg" src="" alt="" class="w-full h-full object-cover" />
+          <span id="fbBadge" class="absolute top-3 left-3 px-3 py-1 rounded-full bg-cand-red/95 border border-cand-gold/60 text-cand-gold-light text-xs font-bold"></span>
+        </div>
+        <div class="p-5 sm:p-6 space-y-3">
+          <h2 id="fbTitle" class="font-serif text-xl sm:text-2xl font-bold text-cand-navy"></h2>
+          <p id="fbDesc" class="text-sm sm:text-base text-slate-700 leading-relaxed"></p>
+          <div class="flex flex-wrap items-center gap-2 pt-2">
+            <button id="fbSpeakBtn" type="button" class="px-4 py-2 rounded-xl bg-cand-red text-white text-xs sm:text-sm font-bold">
+              🔊 Nghe thuyết minh
+            </button>
+            <a id="fbAiLink" href="./ai-huong-dan.html" class="px-4 py-2 rounded-xl bg-cand-navy text-cand-gold-light border border-cand-gold/50 text-xs sm:text-sm font-bold">
+              💬 Hỏi AI về khu này
+            </a>
+          </div>
+        </div>
+        <div class="px-5 py-3 bg-white border-t border-slate-200 flex items-center justify-between">
+          <button id="fbPrevBtn" type="button" class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-cand-navy hover:text-white text-slate-700 text-xs sm:text-sm font-semibold">← Trước</button>
+          <span id="fbCounter" class="text-xs sm:text-sm font-bold text-cand-navy">1 / 6</span>
+          <button id="fbNextBtn" type="button" class="px-4 py-2 rounded-lg bg-cand-navy hover:bg-cand-red text-white text-xs sm:text-sm font-semibold">Tiếp →</button>
+        </div>
+      </div>
+
+      <div id="fbDots" class="flex flex-wrap justify-center gap-2 mt-4"></div>
+    </div>
+  </section>
+
+  <!-- Toast thông báo -->
+  <div id="vrToast" class="hidden" role="status" aria-live="polite"></div>
+
+  <!-- Kho dữ liệu dùng chung (classic script) -> Logic 3D (module) -->
+  <script src="./js/data.js"></script>
+  <script type="module" src="./js/vr.js"></script>
+</body>
+</html>

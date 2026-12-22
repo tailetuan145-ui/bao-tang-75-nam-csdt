@@ -1,0 +1,469 @@
+/* =====================================================================
+   BẢO TÀNG LỊCH SỬ 75 NĂM – VĂN PHÒNG CƠ QUAN CSĐT (1951 – 2026)
+   Stylesheet tùy biến – Tương thích GitHub Pages subpath (đường dẫn tương đối)
+   ===================================================================== */
+
+:root {
+  --cand-red: #8B1E24;
+  --cand-red-dark: #661217;
+  --cand-navy: #1B365D;
+  --cand-navy-dark: #102340;
+  --cand-gold: #C59B27;
+  --cand-gold-light: #E5C466;
+  --cand-tech: #0EA5E9;
+  --cand-cream: #FAF8F5;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--cand-cream);
+  color: #1E293B;
+  overflow-x: hidden;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+/* -------------------- NỀN SẢNH ĐÓN TIẾP (HERO) -------------------- */
+.bg-museum-pattern {
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(197, 155, 39, 0.16) 0%, transparent 58%),
+    radial-gradient(circle at 86% 28%, rgba(14, 165, 233, 0.14) 0%, transparent 45%),
+    linear-gradient(135deg, rgba(16, 35, 64, 0.92) 0%, rgba(27, 54, 93, 0.88) 48%, rgba(90, 18, 22, 0.9) 100%);
+}
+
+.hero-bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.28;
+  mix-blend-mode: luminosity;
+  pointer-events: none;
+}
+
+/* -------------------- HỌA TIẾT TRỐNG ĐỒNG ĐÔNG SƠN -------------------- */
+.dong-son-watermark {
+  position: relative;
+  overflow: hidden;
+}
+
+.dong-son-bg-hero {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(760px, 115vw);
+  height: min(760px, 115vw);
+  transform: translate(-50%, -50%);
+  background-image: url('../assets/images/dong-son-drum.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.dong-son-bg-section {
+  position: relative;
+}
+
+.dong-son-bg-section::before {
+  content: '';
+  position: absolute;
+  top: -1.5rem;
+  left: 50%;
+  width: 240px;
+  height: 240px;
+  transform: translateX(-50%);
+  background-image: url('../assets/images/dong-son-drum.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dong-son-bg-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+.dong-son-bg-card {
+  position: relative;
+}
+
+.dong-son-bg-card::after {
+  content: '';
+  position: absolute;
+  right: -32px;
+  bottom: -32px;
+  width: 180px;
+  height: 180px;
+  background-image: url('../assets/images/dong-son-drum.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+/* -------------------- SCROLLSPY NAVBAR -------------------- */
+.nav-link {
+  position: relative;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-link.is-active {
+  color: var(--cand-gold-light);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.nav-link.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.25rem;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--cand-gold), var(--cand-gold-light));
+}
+
+/* -------------------- TRỤC THỜI GIAN BIÊN NIÊN (TIMELINE) -------------------- */
+.timeline-axis {
+  position: relative;
+}
+
+.timeline-axis-line {
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 1.05rem;
+  width: 3px;
+  background: linear-gradient(180deg, rgba(197, 155, 39, 0.25) 0%, var(--cand-gold) 15%, var(--cand-gold) 85%, rgba(197, 155, 39, 0.25) 100%);
+  border-radius: 9999px;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 0.48rem;
+  top: 1.4rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 9999px;
+  background: var(--cand-red);
+  border: 3px solid var(--cand-gold-light);
+  box-shadow: 0 0 0 4px rgba(197, 155, 39, 0.18);
+  z-index: 2;
+}
+
+@media (min-width: 1024px) {
+  .timeline-axis-line {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .timeline-row {
+    display: grid;
+    grid-template-columns: 1fr 3rem 1fr;
+    align-items: stretch;
+  }
+
+  .timeline-dot {
+    position: relative;
+    left: auto;
+    top: 1.6rem;
+    margin: 0 auto;
+  }
+}
+
+/* -------------------- HIỆU ỨNG THẺ LẬT 3D (FLIP CARD) -------------------- */
+.flip-card {
+  perspective: 1200px;
+  cursor: pointer;
+  outline: none;
+}
+
+.flip-card:focus-visible .flip-card-inner {
+  box-shadow: 0 0 0 3px var(--cand-gold-light);
+  border-radius: 1rem;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card.is-flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+/* -------------------- SÁCH ẢNH MỞ 2 TRANG -------------------- */
+.book-spine {
+  box-shadow: inset 12px 0 24px -12px rgba(27, 54, 93, 0.22);
+}
+
+.book-spine-left {
+  box-shadow: inset -12px 0 24px -12px rgba(27, 54, 93, 0.2);
+}
+
+.book-progress-track {
+  height: 5px;
+  background-color: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.book-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cand-gold), var(--cand-gold-light));
+  transition: width 0.35s ease;
+}
+
+/* -------------------- HUY HIỆU PHẦN THƯỞNG CAO QUÝ -------------------- */
+.award-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.award-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(229, 196, 102, 0.78);
+  box-shadow: 0 18px 34px -12px rgba(0, 0, 0, 0.45);
+}
+
+/* -------------------- SÓNG ÂM & HIỆU ỨNG GÕ CHỮ AI -------------------- */
+.wave-bar {
+  width: 3px;
+  background-color: var(--cand-gold);
+  border-radius: 9999px;
+  animation: waveBounce 0.9s infinite ease-in-out;
+}
+
+.wave-bar:nth-child(2) { animation-delay: 0.15s; }
+.wave-bar:nth-child(3) { animation-delay: 0.3s; }
+.wave-bar:nth-child(4) { animation-delay: 0.45s; }
+
+@keyframes waveBounce {
+  0%, 100% { height: 6px; }
+  50% { height: 18px; }
+}
+
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--cand-navy);
+  opacity: 0.35;
+  animation: typingPulse 1.1s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.16s; }
+.typing-dot:nth-child(3) { animation-delay: 0.32s; }
+
+@keyframes typingPulse {
+  0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-3px); }
+}
+
+.mic-recording {
+  background-color: #DC2626 !important;
+  color: #FFFFFF !important;
+  animation: micPulse 1.2s infinite ease-in-out;
+}
+
+@keyframes micPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55); }
+  50% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+}
+
+/* -------------------- HIỆU ỨNG XUẤT HIỆN KHI CUỘN -------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .flip-card-inner,
+  .book-progress-bar,
+  .award-card,
+  .wave-bar,
+  .typing-dot,
+  .mic-recording {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* -------------------- FALLBACK ẢNH SVG / GRADIENT -------------------- */
+.img-fallback-box {
+  background:
+    radial-gradient(circle at 25% 20%, rgba(229, 196, 102, 0.22) 0%, transparent 55%),
+    linear-gradient(135deg, var(--cand-navy-dark) 0%, var(--cand-navy) 52%, var(--cand-red-dark) 100%);
+  position: relative;
+}
+
+.img-fallback-box::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('../assets/images/dong-son-drum.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 62%;
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+/* -------------------- NÚT LÊN ĐẦU TRANG (KHÔNG ĐÈ NÚT AI) -------------------- */
+#backToTopBtn {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+#backToTopBtn.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* -------------------- MODAL ANIMATION -------------------- */
+.modal-backdrop {
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-panel {
+  animation: scaleIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* -------------------- THANH CUỘN TINH GỌN -------------------- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1ECE1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cand-gold);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a57f1a;
+}
+
+/* -------------------- IN ẤN (PRINT STYLESHEET) -------------------- */
+@media print {
+  header,
+  footer,
+  #aiFloatingBtn,
+  #backToTopBtn,
+  #timelineFilters,
+  #bookToc,
+  #archiveFilters,
+  #archiveSearch,
+  #toast,
+  .modal-backdrop,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+  }
+
+  section {
+    padding: 1rem 0 !important;
+    break-inside: avoid;
+  }
+
+  #achievements {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .flip-card {
+    height: auto !important;
+    page-break-inside: avoid;
+  }
+
+  .flip-card-inner {
+    transform: none !important;
+  }
+
+  .flip-card-front,
+  .flip-card-back {
+    position: static !important;
+    transform: none !important;
+    backface-visibility: visible !important;
+    border: 1px solid #999 !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    margin-bottom: 0.5rem;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+    color: #444;
+    word-break: break-all;
+  }
+}
