@@ -777,7 +777,7 @@
       voiceToggleEl.addEventListener('click', () => {
         voiceEnabled = !voiceEnabled;
         if (voiceLabelEl) {
-          voiceLabelEl.textContent = voiceEnabled ? '🔊 Giọng đọc: Bật' : '🔇 Giọng đọc: Tắt';
+          voiceLabelEl.textContent = voiceEnabled ? '🔊 Bật' : '🔇 Tắt';
         }
         if (!voiceEnabled) {
           stopAllSpeech();

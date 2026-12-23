@@ -16,6 +16,9 @@
   let isBookSpeaking = false;
   let currentArchiveCategory = 'all';
   let currentCardTab = 'achievements'; // 'achievements' | 'leadership'
+  let galleryImgMode = 'dual'; // 'dual' | 'real' | 'poster'
+  let lightboxKind = 'poster'; // 'poster' | 'real'
+  let bookImgKind = 'auto'; // 'auto' | 'poster' | 'real'
   let localPreviewMode = false;
   const customGalleryImages = {};
   let currentLightboxIndex = 0;
@@ -74,6 +77,31 @@
     }, { once: true });
   }
 
+  // Dựng ảnh tư liệu thực tế KHÔNG bị cắt mặt/đầu/huy hiệu
+  function renderRealImgInner(src, alt, fitMode, badge, title, extraClass) {
+    if (fitMode === 'contain') {
+      return `
+        <img src="${esc(src)}" alt="" aria-hidden="true" loading="lazy" class="dual-blur-bg" />
+        <img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"
+          data-fb-badge="${esc(badge)}" data-fb-title="${esc(title)}"
+          class="dual-fg-contain ${extraClass || ''}" />
+      `;
+    }
+    if (fitMode === 'contain-navy') {
+      return `
+        <div class="absolute inset-0 bg-cand-navy-dark"></div>
+        <img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"
+          data-fb-badge="${esc(badge)}" data-fb-title="${esc(title)}"
+          class="dual-fg-contain p-1.5 ${extraClass || ''}" />
+      `;
+    }
+    return `
+      <img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"
+        data-fb-badge="${esc(badge)}" data-fb-title="${esc(title)}"
+        class="w-full h-full object-cover ${extraClass || ''}" />
+    `;
+  }
+
   function bindAllFallbackImages(container) {
     container.querySelectorAll('img[data-fb-title]').forEach(img => {
       bindImageFallback(img, img.dataset.fbBadge || '', img.dataset.fbTitle || '');
@@ -127,11 +155,10 @@
       });
     });
 
-    // Scrollspy đánh dấu mục đang xem
-    const navLinks = Array.from(document.querySelectorAll('.nav-link[href^="#"]'));
-    const sections = navLinks
-      .map(a => document.querySelector(a.getAttribute('href')))
-      .filter(Boolean);
+    // Scrollspy đánh dấu mục đang xem (Desktop Navbar + Mobile Quick Dock)
+    const navLinks = Array.from(document.querySelectorAll('.nav-link[href^="#"], .mobile-dock-item[href^="#"]'));
+    const sectionIds = [...new Set(navLinks.map(a => a.getAttribute('href')))];
+    const sections = sectionIds.map(id => document.querySelector(id)).filter(Boolean);
 
     if ('IntersectionObserver' in window && sections.length > 0) {
       const spy = new IntersectionObserver(entries => {
@@ -203,17 +230,29 @@
 
     container.innerHTML = list.map((item, idx) => {
       const isLeft = idx % 2 === 0;
+      const altDelay = (idx * 0.55).toFixed(2);
       const cardHtml = `
         <article data-timeline-id="${item.id}" tabindex="0" role="button" aria-label="Xem chi tiết mốc ${esc(item.year)}: ${esc(item.title)}"
           class="group bg-white rounded-2xl border border-slate-200 hover:border-cand-gold shadow-sm hover:shadow-xl transition cursor-pointer overflow-hidden flex flex-col">
-          <div class="relative aspect-video overflow-hidden bg-cand-navy-dark">
-            <img src="${esc(item.image)}" alt="${esc(item.caption || item.title)}" loading="lazy"
-              data-fb-badge="${esc(item.year)}" data-fb-title="${esc(item.title)}"
-              class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-cand-red/95 border border-cand-gold/60 text-cand-gold-light font-extrabold text-xs shadow">
+          <div class="dual-slide-wrap aspect-video" style="--alt-delay: ${altDelay}s">
+            <!-- Lớp 1: Áp phích bảo tàng thiết kế -->
+            <div class="dual-slide-layer">
+              <img src="${esc(item.image)}" alt="${esc(item.caption || item.title)}" loading="lazy"
+                data-fb-badge="${esc(item.year)}" data-fb-title="${esc(item.title)}"
+                class="w-full h-full object-cover" />
+            </div>
+            <!-- Lớp 2: Ảnh tư liệu thực tế thay phiên mượt (không cắt) -->
+            ${item.realImage ? `
+              <div class="dual-slide-layer dual-slide-real">
+                ${renderRealImgInner(item.realImage, item.realCaption || item.title, item.realFit, 'Ảnh tư liệu', item.title, '')}
+              </div>
+              <span class="dual-slide-badge-poster absolute bottom-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-cand-gold/95 text-cand-navy-dark text-[10px] font-extrabold shadow">Áp phích</span>
+              <span class="dual-slide-badge-real absolute bottom-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-sky-500/95 text-white text-[10px] font-extrabold shadow">Ảnh thật</span>
+            ` : ''}
+            <span class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-cand-red/95 border border-cand-gold/60 text-cand-gold-light font-extrabold text-xs shadow">
               ${esc(item.year)}
             </span>
-            <span class="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-cand-navy-dark/80 text-white text-[11px] font-semibold">
+            <span class="absolute bottom-2.5 right-2.5 z-10 px-2.5 py-0.5 rounded-full bg-cand-navy-dark/85 text-white text-[11px] font-semibold">
               ${esc(item.tag)}
             </span>
           </div>
@@ -221,10 +260,10 @@
             <div>
               <h3 class="font-bold text-base sm:text-lg text-cand-navy group-hover:text-cand-red transition leading-snug">${esc(item.title)}</h3>
               <p class="text-sm text-slate-600 mt-2 leading-relaxed">${esc(item.short)}</p>
-              <p class="text-[11px] text-slate-400 italic mt-2">${esc(item.caption)}</p>
+              <p class="text-[11px] text-slate-400 italic mt-2">${esc(item.realCaption || item.caption)}</p>
             </div>
             <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-cand-gold">
-              <span>Xem chi tiết tư liệu</span>
+              <span>Xem cả ảnh thật &amp; áp phích</span>
               <span class="group-hover:translate-x-1 transition">→</span>
             </div>
           </div>
@@ -232,7 +271,7 @@
       `;
 
       return `
-        <div class="relative pl-10 lg:pl-0 timeline-row">
+        <div class="relative pl-8 sm:pl-10 lg:pl-0 timeline-row timeline-item-reveal" style="transition-delay: ${Math.min(idx * 55, 220)}ms">
           <div class="hidden lg:flex lg:justify-center lg:col-start-2 lg:row-start-1"><span class="timeline-dot" aria-hidden="true"></span></div>
           <span class="timeline-dot lg:hidden" aria-hidden="true"></span>
           <div class="lg:row-start-1 ${isLeft ? 'lg:col-start-1 lg:pr-4' : 'lg:col-start-3 lg:pl-4'}">${cardHtml}</div>
@@ -241,6 +280,8 @@
     }).join('');
 
     bindAllFallbackImages(container);
+    observeTimelineItems(container);
+    updateTimelineAxisProgress();
     container.querySelectorAll('article[data-timeline-id]').forEach(el => {
       const open = () => openTimelineModal(Number(el.dataset.timelineId));
       el.addEventListener('click', open);
@@ -260,15 +301,36 @@
     document.getElementById('tmTitle').textContent = item.title;
     document.getElementById('tmEvent').textContent = item.event;
     document.getElementById('tmImpact').textContent = item.impact;
-    document.getElementById('tmCaption').textContent = item.caption || '';
+    document.getElementById('tmCaption').textContent = item.realCaption
+      ? `Ảnh tư liệu: ${item.realCaption} | Áp phích bảo tàng đồng bộ bên phải.`
+      : (item.caption || '');
 
     const imgWrap = document.getElementById('tmImageWrap');
     if (imgWrap) {
-      imgWrap.innerHTML = `
-        <img src="${esc(item.image)}" alt="${esc(item.caption || item.title)}"
-          data-fb-badge="${esc(item.year)}" data-fb-title="${esc(item.title)}"
-          class="w-full h-full object-cover" />
-      `;
+      imgWrap.innerHTML = item.realImage
+        ? `
+          <figure class="space-y-1">
+            <div class="aspect-video rounded-xl overflow-hidden border border-cand-gold/40 bg-cand-navy-dark">
+              <img src="${esc(item.image)}" alt="${esc(item.caption || item.title)}"
+                data-fb-badge="${esc(item.year)}" data-fb-title="${esc(item.title)}"
+                class="w-full h-full object-cover" />
+            </div>
+            <figcaption class="text-[10px] font-bold uppercase tracking-wider text-cand-red text-center">Áp phích bảo tàng thiết kế</figcaption>
+          </figure>
+          <figure class="space-y-1">
+            <div class="relative aspect-video rounded-xl overflow-hidden border border-cand-gold/40 bg-cand-navy-dark">
+              ${renderRealImgInner(item.realImage, item.realCaption || item.title, item.realFit, 'Ảnh tư liệu', item.title, '')}
+            </div>
+            <figcaption class="text-[10px] font-bold uppercase tracking-wider text-cand-navy text-center">Ảnh tư liệu thực tế</figcaption>
+          </figure>
+        `
+        : `
+          <div class="sm:col-span-2 aspect-video rounded-xl overflow-hidden border border-cand-gold/30 bg-cand-navy-dark">
+            <img src="${esc(item.image)}" alt="${esc(item.caption || item.title)}"
+              data-fb-badge="${esc(item.year)}" data-fb-title="${esc(item.title)}"
+              class="w-full h-full object-cover" />
+          </div>
+        `;
       bindAllFallbackImages(imgWrap);
     }
 
@@ -356,20 +418,46 @@
       btn.addEventListener('click', () => goToChapter(Number(btn.dataset.chapterIdx)));
     });
 
-    // Trang trái: Ảnh tư liệu lớn + chú thích + điểm nhấn
+    // Trang trái: Áp phích bảo tàng & Ảnh tư liệu thật thay phiên mượt (hoặc chọn giữ cố định)
+    const isAutoBook = bookImgKind === 'auto' && Boolean(ch.realImage);
+    const activeBookCap = (bookImgKind === 'real' && ch.realImage) ? ch.realCaption : (ch.realImage ? `${ch.caption} | ${ch.realCaption}` : ch.caption);
     const leftPage = document.getElementById('bookLeftPage');
+    leftPage.classList.remove('book-page-animate');
+    void leftPage.offsetWidth;
+    leftPage.classList.add('book-page-animate');
     leftPage.innerHTML = `
       <div>
-        <div class="relative aspect-[4/3] rounded-xl overflow-hidden border border-cand-gold/40 shadow-md bg-cand-navy-dark">
-          <img src="${esc(ch.image)}" alt="${esc(ch.caption)}" loading="lazy"
-            data-fb-badge="Chương ${ch.num} • ${esc(ch.badge)}" data-fb-title="${esc(ch.title)}"
-            class="w-full h-full object-cover" />
-          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-cand-navy/90 border border-cand-gold/60 text-cand-gold-light font-bold text-[11px]">
+        <div class="dual-slide-wrap aspect-[4/3] rounded-xl border border-cand-gold/40 shadow-md" style="--alt-delay: 0s">
+          ${bookImgKind === 'real' && ch.realImage
+            ? renderRealImgInner(ch.realImage, ch.realCaption || ch.title, ch.realFit, `Chương ${ch.num}`, ch.title, '')
+            : `
+              <div class="dual-slide-layer">
+                <img src="${esc(ch.image)}" alt="${esc(ch.caption)}" loading="lazy"
+                  data-fb-badge="Chương ${ch.num} • ${esc(ch.badge)}" data-fb-title="${esc(ch.title)}"
+                  class="w-full h-full object-cover" />
+              </div>
+              ${isAutoBook ? `
+                <div class="dual-slide-layer dual-slide-real">
+                  ${renderRealImgInner(ch.realImage, ch.realCaption || ch.title, ch.realFit, `Chương ${ch.num}`, ch.title, '')}
+                </div>
+                <span class="dual-slide-badge-poster absolute bottom-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-cand-gold/95 text-cand-navy-dark text-[10px] font-extrabold shadow">Áp phích bảo tàng</span>
+                <span class="dual-slide-badge-real absolute bottom-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-sky-500/95 text-white text-[10px] font-extrabold shadow">Ảnh tư liệu thật</span>
+              ` : ''}
+            `
+          }
+          <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-cand-navy/90 border border-cand-gold/60 text-cand-gold-light font-bold text-[11px]">
             ${esc(ch.badge)}
           </span>
         </div>
-        <p class="text-[11px] text-slate-500 italic mt-2">${esc(ch.caption)}</p>
-        <div class="mt-4 rounded-xl bg-gradient-to-br from-cand-navy to-cand-red-dark p-4 text-white border border-cand-gold/40">
+        ${ch.realImage ? `
+          <div class="mt-2.5 flex flex-wrap gap-1.5">
+            <button type="button" data-book-kind="auto" class="flex-1 min-w-[92px] py-1.5 px-2.5 rounded-lg border text-[11px] font-bold transition ${bookImgKind === 'auto' ? 'border-cand-gold bg-cand-gold text-cand-navy-dark shadow-sm' : 'border-slate-200 bg-white text-slate-600 hover:border-cand-gold'}">↻ Thay phiên</button>
+            <button type="button" data-book-kind="poster" class="flex-1 min-w-[92px] py-1.5 px-2.5 rounded-lg border text-[11px] font-bold transition ${bookImgKind === 'poster' ? 'border-cand-gold bg-cand-red text-white shadow-sm' : 'border-slate-200 bg-white text-cand-red hover:border-cand-gold'}">Áp phích</button>
+            <button type="button" data-book-kind="real" class="flex-1 min-w-[92px] py-1.5 px-2.5 rounded-lg border text-[11px] font-bold transition ${bookImgKind === 'real' ? 'border-cand-gold bg-cand-navy text-white shadow-sm' : 'border-slate-200 bg-white text-cand-navy hover:border-cand-gold'}">Ảnh thật</button>
+          </div>
+        ` : ''}
+        <p class="text-[11px] text-slate-500 italic mt-2">${esc(activeBookCap)}</p>
+        <div class="mt-3 rounded-xl bg-gradient-to-br from-cand-navy to-cand-red-dark p-4 text-white border border-cand-gold/40">
           <p class="text-[11px] uppercase tracking-wider text-cand-gold-light font-bold mb-2">Điểm nhấn tư liệu chương ${ch.num}</p>
           <ul class="space-y-1.5 text-xs sm:text-sm text-slate-100">
             ${ch.highlights.map(h => `<li class="flex items-start gap-2"><span class="text-cand-gold-light font-bold">✦</span><span>${esc(h)}</span></li>`).join('')}
@@ -379,16 +467,25 @@
       <p class="text-[11px] text-slate-400 mt-4">Trang ${ch.num * 2 - 1} • Biên niên sử bằng hình ảnh (Khổ A3 số hóa)</p>
     `;
     bindAllFallbackImages(leftPage);
+    leftPage.querySelectorAll('[data-book-kind]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        bookImgKind = btn.dataset.bookKind;
+        renderBook();
+      });
+    });
 
     // Trang phải: Tiêu đề + bài viết tư liệu + trích dẫn
     const rightPage = document.getElementById('bookRightPage');
+    rightPage.classList.remove('book-page-animate');
+    void rightPage.offsetWidth;
+    rightPage.classList.add('book-page-animate');
     rightPage.innerHTML = `
       <div>
         <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Nội dung biên niên</p>
         <h3 class="font-serif text-2xl sm:text-[26px] font-bold text-cand-navy leading-snug">${esc(ch.title)}</h3>
         <p class="text-sm font-semibold text-cand-red mt-1 mb-4">${esc(ch.subtitle)}</p>
         <p class="text-sm sm:text-base text-slate-700 leading-relaxed text-justify">${esc(ch.content)}</p>
-        <blockquote class="mt-6 p-4 rounded-xl bg-cand-cream border-l-4 border-cand-gold text-sm italic text-cand-navy font-medium">
+        <blockquote class="quote-elegant mt-6 p-4 rounded-xl bg-cand-cream border-l-4 border-cand-gold text-sm italic text-cand-navy font-medium">
           ${esc(ch.quote)}
         </blockquote>
       </div>
@@ -671,17 +768,41 @@
     const grid = document.getElementById('awardsGrid');
     if (!grid) return;
     grid.innerHTML = DATA.awardsData.map(a => `
-      <div class="award-card bg-black/25 rounded-2xl p-5 border border-cand-gold/35 text-center flex flex-col items-center">
-        <div class="mb-3">${createAwardSvg(a.id)}</div>
-        <div class="text-2xl font-extrabold text-cand-gold-light mb-1">${esc(a.year)}</div>
-        <p class="font-bold text-white text-sm sm:text-base">${esc(a.title)}</p>
-        <p class="text-xs text-slate-200 mt-1.5 leading-relaxed">${esc(a.desc)}</p>
+      <div class="award-card tilt-card bg-black/25 rounded-2xl p-5 border border-cand-gold/35 text-center flex flex-col items-center overflow-hidden">
+        <span class="card-glare" aria-hidden="true"></span>
+        <div class="mb-3 relative z-10">${createAwardSvg(a.id)}</div>
+        <div class="relative z-10 text-2xl font-extrabold text-cand-gold-light mb-1">${esc(a.year)}</div>
+        <p class="relative z-10 font-bold text-white text-sm sm:text-base">${esc(a.title)}</p>
+        <p class="relative z-10 text-xs text-slate-200 mt-1.5 leading-relaxed">${esc(a.desc)}</p>
       </div>
     `).join('');
+    bindTiltCards(grid);
   }
 
   // -------------------- THƯ VIỆN ẢNH 06 KHU + LIGHTBOX --------------------
   function initGallery() {
+    document.querySelectorAll('.img-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        galleryImgMode = btn.dataset.imgMode || 'dual';
+        lightboxKind = galleryImgMode === 'poster' ? 'poster' : 'real';
+        document.querySelectorAll('.img-mode-btn').forEach(b => {
+          const active = b.dataset.imgMode === galleryImgMode;
+          b.className = active
+            ? 'img-mode-btn px-4 py-2 rounded-full text-xs font-bold bg-cand-gold text-cand-navy-dark shadow transition'
+            : 'img-mode-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-slate-200 border border-white/20 hover:bg-white/20 transition';
+        });
+        renderGallery();
+      });
+    });
+
+    document.querySelectorAll('#lightboxSwitch [data-lb-kind]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        lightboxKind = btn.dataset.lbKind || 'real';
+        renderLightbox();
+      });
+    });
+
     const previewToggle = document.getElementById('localPreviewToggle');
     if (previewToggle) {
       previewToggle.addEventListener('change', () => {
@@ -724,18 +845,38 @@
     if (!grid) return;
 
     grid.innerHTML = DATA.galleryData.map((g, idx) => {
-      const src = customGalleryImages[g.id] || g.image;
+      const custom = customGalleryImages[g.id];
+      const isAlt = !custom && g.realImage && galleryImgMode === 'dual';
+      const onlyReal = !custom && g.realImage && galleryImgMode === 'real';
+      const altDelay = (idx * 0.6).toFixed(2);
       return `
-        <div class="rounded-2xl bg-white/10 border border-white/15 overflow-hidden flex flex-col hover:border-cand-gold/60 transition">
+        <div class="tilt-card rounded-2xl bg-white/10 border border-white/15 overflow-hidden flex flex-col hover:border-cand-gold/60 transition">
+          <span class="card-glare" aria-hidden="true"></span>
           <div data-lightbox-idx="${idx}" tabindex="0" role="button" aria-label="Phóng to ${esc(g.zone)}: ${esc(g.title)}"
-            class="aspect-[4/3] cursor-pointer relative overflow-hidden group bg-cand-navy-dark">
-            <img src="${esc(src)}" alt="${esc(g.zone)} – ${esc(g.title)}" loading="lazy"
-              data-fb-badge="${esc(g.zone)}" data-fb-title="${esc(g.title)}"
-              class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-cand-navy-dark/85 border border-cand-gold/50 text-cand-gold-light text-[11px] font-bold">
+            class="dual-slide-wrap aspect-[4/3] cursor-pointer group" style="--alt-delay: ${altDelay}s">
+            ${custom
+              ? `<img src="${esc(custom)}" alt="${esc(g.zone)} – ${esc(g.title)}" class="w-full h-full object-cover" />`
+              : onlyReal
+                ? renderRealImgInner(g.realImage, g.realCaption || g.title, g.realFit, g.zone, g.title, 'group-hover:scale-105 transition duration-500')
+                : `
+                  <div class="dual-slide-layer">
+                    <img src="${esc(g.image)}" alt="${esc(g.zone)} – ${esc(g.title)}" loading="lazy"
+                      data-fb-badge="${esc(g.zone)}" data-fb-title="${esc(g.title)}"
+                      class="w-full h-full object-cover" />
+                  </div>
+                  ${isAlt ? `
+                    <div class="dual-slide-layer dual-slide-real">
+                      ${renderRealImgInner(g.realImage, g.realCaption || g.title, g.realFit, g.zone, g.title, '')}
+                    </div>
+                    <span class="dual-slide-badge-poster absolute bottom-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-cand-gold/95 text-cand-navy-dark text-[10px] font-extrabold shadow">Áp phích</span>
+                    <span class="dual-slide-badge-real absolute bottom-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-sky-500/95 text-white text-[10px] font-extrabold shadow">Ảnh thật</span>
+                  ` : ''}
+                `
+            }
+            <span class="absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full bg-cand-navy-dark/85 border border-cand-gold/50 text-cand-gold-light text-[11px] font-bold">
               ${esc(g.zone)}
             </span>
-            <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded bg-black/55 text-[11px] text-white opacity-90 group-hover:bg-cand-gold group-hover:text-cand-navy-dark transition font-semibold">
+            <span class="absolute top-2.5 right-2.5 z-10 px-2.5 py-1 rounded bg-black/55 text-[11px] text-white opacity-90 group-hover:bg-cand-gold group-hover:text-cand-navy-dark transition font-semibold">
               Phóng to
             </span>
           </div>
@@ -759,6 +900,7 @@
     }).join('');
 
     bindAllFallbackImages(grid);
+    bindTiltCards(grid);
     grid.querySelectorAll('[data-lightbox-idx]').forEach(el => {
       const open = () => openLightbox(Number(el.dataset.lightboxIdx));
       el.addEventListener('click', open);
@@ -800,10 +942,19 @@
   function renderLightbox() {
     const g = DATA.galleryData[currentLightboxIndex];
     if (!g) return;
-    const src = customGalleryImages[g.id] || g.image;
+    const custom = customGalleryImages[g.id];
+    const showReal = !custom && g.realImage && lightboxKind === 'real';
+    const src = custom || (showReal ? g.realImage : g.image);
+
+    document.querySelectorAll('#lightboxSwitch [data-lb-kind]').forEach(btn => {
+      const active = (btn.dataset.lbKind === 'real') === showReal;
+      btn.className = active
+        ? 'px-2.5 py-1 bg-cand-gold text-cand-navy-dark transition'
+        : 'px-2.5 py-1 bg-white/10 text-slate-200 hover:bg-white/20 transition';
+    });
 
     document.getElementById('lightboxCaption').textContent = `${g.zone} – ${g.title} (${currentLightboxIndex + 1}/${DATA.galleryData.length})`;
-    document.getElementById('lightboxDesc').textContent = g.desc;
+    document.getElementById('lightboxDesc').textContent = showReal && g.realCaption ? `${g.desc} — ${g.realCaption}` : g.desc;
 
     const body = document.getElementById('lightboxBody');
     body.innerHTML = `
@@ -1001,6 +1152,177 @@
     });
   }
 
+  // -------------------- HIỆU ỨNG THẨM MỸ & VI TƯƠNG TÁC --------------------
+  const prefersReducedMotion = () =>
+    Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function initReadingProgress() {
+    const bar = document.getElementById('readingProgressBar');
+    if (!bar) return;
+    const update = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      bar.style.width = `${pct.toFixed(1)}%`;
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    update();
+  }
+
+  function updateTimelineAxisProgress() {
+    const wrap = document.getElementById('timelineAxisWrap');
+    const prog = document.getElementById('timelineAxisProgress');
+    if (!wrap || !prog) return;
+    const rect = wrap.getBoundingClientRect();
+    const vh = window.innerHeight || 800;
+    const start = vh * 0.72;
+    const raw = (start - rect.top) / Math.max(1, rect.height - 60);
+    const ratio = Math.max(0, Math.min(1, raw));
+    const isDesktop = window.innerWidth >= 1024;
+    prog.style.transform = isDesktop
+      ? `translateX(-50%) scaleY(${ratio.toFixed(3)})`
+      : `scaleY(${ratio.toFixed(3)})`;
+  }
+
+  function initTimelineProgress() {
+    window.addEventListener('scroll', updateTimelineAxisProgress, { passive: true });
+    window.addEventListener('resize', updateTimelineAxisProgress, { passive: true });
+    updateTimelineAxisProgress();
+  }
+
+  function observeTimelineItems(container) {
+    const items = container.querySelectorAll('.timeline-item-reveal');
+    if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+      items.forEach(el => el.classList.add('is-visible'));
+      return;
+    }
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+    items.forEach(el => io.observe(el));
+  }
+
+  function initHeroDust() {
+    const canvas = document.getElementById('heroDustCanvas');
+    if (!canvas || prefersReducedMotion()) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let w = 0;
+    let h = 0;
+    const particles = [];
+    const count = 30;
+
+    function resize() {
+      const parent = canvas.parentElement;
+      if (!parent) return;
+      w = canvas.width = parent.clientWidth;
+      h = canvas.height = parent.clientHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * (w || 1200),
+        y: Math.random() * (h || 600),
+        r: 1.0 + Math.random() * 2.1,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: -0.15 - Math.random() * 0.32,
+        a: 0.2 + Math.random() * 0.45,
+        phase: Math.random() * Math.PI * 2,
+        gold: Math.random() > 0.25
+      });
+    }
+
+    function draw(now) {
+      ctx.clearRect(0, 0, w, h);
+      const t = now * 0.0012;
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -8) { p.y = h + 8; p.x = Math.random() * w; }
+        if (p.x < -8) p.x = w + 8;
+        if (p.x > w + 8) p.x = -8;
+        const alpha = p.a * (0.6 + 0.4 * Math.sin(t + p.phase));
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.gold
+          ? `rgba(229, 196, 102, ${alpha.toFixed(3)})`
+          : `rgba(255, 255, 255, ${(alpha * 0.75).toFixed(3)})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+  }
+
+  function initCounters() {
+    const els = document.querySelectorAll('[data-count-to]');
+    if (!els.length || prefersReducedMotion()) return;
+    els.forEach(el => {
+      const target = Number(el.dataset.countTo || 0);
+      const pad = el.dataset.countPad === 'true';
+      const duration = 1150;
+      const start = performance.now();
+      const tick = now => {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const val = Math.round(eased * target);
+        el.textContent = pad && val < 10 ? `0${val}` : String(val);
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+
+  function bindTiltCards(container) {
+    if (prefersReducedMotion()) return;
+    const canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if (!canHover) return;
+
+    container.querySelectorAll('.tilt-card').forEach(card => {
+      const glare = card.querySelector('.card-glare');
+      card.addEventListener('pointermove', e => {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / Math.max(1, rect.width);
+        const py = (e.clientY - rect.top) / Math.max(1, rect.height);
+        const rx = (0.5 - py) * 7;
+        const ry = (px - 0.5) * 7;
+        card.style.transform = `perspective(700px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+        if (glare) {
+          glare.style.background = `radial-gradient(circle at ${(px * 100).toFixed(1)}% ${(py * 100).toFixed(1)}%, rgba(255, 243, 196, 0.24) 0%, transparent 62%)`;
+        }
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  function initButtonRipples() {
+    if (prefersReducedMotion()) return;
+    document.querySelectorAll('.btn-sheen').forEach(btn => {
+      btn.addEventListener('pointerdown', e => {
+        const rect = btn.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const span = document.createElement('span');
+        span.className = 'ripple-effect';
+        span.style.width = span.style.height = `${size}px`;
+        span.style.left = `${e.clientX - rect.left - size / 2}px`;
+        span.style.top = `${e.clientY - rect.top - size / 2}px`;
+        btn.appendChild(span);
+        setTimeout(() => span.remove(), 650);
+      });
+    });
+  }
+
   // -------------------- KHỞI TẠO TOÀN BỘ ỨNG DỤNG --------------------
   window.addEventListener('DOMContentLoaded', () => {
     const heroImg = document.getElementById('heroBgImg');
@@ -1009,13 +1331,18 @@
     }
 
     initNavigation();
+    initReadingProgress();
+    initHeroDust();
+    initCounters();
     initTimeline();
+    initTimelineProgress();
     initPhotobook();
     initArchive();
     initAchievements();
     initVR();
     initAIModal();
     initKeyboardShortcuts();
+    initButtonRipples();
 
     // Hỗ trợ mở thẳng phân khu từ trang ai-huong-dan.html hoặc vr.html (#timeline, #photobook, #ai...)
     const params = new URLSearchParams(window.location.search);

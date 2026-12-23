@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>AI Hướng dẫn viên – Trung úy Lê Tuấn Tài (Số hiệu 145 - 205) | Bảo tàng Lịch sử 75 năm</title>
   <meta name="description" content="Trang trò chuyện toàn màn hình cùng Nhân vật AI Trung úy Lê Tuấn Tài – Hướng dẫn viên Bảo tàng Lịch sử 75 năm lực lượng Văn phòng Cơ quan Cảnh sát điều tra (1951 – 2026)." />
 
@@ -57,13 +57,13 @@
             <img id="pageAvatar" src="./assets/images/ai/trung-uy-le-tuan-tai.png" alt="Trung úy Lê Tuấn Tài" class="w-full h-full object-cover" />
           </div>
           <div class="min-w-0 leading-tight">
-            <div class="flex items-center gap-1.5">
+            <div class="flex items-center gap-1.5 min-w-0">
               <h1 class="font-bold text-sm sm:text-base truncate">Trung úy Lê Tuấn Tài</h1>
-              <span class="hidden sm:inline-block px-1.5 py-0.5 rounded bg-cand-gold/25 border border-cand-gold/50 text-[10px] font-bold text-cand-gold-light">145 - 205</span>
-              <span id="pageEngineBadge" class="hidden md:inline-block px-1.5 py-0.5 rounded bg-white/15 border border-white/25 text-[10px] font-semibold text-slate-200">Tri thức nội bộ</span>
+              <span class="hidden sm:inline-block shrink-0 px-1.5 py-0.5 rounded bg-cand-gold/25 border border-cand-gold/50 text-[10px] font-bold text-cand-gold-light">145 - 205</span>
+              <span class="hidden md:inline-flex shrink-0"><span id="pageEngineBadge" class="px-1.5 py-0.5 rounded bg-white/15 border border-white/25 text-[10px] font-semibold text-slate-200">Tri thức nội bộ</span></span>
             </div>
             <div class="flex items-center gap-2">
-              <p class="text-[11px] text-slate-300 truncate">Hướng dẫn viên AI • Bảo tàng Lịch sử 75 năm</p>
+              <p class="text-[11px] text-slate-300 truncate"><span class="sm:hidden">145-205 • </span>Hướng dẫn viên AI</p>
               <div id="pageAiWave" class="hidden items-end gap-0.5 h-3.5">
                 <span class="wave-bar"></span>
                 <span class="wave-bar"></span>
@@ -76,8 +76,8 @@
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <button id="pageVoiceToggle" type="button" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] sm:text-xs font-semibold transition">
-          <span id="pageVoiceLabel">🔊 Giọng đọc: Bật</span>
+        <button id="pageVoiceToggle" type="button" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] sm:text-xs font-semibold transition whitespace-nowrap">
+          <span id="pageVoiceLabel">🔊 Bật</span>
         </button>
         <button id="pageResetBtn" type="button" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition" title="Bắt đầu lại cuộc trò chuyện" aria-label="Bắt đầu lại cuộc trò chuyện">
           ↻
@@ -150,13 +150,13 @@
 
       <div id="pageAiChips" class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex gap-2 overflow-x-auto shrink-0"></div>
 
-      <form id="pageAiForm" class="p-3 sm:p-4 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0">
+      <form id="pageAiForm" class="ai-safe-form p-3 sm:p-4 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0">
         <button id="pageMicBtn" type="button" class="p-2.5 rounded-xl bg-slate-100 hover:bg-cand-gold/25 text-cand-navy border border-slate-200 transition shrink-0" title="Nhập câu hỏi bằng giọng nói tiếng Việt" aria-label="Nhập câu hỏi bằng giọng nói">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
           </svg>
         </button>
-        <input id="pageAiInput" type="text" placeholder="Hỏi Trung úy Lê Tuấn Tài về lịch sử 75 năm, chuyên án, chỉ đạo lãnh đạo..." class="flex-1 min-w-0 px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-cand-navy" autocomplete="off" />
+        <input id="pageAiInput" type="text" placeholder="Hỏi Trung úy Lê Tuấn Tài về lịch sử 75 năm..." class="flex-1 min-w-0 px-4 py-3 rounded-xl border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-cand-navy" autocomplete="off" />
         <button id="pageAiSendBtn" type="submit" class="px-5 py-3 rounded-xl bg-cand-navy hover:bg-cand-red text-white font-bold text-sm transition shrink-0">Gửi</button>
       </form>
     </main>

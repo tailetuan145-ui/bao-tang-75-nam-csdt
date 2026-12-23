@@ -29,7 +29,8 @@ Dự án web tĩnh hoàn chỉnh phục vụ triển khai trực tiếp lên **G
 │       ├── timeline/             # Ảnh minh họa 09 mốc biên niên (moc-01.jpg ... moc-09.jpg)
 │       ├── book/                 # Ảnh tư liệu 06 chương sách ảnh (chuong-01.jpg ... chuong-06.jpg)
 │       ├── cards/                # Ảnh mặt trước 06 thẻ chiến công (chien-cong-01.jpg ... chien-cong-06.jpg)
-│       ├── gallery/              # Ảnh 06 khu vực trưng bày (khu-01.jpg ... khu-06.jpg)
+│       ├── gallery/              # Áp phích 06 khu vực trưng bày (khu-01.jpg ... khu-06.jpg)
+│       ├── photos/               # 12 ảnh tư liệu thực tế (Wikimedia Commons) + CREDITS.md ghi nguồn giấy phép
 │       └── ai/
 │           └── trung-uy-le-tuan-tai.png  # Chân dung nhân vật AI
 ├── .nojekyll                     # File rỗng để GitHub Pages phục vụ đúng file tĩnh

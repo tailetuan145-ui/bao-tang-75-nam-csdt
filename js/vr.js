@@ -117,8 +117,8 @@ function buildExhibitCatalog() {
         'Khám phá các vụ án gián điệp, góp phần Chiến thắng Điện Biên Phủ (1954).'
       ],
       companions: [
-        { img: t[0]?.image || './assets/images/timeline/moc-01.jpg', badge: '19/8/1945', title: 'Tổ chức tiền thân CAND', sub: t[0]?.short || '' },
-        { img: t[1]?.image || './assets/images/timeline/moc-02.jpg', badge: '31/12/1951', title: 'Thành lập Phòng Chấp pháp', sub: t[1]?.short || '' }
+        { img: './assets/images/photos/chuong-01-dbp.jpg', badge: 'Điện Biên Phủ 1954', title: 'Ảnh tư liệu lịch sử', sub: 'Kháng chiến chống thực dân Pháp.' },
+        { img: './assets/images/photos/moc-02-1951.jpg', badge: 'Chủ tịch Hồ Chí Minh', title: 'Chân dung lịch sử 1946', sub: 'Người sáng lập & rèn luyện lực lượng CAND.' }
       ],
       x: -9.82, z: 7.0, rotY: Math.PI / 2,
       viewPos: { x: -4.4, z: 7.0 }, lookAt: { x: -9.82, y: 2.35, z: 7.0 }
@@ -132,8 +132,8 @@ function buildExhibitCatalog() {
         'Pháp lệnh 23/2004 (01/10/2004): thành lập Văn phòng Cơ quan CSĐT.'
       ],
       companions: [
-        { img: t[4]?.image || './assets/images/timeline/moc-05.jpg', badge: '12/6/1981', title: 'Nghị định số 250/CP', sub: t[4]?.short || '' },
-        { img: t[6]?.image || './assets/images/timeline/moc-07.jpg', badge: '01/10/2004', title: 'Văn phòng Cơ quan CSĐT', sub: t[6]?.short || '' }
+        { img: './assets/images/photos/moc-05-law.jpg', badge: 'Hành lang pháp lý', title: 'Nhà Quốc hội Việt Nam', sub: 'Nền tảng tổ chức 1953 – 2015.' },
+        { img: './assets/images/photos/moc-07-bca.jpg', badge: '01/10/2004', title: 'Công an hiệu CAND', sub: t[6]?.short || '' }
       ],
       x: -9.82, z: 0.0, rotY: Math.PI / 2,
       viewPos: { x: -4.6, z: 0.0 }, lookAt: { x: -9.82, y: 2.35, z: 0.0 }
@@ -147,8 +147,8 @@ function buildExhibitCatalog() {
         'Loạt vụ án chống hàng giả thực phẩm năm 2025 bảo vệ người tiêu dùng.'
       ],
       companions: [
-        { img: './assets/images/cards/chien-cong-01.jpg', badge: 'Z5.01', title: 'Chuyên án Năm Cam', sub: 'Xét xử 155 bị cáo, không có vùng cấm.' },
-        { img: './assets/images/cards/chien-cong-04.jpg', badge: '2022–2024', title: 'Đại án Vạn Thịnh Phát – SCB', sub: 'Bảo vệ an ninh tài chính quốc gia.' }
+        { img: './assets/images/photos/moc-09-hchcm.jpg', badge: '20/12/2026', title: 'Huân chương Hồ Chí Minh', sub: 'Phần thưởng cao quý nhất dịp 75 năm.' },
+        { img: './assets/images/cards/chien-cong-01.jpg', badge: 'Z5.01', title: 'Chuyên án Năm Cam', sub: 'Xét xử 155 bị cáo, không có vùng cấm.' }
       ],
       x: -9.82, z: -7.0, rotY: Math.PI / 2,
       viewPos: { x: -4.4, z: -7.0 }, lookAt: { x: -9.82, y: 2.35, z: -7.0 }
@@ -162,8 +162,8 @@ function buildExhibitCatalog() {
         'Làm chủ dữ liệu lớn, truy vết dòng tiền và tài sản số.'
       ],
       companions: [
-        { img: './assets/images/book/chuong-06.jpg', badge: 'QĐ 422', title: 'Chuyển đổi số TTHS', sub: 'Hiện đại hóa lực lượng trước năm 2030.' },
-        { img: t[7]?.image || './assets/images/timeline/moc-08.jpg', badge: '02/2025', title: 'Trụ sở Mỹ Hưng & Interpol', sub: 'Mở rộng hợp tác quốc tế.' }
+        { img: './assets/images/photos/moc-08-interpol.jpg', badge: 'Interpol', title: 'Hợp tác quốc tế', sub: 'Đấu tranh tội phạm xuyên quốc gia.' },
+        { img: './assets/images/book/chuong-06.jpg', badge: 'QĐ 422', title: 'Chuyển đổi số TTHS', sub: 'Hiện đại hóa lực lượng trước năm 2030.' }
       ],
       x: 9.82, z: -7.0, rotY: -Math.PI / 2,
       viewPos: { x: 4.4, z: -7.0 }, lookAt: { x: 9.82, y: 2.35, z: -7.0 }
@@ -177,8 +177,8 @@ function buildExhibitCatalog() {
         '05 nhiệm vụ chiến lược gắn điều tra với kiến tạo phát triển.'
       ],
       companions: [
-        { img: './assets/images/book/chuong-04.jpg', badge: '20/12/2026', title: '05 Nhiệm vụ chiến lược', sub: 'Kim chỉ nam trong kỷ nguyên mới.' },
-        { img: t[8]?.image || './assets/images/timeline/moc-09.jpg', badge: 'Đỉnh cao 75 năm', title: 'Lễ kỷ niệm 75 năm', sub: 'Huân chương Hồ Chí Minh & Anh hùng LLVTND.' }
+        { img: './assets/images/photos/chuong-04-tolam.jpg', badge: '20/12/2026', title: 'Chỉ đạo chiến lược', sub: '05 nhiệm vụ trong kỷ nguyên mới.' },
+        { img: './assets/images/photos/hanoi-flag.jpg', badge: 'Ba Đình', title: 'Thủ đô Hà Nội', sub: 'Hướng tới xã hội không tội phạm 2030.' }
       ],
       x: 9.82, z: 0.0, rotY: -Math.PI / 2,
       viewPos: { x: 4.6, z: 0.0 }, lookAt: { x: 9.82, y: 2.35, z: 0.0 }
@@ -192,8 +192,8 @@ function buildExhibitCatalog() {
         'Kết nối trải nghiệm số: VR 3D & AI Trung úy Lê Tuấn Tài.'
       ],
       companions: [
-        { img: './assets/images/book/chuong-05.jpg', badge: 'Tiếp nối', title: 'Chiến công & Tự hào', sub: 'Không bỏ lọt tội phạm, không làm oan.' },
-        { img: './assets/images/cards/chien-cong-06.jpg', badge: 'Năm 2025', title: 'Bảo vệ người tiêu dùng', sub: 'Kera, Rance Pharma, Hacofood Group.' }
+        { img: './assets/images/photos/khu-06-hvcsnd.jpg', badge: 'Học viện CSND', title: 'Biểu trưng nhà trường', sub: 'Bản lĩnh – Thể lực – Trí tuệ – Công nghệ.' },
+        { img: './assets/images/photos/dong-son-real.jpg', badge: 'Văn hiến', title: 'Trống đồng Đông Sơn', sub: 'Kế thừa truyền thống dân tộc.' }
       ],
       x: 9.82, z: 7.0, rotY: -Math.PI / 2,
       viewPos: { x: 4.4, z: 7.0 }, lookAt: { x: 9.82, y: 2.35, z: 7.0 }
@@ -821,8 +821,10 @@ async function init3D() {
     scene.add(pl);
   });
 
-  // Helper tạo texture thông minh: CanvasTexture ngay lập tức -> thay bằng ảnh thật nếu tải OK
+  // Helper tạo texture thông minh: CanvasTexture ngay lập tức -> thay bằng ảnh thật (giữ nguyên tỷ lệ, không kéo dãn/cắt mặt)
   function createSmartTexture(imagePath, fallbackOpts, targetMat) {
+    const fw = fallbackOpts.width || 1024;
+    const fh = fallbackOpts.height || 768;
     const fbCanvas = makeExhibitFallbackCanvas(fallbackOpts);
     const fbTex = new THREE.CanvasTexture(fbCanvas);
     fbTex.colorSpace = THREE.SRGBColorSpace;
@@ -831,19 +833,59 @@ async function init3D() {
     targetMat.needsUpdate = true;
 
     if (imagePath) {
-      textureLoader.load(
-        imagePath,
-        realTex => {
-          realTex.colorSpace = THREE.SRGBColorSpace;
-          realTex.anisotropy = maxAniso;
-          targetMat.map = realTex;
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        const iw = img.naturalWidth || img.width;
+        const ih = img.naturalHeight || img.height;
+        const targetRatio = fw / fh;
+        const imgRatio = iw / Math.max(1, ih);
+
+        // Nếu tỷ lệ gần khớp -> nạp trực tiếp; khác tỷ lệ -> lồng nền navy/mờ + contain không cắt đầu/mặt
+        if (Math.abs(imgRatio - targetRatio) <= 0.14) {
+          const direct = new THREE.Texture(img);
+          direct.colorSpace = THREE.SRGBColorSpace;
+          direct.anisotropy = maxAniso;
+          direct.needsUpdate = true;
+          targetMat.map = direct;
           targetMat.needsUpdate = true;
-        },
-        undefined,
-        () => {
-          // Giữ CanvasTexture dự phòng sắc nét, không lỗi
+          return;
         }
-      );
+
+        const c = document.createElement('canvas');
+        c.width = fw;
+        c.height = fh;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = PALETTE.navyDark;
+        ctx.fillRect(0, 0, fw, fh);
+
+        // Nền mờ dịu từ chính ảnh đó
+        ctx.save();
+        ctx.filter = 'blur(18px) brightness(0.45)';
+        const coverScale = Math.max(fw / iw, fh / ih) * 1.1;
+        ctx.drawImage(img, (fw - iw * coverScale) / 2, (fh - ih * coverScale) / 2, iw * coverScale, ih * coverScale);
+        ctx.restore();
+
+        // Ảnh chính vừa khít hoàn toàn (contain)
+        const fitScale = Math.min((fw - 28) / iw, (fh - 28) / ih);
+        const dw = iw * fitScale;
+        const dh = ih * fitScale;
+        ctx.drawImage(img, (fw - dw) / 2, (fh - dh) / 2, dw, dh);
+
+        ctx.strokeStyle = 'rgba(229,196,102,0.55)';
+        ctx.lineWidth = 4;
+        ctx.strokeRect((fw - dw) / 2, (fh - dh) / 2, dw, dh);
+
+        const fitTex = new THREE.CanvasTexture(c);
+        fitTex.colorSpace = THREE.SRGBColorSpace;
+        fitTex.anisotropy = maxAniso;
+        targetMat.map = fitTex;
+        targetMat.needsUpdate = true;
+      };
+      img.onerror = () => {
+        // Giữ CanvasTexture dự phòng sắc nét, không lỗi
+      };
+      img.src = imagePath;
     }
   }
 

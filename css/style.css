@@ -17,13 +17,60 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  overflow-x: clip;
 }
 
 body {
   background-color: var(--cand-cream);
   color: #1E293B;
-  overflow-x: hidden;
+  overflow-x: clip;
   font-feature-settings: "kern" 1, "liga" 1;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Tối ưu cảm ứng điện thoại: bỏ độ trễ 300ms khi chạm */
+a,
+button,
+label,
+.flip-card,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+/* Safe area tai thỏ / thanh home iOS cho Mobile Quick Dock & AI Modal */
+#mobileQuickDock {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.ai-safe-form {
+  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+.mobile-dock-item.is-active {
+  color: var(--cand-gold-light);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Tăng độ thoáng cho thẻ lật trên màn hình điện thoại nhỏ */
+@media (max-width: 640px) {
+  .flip-card {
+    height: 21.5rem;
+  }
+
+  .timeline-axis-line,
+  .timeline-axis-progress {
+    left: 0.72rem;
+  }
+
+  .timeline-dot {
+    left: 0.16rem;
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  #backToTopBtn.is-visible {
+    bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 /* -------------------- NỀN SẢNH ĐÓN TIẾP (HERO) -------------------- */
@@ -62,8 +109,343 @@ body {
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
-  opacity: 0.08;
+  opacity: 0.085;
   pointer-events: none;
+  animation: drumSlowSpin 110s linear infinite;
+}
+
+@keyframes drumSlowSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Hạt bụi vàng ánh sáng trong sảnh bảo tàng (Hero canvas) */
+#heroDustCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+/* Chữ vàng kim ánh lướt nhẹ trên cụm "75 NĂM" */
+.gold-shimmer-text {
+  background: linear-gradient(110deg, #E5C466 15%, #FFF4C7 45%, #C59B27 65%, #E5C466 90%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldTextSweep 5.5s ease-in-out infinite;
+}
+
+@keyframes goldTextSweep {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+}
+
+/* Nút hành động ánh sáng lướt (Sheen Sweep) */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, 0.32) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  transition: left 0.65s ease;
+  pointer-events: none;
+}
+
+.btn-sheen:hover::before {
+  left: 135%;
+}
+
+/* Xuất hiện xếp lớp cho các khối ở Hero */
+.hero-fade-up {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: heroRise 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-delay-1 { animation-delay: 0.08s; }
+.hero-delay-2 { animation-delay: 0.2s; }
+.hero-delay-3 { animation-delay: 0.32s; }
+.hero-delay-4 { animation-delay: 0.44s; }
+
+@keyframes heroRise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hiệu ứng Ken Burns chậm nhẹ cho ảnh nền Hero */
+.hero-bg-image {
+  animation: heroKenBurns 26s ease-in-out infinite alternate;
+  transform-origin: center center;
+}
+
+@keyframes heroKenBurns {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+
+/* Thanh tiến trình đọc vàng kim trên cùng */
+#readingProgressBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: 60;
+  background: linear-gradient(90deg, var(--cand-red), var(--cand-gold), var(--cand-gold-light));
+  box-shadow: 0 0 8px rgba(229, 196, 102, 0.55);
+  transition: width 0.1s linear;
+  pointer-events: none;
+}
+
+/* Hiệu ứng thẻ thống kê kính mờ + viền sáng tinh tế */
+.stat-glass-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.stat-glass-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(229, 196, 102, 0.78);
+  box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.45);
+}
+
+/* Trục vàng timeline tự vẽ dần theo cuộn trang */
+.timeline-axis-progress {
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 1.05rem;
+  width: 3px;
+  background: linear-gradient(180deg, var(--cand-gold-light) 0%, var(--cand-gold) 55%, var(--cand-red) 100%);
+  border-radius: 9999px;
+  transform-origin: top center;
+  transform: scaleY(0);
+  box-shadow: 0 0 10px rgba(229, 196, 102, 0.45);
+  transition: transform 0.15s ease-out;
+  z-index: 1;
+}
+
+@media (min-width: 1024px) {
+  .timeline-axis-progress {
+    left: 50%;
+    transform-origin: top center;
+    transform: translateX(-50%) scaleY(0);
+  }
+}
+
+.timeline-item-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.timeline-item-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.timeline-item-reveal .timeline-dot {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.timeline-item-reveal.is-visible .timeline-dot {
+  animation: dotGlow 3s ease-in-out infinite;
+}
+
+@keyframes dotGlow {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(197, 155, 39, 0.22); }
+  50% { box-shadow: 0 0 0 8px rgba(229, 196, 102, 0.36); }
+}
+
+/* Hiệu ứng lật trang Sách ảnh mượt */
+.book-page-animate {
+  animation: bookPageIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes bookPageIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Nghiêng 3D nhẹ & vệt phản chiếu cho thẻ Vinh danh / Thư viện */
+.tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.22s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+  will-change: transform;
+}
+
+.tilt-card .card-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 243, 196, 0.22) 0%, transparent 62%);
+  z-index: 2;
+}
+
+.tilt-card:hover .card-glare {
+  opacity: 1;
+}
+
+/* Huy hiệu SVG lung linh nhẹ khi hover */
+.award-card svg {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.award-card:hover svg {
+  transform: scale(1.09) rotate(-2deg);
+  filter: drop-shadow(0 6px 16px rgba(229, 196, 102, 0.55));
+}
+
+/* Hiệu ứng ripple nhẹ trên nút bấm */
+.ripple-effect {
+  position: absolute;
+  border-radius: 9999px;
+  transform: scale(0);
+  background: rgba(255, 248, 214, 0.42);
+  animation: rippleExpand 0.6s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes rippleExpand {
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+/* -------------------- HIỆU ỨNG THAY PHIÊN ẢNH (ÁP PHÍCH ↔ ẢNH THẬT) -------------------- */
+.dual-slide-wrap {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--cand-navy-dark);
+}
+
+.dual-slide-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Lớp ảnh thật mờ làm nền phía sau khi hiển thị ảnh dọc/huy hiệu (không bao giờ bị cắt!) */
+.dual-blur-bg {
+  position: absolute;
+  inset: -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 24px);
+  object-fit: cover;
+  filter: blur(16px) brightness(0.42);
+  transform: scale(1.08);
+  pointer-events: none;
+}
+
+.dual-fg-contain {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Áp phích hiện trước, thay phiên nhanh ~1.5–2s/lượt sang ảnh tư liệu thật */
+.dual-slide-real {
+  opacity: 0;
+  animation: dualAltFade 4s ease-in-out infinite;
+  animation-delay: var(--alt-delay, 0s);
+  transition: opacity 0.32s ease;
+}
+
+.dual-slide-badge-poster {
+  animation: dualBadgeOut 4s ease-in-out infinite;
+  animation-delay: var(--alt-delay, 0s);
+  transition: opacity 0.25s ease;
+}
+
+.dual-slide-badge-real {
+  opacity: 0;
+  animation: dualAltFade 4s ease-in-out infinite;
+  animation-delay: var(--alt-delay, 0s);
+  transition: opacity 0.25s ease;
+}
+
+/* Trỏ chuột vào áp phích -> hiện ngay lập tức ảnh tư liệu thật */
+.dual-slide-wrap:hover .dual-slide-real,
+.dual-slide-wrap:focus-within .dual-slide-real {
+  animation: none;
+  opacity: 1;
+}
+
+.dual-slide-wrap:hover .dual-slide-badge-poster,
+.dual-slide-wrap:focus-within .dual-slide-badge-poster {
+  animation: none;
+  opacity: 0;
+}
+
+.dual-slide-wrap:hover .dual-slide-badge-real,
+.dual-slide-wrap:focus-within .dual-slide-badge-real {
+  animation: none;
+  opacity: 1;
+}
+
+@keyframes dualAltFade {
+  0%, 38% { opacity: 0; }
+  48%, 88% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+
+@keyframes dualBadgeOut {
+  0%, 38% { opacity: 1; }
+  48%, 88% { opacity: 0; }
+  98%, 100% { opacity: 1; }
+}
+
+/* Chế độ giảm chuyển động: không tự chạy, nhưng trỏ chuột vẫn hiện ảnh thật */
+@media (prefers-reduced-motion: reduce) {
+  .dual-slide-real,
+  .dual-slide-badge-real {
+    animation: none;
+    opacity: 0;
+  }
+  .dual-slide-badge-poster {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+/* -------------------- KHOẢNG LẶNG TRÍCH DẪN SÁCH ẢNH -------------------- */
+.quote-elegant {
+  position: relative;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.quote-elegant:hover {
+  transform: translateX(3px);
+  box-shadow: 0 8px 20px -12px rgba(27, 54, 93, 0.25);
 }
 
 .dong-son-bg-section {
@@ -325,9 +707,31 @@ body {
   .award-card,
   .wave-bar,
   .typing-dot,
-  .mic-recording {
+  .mic-recording,
+  .dong-son-bg-hero,
+  .gold-shimmer-text,
+  .hero-bg-image,
+  .hero-fade-up,
+  .book-page-animate,
+  .timeline-item-reveal.is-visible .timeline-dot,
+  .ripple-effect {
     animation: none !important;
     transition: none !important;
+  }
+
+  .hero-fade-up,
+  .timeline-item-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  #heroDustCanvas {
+    display: none !important;
+  }
+
+  .gold-shimmer-text {
+    color: var(--cand-gold-light);
+    background: none;
   }
 }
 
@@ -409,6 +813,9 @@ body {
   footer,
   #aiFloatingBtn,
   #backToTopBtn,
+  #mobileQuickDock,
+  #readingProgressBar,
+  #heroDustCanvas,
   #timelineFilters,
   #bookToc,
   #archiveFilters,

@@ -2,7 +2,7 @@
 <html lang="vi" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Bảo tàng Lịch sử 75 năm – Lực lượng Văn phòng Cơ quan Cảnh sát điều tra (1951 – 2026)</title>
   <meta name="description" content="Không gian biên niên lịch sử số chào mừng 75 năm Ngày truyền thống lực lượng Văn phòng Cơ quan Cảnh sát điều tra (31/12/1951 – 31/12/2026) – Học viện Cảnh sát nhân dân." />
 
@@ -54,6 +54,9 @@
 </head>
 <body class="font-sans antialiased selection:bg-cand-gold/30 selection:text-cand-navy">
 
+  <!-- Thanh tiến trình đọc vàng kim trên cùng -->
+  <div id="readingProgressBar" aria-hidden="true"></div>
+
   <!-- ==================== THANH ĐIỀU HƯỚNG CỐ ĐỊNH (STICKY NAVBAR) ==================== -->
   <header class="sticky top-0 z-40 bg-cand-navy/95 backdrop-blur-md border-b border-cand-gold/30 shadow-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -85,12 +88,17 @@
           </button>
         </nav>
 
-        <!-- Nút Menu Mobile -->
-        <button id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" class="lg:hidden p-2.5 rounded-lg text-white hover:bg-white/10 focus:outline-none" aria-label="Mở menu điều hướng">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
+        <!-- Nút nhanh VR 3D + Menu Mobile -->
+        <div class="flex lg:hidden items-center gap-1.5 shrink-0">
+          <button type="button" data-open-vr-direct class="px-2.5 py-1.5 rounded-lg bg-cand-tech/25 border border-cand-tech/60 text-sky-100 text-xs font-bold active:scale-95 transition">
+            VR 3D
+          </button>
+          <button id="mobileMenuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" class="p-2 rounded-lg text-white hover:bg-white/10 focus:outline-none active:scale-95 transition" aria-label="Mở menu điều hướng">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -113,47 +121,49 @@
     <!-- Ảnh nền sảnh đón tiếp + lớp phủ gradient giữ tương phản chữ -->
     <img id="heroBgImg" src="./assets/images/hero-banner.jpg" alt="" class="hero-bg-image" aria-hidden="true" />
     <div class="absolute inset-0 bg-museum-pattern pointer-events-none" aria-hidden="true"></div>
-    <!-- Họa tiết trống đồng Đông Sơn nét mảnh chìm -->
+    <!-- Họa tiết trống đồng Đông Sơn nét mảnh chìm (xoay chậm) -->
     <div class="dong-son-bg-hero" aria-hidden="true"></div>
+    <!-- Hạt bụi vàng ánh sáng bảo tàng -->
+    <canvas id="heroDustCanvas" aria-hidden="true"></canvas>
     <!-- Viền trang trí vàng đồng -->
     <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-cand-gold to-transparent opacity-85"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="text-center max-w-4xl mx-auto">
-        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-cand-gold/40 text-cand-gold-light text-[11px] sm:text-sm font-semibold tracking-wide mb-6">
+        <div class="hero-fade-up hero-delay-1 inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-cand-gold/40 text-cand-gold-light text-[11px] sm:text-sm font-semibold tracking-wide mb-6">
           <span>HỌC VIỆN CẢNH SÁT NHÂN DÂN</span>
           <span class="text-white/40 hidden sm:inline">•</span>
           <span>KỶ NIỆM 75 NĂM NGÀY TRUYỀN THỐNG (31/12/1951 – 31/12/2026)</span>
         </div>
 
-        <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white">
-          BẢO TÀNG LỊCH SỬ <span class="text-cand-gold-light">75 NĂM</span>
+        <h1 class="hero-fade-up hero-delay-2 font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white">
+          BẢO TÀNG LỊCH SỬ <span class="gold-shimmer-text">75 NĂM</span>
           <span class="block text-xl sm:text-3xl lg:text-4xl font-sans font-bold text-slate-100 mt-3">
             LỰC LƯỢNG VĂN PHÒNG CƠ QUAN CẢNH SÁT ĐIỀU TRA
           </span>
         </h1>
 
-        <p class="mt-5 text-base sm:text-lg text-cand-gold-light/95 font-medium tracking-wide">
+        <p class="hero-fade-up hero-delay-2 mt-5 text-base sm:text-lg text-cand-gold-light/95 font-medium tracking-wide">
           “Hành trình Truyền thống – Bản lĩnh – Cống hiến – Đổi mới – Phát triển”
         </p>
 
         <!-- Nút hành động nổi bật -->
-        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-          <button type="button" data-open-ai class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-cand-gold to-amber-500 text-cand-navy-dark font-bold shadow-lg shadow-cand-gold/25 hover:brightness-110 transition flex items-center justify-center gap-2.5">
+        <div class="hero-fade-up hero-delay-3 mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <button type="button" data-open-ai class="btn-sheen w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-cand-gold to-amber-500 text-cand-navy-dark font-bold shadow-lg shadow-cand-gold/25 hover:brightness-110 transition flex items-center justify-center gap-2.5">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
             </svg>
             <span>Trò chuyện cùng Nhân vật AI hướng dẫn</span>
           </button>
 
-          <a href="#photobook" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold transition flex items-center justify-center gap-2">
+          <a href="#photobook" class="btn-sheen w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold transition flex items-center justify-center gap-2">
             <svg class="w-5 h-5 text-cand-gold-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
             </svg>
             <span>Mở Sách ảnh Biên niên sử</span>
           </a>
 
-          <button type="button" data-open-vr-direct class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-cand-tech hover:bg-sky-400 text-white font-bold shadow-lg shadow-sky-500/25 transition flex items-center justify-center gap-2">
+          <button type="button" data-open-vr-direct class="btn-sheen w-full sm:w-auto px-6 py-3.5 rounded-xl bg-cand-tech hover:bg-sky-400 text-white font-bold shadow-lg shadow-sky-500/25 transition flex items-center justify-center gap-2">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />
@@ -164,20 +174,20 @@
       </div>
 
       <!-- 4 Thẻ Thống kê nhanh -->
-      <div class="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
-        <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-cand-gold/30 p-4 sm:p-5 text-center">
-          <p class="text-2xl sm:text-3xl font-extrabold text-cand-gold-light">75 Năm</p>
+      <div class="hero-fade-up hero-delay-4 mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
+        <div class="stat-glass-card rounded-2xl bg-white/10 backdrop-blur-md border border-cand-gold/30 p-4 sm:p-5 text-center">
+          <p class="text-2xl sm:text-3xl font-extrabold text-cand-gold-light"><span data-count-to="75" data-count-pad="false">75</span> Năm</p>
           <p class="text-xs sm:text-sm text-slate-200 mt-1 font-medium">Truyền thống vẻ vang (1951 – 2026)</p>
         </div>
-        <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-cand-gold/30 p-4 sm:p-5 text-center">
-          <p class="text-2xl sm:text-3xl font-extrabold text-cand-tech">06 Khu vực</p>
+        <div class="stat-glass-card rounded-2xl bg-white/10 backdrop-blur-md border border-cand-gold/30 p-4 sm:p-5 text-center">
+          <p class="text-2xl sm:text-3xl font-extrabold text-cand-tech"><span data-count-to="6" data-count-pad="true">06</span> Khu vực</p>
           <p class="text-xs sm:text-sm text-slate-200 mt-1 font-medium">Trưng bày đồng bộ Mô hình &amp; VR 3D</p>
         </div>
-        <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-cand-gold/30 p-4 sm:p-5 text-center">
+        <div class="stat-glass-card rounded-2xl bg-white/10 backdrop-blur-md border border-cand-gold/30 p-4 sm:p-5 text-center">
           <p class="text-lg sm:text-xl font-extrabold text-cand-gold-light leading-snug">Huân chương Hồ Chí Minh</p>
           <p class="text-xs sm:text-sm text-slate-200 mt-1 font-medium">Đón nhận ngày 20/12/2026</p>
         </div>
-        <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-cand-gold/30 p-4 sm:p-5 text-center">
+        <div class="stat-glass-card rounded-2xl bg-white/10 backdrop-blur-md border border-cand-gold/30 p-4 sm:p-5 text-center">
           <p class="text-lg sm:text-xl font-extrabold text-cand-gold-light leading-snug">Anh hùng LLVTND</p>
           <p class="text-xs sm:text-sm text-slate-200 mt-1 font-medium">Văn phòng Cơ quan CSĐT (2026)</p>
         </div>
@@ -202,8 +212,9 @@
     </div>
 
     <!-- Trục thời gian vàng đồng + Danh sách Timeline -->
-    <div class="timeline-axis">
+    <div id="timelineAxisWrap" class="timeline-axis">
       <div class="timeline-axis-line" aria-hidden="true"></div>
+      <div id="timelineAxisProgress" class="timeline-axis-progress" aria-hidden="true"></div>
       <div id="timelineContainer" class="space-y-8 lg:space-y-6">
         <!-- Render bằng JS -->
       </div>
@@ -289,7 +300,7 @@
         <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
-        <input id="archiveSearch" type="text" placeholder="Tìm không dấu (VD: to lam, chuyen doi so, 250/cp, 422, 1951...)" class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-cand-gold" />
+        <input id="archiveSearch" type="text" placeholder="Tìm không dấu (VD: to lam, chuyen doi so, 250/cp, 422, 1951...)" class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 bg-white text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-cand-gold" />
       </div>
       <div class="flex flex-wrap gap-1.5" id="archiveFilters">
         <button type="button" data-cat="all" class="archive-cat-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cand-navy text-white shadow transition">Tất cả</button>
@@ -344,10 +355,17 @@
       <!-- 3. Thư viện ảnh trưng bày 06 khu vực -->
       <div id="gallerySection" class="text-center max-w-3xl mx-auto mb-6">
         <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">Thư viện Hình ảnh Trưng bày (06 Khu vực)</h3>
-        <p class="text-slate-300 text-sm mt-1">Bấm vào ảnh để phóng to và duyệt liên tiếp 06 khu bằng nút Trái/Phải, phím mũi tên hoặc vuốt ngang trên điện thoại.</p>
+        <p class="text-slate-300 text-sm mt-1">Tự động thay phiên mỗi <strong>1,5–2 giây</strong> giữa <strong>Áp phích bảo tàng</strong> và <strong>Ảnh tư liệu thật</strong> (trỏ chuột vào áp phích để hiện ngay ảnh thật). Bấm vào ảnh để phóng to.</p>
+
+        <!-- Chuyển chế độ xem: Thay phiên / Ảnh tư liệu thật / Áp phích thiết kế -->
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2 no-print" role="group" aria-label="Chế độ hiển thị hình ảnh">
+          <button type="button" data-img-mode="dual" class="img-mode-btn px-4 py-2 rounded-full text-xs font-bold bg-cand-gold text-cand-navy-dark shadow transition">Thay phiên (Áp phích ↔ Ảnh thật)</button>
+          <button type="button" data-img-mode="poster" class="img-mode-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-slate-200 border border-white/20 hover:bg-white/20 transition">Chỉ áp phích thiết kế</button>
+          <button type="button" data-img-mode="real" class="img-mode-btn px-4 py-2 rounded-full text-xs font-semibold bg-white/10 text-slate-200 border border-white/20 hover:bg-white/20 transition">Chỉ ảnh tư liệu thật</button>
+        </div>
 
         <!-- Công tắc ẩn gọn cho nhóm biên tập xem trước ảnh cục bộ (mặc định tắt) -->
-        <label class="mt-4 inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-white/10 border border-white/20 text-xs font-medium text-slate-200 cursor-pointer hover:bg-white/15 transition no-print">
+        <label class="mt-3 inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-white/10 border border-white/20 text-xs font-medium text-slate-200 cursor-pointer hover:bg-white/15 transition no-print">
           <input id="localPreviewToggle" type="checkbox" class="accent-cand-gold w-4 h-4 rounded" />
           <span>Chế độ xem trước ảnh cục bộ (dành cho nhóm thuyết trình)</span>
         </label>
@@ -359,7 +377,7 @@
   </section>
 
   <!-- ==================== CHÂN TRANG (FOOTER) ==================== -->
-  <footer class="bg-cand-navy-dark text-slate-300 py-10 border-t border-cand-gold/25">
+  <footer class="bg-cand-navy-dark text-slate-300 pt-10 pb-24 lg:pb-10 border-t border-cand-gold/25">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left">
       <div>
         <p class="font-serif font-bold text-lg text-cand-gold-light">Bảo tàng Lịch sử 75 năm – Văn phòng Cơ quan Cảnh sát điều tra</p>
@@ -373,15 +391,41 @@
     </div>
   </footer>
 
-  <!-- ==================== NÚT LÊN ĐẦU TRANG (KHÔNG ĐÈ NÚT AI) ==================== -->
-  <button id="backToTopBtn" type="button" aria-label="Lên đầu trang" class="fixed bottom-24 right-5 z-30 w-11 h-11 rounded-full bg-cand-navy/90 hover:bg-cand-red border border-cand-gold/70 text-cand-gold-light shadow-xl flex items-center justify-center transition">
+  <!-- ==================== THANH ĐIỀU HƯỚNG NHANH 1 TAY TRÊN ĐIỆN THOẠI ==================== -->
+  <nav id="mobileQuickDock" class="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-cand-navy-dark/95 backdrop-blur-md border-t border-cand-gold/40 shadow-[0_-6px_24px_rgba(0,0,0,0.35)]" aria-label="Điều hướng nhanh trên điện thoại">
+    <div class="grid grid-cols-5 h-16">
+      <a href="#timeline" class="mobile-dock-item flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-200 active:bg-white/10">
+        <span class="text-base leading-none" aria-hidden="true">📜</span>
+        <span>Biên niên</span>
+      </a>
+      <a href="#photobook" class="mobile-dock-item flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-200 active:bg-white/10">
+        <span class="text-base leading-none" aria-hidden="true">📖</span>
+        <span>Sách ảnh</span>
+      </a>
+      <a href="#archive" class="mobile-dock-item flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-slate-200 active:bg-white/10">
+        <span class="text-base leading-none" aria-hidden="true">🗂️</span>
+        <span>Tư liệu</span>
+      </a>
+      <button type="button" data-open-vr-direct class="mobile-dock-item flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-sky-300 active:bg-white/10">
+        <span class="text-base leading-none" aria-hidden="true">🥽</span>
+        <span>VR 3D</span>
+      </button>
+      <button type="button" data-open-ai class="mobile-dock-item flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-cand-gold-light active:bg-white/10">
+        <span class="text-base leading-none" aria-hidden="true">🤖</span>
+        <span>Hỏi AI</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== NÚT LÊN ĐẦU TRANG (KHÔNG ĐÈ NÚT AI / DOCK MOBILE) ==================== -->
+  <button id="backToTopBtn" type="button" aria-label="Lên đầu trang" class="fixed bottom-20 right-4 lg:bottom-24 lg:right-5 z-30 w-11 h-11 rounded-full bg-cand-navy/90 hover:bg-cand-red border border-cand-gold/70 text-cand-gold-light shadow-xl flex items-center justify-center transition">
     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
     </svg>
   </button>
 
-  <!-- ==================== NÚT NỔI GỌI NHÂN VẬT AI (GÓC PHẢI DƯỚI) ==================== -->
-  <button id="aiFloatingBtn" type="button" data-open-ai class="fixed bottom-5 right-5 z-40 group flex items-center gap-2.5 pl-2.5 pr-4 py-2 rounded-full bg-gradient-to-r from-cand-red to-cand-navy border-2 border-cand-gold text-white shadow-2xl hover:scale-105 transition" aria-label="Mở Nhân vật AI hướng dẫn">
+  <!-- ==================== NÚT NỔI GỌI NHÂN VẬT AI (DESKTOP – TRÊN MOBILE DÙNG DOCK ĐÁY) ==================== -->
+  <button id="aiFloatingBtn" type="button" data-open-ai class="hidden lg:flex fixed bottom-5 right-5 z-40 group items-center gap-2.5 pl-2.5 pr-4 py-2 rounded-full bg-gradient-to-r from-cand-red to-cand-navy border-2 border-cand-gold text-white shadow-2xl hover:scale-105 transition" aria-label="Mở Nhân vật AI hướng dẫn">
     <span class="relative flex h-10 w-10 items-center justify-center rounded-full bg-cand-gold text-cand-navy-dark font-extrabold text-xs overflow-hidden border border-cand-gold-light">
       <img src="./assets/images/ai/trung-uy-le-tuan-tai.png" alt="" class="w-full h-full object-cover" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';" />
       <span style="display:none">AI</span>
@@ -405,8 +449,8 @@
       </div>
       <div class="p-5 sm:p-6 space-y-4 text-sm text-slate-700 max-h-[75vh] overflow-y-auto">
         <div>
-          <div id="tmImageWrap" class="aspect-video rounded-xl overflow-hidden border border-cand-gold/30 bg-cand-navy-dark"></div>
-          <p id="tmCaption" class="text-[11px] text-slate-500 italic mt-1.5"></p>
+          <div id="tmImageWrap" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          <p id="tmCaption" class="text-[11px] text-slate-500 italic mt-2"></p>
         </div>
         <div>
           <p class="font-bold text-cand-navy uppercase text-xs mb-1">Dấu ấn tổ chức &amp; Sự kiện</p>
@@ -454,7 +498,7 @@
 
         <div>
           <label for="vrUrlInput" class="block text-xs font-bold uppercase text-cand-navy mb-1.5">Đường dẫn Bảo tàng VR 3D (mặc định ./vr.html hoặc OpenVGAL)</label>
-          <input id="vrUrlInput" type="text" placeholder="./vr.html hoặc https://ten-tai-khoan.github.io/bao-tang-vr/viewer.html" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-cand-tech" />
+          <input id="vrUrlInput" type="text" placeholder="./vr.html hoặc https://ten-tai-khoan.github.io/bao-tang-vr/viewer.html" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-cand-tech" />
           <p class="text-xs text-slate-500 mt-1.5">
             Mặc định mở thẳng Bảo tàng VR 3D tích hợp sẵn (<code class="px-1 py-0.5 rounded bg-slate-100 text-cand-navy font-semibold">./vr.html</code>). Bạn có thể dán link <strong>OpenVGAL</strong> bên ngoài để kiểm thử tạm hoặc sửa biến <code class="px-1 py-0.5 rounded bg-slate-100 text-cand-navy font-semibold">VR_DEFAULT_URL</code> trong <code class="px-1 py-0.5 rounded bg-slate-100 text-cand-navy font-semibold">js/data.js</code>.
           </p>
@@ -474,7 +518,13 @@
     <div id="lightboxPanel" class="modal-panel max-w-4xl w-full bg-cand-navy-dark rounded-2xl overflow-hidden border border-cand-gold/40 shadow-2xl">
       <div class="px-4 sm:px-5 py-3 flex items-center justify-between gap-2 border-b border-white/10 text-white">
         <p id="lightboxCaption" class="font-bold text-sm sm:text-base truncate"></p>
-        <button type="button" data-close-modal="lightboxModal" class="p-1.5 rounded-lg hover:bg-white/10 shrink-0" aria-label="Đóng">✕</button>
+        <div class="flex items-center gap-2 shrink-0">
+          <div id="lightboxSwitch" class="flex rounded-lg overflow-hidden border border-cand-gold/45 text-[11px] font-bold">
+            <button type="button" data-lb-kind="real" class="px-2.5 py-1 bg-cand-gold text-cand-navy-dark transition">Ảnh thật</button>
+            <button type="button" data-lb-kind="poster" class="px-2.5 py-1 bg-white/10 text-slate-200 hover:bg-white/20 transition">Áp phích</button>
+          </div>
+          <button type="button" data-close-modal="lightboxModal" class="p-1.5 rounded-lg hover:bg-white/10 shrink-0" aria-label="Đóng">✕</button>
+        </div>
       </div>
       <div class="relative p-3 sm:p-5 bg-black/45 flex items-center justify-center">
         <button id="lightboxPrevBtn" type="button" aria-label="Ảnh khu trước" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-cand-navy/85 hover:bg-cand-gold hover:text-cand-navy-dark text-white border border-cand-gold/60 flex items-center justify-center font-bold shadow-lg transition">
@@ -494,7 +544,7 @@
 
   <!-- ==================== MODAL 4: NHÂN VẬT AI HƯỚNG DẪN VIÊN (TRUNG ÚY LÊ TUẤN TÀI) ==================== -->
   <div id="aiModal" class="modal-backdrop fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm sm:p-4">
-    <div class="modal-panel bg-white w-full sm:max-w-2xl h-[92vh] sm:h-[86vh] sm:rounded-2xl shadow-2xl border border-cand-gold/40 flex flex-col overflow-hidden">
+    <div class="modal-panel bg-white w-full sm:max-w-2xl h-[100dvh] sm:h-[86vh] sm:rounded-2xl shadow-2xl border border-cand-gold/40 flex flex-col overflow-hidden">
       <!-- Header Nhân vật AI -->
       <div class="bg-gradient-to-r from-cand-navy-dark via-cand-navy to-cand-red-dark text-white px-4 py-3 flex items-center justify-between gap-2 shrink-0">
         <div class="flex items-center gap-3 min-w-0">
@@ -502,13 +552,13 @@
             <img id="aiModalAvatar" src="./assets/images/ai/trung-uy-le-tuan-tai.png" alt="Trung úy Lê Tuấn Tài" class="w-full h-full object-cover" />
           </div>
           <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-1.5">
+            <div class="flex items-center gap-1.5 min-w-0">
               <h3 class="font-bold text-sm sm:text-base text-white truncate">Trung úy Lê Tuấn Tài</h3>
-              <span class="px-1.5 py-0.5 rounded bg-cand-gold/25 border border-cand-gold/50 text-[10px] font-bold text-cand-gold-light">145 - 205</span>
-              <span id="aiEngineBadge" class="px-1.5 py-0.5 rounded bg-white/15 border border-white/25 text-[10px] font-semibold text-slate-200">Tri thức nội bộ</span>
+              <span class="hidden sm:inline-block shrink-0 px-1.5 py-0.5 rounded bg-cand-gold/25 border border-cand-gold/50 text-[10px] font-bold text-cand-gold-light">145 - 205</span>
+              <span class="hidden sm:inline-flex shrink-0"><span id="aiEngineBadge" class="px-1.5 py-0.5 rounded bg-white/15 border border-white/25 text-[10px] font-semibold text-slate-200">Tri thức nội bộ</span></span>
             </div>
             <div class="flex items-center gap-2 mt-0.5">
-              <p class="text-[11px] sm:text-xs text-slate-300 truncate">Hướng dẫn viên AI • Bảo tàng 75 năm</p>
+              <p class="text-[11px] sm:text-xs text-slate-300 truncate"><span class="sm:hidden">145-205 • </span>Hướng dẫn viên AI</p>
               <div id="aiWave" class="hidden items-end gap-0.5 h-4">
                 <span class="wave-bar"></span>
                 <span class="wave-bar"></span>
@@ -520,8 +570,8 @@
         </div>
 
         <div class="flex items-center gap-1 shrink-0">
-          <button id="aiVoiceToggle" type="button" class="px-2 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold transition" title="Bật/tắt tự động đọc tiếng Việt">
-            <span id="aiVoiceLabel">🔊 Giọng đọc: Bật</span>
+          <button id="aiVoiceToggle" type="button" class="px-2 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold transition whitespace-nowrap" title="Bật/tắt tự động đọc tiếng Việt">
+            <span id="aiVoiceLabel">🔊 Bật</span>
           </button>
           <button id="aiResetBtn" type="button" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition" title="Bắt đầu lại cuộc trò chuyện" aria-label="Bắt đầu lại cuộc trò chuyện">
             ↻
@@ -557,13 +607,13 @@
       <div id="aiChips" class="px-4 py-2 bg-slate-50 border-t border-slate-200 flex gap-2 overflow-x-auto shrink-0"></div>
 
       <!-- Ô nhập câu hỏi + Micro tiếng Việt -->
-      <form id="aiForm" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0">
+      <form id="aiForm" class="ai-safe-form p-3 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0">
         <button id="aiMicBtn" type="button" class="p-2.5 rounded-xl bg-slate-100 hover:bg-cand-gold/25 text-cand-navy border border-slate-200 transition shrink-0" title="Nhập câu hỏi bằng giọng nói tiếng Việt" aria-label="Nhập câu hỏi bằng giọng nói">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
           </svg>
         </button>
-        <input id="aiInput" type="text" placeholder="Hỏi Trung úy Lê Tuấn Tài về lịch sử 75 năm, chuyên án, chỉ đạo..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-cand-navy" autocomplete="off" />
+        <input id="aiInput" type="text" placeholder="Hỏi Trung úy Lê Tuấn Tài về lịch sử 75 năm..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-cand-navy" autocomplete="off" />
         <button id="aiSendBtn" type="submit" class="px-4 sm:px-5 py-2.5 rounded-xl bg-cand-navy hover:bg-cand-red text-white font-bold text-sm transition shrink-0">Gửi</button>
       </form>
     </div>

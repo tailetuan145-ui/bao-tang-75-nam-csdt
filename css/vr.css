@@ -472,12 +472,12 @@ body {
   #joystickZone {
     width: 96px;
     height: 96px;
-    bottom: 4.65rem;
+    bottom: calc(4.85rem + env(safe-area-inset-bottom, 0px));
     left: 0.7rem;
   }
 
   #hoverTooltip {
-    bottom: 11.4rem;
+    bottom: calc(11.6rem + env(safe-area-inset-bottom, 0px));
     max-width: calc(100vw - 1.5rem);
     font-size: 0.74rem;
   }
@@ -488,13 +488,26 @@ body {
   }
 
   #vrDock {
-    bottom: 0.65rem;
-    padding: 0.32rem;
+    bottom: calc(0.65rem + env(safe-area-inset-bottom, 0px));
+    padding: 0.36rem;
   }
 
   .dock-btn {
-    padding: 0.44rem 0.62rem;
-    font-size: 0.7rem;
+    padding: 0.52rem 0.7rem;
+    font-size: 0.72rem;
+    min-height: 38px;
+  }
+
+  /* Modal hiện vật dạng bottom-sheet mượt dễ thao tác 1 tay trên điện thoại */
+  #exhibitModal {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .exhibit-panel {
+    max-height: 88dvh;
+    border-radius: 1.25rem 1.25rem 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 }
 
