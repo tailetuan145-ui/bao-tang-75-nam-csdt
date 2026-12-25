@@ -147,8 +147,8 @@ function buildExhibitCatalog() {
         'Loạt vụ án chống hàng giả thực phẩm năm 2025 bảo vệ người tiêu dùng.'
       ],
       companions: [
-        { img: './assets/images/photos/moc-09-hchcm.jpg', badge: '20/12/2026', title: 'Huân chương Hồ Chí Minh', sub: 'Phần thưởng cao quý nhất dịp 75 năm.' },
-        { img: './assets/images/cards/chien-cong-01.jpg', badge: 'Z5.01', title: 'Chuyên án Năm Cam', sub: 'Xét xử 155 bị cáo, không có vùng cấm.' }
+        { img: './assets/images/real-cards/chien-cong/06-front.webp', badge: 'Thẻ #06', title: 'Chuyên án Năm Cam (Z5.01)', sub: 'Xóa sổ băng nhóm tội phạm lớn nhất VN.' },
+        { img: './assets/images/real-cards/chien-cong/32-front.webp', badge: 'Thẻ #32', title: 'Vạn Thịnh Phát – SCB', sub: 'Bảo vệ an ninh tài chính quốc gia.' }
       ],
       x: -9.82, z: -7.0, rotY: Math.PI / 2,
       viewPos: { x: -4.4, z: -7.0 }, lookAt: { x: -9.82, y: 2.35, z: -7.0 }
@@ -177,8 +177,8 @@ function buildExhibitCatalog() {
         '05 nhiệm vụ chiến lược gắn điều tra với kiến tạo phát triển.'
       ],
       companions: [
-        { img: './assets/images/photos/chuong-04-tolam.jpg', badge: '20/12/2026', title: 'Chỉ đạo chiến lược', sub: '05 nhiệm vụ trong kỷ nguyên mới.' },
-        { img: './assets/images/photos/hanoi-flag.jpg', badge: 'Ba Đình', title: 'Thủ đô Hà Nội', sub: 'Hướng tới xã hội không tội phạm 2030.' }
+        { img: './assets/images/real-cards/lanh-dao/04-back.webp', badge: '20/12/2026', title: '05 Nhiệm vụ chiến lược', sub: 'Kim chỉ nam trong kỷ nguyên mới.' },
+        { img: './assets/images/real-cards/lanh-dao/01-back.webp', badge: '11/3/1948', title: 'Sáu điều Bác Hồ dạy CAND', sub: 'Thư gửi Công an Khu XII.' }
       ],
       x: 9.82, z: 0.0, rotY: -Math.PI / 2,
       viewPos: { x: 4.6, z: 0.0 }, lookAt: { x: 9.82, y: 2.35, z: 0.0 }
@@ -192,8 +192,8 @@ function buildExhibitCatalog() {
         'Kết nối trải nghiệm số: VR 3D & AI Trung úy Lê Tuấn Tài.'
       ],
       companions: [
-        { img: './assets/images/photos/khu-06-hvcsnd.jpg', badge: 'Học viện CSND', title: 'Biểu trưng nhà trường', sub: 'Bản lĩnh – Thể lực – Trí tuệ – Công nghệ.' },
-        { img: './assets/images/photos/dong-son-real.jpg', badge: 'Văn hiến', title: 'Trống đồng Đông Sơn', sub: 'Kế thừa truyền thống dân tộc.' }
+        { img: './assets/images/real-cards/chien-cong/36-front.webp', badge: 'Thẻ #36', title: 'Vụ kẹo rau củ Kera (2025)', sub: 'Bảo vệ sức khỏe người tiêu dùng.' },
+        { img: './assets/images/photos/khu-06-hvcsnd.jpg', badge: 'Học viện CSND', title: 'Biểu trưng nhà trường', sub: 'Bản lĩnh – Thể lực – Trí tuệ – Công nghệ.' }
       ],
       x: 9.82, z: 7.0, rotY: -Math.PI / 2,
       viewPos: { x: 4.4, z: 7.0 }, lookAt: { x: 9.82, y: 2.35, z: 7.0 }

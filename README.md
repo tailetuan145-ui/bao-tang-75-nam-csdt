@@ -17,8 +17,10 @@ Dự án web tĩnh hoàn chỉnh phục vụ triển khai trực tiếp lên **G
 │   └── vr.css                    # Style HUD, màn hình chào, mini-map, virtual joystick & drawer VR 3D
 ├── js/
 │   ├── data.js                   # Cấu hình VR_DEFAULT_URL (./vr.html), dữ liệu biên niên, sách ảnh, tư liệu
+│   ├── extended-data.js          # Dữ liệu 42 bộ thẻ thật (84 mặt), kho nguồn nguyên văn, 10 câu quiz & 9 slide
 │   ├── ai-engine.js              # AI Engine dùng chung (Local Knowledge không dấu + Gemini tùy chọn + TTS/STT)
 │   ├── app.js                    # Logic giao diện index.html (lọc, tìm kiếm, sách ảnh, lightbox, VR modal)
+│   ├── enhancements.js           # Hoa lịch sử 75 năm SVG, Source Drawer, lưới 36 thẻ, Quiz & Trình chiếu
 │   └── vr.js                     # Logic dựng cảnh 3D Three.js, raycasting, va chạm, thuyết minh & fallback 2D
 ├── assets/
 │   └── images/

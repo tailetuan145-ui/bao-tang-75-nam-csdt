@@ -448,6 +448,227 @@ label,
   box-shadow: 0 8px 20px -12px rgba(27, 54, 93, 0.25);
 }
 
+/* =====================================================================
+   GÓI NÂNG CẤP 3: HOA LỊCH SỬ 75 NĂM, 42 BỘ THẺ THẬT, SOURCE DRAWER,
+   TRẮC NGHIỆM, CHẾ ĐỘ TRÌNH CHIẾU & GIẢM CHUYỂN ĐỘNG
+   ===================================================================== */
+
+/* Nút bật giảm chuyển động do người dùng chọn */
+body.reduce-motion *,
+body.reduce-motion *::before,
+body.reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+body.reduce-motion #heroDustCanvas {
+  display: none !important;
+}
+
+body.reduce-motion .hero-fade-up,
+body.reduce-motion .timeline-item-reveal,
+body.reduce-motion .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+body.reduce-motion .gold-shimmer-text {
+  background: none !important;
+  color: var(--cand-gold-light) !important;
+}
+
+/* Hoa lịch sử 75 năm (SVG Radial Visualization) */
+.rose-tick {
+  cursor: pointer;
+  transition: opacity 0.2s ease, stroke-width 0.2s ease;
+}
+
+.rose-tick:hover {
+  opacity: 1 !important;
+  stroke-width: 5 !important;
+}
+
+.rose-node {
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+  transform-origin: center;
+}
+
+.rose-node:hover,
+.rose-node.is-active {
+  filter: drop-shadow(0 0 8px rgba(229, 196, 102, 0.85));
+}
+
+/* Thẻ lật thật tỷ lệ 3:2 chuẩn in 10x15cm (không cắt/kéo dãn) */
+.real-flip-card {
+  perspective: 1200px;
+  cursor: pointer;
+  aspect-ratio: 3 / 2;
+  outline: none;
+}
+
+.real-flip-card:focus-visible .real-flip-inner {
+  box-shadow: 0 0 0 3px var(--cand-gold-light);
+  border-radius: 0.9rem;
+}
+
+.real-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.real-flip-card.is-flipped .real-flip-inner {
+  transform: rotateY(180deg);
+}
+
+.real-flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  background: var(--cand-cream);
+  border: 2px solid rgba(229, 196, 102, 0.55);
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.45);
+}
+
+.real-flip-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.real-flip-back {
+  transform: rotateY(180deg);
+}
+
+/* Bản đồ ô số tương tác 01 → 36 (Tile Heatmap học từ triển lãm pháp luật) */
+.card-tile {
+  aspect-ratio: 1 / 1;
+  min-width: 34px;
+  border-radius: 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.2s ease, border-color 0.16s ease;
+  cursor: pointer;
+}
+
+.card-tile:hover {
+  transform: translateY(-2px) scale(1.06);
+  border-color: var(--cand-gold-light);
+}
+
+.card-tile.is-selected {
+  border-color: #FFF4C7;
+  box-shadow: 0 0 0 3px rgba(229, 196, 102, 0.65);
+  transform: scale(1.08);
+  z-index: 2;
+}
+
+.card-tile.is-dimmed {
+  opacity: 0.22;
+}
+
+/* Ngăn kéo Xem nguồn nguyên văn (Source Drawer) */
+#sourceDrawerBackdrop {
+  animation: fadeIn 0.2s ease;
+}
+
+#sourceDrawerPanel {
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#sourceDrawerBackdrop.is-open #sourceDrawerPanel {
+  transform: translateX(0);
+}
+
+/* Chế độ Trình chiếu thuyết trình toàn màn hình */
+#presentationOverlay {
+  background:
+    radial-gradient(circle at 80% 18%, rgba(197, 155, 39, 0.14) 0%, transparent 48%),
+    linear-gradient(135deg, #091221 0%, #102340 54%, #4A1116 100%);
+}
+
+.slide-animate {
+  animation: bookPageIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Nút Xem nguồn nhỏ tinh tế */
+.src-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  border: 1px solid rgba(197, 155, 39, 0.5);
+  background: rgba(197, 155, 39, 0.14);
+  color: var(--cand-gold-light);
+  transition: background-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+}
+
+.src-pill:hover {
+  background: var(--cand-gold);
+  color: var(--cand-navy-dark);
+}
+
+.src-pill-light {
+  background: rgba(197, 155, 39, 0.14);
+  color: var(--cand-navy);
+  border-color: rgba(197, 155, 39, 0.55);
+}
+
+.src-pill-light:hover {
+  background: var(--cand-navy);
+  color: var(--cand-gold-light);
+}
+
+/* Trắc nghiệm nhanh */
+.quiz-option {
+  width: 100%;
+  text-align: left;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.12s ease;
+}
+
+.quiz-option:hover:not(:disabled) {
+  border-color: var(--cand-gold);
+  background-color: #FFFDF5;
+}
+
+.quiz-option.is-correct {
+  border-color: #059669 !important;
+  background-color: #ECFDF5 !important;
+  color: #065F46 !important;
+}
+
+.quiz-option.is-wrong {
+  border-color: #DC2626 !important;
+  background-color: #FEF2F2 !important;
+  color: #991B1B !important;
+}
+
+/* Hide new overlays in print */
+@media print {
+  #sourceDrawerBackdrop,
+  #presentationOverlay,
+  #cardLightboxModal {
+    display: none !important;
+  }
+}
+
 .dong-son-bg-section {
   position: relative;
 }

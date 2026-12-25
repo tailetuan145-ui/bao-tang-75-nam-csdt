@@ -80,11 +80,14 @@
           <a href="#photobook" class="nav-link px-3 py-2 rounded-lg hover:bg-white/10 hover:text-cand-gold-light">Sách ảnh 6 chương</a>
           <a href="#archive" class="nav-link px-3 py-2 rounded-lg hover:bg-white/10 hover:text-cand-gold-light">Tư liệu &amp; Chỉ đạo</a>
           <a href="#achievements" class="nav-link px-3 py-2 rounded-lg hover:bg-white/10 hover:text-cand-gold-light">Chiến công &amp; Thư viện</a>
-          <button type="button" data-open-vr-direct class="ml-2 px-3.5 py-2 rounded-lg bg-cand-tech/20 border border-cand-tech/50 text-sky-200 hover:bg-cand-tech hover:text-white transition font-semibold">
+          <button type="button" data-open-presentation class="ml-1.5 px-3 py-2 rounded-lg bg-cand-red/90 hover:bg-red-700 border border-cand-gold/50 text-white transition font-semibold">
+            Trình chiếu
+          </button>
+          <button type="button" data-open-vr-direct class="ml-1 px-3 py-2 rounded-lg bg-cand-tech/20 border border-cand-tech/50 text-sky-200 hover:bg-cand-tech hover:text-white transition font-semibold">
             VR 3D
           </button>
-          <button type="button" data-open-ai class="ml-1 px-3.5 py-2 rounded-lg bg-cand-gold text-cand-navy-dark hover:bg-cand-gold-light transition font-bold shadow">
-            Hỏi AI Hướng dẫn
+          <button type="button" data-open-ai class="ml-1 px-3 py-2 rounded-lg bg-cand-gold text-cand-navy-dark hover:bg-cand-gold-light transition font-bold shadow">
+            Hỏi AI
           </button>
         </nav>
 
@@ -107,9 +110,14 @@
       <a href="#timeline" class="block px-3 py-2.5 rounded-lg hover:bg-white/10">Biên niên lịch sử 75 năm</a>
       <a href="#photobook" class="block px-3 py-2.5 rounded-lg hover:bg-white/10">Sách ảnh Biên niên sử (6 chương)</a>
       <a href="#archive" class="block px-3 py-2.5 rounded-lg hover:bg-white/10">Kho tư liệu &amp; Lời chỉ đạo</a>
-      <a href="#achievements" class="block px-3 py-2.5 rounded-lg hover:bg-white/10">Chiến công, Phần thưởng &amp; Thư viện ảnh</a>
+      <a href="#achievements" class="block px-3 py-2.5 rounded-lg hover:bg-white/10">36 Thẻ Chiến công, 06 Chỉ đạo &amp; Thư viện</a>
+      <a href="#quizSection" class="block px-3 py-2.5 rounded-lg hover:bg-white/10">Trắc nghiệm nhanh “Hành trình 75 năm”</a>
       <a href="./ai-huong-dan.html" class="block px-3 py-2.5 rounded-lg hover:bg-white/10 text-cand-gold-light">Trang AI Trung úy Lê Tuấn Tài (Toàn màn hình)</a>
       <div class="grid grid-cols-2 gap-2 pt-2">
+        <button type="button" data-open-presentation class="px-3 py-2.5 rounded-lg bg-cand-red text-white font-semibold text-center border border-cand-gold/40">Trình chiếu</button>
+        <button type="button" data-toggle-motion aria-pressed="false" class="px-3 py-2.5 rounded-lg bg-white/10 text-slate-100 font-semibold text-center border border-white/20"><span class="motion-label">Hiệu ứng: Bật</span></button>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-1">
         <button type="button" data-open-vr-direct class="px-3 py-2.5 rounded-lg bg-cand-tech text-white font-semibold text-center">Bảo tàng VR 3D</button>
         <button type="button" data-open-ai class="px-3 py-2.5 rounded-lg bg-cand-gold text-cand-navy-dark font-bold text-center">Trò chuyện AI</button>
       </div>
@@ -173,23 +181,69 @@
         </div>
       </div>
 
-      <!-- 4 Thẻ Thống kê nhanh -->
+      <!-- 4 Thẻ Thống kê nhanh (kèm nút Xem nguồn nguyên văn) -->
       <div class="hero-fade-up hero-delay-4 mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
-        <div class="stat-glass-card rounded-2xl bg-white/10 backdrop-blur-md border border-cand-gold/30 p-4 sm:p-5 text-center">
-          <p class="text-2xl sm:text-3xl font-extrabold text-cand-gold-light"><span data-count-to="75" data-count-pad="false">75</span> Năm</p>
-          <p class="text-xs sm:text-sm text-slate-200 mt-1 font-medium">Truyền thống vẻ vang (1951 – 2026)</p>
+        <div class="stat-glass-card rounded-2xl bg-white/10 backdrop-blur-md border border-cand-gold/30 p-4 sm:p-5 text-center flex flex-col justify-between gap-2">
+          <div>
+            <p class="text-2xl sm:text-3xl font-extrabold text-cand-gold-light"><span data-count-to="75" data-count-pad="false">75</span> Năm</p>
+            <p class="text-xs sm:text-sm text-slate-200 mt-1 font-medium">Truyền thống vẻ vang (1951 – 2026)</p>
+          </div>
+          <div><button type="button" data-source-id="src-1951" class="src-pill">📖 Xem nguồn</button></div>
         </div>
-        <div class="stat-glass-card rounded-2xl bg-white/10 backdrop-blur-md border border-cand-gold/30 p-4 sm:p-5 text-center">
-          <p class="text-2xl sm:text-3xl font-extrabold text-cand-tech"><span data-count-to="6" data-count-pad="true">06</span> Khu vực</p>
-          <p class="text-xs sm:text-sm text-slate-200 mt-1 font-medium">Trưng bày đồng bộ Mô hình &amp; VR 3D</p>
+        <div class="stat-glass-card rounded-2xl bg-white/10 backdrop-blur-md border border-cand-gold/30 p-4 sm:p-5 text-center flex flex-col justify-between gap-2">
+          <div>
+            <p class="text-2xl sm:text-3xl font-extrabold text-cand-tech"><span data-count-to="42" data-count-pad="false">42</span> Bộ thẻ</p>
+            <p class="text-xs sm:text-sm text-slate-200 mt-1 font-medium">36 Chiến công &amp; 06 Chỉ đạo (84 mặt)</p>
+          </div>
+          <div><a href="#realCardsSection" class="src-pill">↗ Xem ngay</a></div>
         </div>
-        <div class="stat-glass-card rounded-2xl bg-white/10 backdrop-blur-md border border-cand-gold/30 p-4 sm:p-5 text-center">
-          <p class="text-lg sm:text-xl font-extrabold text-cand-gold-light leading-snug">Huân chương Hồ Chí Minh</p>
-          <p class="text-xs sm:text-sm text-slate-200 mt-1 font-medium">Đón nhận ngày 20/12/2026</p>
+        <div class="stat-glass-card rounded-2xl bg-white/10 backdrop-blur-md border border-cand-gold/30 p-4 sm:p-5 text-center flex flex-col justify-between gap-2">
+          <div>
+            <p class="text-lg sm:text-xl font-extrabold text-cand-gold-light leading-snug">Huân chương Hồ Chí Minh</p>
+            <p class="text-xs sm:text-sm text-slate-200 mt-1 font-medium">Đón nhận ngày 20/12/2026</p>
+          </div>
+          <div><button type="button" data-source-id="src-awards" class="src-pill">📖 Xem nguồn</button></div>
         </div>
-        <div class="stat-glass-card rounded-2xl bg-white/10 backdrop-blur-md border border-cand-gold/30 p-4 sm:p-5 text-center">
-          <p class="text-lg sm:text-xl font-extrabold text-cand-gold-light leading-snug">Anh hùng LLVTND</p>
-          <p class="text-xs sm:text-sm text-slate-200 mt-1 font-medium">Văn phòng Cơ quan CSĐT (2026)</p>
+        <div class="stat-glass-card rounded-2xl bg-white/10 backdrop-blur-md border border-cand-gold/30 p-4 sm:p-5 text-center flex flex-col justify-between gap-2">
+          <div>
+            <p class="text-lg sm:text-xl font-extrabold text-cand-gold-light leading-snug">Anh hùng LLVTND</p>
+            <p class="text-xs sm:text-sm text-slate-200 mt-1 font-medium">Văn phòng Cơ quan CSĐT (2026)</p>
+          </div>
+          <div><button type="button" data-source-id="src-2026-speech" class="src-pill">📖 Xem nguồn</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BIỂU ĐỒ VÒNG TRÒN "HOA LỊCH SỬ 75 NĂM" ==================== -->
+  <section id="roseSection" class="py-12 sm:py-16 bg-gradient-to-br from-[#0B172B] via-cand-navy-dark to-[#3D0E12] text-white border-b border-cand-gold/35">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <svg id="rose75Svg" viewBox="0 0 400 400" class="w-full max-w-[360px] h-auto drop-shadow-2xl" role="img" aria-label="Biểu đồ vòng tròn Hoa Lịch Sử 75 Năm (1951–2026)"></svg>
+          <div class="mt-3 flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-[11px] font-medium text-slate-200">
+            <span class="inline-flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-full bg-red-500"></i>1951–1975</span>
+            <span class="inline-flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-full bg-sky-400"></i>1975–2004</span>
+            <span class="inline-flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-full bg-cand-gold-light"></i>2004–2026</span>
+          </div>
+        </div>
+        <div class="lg:col-span-7 space-y-5">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-cand-gold/20 border border-cand-gold/45 text-cand-gold-light text-[11px] font-bold uppercase tracking-wider mb-2">Khám phá trực quan</span>
+            <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white">Vòng tròn <span class="text-cand-gold-light italic">75 năm</span> (1951 – 2026)</h2>
+            <p class="text-sm text-slate-300 mt-1.5">Chạm vào từng vạch năm, dấu mốc nổi hoặc 05 trụ cột bên trong để xem nhanh bối cảnh và mở nguồn tư liệu nguyên văn.</p>
+          </div>
+          <div id="roseDetailBox" class="rounded-2xl bg-white/10 backdrop-blur-md border border-cand-gold/40 p-5 sm:p-6 min-h-[168px]"></div>
+          <!-- Cách đọc triển lãm (Nhãn phân loại học thuật) -->
+          <div class="rounded-xl bg-black/25 border border-white/15 px-4 py-3 text-xs">
+            <p class="font-bold text-cand-gold-light uppercase tracking-wider text-[10px] mb-2">Cách đọc triển lãm (phân loại nguồn)</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded bg-red-500/20 border border-red-400/40 text-red-100">Mốc lịch sử</span>
+              <span class="px-2 py-0.5 rounded bg-sky-500/20 border border-sky-400/40 text-sky-100">Văn bản pháp lý</span>
+              <span class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-amber-100">Chỉ đạo lãnh đạo</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/40 text-emerald-100">Chiến công xác thực</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -320,25 +374,62 @@
   <!-- ==================== (E) BỘ THẺ CHIẾN CÔNG, PHẦN THƯỞNG & THƯ VIỆN ẢNH ==================== -->
   <section id="achievements" class="py-14 sm:py-20 bg-cand-navy text-white reveal">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- 1. Bộ thẻ chiến công lật 2 mặt (kèm tab phụ Dấu ấn lãnh đạo) -->
-      <div class="dong-son-bg-section text-center max-w-3xl mx-auto mb-8 pt-2">
-        <span class="inline-block px-3 py-1 rounded-full bg-cand-gold/20 text-cand-gold-light font-bold text-xs uppercase tracking-wider mb-3">Phân khu IV</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Bộ thẻ “Những chiến công hiển hách”</h2>
-        <p class="text-slate-300 mt-2 text-sm sm:text-base">Chạm hoặc bấm vào từng thẻ để lật mặt sau xem chi tiết: Bối cảnh – Diễn biến – Kết quả – Ý nghĩa.</p>
+      <!-- 1. BỘ 42 CẶP THẺ THẬT (36 THẺ CHIẾN CÔNG + 06 THẺ LỜI CHỈ ĐẠO LÃNH ĐẠO) -->
+      <div id="realCardsSection" class="dong-son-bg-section text-center max-w-3xl mx-auto mb-8 pt-2">
+        <span class="inline-block px-3 py-1 rounded-full bg-cand-gold/20 text-cand-gold-light font-bold text-xs uppercase tracking-wider mb-3">Phân khu IV • Bản gốc 10×15cm</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Trọn bộ 42 Thẻ hai mặt (84 mặt ảnh)</h2>
+        <p class="text-slate-300 mt-2 text-sm sm:text-base">Gồm <strong>36 thẻ “Những chiến công hiển hách”</strong> và <strong>06 thẻ “Dấu ấn chỉ đạo của Lãnh đạo”</strong>. Chạm vào thẻ để lật 3D hoặc bấm “Phóng to” xem nét căng toàn màn hình.</p>
       </div>
 
-      <div class="flex flex-wrap justify-center gap-2.5 mb-8">
-        <button type="button" data-card-tab="achievements" class="card-tab-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-cand-gold text-cand-navy-dark shadow transition">
-          Những chiến công hiển hách (06 thẻ)
+      <div class="flex flex-wrap justify-center gap-2.5 mb-6">
+        <button type="button" data-real-tab="battle" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-cand-gold text-cand-navy-dark shadow transition">
+          36 Thẻ Chiến công (72 mặt)
         </button>
-        <button type="button" data-card-tab="leadership" class="card-tab-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white/10 text-slate-200 border border-white/20 hover:bg-white/20 transition">
-          Dấu ấn lãnh đạo &amp; chỉ đạo (06 thẻ)
+        <button type="button" data-real-tab="leadership" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-white/10 text-slate-200 border border-white/20 hover:bg-white/20 transition">
+          06 Thẻ Lời chỉ đạo Lãnh đạo (12 mặt)
         </button>
       </div>
 
-      <div id="flipCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-        <!-- Render bằng JS -->
+      <!-- Công cụ lọc, tìm không dấu & Bản đồ ô số 01 -> 36 (chỉ hiện ở tab 36 thẻ chiến công) -->
+      <div id="battleCardsTools" class="mb-7 space-y-4">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-slate-300 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input id="battleCardSearch" type="text" placeholder="Tìm không dấu (VD: nam cam, viet a, scb, kera, phuc son...)" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-white/20 bg-white/10 text-white placeholder-slate-300 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-cand-gold" />
+          </div>
+          <div id="battleCatFilters" class="flex flex-wrap gap-1.5 justify-center sm:justify-start"></div>
+        </div>
+
+        <div class="rounded-2xl bg-cand-navy-dark/70 border border-cand-gold/30 p-3.5 sm:p-4">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-cand-gold-light mb-2.5">Bản đồ tra cứu nhanh 36 thẻ (chạm số để mở thẻ phóng to)</p>
+          <div id="battleTileMap" class="grid grid-cols-6 sm:grid-cols-9 md:grid-cols-12 gap-1.5"></div>
+        </div>
       </div>
+
+      <p id="realCardsCount" class="text-xs font-semibold text-cand-gold-light/90 mb-4 text-center"></p>
+      <div id="realCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-6"></div>
+
+      <div id="realCardsMoreWrap" class="flex flex-wrap justify-center gap-2.5 mb-14">
+        <button id="realCardsMoreBtn" type="button" class="px-5 py-2.5 rounded-xl bg-cand-gold hover:bg-cand-gold-light text-cand-navy-dark font-bold text-sm shadow transition">Xem thêm thẻ chiến công ↓</button>
+        <button id="realCardsShowAllBtn" type="button" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm transition">Hiện tất cả 36 thẻ</button>
+      </div>
+
+      <!-- Khung tóm tắt 06 thẻ chữ gốc (giữ nguyên làm bản tổng hợp nhanh dạng accordion gọn) -->
+      <details class="mb-14 rounded-2xl bg-white/5 border border-white/15 overflow-hidden">
+        <summary class="px-5 py-3.5 cursor-pointer font-bold text-sm text-cand-gold-light hover:bg-white/10 transition flex items-center justify-between">
+          <span>Bản tóm tắt nhanh dạng chữ (06 thẻ chiến công &amp; 06 dấu ấn lãnh đạo)</span>
+          <span class="text-xs font-normal text-slate-300">Chạm để mở ▾</span>
+        </summary>
+        <div class="p-4 sm:p-6">
+          <div class="flex flex-wrap justify-center gap-2.5 mb-6">
+            <button type="button" data-card-tab="achievements" class="card-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-cand-gold text-cand-navy-dark shadow transition">Những chiến công hiển hách (06 thẻ)</button>
+            <button type="button" data-card-tab="leadership" class="card-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 text-slate-200 border border-white/20 hover:bg-white/20 transition">Dấu ấn lãnh đạo &amp; chỉ đạo (06 thẻ)</button>
+          </div>
+          <div id="flipCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+      </details>
 
       <!-- 2. Khu vực Vinh danh Phần thưởng cao quý (Huy hiệu SVG vàng kim/đỏ đô) -->
       <div id="awardsSection" class="rounded-3xl bg-gradient-to-br from-cand-red-dark via-cand-red to-[#5A1216] border border-cand-gold/50 p-6 sm:p-10 shadow-2xl mb-16 relative overflow-hidden">
@@ -346,10 +437,9 @@
           <span class="inline-block px-3 py-1 rounded-full bg-black/25 border border-cand-gold/40 text-cand-gold-light text-[11px] font-bold uppercase tracking-wider mb-2">Trang vàng truyền thống</span>
           <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cand-gold-light">Vinh danh Phần thưởng Cao quý</h3>
           <p class="text-slate-200 text-sm mt-1">Ghi nhận xứng đáng của Đảng, Nhà nước, Chính phủ và Bộ Công an trong 75 năm xây dựng, chiến đấu</p>
+          <div class="mt-2.5"><button type="button" data-source-id="src-awards" class="src-pill">📖 Xem nguồn nguyên văn</button></div>
         </div>
-        <div id="awardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 relative z-10">
-          <!-- Render bằng JS (Huy hiệu SVG) -->
-        </div>
+        <div id="awardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 relative z-10"></div>
       </div>
 
       <!-- 3. Thư viện ảnh trưng bày 06 khu vực -->
@@ -376,6 +466,28 @@
     </div>
   </section>
 
+  <!-- ==================== (F) TRẮC NGHIỆM NHANH “HÀNH TRÌNH 75 NĂM” ==================== -->
+  <section id="quizSection" class="py-14 sm:py-20 bg-gradient-to-b from-cand-cream to-[#F2ECE0] border-t border-cand-gold/25 reveal">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="inline-block px-3 py-1 rounded-full bg-cand-red/10 text-cand-red font-bold text-xs uppercase tracking-wider mb-3">Phân khu V • Tương tác</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cand-navy">Thử thách nhanh “Hành trình 75 năm”</h2>
+        <p class="text-slate-600 mt-2 text-sm sm:text-base">10 câu hỏi trắc nghiệm rút trực tiếp từ biên niên sử, 36 thẻ chiến công và lời chỉ đạo của Lãnh đạo Đảng, Nhà nước, Bộ Công an.</p>
+      </div>
+
+      <div class="rounded-2xl bg-white border-2 border-cand-gold/40 shadow-xl overflow-hidden">
+        <div class="bg-cand-navy text-white px-5 py-3 flex items-center justify-between gap-2 text-xs font-semibold">
+          <span class="text-cand-gold-light uppercase tracking-wider font-bold">Kiểm tra kiến thức</span>
+          <span id="quizStatusText">Câu 1/10</span>
+        </div>
+        <div class="h-1.5 bg-slate-200">
+          <div id="quizProgressBar" class="h-full bg-gradient-to-r from-cand-gold to-cand-red transition-all duration-300" style="width:0%"></div>
+        </div>
+        <div id="quizBody" class="p-5 sm:p-8"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== CHÂN TRANG (FOOTER) ==================== -->
   <footer class="bg-cand-navy-dark text-slate-300 pt-10 pb-24 lg:pb-10 border-t border-cand-gold/25">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left">
@@ -384,6 +496,8 @@
         <p class="text-xs sm:text-sm text-slate-400 mt-1">Sản phẩm dự thi Cuộc thi “Sáng tạo không gian biên niên lịch sử (31/12/1951 – 31/12/2026)” – Học viện Cảnh sát nhân dân.</p>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-2.5 text-xs">
+        <button type="button" data-toggle-motion aria-pressed="false" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 border border-white/15 transition"><span class="motion-label">Hiệu ứng: Bật</span></button>
+        <button type="button" data-open-presentation class="px-3.5 py-2 rounded-lg bg-cand-red hover:bg-red-700 text-white transition">Trình chiếu</button>
         <button type="button" data-open-vr-config class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-cand-tech text-white transition">Cấu hình link VR 3D</button>
         <a href="./ai-huong-dan.html" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-cand-gold-light border border-cand-gold/40 transition">Trang AI riêng</a>
         <button type="button" data-open-ai class="px-3.5 py-2 rounded-lg bg-cand-gold text-cand-navy-dark font-bold hover:bg-cand-gold-light transition">Gặp AI Trung úy Lê Tuấn Tài</button>
@@ -619,12 +733,90 @@
     </div>
   </div>
 
+  <!-- ==================== NGĂN KÉO "XEM NGUỒN NGUYÊN VĂN" (SOURCE DRAWER) ==================== -->
+  <div id="sourceDrawerBackdrop" class="fixed inset-0 z-[58] hidden bg-black/65 backdrop-blur-sm flex justify-end" role="dialog" aria-modal="true" aria-labelledby="sdRef">
+    <div id="sourceDrawerPanel" class="w-full max-w-md h-full bg-cand-cream text-slate-800 shadow-2xl border-l-2 border-cand-gold flex flex-col">
+      <div class="bg-cand-navy text-white px-5 py-4 flex items-center justify-between gap-2 shrink-0">
+        <div>
+          <span id="sdBadge" class="inline-block px-2 py-0.5 rounded bg-cand-gold text-cand-navy-dark text-[10px] font-extrabold uppercase"></span>
+          <h3 class="font-serif text-lg font-bold mt-0.5">Căn cứ · Nguồn nguyên văn</h3>
+        </div>
+        <button id="sdCloseBtn" type="button" class="p-1.5 rounded-lg hover:bg-white/15 text-white" aria-label="Đóng">✕</button>
+      </div>
+      <div class="p-5 space-y-4 overflow-y-auto flex-1 text-sm">
+        <div class="space-y-1">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Nguồn lưu trữ</p>
+          <p id="sdSource" class="font-bold text-cand-navy"></p>
+          <p id="sdRef" class="text-xs font-semibold text-cand-red"></p>
+        </div>
+        <blockquote id="sdQuote" class="p-4 rounded-xl bg-white border-l-4 border-cand-gold text-slate-700 leading-relaxed italic shadow-sm"></blockquote>
+        <div class="flex flex-col gap-2 pt-2">
+          <a id="sdExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-full text-center py-2.5 px-4 rounded-xl bg-cand-tech hover:bg-sky-600 text-white font-bold text-xs sm:text-sm transition">
+            Đọc bài báo gốc chính thống ↗
+          </a>
+          <button id="sdJumpBtn" type="button" class="hidden w-full py-2.5 px-4 rounded-xl bg-cand-navy hover:bg-cand-red text-white font-bold text-xs sm:text-sm transition">
+            Đi tới mục tư liệu liên quan →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL PHÓNG TO & LẬT 2 MẶT 42 THẺ THẬT ==================== -->
+  <div id="cardLightboxModal" class="modal-backdrop fixed inset-0 z-[56] hidden items-center justify-center bg-black/90 backdrop-blur-sm p-3 sm:p-5">
+    <div class="modal-panel max-w-4xl w-full bg-cand-navy-dark rounded-2xl overflow-hidden border border-cand-gold/50 shadow-2xl">
+      <div class="px-4 sm:px-5 py-3 flex items-center justify-between gap-2 border-b border-white/10 text-white">
+        <p id="clTitle" class="font-bold text-sm sm:text-base truncate"></p>
+        <div class="flex items-center gap-2 shrink-0">
+          <div id="clSideSwitch" class="flex rounded-lg overflow-hidden border border-cand-gold/50 text-[11px]">
+            <button type="button" data-side="front" class="px-3.5 py-1.5 bg-cand-gold text-cand-navy-dark font-extrabold">Mặt trước</button>
+            <button type="button" data-side="back" class="px-3.5 py-1.5 bg-white/10 text-slate-200 font-semibold">Mặt sau</button>
+          </div>
+          <button id="clCloseBtn" type="button" class="p-1.5 rounded-lg hover:bg-white/10 shrink-0" aria-label="Đóng">✕</button>
+        </div>
+      </div>
+      <div class="relative p-3 sm:p-5 bg-black/45 flex items-center justify-center">
+        <button id="clPrevBtn" type="button" aria-label="Thẻ trước" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-cand-navy/90 hover:bg-cand-gold hover:text-cand-navy-dark text-white border border-cand-gold/60 font-bold shadow-lg transition">‹</button>
+        <div class="w-full max-w-3xl aspect-[3/2] rounded-xl overflow-hidden bg-cand-navy-dark">
+          <img id="clImg" src="" alt="" class="w-full h-full object-contain" />
+        </div>
+        <button id="clNextBtn" type="button" aria-label="Thẻ tiếp theo" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-cand-navy/90 hover:bg-cand-gold hover:text-cand-navy-dark text-white border border-cand-gold/60 font-bold shadow-lg transition">›</button>
+      </div>
+      <div class="px-5 py-3 bg-cand-navy-dark border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-300">
+        <span id="clMeta"></span>
+        <span class="shrink-0 text-slate-400">Phím ← / → để chuyển thẻ</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CHẾ ĐỘ TRÌNH CHIẾU THUYẾT TRÌNH (FULLSCREEN SLIDES) ==================== -->
+  <div id="presentationOverlay" class="fixed inset-0 z-[57] hidden flex-col text-white" role="dialog" aria-modal="true" aria-label="Chế độ trình chiếu Bảo tàng 75 năm">
+    <div class="px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3 border-b border-white/15 shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="px-2.5 py-0.5 rounded bg-cand-gold text-cand-navy-dark text-[11px] font-extrabold uppercase">Trình chiếu</span>
+        <span id="presCounter" class="text-xs sm:text-sm font-semibold text-slate-200 truncate">Slide 1 / 9</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="presFsBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold transition">⛶ Toàn màn hình</button>
+        <button id="presCloseBtn" type="button" class="px-3 py-1.5 rounded-lg bg-cand-red hover:bg-red-700 text-xs font-bold transition">✕ Thoát</button>
+      </div>
+    </div>
+    <div id="presSlideBody" class="flex-1 overflow-y-auto px-5 sm:px-10 py-6 sm:py-10 flex items-center"></div>
+    <div class="px-4 sm:px-6 py-4 border-t border-white/15 flex items-center justify-between gap-3 shrink-0 ai-safe-form">
+      <button id="presPrevBtn" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold transition">← Trước</button>
+      <div id="presDots" class="flex items-center gap-1.5 flex-wrap justify-center"></div>
+      <button id="presNextBtn" type="button" class="px-4 py-2 rounded-xl bg-cand-gold hover:bg-cand-gold-light text-cand-navy-dark text-xs sm:text-sm font-bold transition">Tiếp →</button>
+    </div>
+  </div>
+
   <!-- Toast thông báo (thay thế hoàn toàn alert()) -->
   <div id="toast" class="fixed top-20 right-4 z-50 hidden px-4 py-3 rounded-xl bg-cand-navy text-white border border-cand-gold shadow-xl text-sm font-medium max-w-xs" role="status" aria-live="polite"></div>
 
-  <!-- Scripts (thứ tự: dữ liệu -> AI engine dùng chung -> app logic) -->
+  <!-- Scripts (thứ tự: dữ liệu gốc -> dữ liệu mở rộng -> AI engine -> app logic -> nâng cấp Gói 3) -->
   <script src="./js/data.js"></script>
+  <script src="./js/extended-data.js"></script>
   <script src="./js/ai-engine.js"></script>
   <script src="./js/app.js"></script>
+  <script src="./js/enhancements.js"></script>
 </body>
 </html>
