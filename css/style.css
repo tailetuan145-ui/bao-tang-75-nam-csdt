@@ -677,6 +677,117 @@ body.reduce-motion .gold-shimmer-text {
   }
 }
 
+/* =====================================================================
+   HỆ THỐNG NỀN TỪNG SECTION (HỌC TỪ PEOPLES POLICE UNIVERSITY)
+   - Nền trang trí full-width mềm dịu ở sau mỗi phân khu
+   - Nội dung đặt trong thẻ kem đục (#FCF9F2) + thanh nhấn đỉnh rõ nét
+   - Dải phân chương ngắn đỏ đô – sao vàng tạo nhịp nghỉ thị giác khoa học
+   ===================================================================== */
+
+.section-bg-band {
+  position: relative;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: cover;
+  overflow: hidden;
+}
+
+/* Phân khu I: Biên niên lịch sử (cờ đỏ sao vàng, dải lụa đỏ & trống đồng) */
+.section-bg-timeline {
+  background-image:
+    linear-gradient(180deg, rgba(252, 249, 242, 0.72) 0%, rgba(252, 249, 242, 0.34) 45%, rgba(252, 249, 242, 0.14) 100%),
+    url('../assets/images/backgrounds/bg-timeline.webp');
+  background-position: center center;
+}
+
+/* Phân khu II: Sách ảnh 6 chương (kem vàng ấm, hoa lụa thanh nhã) */
+.section-bg-photobook {
+  background-image:
+    linear-gradient(180deg, rgba(255, 253, 248, 0.65) 0%, rgba(255, 251, 242, 0.25) 55%, rgba(255, 250, 238, 0.12) 100%),
+    url('../assets/images/backgrounds/bg-photobook.webp');
+  background-position: center bottom;
+}
+
+/* Phân khu III: Kho Tư liệu & Chỉ đạo (pastel tím xanh công nghệ dịu mắt) */
+.section-bg-archive {
+  background-image:
+    linear-gradient(180deg, rgba(248, 250, 255, 0.56) 0%, rgba(244, 246, 255, 0.26) 55%, rgba(242, 245, 255, 0.32) 100%),
+    url('../assets/images/backgrounds/bg-archive.webp');
+  background-position: center center;
+}
+
+/* Phân khu V: Trắc nghiệm nhanh (hồng đỏ dịu ấm, mây nhẹ & trống đồng) */
+.section-bg-quiz {
+  background-image:
+    linear-gradient(180deg, rgba(255, 246, 245, 0.52) 0%, rgba(255, 238, 236, 0.2) 55%, rgba(255, 242, 240, 0.28) 100%),
+    url('../assets/images/backgrounds/bg-quiz.webp');
+  background-position: center center;
+}
+
+/* Thẻ nội dung kem đục chuẩn đọc lâu (#FCF9F2) + viền nhấn đỉnh 5px */
+.museum-paper-card {
+  background-color: #FCF9F2;
+  border-top: 5px solid var(--cand-navy);
+  box-shadow: 0 10px 28px -10px rgba(16, 35, 64, 0.14);
+}
+
+.museum-paper-card-red {
+  background-color: #FCF9F2;
+  border-top: 5px solid var(--cand-red);
+  box-shadow: 0 10px 28px -10px rgba(139, 30, 36, 0.14);
+}
+
+.museum-paper-card-sky {
+  background-color: #FCF9F2;
+  border-top: 5px solid #0284C7;
+  box-shadow: 0 10px 28px -10px rgba(2, 132, 199, 0.12);
+}
+
+/* Dải phân chương ngắn đỏ đô – ngôi sao vàng (palate cleanser) */
+.chapter-divider-band {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(229, 196, 102, 0.2) 0%, transparent 55%),
+    linear-gradient(90deg, #5A1015 0%, #8B1E24 50%, #5A1015 100%);
+  border-top: 2px solid rgba(229, 196, 102, 0.65);
+  border-bottom: 2px solid rgba(229, 196, 102, 0.65);
+}
+
+/* Tiêu đề section đặt trên nền tranh sáng giữ độ tương phản sắc nét */
+.section-head-card {
+  background: rgba(252, 249, 242, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(197, 155, 39, 0.35);
+  box-shadow: 0 8px 24px -14px rgba(16, 35, 64, 0.16);
+}
+
+/* Nền trắng nghỉ trước footer tối (tránh sóng màu va đập trực tiếp vào footer) */
+.footer-breather {
+  background: #FAF8F5;
+  height: 1.75rem;
+  border-top: 1px solid rgba(197, 155, 39, 0.35);
+}
+
+/* Trên mobile: giữ ảnh nền nhẹ & gọn */
+@media (max-width: 640px) {
+  .section-bg-band {
+    background-size: cover;
+    background-attachment: scroll;
+  }
+}
+
+@media print {
+  .section-bg-timeline,
+  .section-bg-photobook,
+  .section-bg-archive,
+  .section-bg-quiz {
+    background: #FFFFFF !important;
+  }
+  .chapter-divider-band,
+  .footer-breather {
+    display: none !important;
+  }
+}
+
 .dong-son-bg-section {
   position: relative;
 }

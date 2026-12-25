@@ -247,39 +247,54 @@
     </div>
   </section>
 
+  <!-- ==================== DẢI PHÂN CHƯƠNG ĐỎ ĐÔ – SAO VÀNG ==================== -->
+  <div class="chapter-divider-band py-5 sm:py-6 px-4 text-center no-print" aria-hidden="true">
+    <div class="max-w-4xl mx-auto flex items-center justify-center gap-4">
+      <span class="h-px flex-1 bg-gradient-to-r from-transparent to-cand-gold-light/70"></span>
+      <div class="flex items-center gap-2.5 text-cand-gold-light text-xs sm:text-sm font-bold uppercase tracking-[0.2em]">
+        <span>★</span>
+        <span>Hành trình 75 năm vẻ vang</span>
+        <span>★</span>
+      </div>
+      <span class="h-px flex-1 bg-gradient-to-l from-transparent to-cand-gold-light/70"></span>
+    </div>
+  </div>
+
   <!-- ==================== (B) BIÊN NIÊN LỊCH SỬ 75 NĂM (TIMELINE TRỰC QUAN) ==================== -->
-  <section id="timeline" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-    <div class="dong-son-bg-section text-center max-w-3xl mx-auto mb-10 pt-2">
-      <span class="inline-block px-3 py-1 rounded-full bg-cand-red/10 text-cand-red font-bold text-xs uppercase tracking-wider mb-3">Phân khu I</span>
-      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cand-navy">Biên niên Lịch sử 75 năm (1945 – 2026)</h2>
-      <p class="text-slate-600 mt-2 text-sm sm:text-base">Chọn giai đoạn hoặc bấm trực tiếp vào từng dấu mốc trên trục thời gian để xem ảnh tư liệu, chi tiết tổ chức và ý nghĩa lịch sử.</p>
-    </div>
+  <section id="timeline" class="section-bg-band section-bg-timeline py-14 sm:py-20 reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="section-head-card rounded-2xl px-5 py-6 sm:px-8 text-center max-w-3xl mx-auto mb-10">
+        <span class="inline-block px-3 py-1 rounded-full bg-cand-red/10 text-cand-red font-bold text-xs uppercase tracking-wider mb-2.5">Phân khu I</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cand-navy">Biên niên Lịch sử 75 năm (1945 – 2026)</h2>
+        <p class="text-slate-700 mt-2 text-sm sm:text-base">Chọn giai đoạn hoặc bấm trực tiếp vào từng dấu mốc trên trục thời gian để xem ảnh tư liệu, chi tiết tổ chức và ý nghĩa lịch sử.</p>
+      </div>
 
-    <!-- Bộ lọc giai đoạn -->
-    <div class="flex flex-wrap justify-center gap-2 mb-12" id="timelineFilters">
-      <button type="button" data-filter="all" class="timeline-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-cand-navy text-white shadow transition">Tất cả (09 mốc)</button>
-      <button type="button" data-filter="1945-1975" class="timeline-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-cand-gold transition">1945 – 1975</button>
-      <button type="button" data-filter="1975-2004" class="timeline-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-cand-gold transition">1975 – 2004</button>
-      <button type="button" data-filter="2004-2026" class="timeline-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-cand-gold transition">2004 – 2026</button>
-    </div>
+      <!-- Bộ lọc giai đoạn -->
+      <div class="flex flex-wrap justify-center gap-2 mb-12" id="timelineFilters">
+        <button type="button" data-filter="all" class="timeline-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-cand-navy text-white shadow transition">Tất cả (09 mốc)</button>
+        <button type="button" data-filter="1945-1975" class="timeline-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-cand-gold transition">1945 – 1975</button>
+        <button type="button" data-filter="1975-2004" class="timeline-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-cand-gold transition">1975 – 2004</button>
+        <button type="button" data-filter="2004-2026" class="timeline-filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-cand-gold transition">2004 – 2026</button>
+      </div>
 
-    <!-- Trục thời gian vàng đồng + Danh sách Timeline -->
-    <div id="timelineAxisWrap" class="timeline-axis">
-      <div class="timeline-axis-line" aria-hidden="true"></div>
-      <div id="timelineAxisProgress" class="timeline-axis-progress" aria-hidden="true"></div>
-      <div id="timelineContainer" class="space-y-8 lg:space-y-6">
-        <!-- Render bằng JS -->
+      <!-- Trục thời gian vàng đồng + Danh sách Timeline -->
+      <div id="timelineAxisWrap" class="timeline-axis">
+        <div class="timeline-axis-line" aria-hidden="true"></div>
+        <div id="timelineAxisProgress" class="timeline-axis-progress" aria-hidden="true"></div>
+        <div id="timelineContainer" class="space-y-8 lg:space-y-6">
+          <!-- Render bằng JS -->
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ==================== (C) SÁCH ẢNH BIÊN NIÊN SỬ SỐ HÓA (06 CHƯƠNG) ==================== -->
-  <section id="photobook" class="py-14 sm:py-20 bg-gradient-to-b from-[#F3EFE6] to-cand-cream border-y border-cand-gold/25 reveal">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="dong-son-bg-section text-center max-w-3xl mx-auto mb-8 pt-2">
-        <span class="inline-block px-3 py-1 rounded-full bg-cand-gold/20 text-cand-navy font-bold text-xs uppercase tracking-wider mb-3">Phân khu II</span>
+  <section id="photobook" class="section-bg-band section-bg-photobook py-14 sm:py-20 border-y border-cand-gold/35 reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="section-head-card rounded-2xl px-5 py-6 sm:px-8 text-center max-w-3xl mx-auto mb-8">
+        <span class="inline-block px-3 py-1 rounded-full bg-cand-gold/25 text-cand-navy font-bold text-xs uppercase tracking-wider mb-2.5">Phân khu II</span>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cand-navy">Sách ảnh Biên niên sử – 75 năm Một chặng đường</h2>
-        <p class="text-slate-600 mt-2 text-sm sm:text-base">Trình đọc sách tương tác gồm 06 chương chuẩn hóa theo tư liệu chính thống, hỗ trợ phím mũi tên, vuốt ngang trên điện thoại và thuyết minh tiếng Việt.</p>
+        <p class="text-slate-700 mt-2 text-sm sm:text-base">Trình đọc sách tương tác gồm 06 chương chuẩn hóa theo tư liệu chính thống, hỗ trợ phím mũi tên, vuốt ngang trên điện thoại và thuyết minh tiếng Việt.</p>
       </div>
 
       <!-- Mục lục nhảy nhanh 6 chương -->
@@ -339,33 +354,35 @@
   </section>
 
   <!-- ==================== (D) KHO TƯ LIỆU, BÀI BÁO & LỜI PHÁT BIỂU CHỈ ĐẠO ==================== -->
-  <section id="archive" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-    <div class="dong-son-bg-section text-center max-w-3xl mx-auto mb-10 pt-2">
-      <span class="inline-block px-3 py-1 rounded-full bg-cand-navy/10 text-cand-navy font-bold text-xs uppercase tracking-wider mb-3">Phân khu III</span>
-      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cand-navy">Kho Tư liệu, Bài báo &amp; Chỉ đạo Lãnh đạo</h2>
-      <p class="text-slate-600 mt-2 text-sm sm:text-base">Tra cứu nhanh (hỗ trợ gõ không dấu) các bài báo chính thống, văn bản pháp lý và lời phát biểu chỉ đạo của Lãnh đạo Đảng, Nhà nước, Bộ Công an.</p>
-    </div>
-
-    <!-- Thanh tìm kiếm + Lọc danh mục -->
-    <div class="max-w-4xl mx-auto mb-4 flex flex-col sm:flex-row gap-3">
-      <div class="relative flex-1">
-        <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-        </svg>
-        <input id="archiveSearch" type="text" placeholder="Tìm không dấu (VD: to lam, chuyen doi so, 250/cp, 422, 1951...)" class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 bg-white text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-cand-gold" />
+  <section id="archive" class="section-bg-band section-bg-archive py-14 sm:py-20 border-b border-cand-gold/30 reveal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="section-head-card rounded-2xl px-5 py-6 sm:px-8 text-center max-w-3xl mx-auto mb-10">
+        <span class="inline-block px-3 py-1 rounded-full bg-cand-navy/10 text-cand-navy font-bold text-xs uppercase tracking-wider mb-2.5">Phân khu III</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cand-navy">Kho Tư liệu, Bài báo &amp; Chỉ đạo Lãnh đạo</h2>
+        <p class="text-slate-700 mt-2 text-sm sm:text-base">Tra cứu nhanh (hỗ trợ gõ không dấu) các bài báo chính thống, văn bản pháp lý và lời phát biểu chỉ đạo của Lãnh đạo Đảng, Nhà nước, Bộ Công an.</p>
       </div>
-      <div class="flex flex-wrap gap-1.5" id="archiveFilters">
-        <button type="button" data-cat="all" class="archive-cat-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cand-navy text-white shadow transition">Tất cả</button>
-        <button type="button" data-cat="article" class="archive-cat-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-cand-gold transition">Bài báo</button>
-        <button type="button" data-cat="legal" class="archive-cat-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-cand-gold transition">Văn bản pháp lý</button>
-        <button type="button" data-cat="quote" class="archive-cat-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-cand-gold transition">Chỉ đạo lãnh đạo</button>
-      </div>
-    </div>
-    <p id="archiveCount" class="max-w-4xl mx-auto text-xs font-semibold text-slate-500 mb-6 px-1"></p>
 
-    <!-- Kết quả Kho tư liệu -->
-    <div id="archiveGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-      <!-- Render bằng JS -->
+      <!-- Thanh tìm kiếm + Lọc danh mục -->
+      <div class="max-w-4xl mx-auto mb-4 flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-1">
+          <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input id="archiveSearch" type="text" placeholder="Tìm không dấu (VD: to lam, chuyen doi so, 250/cp, 422, 1951...)" class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 bg-white/95 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-cand-gold shadow-sm" />
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="archiveFilters">
+          <button type="button" data-cat="all" class="archive-cat-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-cand-navy text-white shadow transition">Tất cả</button>
+          <button type="button" data-cat="article" class="archive-cat-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-cand-gold transition">Bài báo</button>
+          <button type="button" data-cat="legal" class="archive-cat-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-cand-gold transition">Văn bản pháp lý</button>
+          <button type="button" data-cat="quote" class="archive-cat-btn px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:border-cand-gold transition">Chỉ đạo lãnh đạo</button>
+        </div>
+      </div>
+      <p id="archiveCount" class="max-w-4xl mx-auto text-xs font-semibold text-cand-navy/80 mb-6 px-1"></p>
+
+      <!-- Kết quả Kho tư liệu -->
+      <div id="archiveGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Render bằng JS -->
+      </div>
     </div>
   </section>
 
@@ -465,15 +482,15 @@
   </section>
 
   <!-- ==================== (F) TRẮC NGHIỆM NHANH “HÀNH TRÌNH 75 NĂM” ==================== -->
-  <section id="quizSection" class="py-14 sm:py-20 bg-gradient-to-b from-cand-cream to-[#F2ECE0] border-t border-cand-gold/25 reveal">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-8">
-        <span class="inline-block px-3 py-1 rounded-full bg-cand-red/10 text-cand-red font-bold text-xs uppercase tracking-wider mb-3">Phân khu V • Tương tác</span>
+  <section id="quizSection" class="section-bg-band section-bg-quiz py-14 sm:py-20 border-t border-cand-gold/30 reveal">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="section-head-card rounded-2xl px-5 py-6 sm:px-8 text-center max-w-2xl mx-auto mb-8">
+        <span class="inline-block px-3 py-1 rounded-full bg-cand-red/10 text-cand-red font-bold text-xs uppercase tracking-wider mb-2.5">Phân khu V • Tương tác</span>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cand-navy">Thử thách nhanh “Hành trình 75 năm”</h2>
-        <p class="text-slate-600 mt-2 text-sm sm:text-base">10 câu hỏi trắc nghiệm rút trực tiếp từ biên niên sử, 36 thẻ chiến công và lời chỉ đạo của Lãnh đạo Đảng, Nhà nước, Bộ Công an.</p>
+        <p class="text-slate-700 mt-2 text-sm sm:text-base">10 câu hỏi trắc nghiệm rút trực tiếp từ biên niên sử, 36 thẻ chiến công và lời chỉ đạo của Lãnh đạo Đảng, Nhà nước, Bộ Công an.</p>
       </div>
 
-      <div class="rounded-2xl bg-white border-2 border-cand-gold/40 shadow-xl overflow-hidden">
+      <div class="museum-paper-card-red rounded-2xl border border-cand-gold/45 overflow-hidden">
         <div class="bg-cand-navy text-white px-5 py-3 flex items-center justify-between gap-2 text-xs font-semibold">
           <span class="text-cand-gold-light uppercase tracking-wider font-bold">Kiểm tra kiến thức</span>
           <span id="quizStatusText">Câu 1/10</span>
@@ -486,8 +503,11 @@
     </div>
   </section>
 
+  <!-- Dải nghỉ trắng gọn trước Footer tối -->
+  <div class="footer-breather no-print" aria-hidden="true"></div>
+
   <!-- ==================== CHÂN TRANG (FOOTER) ==================== -->
-  <footer class="bg-cand-navy-dark text-slate-300 pt-10 pb-24 lg:pb-10 border-t border-cand-gold/25">
+  <footer class="bg-cand-navy-dark text-slate-300 pt-10 pb-24 border-t border-cand-gold/25">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left">
       <div>
         <p class="font-serif font-bold text-lg text-cand-gold-light">Bảo tàng Lịch sử 75 năm – Văn phòng Cơ quan Cảnh sát điều tra</p>

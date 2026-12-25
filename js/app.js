@@ -233,7 +233,7 @@
       const altDelay = (idx * 0.55).toFixed(2);
       const cardHtml = `
         <article data-timeline-id="${item.id}" tabindex="0" role="button" aria-label="Xem chi tiết mốc ${esc(item.year)}: ${esc(item.title)}"
-          class="group bg-white rounded-2xl border border-slate-200 hover:border-cand-gold shadow-sm hover:shadow-xl transition cursor-pointer overflow-hidden flex flex-col">
+          class="museum-paper-card group rounded-2xl border border-cand-gold/30 hover:border-cand-gold transition cursor-pointer overflow-hidden flex flex-col">
           <div class="dual-slide-wrap aspect-video" style="--alt-delay: ${altDelay}s">
             <!-- Lớp 1: Áp phích bảo tàng thiết kế -->
             <div class="dual-slide-layer">
@@ -585,16 +585,17 @@
     }
 
     grid.innerHTML = filtered.map(item => {
-      const isQuote = item.cat === 'quote';
       const badgeClass =
         item.cat === 'article' ? 'bg-sky-100 text-sky-800'
         : item.cat === 'legal' ? 'bg-cand-navy/10 text-cand-navy'
         : 'bg-cand-red/10 text-cand-red';
 
+      const topBarCls =
+        item.cat === 'article' ? 'museum-paper-card-sky'
+        : item.cat === 'legal' ? 'museum-paper-card'
+        : 'museum-paper-card-red';
       return `
-        <article class="rounded-2xl p-5 border transition shadow-sm hover:shadow-md flex flex-col justify-between ${
-          isQuote ? 'bg-gradient-to-br from-[#FFFDF7] to-[#FAF3E0] border-cand-gold/50' : 'bg-white border-slate-200'
-        }">
+        <article class="${topBarCls} rounded-2xl p-5 border border-slate-200/80 transition hover:shadow-lg flex flex-col justify-between">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
               <span class="px-2.5 py-0.5 rounded-md text-xs font-bold ${badgeClass}">${esc(item.badge)}</span>
