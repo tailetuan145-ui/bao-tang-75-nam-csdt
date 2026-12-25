@@ -286,7 +286,7 @@ window.MUSEUM_EXTENDED = {
       subtitle: '31/12/1951 – 31/12/2026 • Học viện Cảnh sát nhân dân',
       body: 'Hành trình Truyền thống – Bản lĩnh – Cống hiến – Đổi mới – Phát triển, kết nối tư liệu số, 42 bộ thẻ hai mặt, AI Trung úy Lê Tuấn Tài và không gian thực tế ảo VR 3D.',
       bullets: ['09 dấu mốc biên niên lịch sử (1945 – 2026)', '06 chương sách ảnh A3 số hóa có thuyết minh', '36 thẻ Chiến công + 06 thẻ Dấu ấn Lãnh đạo (84 mặt ảnh)'],
-      image: './assets/images/hero-banner.jpg',
+      image: './assets/images/hero-banner-official.jpg',
       sourceId: 'src-1951'
     },
     {
