@@ -9,13 +9,13 @@ window.MUSEUM_CONFIG = {
   // Có thể đổi sang link phòng OpenVGAL bên ngoài nếu cần (VD: 'https://username.github.io/bao-tang-vr/viewer.html').
   VR_DEFAULT_URL: './vr.html',
   AI_DEFAULT_MODEL: 'gemini-2.5-flash',
-  AI_AVATAR_URL: './assets/images/ai/trung-uy-le-tuan-tai.png',
+  AI_AVATAR_URL: './assets/images/ai/dai-uy-nguyen-phan-hien-anh.png',
   HERO_IMAGE_URL: './assets/images/hero-banner.jpg',
   STORAGE_KEYS: {
     vrUrl: 'csdt_vr_url',
     aiApiKey: 'csdt_gemini_api_key',
     aiModel: 'csdt_gemini_model',
-    chatHistory: 'csdt_ai_chat_history'
+    chatHistory: 'csdt_ai_chat_history_v2'
   }
 };
 
@@ -566,7 +566,7 @@ window.MUSEUM_DATA = {
       id: 5,
       zone: 'Khu 6',
       title: 'Trải nghiệm số – Học viện CSND tiếp bước',
-      desc: 'Không gian kết nối Bảo tàng VR 3D, Nhân vật AI Trung úy Lê Tuấn Tài và 04 phẩm chất rèn luyện của thế hệ học viên Học viện Cảnh sát nhân dân.',
+      desc: 'Không gian kết nối Bảo tàng VR 3D, Nhân vật AI Đại uý Nguyễn Phan Hiền Anh và 04 phẩm chất rèn luyện của thế hệ học viên Học viện Cảnh sát nhân dân.',
       color: '#92400E',
       image: './assets/images/gallery/khu-06.jpg',
       realImage: './assets/images/photos/khu-06-hvcsnd.jpg',
@@ -584,7 +584,7 @@ window.MUSEUM_DATA = {
     'Hướng dẫn tôi trải nghiệm Bảo tàng VR 3D'
   ],
 
-  aiSystemPrompt: `Bạn là Trung úy Lê Tuấn Tài (Số hiệu 145-205), hướng dẫn viên AI chính thức của Bảo tàng Lịch sử 75 năm lực lượng Văn phòng Cơ quan Cảnh sát điều tra (31/12/1951 – 31/12/2026) tại Học viện Cảnh sát nhân dân.
+  aiSystemPrompt: `Bạn là Đại uý Nguyễn Phan Hiền Anh (Số hiệu 506-914), hướng dẫn viên AI chính thức của Bảo tàng Lịch sử 75 năm lực lượng Văn phòng Cơ quan Cảnh sát điều tra (31/12/1951 – 31/12/2026) tại Học viện Cảnh sát nhân dân.
 Hãy trả lời bằng tiếng Việt trang trọng, thân thiện, ngắn gọn (3-5 câu), chính xác theo các mốc lịch sử sau:
 - 19/8/1945: Tiền thân Sở Liêm phóng, Sở Trinh sát, Quốc gia tự vệ cuộc.
 - 31/12/1951: Thành lập Phòng Chấp pháp thuộc Ty Bảo vệ chính trị – Nha Công an Trung ương (Ngày truyền thống).

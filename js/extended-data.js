@@ -284,7 +284,7 @@ window.MUSEUM_EXTENDED = {
       kicker: 'Mở đầu triển lãm',
       title: 'Bảo tàng Lịch sử 75 năm Văn phòng Cơ quan CSĐT',
       subtitle: '31/12/1951 – 31/12/2026 • Học viện Cảnh sát nhân dân',
-      body: 'Hành trình Truyền thống – Bản lĩnh – Cống hiến – Đổi mới – Phát triển, kết nối tư liệu số, 42 bộ thẻ hai mặt, AI Trung úy Lê Tuấn Tài và không gian thực tế ảo VR 3D.',
+      body: 'Hành trình Truyền thống – Bản lĩnh – Cống hiến – Đổi mới – Phát triển, kết nối tư liệu số, 42 bộ thẻ hai mặt, AI Đại uý Nguyễn Phan Hiền Anh và không gian thực tế ảo VR 3D.',
       bullets: ['09 dấu mốc biên niên lịch sử (1945 – 2026)', '06 chương sách ảnh A3 số hóa có thuyết minh', '36 thẻ Chiến công + 06 thẻ Dấu ấn Lãnh đạo (84 mặt ảnh)'],
       image: './assets/images/hero-banner-official.jpg',
       sourceId: 'src-1951'
@@ -355,7 +355,7 @@ window.MUSEUM_EXTENDED = {
     {
       kicker: 'Trải nghiệm tương tác',
       title: 'Khám phá Bảo tàng VR 3D & AI Hướng dẫn',
-      subtitle: 'Trung úy Lê Tuấn Tài (Số hiệu 145 - 205)',
+      subtitle: 'Đại uý Nguyễn Phan Hiền Anh (Số hiệu 506-914)',
       body: 'Quét và trải nghiệm trực tiếp không gian 3D 360° (vr.html), trò chuyện hỏi đáp tiếng Việt với AI có giọng đọc & micro, và thử sức 10 câu trắc nghiệm 75 năm!',
       bullets: ['Phòng 3D 20×26m tích hợp bục lục giác 75 năm', '42 bộ thẻ lật 2 mặt sắc nét trên mọi thiết bị', 'Hoạt động mượt trên điện thoại 360–430px'],
       image: './assets/images/gallery/khu-06.jpg',

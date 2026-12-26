@@ -189,7 +189,7 @@ function buildExhibitCatalog() {
       highlights: [
         'Sản phẩm dự thi của Học viện Cảnh sát nhân dân.',
         'Rèn luyện 04 phẩm chất: Bản lĩnh chính trị – Thể lực tinh nhuệ – Trí tuệ sắc bén – Làm chủ công nghệ.',
-        'Kết nối trải nghiệm số: VR 3D & AI Trung úy Lê Tuấn Tài.'
+        'Kết nối trải nghiệm số: VR 3D & AI Đại uý Nguyễn Phan Hiền Anh.'
       ],
       companions: [
         { img: './assets/images/real-cards/chien-cong/36-front.webp', badge: 'Thẻ #36', title: 'Vụ kẹo rau củ Kera (2025)', sub: 'Bảo vệ sức khỏe người tiêu dùng.' },

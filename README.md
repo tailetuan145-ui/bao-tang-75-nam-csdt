@@ -1,6 +1,6 @@
 # Bảo tàng Lịch sử 75 năm – Văn phòng Cơ quan Cảnh sát điều tra (1951 – 2026)
 
-Dự án web tĩnh hoàn chỉnh phục vụ triển khai trực tiếp lên **GitHub Pages**, lưu giữ toàn bộ bản sắc thiết kế, màu sắc, nội dung lịch sử và tích hợp **AI Hướng dẫn viên Trung úy Lê Tuấn Tài (Số hiệu 145 - 205)** cùng kết nối **Bảo tàng VR 3D (OpenVGAL)**.
+Dự án web tĩnh hoàn chỉnh phục vụ triển khai trực tiếp lên **GitHub Pages**, lưu giữ toàn bộ bản sắc thiết kế, màu sắc, nội dung lịch sử và tích hợp **AI Hướng dẫn viên Đại uý Nguyễn Phan Hiền Anh (Số hiệu: 506-914)** cùng kết nối **Bảo tàng VR 3D (OpenVGAL)**.
 
 > **Lưu ý:** Toàn bộ đường dẫn tài nguyên sử dụng đường dẫn tương đối (`./...`), đảm bảo chạy mượt mà trên subpath GitHub Pages (`https://<username>.github.io/<ten-repo>/`).
 
@@ -11,7 +11,7 @@ Dự án web tĩnh hoàn chỉnh phục vụ triển khai trực tiếp lên **G
 ```text
 ├── index.html                    # Trang Bảo tàng Lịch sử 75 năm hoàn chỉnh
 ├── vr.html                       # Trang Bảo tàng Thực tế ảo VR 3D (Three.js CDN, thuần HTML/CSS/JS)
-├── ai-huong-dan.html             # Trang toàn màn hình riêng cho AI Trung úy Lê Tuấn Tài
+├── ai-huong-dan.html             # Trang toàn màn hình riêng cho AI Đại uý Nguyễn Phan Hiền Anh
 ├── css/
 │   ├── style.css                 # Style tùy biến, họa tiết trống đồng, scrollspy, print CSS
 │   └── vr.css                    # Style HUD, màn hình chào, mini-map, virtual joystick & drawer VR 3D
@@ -34,7 +34,7 @@ Dự án web tĩnh hoàn chỉnh phục vụ triển khai trực tiếp lên **G
 │       ├── gallery/              # Áp phích 06 khu vực trưng bày (khu-01.jpg ... khu-06.jpg)
 │       ├── photos/               # 12 ảnh tư liệu thực tế (Wikimedia Commons) + CREDITS.md ghi nguồn giấy phép
 │       └── ai/
-│           └── trung-uy-le-tuan-tai.png  # Chân dung nhân vật AI
+│           └── dai-uy-nguyen-phan-hien-anh.png  # Chân dung nhân vật AI
 ├── .nojekyll                     # File rỗng để GitHub Pages phục vụ đúng file tĩnh
 └── README.md                     # Tài liệu hướng dẫn sử dụng & triển khai
 ```
@@ -49,7 +49,7 @@ Hiện tại toàn bộ các file ảnh minh họa đã được tạo sẵn đ�
 | --- | --- | :---: | :---: | --- |
 | Ảnh nền Hero | `assets/images/hero-banner.jpg` | **16:9** | 1600 × 900 px | Web tự phủ lớp gradient mờ giữ độ tương phản chữ |
 | Ảnh chia sẻ MXH (Open Graph) | `assets/images/og-cover.jpg` | **1.91:1** (~16:9) | 1200 × 630 px | Hiện khi gửi link qua Zalo / Facebook / Messenger |
-| Chân dung AI Trung úy | `assets/images/ai/trung-uy-le-tuan-tai.png` | **1:1** | 512 × 512 px | Tự fallback về avatar SVG quân phục nếu xóa/lỗi ảnh |
+| Chân dung AI Đại uý | `assets/images/ai/dai-uy-nguyen-phan-hien-anh.png` | **1:1** | 512 × 512 px | Tự fallback về avatar SVG quân phục nếu xóa/lỗi ảnh |
 | Biên niên lịch sử (09 mốc) | `assets/images/timeline/moc-01.jpg` … `moc-09.jpg` | **16:9** | 960 × 540 px | Dùng cho cả thẻ bên ngoài và modal chi tiết |
 | Sách ảnh (06 chương) | `assets/images/book/chuong-01.jpg` … `chuong-06.jpg` | **4:3** | 960 × 720 px | Đặt ở trang trái trình đọc sách 6 chương |
 | Thẻ chiến công (06 thẻ) | `assets/images/cards/chien-cong-01.jpg` … `chien-cong-06.jpg` | **3:4** | 720 × 960 px | Ảnh nền mờ mặt trước thẻ lật 3D |
@@ -64,7 +64,7 @@ Hiện tại toàn bộ các file ảnh minh họa đã được tạo sẵn đ�
 Dự án đã tích hợp sẵn **không gian Bảo tàng VR 3D (`vr.html`)** dựng bằng **Three.js qua CDN** (ghim phiên bản `0.170.0` bằng `importmap`, không cần `npm`/build), gồm:
 - Sảnh kiến trúc `20 × 26 m` trần `6 m` với họa tiết **trống đồng Đông Sơn** trên sàn, bục lục giác **75 NĂM (1951 – 2026)**, **02 sách ảnh A3**, **04 lồng kính phần thưởng cao quý**, **06 khu trưng bày** dọc tường trái/phải và tường vinh danh hậu cảnh.
 - Tự động nạp ảnh thật từ `./assets/images/gallery/khu-01.jpg` … `khu-06.jpg`, `./assets/images/book/`, `./assets/images/timeline/` và `./assets/images/cards/`. Khi thiếu ảnh, mỗi khung tự sinh `CanvasTexture` tiếng Việt sắc nét.
-- Hỗ trợ xoay 360°, đi lại `W/A/S/D` hoặc phím mũi tên (máy tính), **Virtual Joystick** (điện thoại), chặn xuyên tường/bục, **Mini-map mặt bằng 2D**, **Tự động tham quan**, **Kính VR (chia đôi màn hình SBS)**, **Toàn màn hình**, **Nghe thuyết minh tiếng Việt** và nút **Hỏi AI Trung úy Lê Tuấn Tài** dẫn thẳng sang câu hỏi của đúng khu.
+- Hỗ trợ xoay 360°, đi lại `W/A/S/D` hoặc phím mũi tên (máy tính), **Virtual Joystick** (điện thoại), chặn xuyên tường/bục, **Mini-map mặt bằng 2D**, **Tự động tham quan**, **Kính VR (chia đôi màn hình SBS)**, **Toàn màn hình**, **Nghe thuyết minh tiếng Việt** và nút **Hỏi AI Đại uý Nguyễn Phan Hiền Anh** dẫn thẳng sang câu hỏi của đúng khu.
 - Tự động chuyển sang **chế độ tham quan trượt 2D (carousel)** nếu thiết bị không có WebGL hoặc mất kết nối CDN Three.js.
 
 ### Chuyển sang link OpenVGAL bên ngoài (nếu cần)
@@ -82,7 +82,7 @@ window.MUSEUM_CONFIG = {
 
 ---
 
-## 4. Cấu hình Nhân vật AI Trung úy Lê Tuấn Tài
+## 4. Cấu hình Nhân vật AI Đại uý Nguyễn Phan Hiền Anh
 
 - **Mặc định (không cần API key):** Trả lời **tức thì** (~0.3 giây) bằng **Local Knowledge Engine** tiếng Việt không phân biệt dấu, bao phủ đầy đủ 09 mốc timeline, 06 chương sách ảnh, 09 tư liệu/chỉ đạo, 06 đại án, 04 phần thưởng cao quý, hướng dẫn VR 3D và giới thiệu Học viện CSND — kèm nút nhảy thẳng đến đúng phân khu liên quan.
 - **Tùy chọn nâng cao (khi thuyết trình trực tiếp):** Bấm biểu tượng bánh răng **⚙** trên góc phải khung chat AI để dán Gemini API key và tùy chỉnh tên model (VD: `gemini-2.5-flash`). Khóa **chỉ lưu trong `localStorage` của trình duyệt người dùng**. **Tuyệt đối không commit API key vào mã nguồn public trên GitHub.**

@@ -1054,7 +1054,7 @@
     if (modalAvatar) {
       modalAvatar.addEventListener('error', () => {
         const wrap = modalAvatar.parentElement;
-        if (wrap) wrap.innerHTML = window.createTrungUySvg('w-full h-full');
+        if (wrap) wrap.innerHTML = window.createDaiUySvg('w-full h-full');
       }, { once: true });
     }
 

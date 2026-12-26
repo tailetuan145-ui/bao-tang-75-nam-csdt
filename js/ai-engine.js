@@ -236,9 +236,9 @@
     },
     {
       id: 'hvcsnd',
-      keywords: ['hoc vien', 'csnd', 'canh sat nhan dan', 'sinh vien', 'hoc vien csnd', '04 pham chat', '4 pham chat', 'cuoc thi', 'tuoi tre', 'le tuan tai', '145-205', '145 205'],
+      keywords: ['hoc vien', 'csnd', 'canh sat nhan dan', 'sinh vien', 'hoc vien csnd', '04 pham chat', '4 pham chat', 'cuoc thi', 'tuoi tre', 'nguyen phan hien anh', 'hien anh', 'dai uy', '506-914', '506 914'],
       weight: 3.6,
-      answer: 'Bảo tàng Lịch sử 75 năm này là sản phẩm dự thi Cuộc thi “Sáng tạo không gian biên niên lịch sử (31/12/1951 – 31/12/2026)” do Học viện Cảnh sát nhân dân phát động. Học viên Học viện CSND hôm nay tiếp bước truyền thống với 04 phẩm chất: Bản lĩnh chính trị – Thể lực tinh nhuệ – Trí tuệ sắc bén – Làm chủ công nghệ. Tôi là Trung úy Lê Tuấn Tài (Số hiệu 145 - 205), rất hân hạnh đồng hành cùng đồng chí!',
+      answer: 'Bảo tàng Lịch sử 75 năm này là sản phẩm dự thi Cuộc thi “Sáng tạo không gian biên niên lịch sử (31/12/1951 – 31/12/2026)” do Học viện Cảnh sát nhân dân phát động. Học viên Học viện CSND hôm nay tiếp bước truyền thống với 04 phẩm chất: Bản lĩnh chính trị – Thể lực tinh nhuệ – Trí tuệ sắc bén – Làm chủ công nghệ. Tôi là Đại uý Nguyễn Phan Hiền Anh (Số hiệu 506-914), rất hân hạnh đồng hành cùng đồng chí!',
       actions: [
         { label: 'Đọc Chương 6 Sách ảnh', type: 'chapter', target: 5 },
         { label: 'Xem Khu 6 Thư viện ảnh', type: 'gallery', target: 5 }
@@ -283,7 +283,7 @@
     // Lời chào ngắn gọn
     if (/^(xin chao|chao|hello|hi|alo)\b/.test(norm) && norm.length <= 25) {
       return {
-        text: 'Xin chào đồng chí và quý khách! Tôi là Trung úy Lê Tuấn Tài (Số hiệu 145 - 205). Đồng chí có thể hỏi tôi về Ngày truyền thống 31/12/1951, Nghị định 250/CP, 05 nhiệm vụ Tổng Bí thư, Chủ tịch nước giao ngày 20/12/2026, các đại án lịch sử hoặc hướng dẫn tham quan Bảo tàng VR 3D!',
+        text: 'Xin chào đồng chí và quý khách! Tôi là Đại uý Nguyễn Phan Hiền Anh (Số hiệu 506-914). Đồng chí có thể hỏi tôi về Ngày truyền thống 31/12/1951, Nghị định 250/CP, 05 nhiệm vụ Tổng Bí thư, Chủ tịch nước giao ngày 20/12/2026, các đại án lịch sử hoặc hướng dẫn tham quan Bảo tàng VR 3D!',
         actions: [
           { label: 'Xem Biên niên 75 năm', type: 'section', target: '#timeline' },
           { label: 'Mở Sách ảnh 6 chương', type: 'section', target: '#photobook' }
@@ -487,7 +487,7 @@
   // -------------------- LƯU TRỮ LỊCH SỬ CHAT (SESSION STORAGE) --------------------
   const WELCOME_MESSAGE = {
     role: 'ai',
-    text: 'Xin chào đồng chí và quý khách! Tôi là Trung úy Lê Tuấn Tài (Số hiệu 145 - 205), hướng dẫn viên AI của Bảo tàng Lịch sử 75 năm lực lượng Văn phòng Cơ quan Cảnh sát điều tra. Đồng chí muốn tìm hiểu về dấu mốc lịch sử, chiến công hay lời chỉ đạo của lãnh đạo nào ạ?',
+    text: 'Xin chào đồng chí và quý khách! Tôi là Đại uý Nguyễn Phan Hiền Anh (Số hiệu 506-914), hướng dẫn viên AI của Bảo tàng Lịch sử 75 năm lực lượng Văn phòng Cơ quan Cảnh sát điều tra. Đồng chí muốn tìm hiểu về dấu mốc lịch sử, chiến công hay lời chỉ đạo của lãnh đạo nào ạ?',
     actions: [
       { label: 'Biên niên 75 năm', type: 'section', target: '#timeline' },
       { label: 'Sách ảnh 6 chương', type: 'section', target: '#photobook' }
@@ -583,10 +583,10 @@
       if (!isUser) {
         const av = document.createElement('div');
         av.className = 'w-8 h-8 rounded-full overflow-hidden border border-cand-gold shrink-0 bg-cand-navy mt-0.5 flex items-center justify-center';
-        av.innerHTML = `<img src="${escapeHtml(CFG.AI_AVATAR_URL || './assets/images/ai/trung-uy-le-tuan-tai.png')}" alt="Trung úy Lê Tuấn Tài" class="w-full h-full object-cover" />`;
+        av.innerHTML = `<img src="${escapeHtml(CFG.AI_AVATAR_URL || './assets/images/ai/dai-uy-nguyen-phan-hien-anh.png')}" alt="Đại uý Nguyễn Phan Hiền Anh" class="w-full h-full object-cover" />`;
         const img = av.querySelector('img');
         img.addEventListener('error', () => {
-          av.innerHTML = window.createTrungUySvg ? window.createTrungUySvg('w-full h-full') : '<span class="text-[10px] text-cand-gold-light font-bold">TT</span>';
+          av.innerHTML = window.createDaiUySvg ? window.createDaiUySvg('w-full h-full') : '<span class="text-[10px] text-cand-gold-light font-bold">HA</span>';
         }, { once: true });
         wrapper.appendChild(av);
       }
@@ -658,7 +658,7 @@
 
           const tag = document.createElement('span');
           tag.className = 'text-[10px] text-slate-400';
-          tag.textContent = msg.source === 'gemini' ? 'Gemini Flash' : 'Trung úy Lê Tuấn Tài';
+          tag.textContent = msg.source === 'gemini' ? 'Gemini Flash' : 'Đại uý Nguyễn Phan Hiền Anh';
           tools.appendChild(tag);
 
           bubble.appendChild(tools);
@@ -793,7 +793,7 @@
         updateWave(false);
         messages = clearHistory();
         renderAllMessages();
-        notify('Đã làm mới cuộc trò chuyện với Trung úy Lê Tuấn Tài.');
+        notify('Đã làm mới cuộc trò chuyện với Đại uý Nguyễn Phan Hiền Anh.');
       });
     }
 
@@ -896,23 +896,38 @@
     };
   }
 
-  // Avatar SVG quân phục Trung úy dự phòng (giữ đúng tinh thần bản gốc)
-  window.createTrungUySvg = function (className) {
+  // Avatar SVG quân phục nữ Đại uý dự phòng (4 sao vàng + 1 vạch vàng giữa nền đỏ)
+  window.createDaiUySvg = function (className) {
     return `
       <svg viewBox="0 0 64 64" class="${escapeHtml(className || 'w-full h-full')}" aria-hidden="true">
         <rect width="64" height="64" fill="#1B365D" />
+        <ellipse cx="32" cy="30" rx="11" ry="12" fill="#261C1A" />
         <ellipse cx="32" cy="17" rx="15" ry="6" fill="#3F6212" />
         <rect x="20" y="18" width="24" height="4" fill="#B91C1C" />
         <circle cx="32" cy="17" r="2.5" fill="#FACC15" />
         <circle cx="32" cy="29" r="9.5" fill="#FDE6C4" />
         <circle cx="28.5" cy="28" r="1.2" fill="#1E293B" />
         <circle cx="35.5" cy="28" r="1.2" fill="#1E293B" />
-        <path d="M29 33 Q32 35.5 35 33" stroke="#9A3412" stroke-width="1.4" fill="none" stroke-linecap="round" />
+        <path d="M29 33 Q32 35.5 35 33" stroke="#B6484E" stroke-width="1.4" fill="none" stroke-linecap="round" />
         <path d="M12 64 C12 46 20 40 32 40 C44 40 52 46 52 64 Z" fill="#3F6212" />
         <polygon points="28,40 36,40 32,50" fill="#FFFFFF" />
         <polygon points="30.5,41 33.5,41 32,52" fill="#365314" />
-        <rect x="14" y="42" width="11" height="4" rx="1" fill="#DC2626" transform="rotate(-12 19 44)" />
-        <rect x="39" y="42" width="11" height="4" rx="1" fill="#DC2626" transform="rotate(12 44 44)" />
+        <g transform="rotate(-14 19 44)">
+          <rect x="13" y="41.5" width="12" height="5" rx="0.8" fill="#B91C1C" stroke="#152D50" stroke-width="0.6" />
+          <line x1="13.5" y1="44" x2="24.5" y2="44" stroke="#FACC15" stroke-width="0.8" />
+          <circle cx="16.2" cy="42.8" r="0.65" fill="#FACC15" />
+          <circle cx="19.6" cy="42.8" r="0.65" fill="#FACC15" />
+          <circle cx="16.2" cy="45.2" r="0.65" fill="#FACC15" />
+          <circle cx="19.6" cy="45.2" r="0.65" fill="#FACC15" />
+        </g>
+        <g transform="rotate(14 45 44)">
+          <rect x="39" y="41.5" width="12" height="5" rx="0.8" fill="#B91C1C" stroke="#152D50" stroke-width="0.6" />
+          <line x1="39.5" y1="44" x2="50.5" y2="44" stroke="#FACC15" stroke-width="0.8" />
+          <circle cx="44.4" cy="42.8" r="0.65" fill="#FACC15" />
+          <circle cx="47.8" cy="42.8" r="0.65" fill="#FACC15" />
+          <circle cx="44.4" cy="45.2" r="0.65" fill="#FACC15" />
+          <circle cx="47.8" cy="45.2" r="0.65" fill="#FACC15" />
+        </g>
         <rect x="19" y="51" width="9" height="3.2" rx="0.6" fill="#064E3B" stroke="#FACC15" stroke-width="0.6" />
       </svg>
     `;
