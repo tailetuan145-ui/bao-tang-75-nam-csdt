@@ -514,3 +514,224 @@ body {
 .hidden {
   display: none !important;
 }
+
+/* -------------------- CỔNG KHÓA MẬT KHẨU TẠM THỜI VR 3D -------------------- */
+#vrLockOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  background:
+    radial-gradient(circle at 50% 25%, rgba(197, 155, 39, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 80% 85%, rgba(139, 30, 36, 0.34) 0%, transparent 50%),
+    linear-gradient(160deg, #0b1930 0%, #102340 52%, #241016 100%);
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  user-select: text;
+}
+
+#vrLockOverlay.is-unlocked {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.vr-lock-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 2rem 1.65rem 1.5rem;
+  border-radius: 1.35rem;
+  background: rgba(16, 35, 64, 0.92);
+  border: 1.5px solid rgba(229, 196, 102, 0.55);
+  box-shadow: 0 28px 60px -18px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  text-align: center;
+  backdrop-filter: blur(12px);
+}
+
+.vr-lock-card.is-shaking {
+  animation: vrLockShake 0.38s ease;
+}
+
+@keyframes vrLockShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vr-lock-card.is-shaking {
+    animation: none;
+  }
+}
+
+.vr-lock-icon {
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 0.95rem;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #8B1E24 0%, #661217 100%);
+  border: 2px solid var(--cand-gold-light);
+  color: var(--cand-gold-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 24px -8px rgba(139, 30, 36, 0.65);
+}
+
+.vr-lock-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.vr-lock-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(197, 155, 39, 0.16);
+  border: 1px solid rgba(229, 196, 102, 0.45);
+  color: var(--cand-gold-light);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.vr-lock-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.45rem;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0.75rem 0 0.45rem;
+}
+
+.vr-lock-desc {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #CBD5E1;
+  margin: 0 0 1.25rem;
+}
+
+.vr-lock-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.vr-lock-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.vr-lock-input {
+  width: 100%;
+  padding: 0.8rem 4.1rem 0.8rem 0.95rem;
+  border-radius: 0.85rem;
+  border: 1.5px solid rgba(229, 196, 102, 0.42);
+  background: rgba(9, 21, 39, 0.85);
+  color: #FFFFFF;
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vr-lock-input:focus {
+  border-color: var(--cand-gold-light);
+  box-shadow: 0 0 0 3px rgba(229, 196, 102, 0.2);
+}
+
+.vr-lock-input::placeholder {
+  color: #94A3B8;
+}
+
+.vr-lock-toggle {
+  position: absolute;
+  right: 0.5rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #E2E8F0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.vr-lock-toggle:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.vr-lock-error {
+  margin: 0;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.65rem;
+  background: rgba(185, 28, 28, 0.25);
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  color: #FECACA;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.vr-lock-btn {
+  width: 100%;
+  padding: 0.82rem 1rem;
+  border: none;
+  border-radius: 0.85rem;
+  background: linear-gradient(135deg, #C59B27 0%, #E5C466 100%);
+  color: #102340;
+  font-size: 0.95rem;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 10px 24px -10px rgba(197, 155, 39, 0.75);
+  transition: transform 0.15s ease, filter 0.2s ease;
+}
+
+.vr-lock-btn:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.vr-lock-btn:active {
+  transform: translateY(0);
+}
+
+.vr-lock-links {
+  margin-top: 1.15rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1.25rem;
+}
+
+.vr-lock-link {
+  color: #CBD5E1;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.vr-lock-link:hover {
+  color: var(--cand-gold-light);
+}
+
+@media (max-width: 640px) {
+  .vr-lock-card {
+    padding: 1.6rem 1.2rem 1.25rem;
+  }
+
+  .vr-lock-title {
+    font-size: 1.28rem;
+  }
+}

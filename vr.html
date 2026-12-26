@@ -56,6 +56,48 @@
 </head>
 <body>
 
+  <!-- ==================== CỔNG KHÓA TẠM THỜI BẢO TÀNG VR 3D ==================== -->
+  <div id="vrLockOverlay" role="dialog" aria-modal="true" aria-labelledby="vrLockTitle">
+    <div class="vr-lock-card">
+      <div class="vr-lock-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="11" width="16" height="10" rx="2" />
+          <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+          <circle cx="12" cy="16" r="1.2" fill="currentColor" stroke="none" />
+        </svg>
+      </div>
+      <span class="vr-lock-badge">Bảo tàng Thực tế ảo 3D • Tạm khóa</span>
+      <h1 id="vrLockTitle" class="vr-lock-title">Nhập mật khẩu để tham quan</h1>
+      <p class="vr-lock-desc">
+        Không gian Bảo tàng VR 3D đang tạm thời giới hạn truy cập. Vui lòng nhập mật khẩu để mở cửa phòng trưng bày 3D.
+      </p>
+
+      <form id="vrLockForm" class="vr-lock-form" autocomplete="off" novalidate>
+        <div class="vr-lock-input-wrap">
+          <input
+            id="vrLockInput"
+            type="password"
+            inputmode="numeric"
+            placeholder="Nhập mật khẩu..."
+            aria-label="Mật khẩu mở khóa Bảo tàng VR 3D"
+            class="vr-lock-input"
+            autocomplete="new-password"
+          />
+          <button id="vrLockTogglePwd" type="button" class="vr-lock-toggle" aria-label="Hiện mật khẩu" title="Hiện/ẩn mật khẩu">
+            Hiện
+          </button>
+        </div>
+        <p id="vrLockError" class="vr-lock-error hidden" role="alert" aria-live="polite"></p>
+        <button id="vrLockSubmit" type="submit" class="vr-lock-btn">Mở khóa VR 3D</button>
+      </form>
+
+      <div class="vr-lock-links">
+        <a href="./index.html" class="vr-lock-link">← Về Web Tư liệu</a>
+        <a href="./ai-huong-dan.html" class="vr-lock-link">Hỏi AI hướng dẫn</a>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== SÂN KHẤU WEBGL 3D ==================== -->
   <div id="vrStage" aria-label="Không gian Bảo tàng Thực tế ảo 3D">
     <canvas id="vrCanvas"></canvas>
