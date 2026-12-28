@@ -173,7 +173,7 @@
         <h4 class="font-serif text-xl sm:text-2xl font-bold text-white leading-snug">${esc(title)}</h4>
         <p class="text-sm text-slate-200 mt-2 leading-relaxed">${esc(desc)}</p>
         <div class="mt-4 flex flex-wrap gap-2">
-          ${sourceId ? `<button type="button" data-source-id="${esc(sourceId)}" class="src-pill px-3.5 py-1.5 text-xs">📖 Xem nguồn nguyên văn</button>` : ''}
+          ${sourceId ? `<button type="button" data-source-id="${esc(sourceId)}" class="src-pill px-3.5 py-1.5 text-xs">📖 Xem nguồn tư liệu</button>` : ''}
           ${jumpHref ? `<a href="${esc(jumpHref)}" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs font-semibold transition">Đi tới phân khu →</a>` : ''}
         </div>
       `;
@@ -530,7 +530,7 @@
             <p class="font-bold">${picked === q.answer ? '✓ Chính xác!' : `✕ Chưa đúng – đáp án đúng là ${letters[q.answer]}.`}</p>
             <p class="leading-relaxed">${esc(q.explain)}</p>
             <div class="flex flex-wrap items-center gap-2 pt-1">
-              <button type="button" data-source-id="${esc(q.sourceId)}" class="src-pill src-pill-light">📖 Xem nguồn nguyên văn</button>
+              <button type="button" data-source-id="${esc(q.sourceId)}" class="src-pill src-pill-light">📖 Xem nguồn tư liệu</button>
             </div>
           </div>
         ` : ''}
@@ -601,7 +601,7 @@
             ${s.bullets.map(b => `<li class="flex items-start gap-2.5"><span class="text-cand-gold-light font-bold">✦</span><span>${esc(b)}</span></li>`).join('')}
           </ul>
           <div class="pt-2">
-            <button type="button" data-source-id="${esc(s.sourceId)}" class="src-pill px-4 py-1.5 text-xs">📖 Xem nguồn nguyên văn</button>
+            <button type="button" data-source-id="${esc(s.sourceId)}" class="src-pill px-4 py-1.5 text-xs">📖 Xem nguồn tư liệu</button>
           </div>
         </div>
         <div class="rounded-2xl overflow-hidden border-2 border-cand-gold/60 shadow-2xl bg-cand-navy-dark aspect-[3/2]">

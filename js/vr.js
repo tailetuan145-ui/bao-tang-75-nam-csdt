@@ -112,7 +112,7 @@ function buildExhibitCatalog() {
       period: '1945 – 1954',
       aiPrompt: 'Kể chi tiết về cội nguồn lịch sử và Ngày truyền thống 31/12/1951',
       highlights: [
-        '19/8/1945: Sở Liêm phóng, Sở Trinh sát, Quốc gia tự vệ cuộc.',
+        '19/08/1945: Sở Liêm phóng, Sở Trinh sát, Quốc gia Tự vệ cuộc.',
         '31/12/1951: Thành lập Phòng Chấp pháp – Ngày truyền thống lực lượng.',
         'Khám phá các vụ án gián điệp, góp phần Chiến thắng Điện Biên Phủ (1954).'
       ],
@@ -189,7 +189,7 @@ function buildExhibitCatalog() {
       highlights: [
         'Sản phẩm dự thi của Học viện Cảnh sát nhân dân.',
         'Rèn luyện 04 phẩm chất: Bản lĩnh chính trị – Thể lực tinh nhuệ – Trí tuệ sắc bén – Làm chủ công nghệ.',
-        'Kết nối trải nghiệm số: VR 3D & AI Đại uý Nguyễn Phan Hiền Anh.'
+        'Kết nối trải nghiệm số: VR 3D & AI Đại úy Nguyễn Phan Hiền Anh.'
       ],
       companions: [
         { img: './assets/images/real-cards/chien-cong/36-front.webp', badge: 'Thẻ #36', title: 'Vụ kẹo rau củ Kera (2025)', sub: 'Bảo vệ sức khỏe người tiêu dùng.' },

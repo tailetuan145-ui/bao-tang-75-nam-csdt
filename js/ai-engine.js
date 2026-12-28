@@ -44,7 +44,7 @@
       id: 'tm-1945',
       keywords: ['1945', '19/8', 'thang tam', 'liem phong', 'trinh sat', 'quoc gia tu ve cuoc', 'tien than', 'ba mien'],
       weight: 3,
-      answer: 'Ngày 19/8/1945, Cách mạng Tháng Tám thành công, các tổ chức tiền thân đầu tiên của Công an nhân dân ra đời ở cả ba miền: Sở Liêm phóng (Bắc Bộ), Sở Trinh sát (Trung Bộ) và Quốc gia tự vệ cuộc (Nam Bộ). Đây là nền móng đầu tiên cho công tác điều tra, chấp pháp bảo vệ chính quyền cách mạng non trẻ.',
+      answer: 'Ngày 19/08/1945, Cách mạng Tháng Tám thành công, các tổ chức tiền thân đầu tiên của Công an nhân dân ra đời ở cả ba miền: Sở Liêm phóng (Bắc Bộ), Sở Trinh sát (Trung Bộ) và Quốc gia Tự vệ cuộc (Nam Bộ). Đây là nền móng đầu tiên cho công tác điều tra, chấp pháp bảo vệ chính quyền cách mạng non trẻ; tiêu biểu là vụ án số 7 phố Ôn Như Hầu (12/07/1946).',
       actions: [
         { label: 'Xem mốc 19/8/1945', type: 'timeline', target: 1 },
         { label: 'Đọc Chương 1 Sách ảnh', type: 'chapter', target: 0 }
@@ -64,7 +64,7 @@
       id: 'tm-1953-1961',
       keywords: ['1953', '1955', '1959', '1961', '141-sl', '141', 'sac lenh', 'vu chap phap', 'cuc chap phap', 'thu bo cong an'],
       weight: 3.5,
-      answer: 'Giai đoạn 1953 – 1961 đánh dấu bước phát triển vượt bậc về tổ chức: Sắc lệnh 141-SL (16/2/1953) lập Vụ Chấp pháp thuộc Thứ Bộ Công an; ngày 17/2/1955 tách phần điều tra thành Phòng Chấp pháp; ngày 28/8/1959 nâng lên Vụ Chấp pháp và ngày 29/9/1961 đổi tên thành Cục Chấp pháp, mở rộng thẩm quyền sang tội phạm kinh tế và trị an xã hội.',
+      answer: 'Giai đoạn 1953 – 1961 đánh dấu bước phát triển vượt bậc về tổ chức: Sắc lệnh 141-SL (16/02/1953) lập Vụ Chấp pháp thuộc Thứ Bộ Công an; ngày 17/02/1955 tách phần điều tra thành Phòng Chấp pháp; ngày 28/08/1959 nâng lên Vụ Chấp pháp và ngày 29/09/1961 đổi tên thành Cục Chấp pháp. Trong kháng chiến chống Mỹ, lực lượng điều tra phá vụ bạo loạn Đồng Văn (30/11/1959 – 31/01/1960, xét xử 21/10/1961) và Pha Long.',
       actions: [
         { label: 'Xem mốc 1953 – 1961', type: 'timeline', target: 3 },
         { label: 'Đọc Chương 2 Sách ảnh', type: 'chapter', target: 1 }
@@ -84,7 +84,7 @@
       id: 'tm-1981',
       keywords: ['250/cp', '250', '1981', '12/6', 'tach', '3 cap', 'cuc phong doi', 'ba dinh', 'ta dinh de', 'nghi dinh'],
       weight: 4,
-      answer: 'Ngày 12/6/1981, Hội đồng Chính phủ ban hành Nghị định số 250/CP tách Cục Chấp pháp thành Cục An ninh điều tra xét hỏi và Cục Cảnh sát điều tra xét hỏi, thiết lập thống nhất 3 cấp (Cục – Phòng – Đội) từ Trung ương đến huyện. Đây là bước ngoặt chuyên sâu hóa hoạt động điều tra hình sự, xử lý thành công nhiều vụ án kinh tế, buôn lậu lớn như vụ tàu Ba Đình, Tạ Đình Đề.',
+      answer: 'Ngày 12/06/1981, Hội đồng Chính phủ ban hành Nghị định số 250/CP tách Cục Chấp pháp thành Cục An ninh điều tra xét hỏi và Cục Cảnh sát điều tra xét hỏi, thiết lập thống nhất 3 cấp (Cục – Phòng – Đội) từ Trung ương đến huyện. Đây là bước ngoặt chuyên sâu hóa hoạt động điều tra hình sự, xử lý thành công nhiều vụ án kinh tế, buôn lậu lớn như vụ tàu Ba Đình (lưu ý: vụ Tạ Đình Đề đã được minh oan năm 1976 và đình chỉ điều tra 1989/1992 nên không xếp vào chiến công).',
       actions: [
         { label: 'Xem mốc Nghị định 250/CP', type: 'timeline', target: 5 },
         { label: 'Đọc Chương 2 Sách ảnh', type: 'chapter', target: 1 }
@@ -92,9 +92,9 @@
     },
     {
       id: 'tm-1988-1992',
-      keywords: ['1988', '1989', '1992', 'bltths', 'to tung hinh su', 'khanh trang', 'tan truong sanh', 'cuc csdt', '27/3/1992'],
+      keywords: ['1988', '1989', '1992', 'bltths', 'to tung hinh su', 'khanh trang', 'tan truong sanh', 'cuc csdt', '27/03/1992', '27/3/1992'],
       weight: 3.5,
-      answer: 'Giai đoạn 1988 – 1992 hoàn thiện hành lang pháp lý thời kỳ Đổi mới: thông qua Bộ luật Tố tụng hình sự đầu tiên (28/6/1988), ban hành Pháp lệnh Tổ chức điều tra hình sự (04/4/1989) và thành lập Cục Cảnh sát điều tra (27/3/1992). Đây là cơ sở vững chắc để triệt phá hàng loạt băng nhóm như Khánh Trắng, Năm Cam (Z5.01), Tân Trường Sanh.',
+      answer: 'Giai đoạn 1988 – 1992 hoàn thiện hành lang pháp lý thời kỳ Đổi mới: thông qua Bộ luật Tố tụng hình sự đầu tiên (28/06/1988), ban hành Pháp lệnh Tổ chức điều tra hình sự (04/04/1989) và thành lập Cục Cảnh sát điều tra (27/03/1992). Đây là cơ sở vững chắc để triệt phá hàng loạt băng nhóm như Khánh “Trắng” (1996), Năm Cam (Z5.01, 2001–2003), Tân Trường Sanh.',
       actions: [
         { label: 'Xem mốc 1988 – 1992', type: 'timeline', target: 6 },
         { label: 'Xem Kho văn bản pháp lý', type: 'section', target: '#archive' }
@@ -104,7 +104,7 @@
       id: 'tm-2004',
       keywords: ['2004', '23/2004', '01/10', '20/8', 'phap lenh 23', 'thanh lap van phong', 'ten goi moi', '4 don vi'],
       weight: 4,
-      answer: 'Theo Pháp lệnh 23/2004/PL-UBTVQH11 (20/8/2004), Cơ quan CSĐT được tổ chức thành 04 đơn vị chuyên sâu. Từ ngày 01/10/2004, đơn vị chính thức mang tên Văn phòng Cơ quan Cảnh sát điều tra, giữ vai trò thường trực, tham mưu, hướng dẫn nghiệp vụ và điều phối toàn diện công tác điều tra.',
+      answer: 'Theo Pháp lệnh 23/2004/PL-UBTVQH11 (20/08/2004), Cơ quan CSĐT được tổ chức thành 04 đơn vị chuyên sâu. Từ ngày 01/10/2004, đơn vị chính thức mang tên Văn phòng Cơ quan Cảnh sát điều tra, giữ vai trò thường trực, tham mưu, hướng dẫn nghiệp vụ và điều phối toàn diện công tác điều tra.',
       actions: [
         { label: 'Xem mốc 2004', type: 'timeline', target: 7 },
         { label: 'Đọc Chương 2 Sách ảnh', type: 'chapter', target: 1 }
@@ -132,9 +132,9 @@
     },
     {
       id: 'chuyen-doi-so',
-      keywords: ['422', 'qd-ttg', 'chuyen doi so', '10/3/2026', 'phuong an 01', 'pa-bca-c01', 'huong dan 30', 'hd-bca-c01', 'cong nghe', 'du lieu lon', '2030', 'hien dai hoa'],
+      keywords: ['422', '2323', 'qd-ttg', 'chuyen doi so', '10/03/2026', '10/3/2026', '26/11/2026', 'phuong an 01', 'pa-bca-c01', 'huong dan 30', 'hd-bca-c01', 'cong nghe', 'du lieu lon', '2030', 'hien dai hoa'],
       weight: 4.2,
-      answer: 'Thực hiện Phương án 01/PA-BCA-C01 (18/2/2025), Hướng dẫn 30/HD-BCA-C01 (22/6/2025) và đặc biệt là Quyết định 422/QĐ-TTg (10/3/2026) của Thủ tướng Chính phủ về Đề án chuyển đổi số trong tố tụng hình sự, lực lượng tiên phong ứng dụng dữ liệu lớn, truy vết dòng tiền và tài sản số, quyết tâm hiện đại hóa toàn diện trước năm 2030.',
+      answer: 'Thực hiện Phương án 01/PA-BCA-C01 (18/02/2025), Hướng dẫn 30/HD-BCA-C01 (22/06/2025), Quyết định 422/QĐ-TTg (10/03/2026) và Quyết định 2323/QĐ-TTg (26/11/2026, sửa đổi hạn CSDL tập trung & dùng chung đến hết 06/2027, giữ nguyên mục tiêu hoàn thành toàn quốc hết năm 2027), lực lượng tiên phong ứng dụng dữ liệu lớn, truy vết dòng tiền và tài sản số.',
       actions: [
         { label: 'Đọc Chương 6 Sách ảnh', type: 'chapter', target: 5 },
         { label: 'Xem Kho tư liệu QĐ 422', type: 'section', target: '#archive' }
@@ -171,9 +171,9 @@
     },
     {
       id: 'case-pvn-vu',
-      keywords: ['pvn', 'pvc', 'phan van anh vu', 'vu nhom', '5424', '5.424', '2017', '2019', 'da nang'],
+      keywords: ['pvn', 'pvc', 'phan van anh vu', 'vu nhom', 'dinh la thang', 'trinh xuan thanh', '2017', '2019', 'da nang'],
       weight: 4.2,
-      answer: 'Đại án PVN/PVC & Phan Văn Anh Vũ (2017 – 2019): khởi tố 5 vụ án, 26 bị can liên quan Vũ “nhôm” cùng hàng loạt cán bộ cấp cao tại PVN, PVC, Đà Nẵng, TP.HCM; làm rõ thiệt hại ngân sách hơn 5.424 tỷ đồng và thu hồi tài sản lớn cho Nhà nước.',
+      answer: 'Đại án PVN/PVC (Đinh La Thăng, Trịnh Xuân Thanh, 22 bị cáo, xét xử sơ thẩm 01/2018) và vụ Phan Văn Anh Vũ (tách theo từng nhánh: >3.600 tỷ đồng tại Ngân hàng Đông Á; >22.000 tỷ đồng nhà đất công sản Đà Nẵng tính tại thời điểm khởi tố). Đồng thời có PMU18 (2006–2007) và Vinashin (2010–2012).',
       actions: [
         { label: 'Mở thẻ Đại án PVN/PVC', type: 'card', target: 2 }
       ]
@@ -238,7 +238,7 @@
       id: 'hvcsnd',
       keywords: ['hoc vien', 'csnd', 'canh sat nhan dan', 'sinh vien', 'hoc vien csnd', '04 pham chat', '4 pham chat', 'cuoc thi', 'tuoi tre', 'nguyen phan hien anh', 'hien anh', 'dai uy', '506-914', '506 914'],
       weight: 3.6,
-      answer: 'Bảo tàng Lịch sử 75 năm này là sản phẩm dự thi Cuộc thi “Sáng tạo không gian biên niên lịch sử (31/12/1951 – 31/12/2026)” do Học viện Cảnh sát nhân dân phát động. Học viên Học viện CSND hôm nay tiếp bước truyền thống với 04 phẩm chất: Bản lĩnh chính trị – Thể lực tinh nhuệ – Trí tuệ sắc bén – Làm chủ công nghệ. Tôi là Đại uý Nguyễn Phan Hiền Anh (Số hiệu 506-914), rất hân hạnh đồng hành cùng đồng chí!',
+      answer: 'Bảo tàng Lịch sử 75 năm này là sản phẩm dự thi Cuộc thi “Sáng tạo không gian biên niên lịch sử (31/12/1951 – 31/12/2026)” do Học viện Cảnh sát nhân dân phát động. Học viên Học viện CSND hôm nay tiếp bước truyền thống với 04 phẩm chất: Bản lĩnh chính trị – Thể lực tinh nhuệ – Trí tuệ sắc bén – Làm chủ công nghệ. Tôi là Đại úy Nguyễn Phan Hiền Anh (Số hiệu 506-914), rất hân hạnh đồng hành cùng đồng chí!',
       actions: [
         { label: 'Đọc Chương 6 Sách ảnh', type: 'chapter', target: 5 },
         { label: 'Xem Khu 6 Thư viện ảnh', type: 'gallery', target: 5 }
@@ -283,7 +283,7 @@
     // Lời chào ngắn gọn
     if (/^(xin chao|chao|hello|hi|alo)\b/.test(norm) && norm.length <= 25) {
       return {
-        text: 'Xin chào đồng chí và quý khách! Tôi là Đại uý Nguyễn Phan Hiền Anh (Số hiệu 506-914). Đồng chí có thể hỏi tôi về Ngày truyền thống 31/12/1951, Nghị định 250/CP, 05 nhiệm vụ Tổng Bí thư, Chủ tịch nước giao ngày 20/12/2026, các đại án lịch sử hoặc hướng dẫn tham quan Bảo tàng VR 3D!',
+        text: 'Xin chào đồng chí và quý khách! Tôi là Đại úy Nguyễn Phan Hiền Anh (Số hiệu 506-914). Đồng chí có thể hỏi tôi về Ngày truyền thống 31/12/1951, Nghị định 250/CP, 05 nhiệm vụ Tổng Bí thư, Chủ tịch nước giao ngày 20/12/2026, các đại án lịch sử hoặc hướng dẫn tham quan Bảo tàng VR 3D!',
         actions: [
           { label: 'Xem Biên niên 75 năm', type: 'section', target: '#timeline' },
           { label: 'Mở Sách ảnh 6 chương', type: 'section', target: '#photobook' }
@@ -487,7 +487,7 @@
   // -------------------- LƯU TRỮ LỊCH SỬ CHAT (SESSION STORAGE) --------------------
   const WELCOME_MESSAGE = {
     role: 'ai',
-    text: 'Xin chào đồng chí và quý khách! Tôi là Đại uý Nguyễn Phan Hiền Anh (Số hiệu 506-914), hướng dẫn viên AI của Bảo tàng Lịch sử 75 năm lực lượng Văn phòng Cơ quan Cảnh sát điều tra. Đồng chí muốn tìm hiểu về dấu mốc lịch sử, chiến công hay lời chỉ đạo của lãnh đạo nào ạ?',
+    text: 'Xin chào đồng chí và quý khách! Tôi là Đại úy Nguyễn Phan Hiền Anh (Số hiệu 506-914), hướng dẫn viên AI của Bảo tàng Lịch sử 75 năm lực lượng Văn phòng Cơ quan Cảnh sát điều tra. Đồng chí muốn tìm hiểu về dấu mốc lịch sử, chiến công hay lời chỉ đạo của lãnh đạo nào ạ?',
     actions: [
       { label: 'Biên niên 75 năm', type: 'section', target: '#timeline' },
       { label: 'Sách ảnh 6 chương', type: 'section', target: '#photobook' }
@@ -583,7 +583,7 @@
       if (!isUser) {
         const av = document.createElement('div');
         av.className = 'w-8 h-8 rounded-full overflow-hidden border border-cand-gold shrink-0 bg-cand-navy mt-0.5 flex items-center justify-center';
-        av.innerHTML = `<img src="${escapeHtml(CFG.AI_AVATAR_URL || './assets/images/ai/dai-uy-nguyen-phan-hien-anh.png')}" alt="Đại uý Nguyễn Phan Hiền Anh" class="w-full h-full object-cover" />`;
+        av.innerHTML = `<img src="${escapeHtml(CFG.AI_AVATAR_URL || './assets/images/ai/dai-uy-nguyen-phan-hien-anh.png')}" alt="Đại úy Nguyễn Phan Hiền Anh" class="w-full h-full object-cover" />`;
         const img = av.querySelector('img');
         img.addEventListener('error', () => {
           av.innerHTML = window.createDaiUySvg ? window.createDaiUySvg('w-full h-full') : '<span class="text-[10px] text-cand-gold-light font-bold">HA</span>';
@@ -658,7 +658,7 @@
 
           const tag = document.createElement('span');
           tag.className = 'text-[10px] text-slate-400';
-          tag.textContent = msg.source === 'gemini' ? 'Gemini Flash' : 'Đại uý Nguyễn Phan Hiền Anh';
+          tag.textContent = msg.source === 'gemini' ? 'Gemini Flash' : 'Đại úy Nguyễn Phan Hiền Anh';
           tools.appendChild(tag);
 
           bubble.appendChild(tools);
@@ -793,7 +793,7 @@
         updateWave(false);
         messages = clearHistory();
         renderAllMessages();
-        notify('Đã làm mới cuộc trò chuyện với Đại uý Nguyễn Phan Hiền Anh.');
+        notify('Đã làm mới cuộc trò chuyện với Đại úy Nguyễn Phan Hiền Anh.');
       });
     }
 
@@ -896,7 +896,7 @@
     };
   }
 
-  // Avatar SVG quân phục nữ Đại uý dự phòng (4 sao vàng + 1 vạch vàng giữa nền đỏ)
+  // Avatar SVG quân phục nữ Đại úy dự phòng (4 sao vàng + 1 vạch vàng giữa nền đỏ)
   window.createDaiUySvg = function (className) {
     return `
       <svg viewBox="0 0 64 64" class="${escapeHtml(className || 'w-full h-full')}" aria-hidden="true">

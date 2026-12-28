@@ -301,38 +301,81 @@
     document.getElementById('tmTitle').textContent = item.title;
     document.getElementById('tmEvent').textContent = item.event;
     document.getElementById('tmImpact').textContent = item.impact;
-    document.getElementById('tmCaption').textContent = item.realCaption
-      ? `Ảnh tư liệu: ${item.realCaption} | Áp phích bảo tàng đồng bộ bên phải.`
-      : (item.caption || '');
 
-    const imgWrap = document.getElementById('tmImageWrap');
-    if (imgWrap) {
-      imgWrap.innerHTML = item.realImage
-        ? `
-          <figure class="space-y-1">
-            <div class="aspect-video rounded-xl overflow-hidden border border-cand-gold/40 bg-cand-navy-dark">
-              <img src="${esc(item.image)}" alt="${esc(item.caption || item.title)}"
-                data-fb-badge="${esc(item.year)}" data-fb-title="${esc(item.title)}"
-                class="w-full h-full object-cover" />
-            </div>
-            <figcaption class="text-[10px] font-bold uppercase tracking-wider text-cand-red text-center">Áp phích bảo tàng thiết kế</figcaption>
-          </figure>
-          <figure class="space-y-1">
-            <div class="relative aspect-video rounded-xl overflow-hidden border border-cand-gold/40 bg-cand-navy-dark">
-              ${renderRealImgInner(item.realImage, item.realCaption || item.title, item.realFit, 'Ảnh tư liệu', item.title, '')}
-            </div>
-            <figcaption class="text-[10px] font-bold uppercase tracking-wider text-cand-navy text-center">Ảnh tư liệu thực tế</figcaption>
-          </figure>
-        `
-        : `
-          <div class="sm:col-span-2 aspect-video rounded-xl overflow-hidden border border-cand-gold/30 bg-cand-navy-dark">
-            <img src="${esc(item.image)}" alt="${esc(item.caption || item.title)}"
-              data-fb-badge="${esc(item.year)}" data-fb-title="${esc(item.title)}"
-              class="w-full h-full object-cover" />
-          </div>
-        `;
-      bindAllFallbackImages(imgWrap);
+    // Xây dựng slider đa ảnh tư liệu (02–06 ảnh thật + 01 áp phích bảo tàng)
+    const slides = [];
+    if (Array.isArray(item.realGallery) && item.realGallery.length > 0) {
+      item.realGallery.forEach((g, idx) => {
+        slides.push({
+          src: g.src,
+          fit: g.fit || '',
+          label: idx === 0 ? 'Ảnh tư liệu chính' : `Ảnh tư liệu phụ ${idx}`,
+          badgeCls: 'bg-sky-600/95 text-white',
+          caption: g.caption || item.title
+        });
+      });
+    } else if (item.realImage) {
+      slides.push({
+        src: item.realImage,
+        fit: item.realFit || '',
+        label: 'Ảnh tư liệu thực tế',
+        badgeCls: 'bg-sky-600/95 text-white',
+        caption: item.realCaption || item.title
+      });
     }
+    slides.push({
+      src: item.image,
+      fit: '',
+      label: 'Áp phích bảo tàng',
+      badgeCls: 'bg-cand-gold/95 text-cand-navy-dark',
+      caption: item.caption || item.title
+    });
+
+    let activeIdx = 0;
+    const imgWrap = document.getElementById('tmImageWrap');
+    const captionEl = document.getElementById('tmCaption');
+
+    function renderSlide() {
+      const s = slides[activeIdx];
+      if (!imgWrap) return;
+      imgWrap.innerHTML = `
+        <div class="relative aspect-video rounded-xl overflow-hidden border border-cand-gold/45 bg-cand-navy-dark shadow-md">
+          ${renderRealImgInner(s.src, s.caption, s.fit, item.year, item.title, '')}
+          <span class="absolute top-2.5 left-2.5 z-10 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold shadow ${s.badgeCls}">${esc(s.label)}</span>
+          <span class="absolute top-2.5 right-2.5 z-10 px-2 py-0.5 rounded-full bg-black/65 text-white text-[10px] font-bold">${activeIdx + 1} / ${slides.length}</span>
+          ${slides.length > 1 ? `
+            <button type="button" data-tm-prev aria-label="Ảnh trước" class="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-black/55 hover:bg-cand-red text-white font-bold flex items-center justify-center transition">‹</button>
+            <button type="button" data-tm-next aria-label="Ảnh tiếp theo" class="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-black/55 hover:bg-cand-red text-white font-bold flex items-center justify-center transition">›</button>
+          ` : ''}
+        </div>
+        ${slides.length > 1 ? `
+          <div class="flex flex-wrap items-center justify-center gap-1.5 mt-2">
+            ${slides.map((sl, i) => `
+              <button type="button" data-tm-dot="${i}" title="${esc(sl.label)}"
+                class="h-2 rounded-full transition-all ${i === activeIdx ? 'w-6 bg-cand-red' : 'w-2 bg-slate-300 hover:bg-cand-gold'}"></button>
+            `).join('')}
+          </div>
+        ` : ''}
+      `;
+      if (captionEl) captionEl.textContent = s.caption;
+      bindAllFallbackImages(imgWrap);
+      imgWrap.querySelector('[data-tm-prev]')?.addEventListener('click', () => {
+        activeIdx = (activeIdx - 1 + slides.length) % slides.length;
+        renderSlide();
+      });
+      imgWrap.querySelector('[data-tm-next]')?.addEventListener('click', () => {
+        activeIdx = (activeIdx + 1) % slides.length;
+        renderSlide();
+      });
+      imgWrap.querySelectorAll('[data-tm-dot]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeIdx = Number(btn.dataset.tmDot);
+          renderSlide();
+        });
+      });
+    }
+
+    renderSlide();
 
     const askBtn = document.getElementById('tmAskAiBtn');
     if (askBtn) {

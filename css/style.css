@@ -380,25 +380,25 @@ label,
   object-fit: contain;
 }
 
-/* Áp phích hiện trước, thay phiên nhanh ~1.5–2s/lượt sang ảnh tư liệu thật */
+/* Áp phích hiện trước, thay phiên dịu mắt ~3.5–4s/lượt sang ảnh tư liệu thật */
 .dual-slide-real {
   opacity: 0;
-  animation: dualAltFade 4s ease-in-out infinite;
+  animation: dualAltFade 8s ease-in-out infinite;
   animation-delay: var(--alt-delay, 0s);
-  transition: opacity 0.32s ease;
+  transition: opacity 0.45s ease;
 }
 
 .dual-slide-badge-poster {
-  animation: dualBadgeOut 4s ease-in-out infinite;
+  animation: dualBadgeOut 8s ease-in-out infinite;
   animation-delay: var(--alt-delay, 0s);
-  transition: opacity 0.25s ease;
+  transition: opacity 0.3s ease;
 }
 
 .dual-slide-badge-real {
   opacity: 0;
-  animation: dualAltFade 4s ease-in-out infinite;
+  animation: dualAltFade 8s ease-in-out infinite;
   animation-delay: var(--alt-delay, 0s);
-  transition: opacity 0.25s ease;
+  transition: opacity 0.3s ease;
 }
 
 /* Trỏ chuột vào áp phích -> hiện ngay lập tức ảnh tư liệu thật */

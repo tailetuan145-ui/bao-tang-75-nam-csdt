@@ -19,7 +19,7 @@ window.MUSEUM_EXTENDED = {
       id: 'ld-01', num: '01',
       name: 'Chủ tịch Hồ Chí Minh',
       role: 'Lãnh tụ kính yêu của Đảng và Dân tộc',
-      date: '11/3/1948',
+      date: '11/03/1948',
       event: 'Thư gửi Công an Khu XII (Sáu điều Bác Hồ dạy CAND)',
       front: './assets/images/real-cards/lanh-dao/01-front.webp',
       back: './assets/images/real-cards/lanh-dao/01-back.webp'
@@ -127,14 +127,14 @@ window.MUSEUM_EXTENDED = {
       badge: 'Văn bản lịch sử',
       source: 'Chủ tịch nước & Bộ Công an',
       ref: 'Sắc lệnh 141-SL (16/02/1953) & Cục Chấp pháp (29/09/1961)',
-      quote: '“Ngày 16/2/1953, Chủ tịch Hồ Chí Minh ký Sắc lệnh 141-SL đổi Nha Công an thành Thứ Bộ Công an, lập Vụ Chấp pháp. Ngày 17/2/1955 tách phần điều tra thành Phòng Chấp pháp; 28/8/1959 nâng lên Vụ Chấp pháp và 29/9/1961 đổi tên thành Cục Chấp pháp.”',
+      quote: '“Ngày 16/02/1953, Chủ tịch Hồ Chí Minh ký Sắc lệnh 141-SL đổi Nha Công an thành Thứ Bộ Công an, lập Vụ Chấp pháp. Ngày 17/02/1955 tách phần điều tra thành Phòng Chấp pháp; 28/08/1959 nâng lên Vụ Chấp pháp và 29/09/1961 đổi tên thành Cục Chấp pháp.”',
       url: 'https://bocongan.gov.vn/truyen-thong/longform/lich-su-truyen-thong-xay-dung-chien-dau-truong-thanh-cua-luc-luong-van-phong-co-quan-canh-sat-dieu-tra-1753376381',
       targetSection: '#timeline'
     },
     'src-250': {
       badge: 'Văn bản pháp lý',
       source: 'Hệ thống văn bản tổ chức CAND',
-      ref: 'Nghị định số 250/CP (12/6/1981)',
+      ref: 'Nghị định số 250/CP (12/06/1981)',
       quote: '“Hội đồng Chính phủ ban hành Nghị định số 250/CP tách Cục Chấp pháp thành Cục An ninh điều tra xét hỏi và Cục Cảnh sát điều tra xét hỏi trực thuộc Tổng cục CSND, thiết lập thống nhất 3 cấp Cục – Phòng – Đội.”',
       url: '',
       targetSection: '#archive'
@@ -166,15 +166,15 @@ window.MUSEUM_EXTENDED = {
     'src-qd422': {
       badge: 'Đề án Chuyển đổi số',
       source: 'Thủ tướng Chính phủ & Bộ Công an',
-      ref: 'Quyết định 422/QĐ-TTg (10/3/2026)',
-      quote: '“Phê duyệt Đề án chuyển đổi số trong tố tụng hình sự; cụ thể hóa Phương án 01/PA-BCA-C01 (18/2/2025) và Hướng dẫn 30/HD-BCA-C01 (22/6/2025).”',
+      ref: 'Quyết định 422/QĐ-TTg (10/03/2026) & QĐ 2323/QĐ-TTg (26/11/2026)',
+      quote: '“Phê duyệt Đề án chuyển đổi số trong tố tụng hình sự; cụ thể hóa Phương án 01/PA-BCA-C01 (18/02/2025) và Hướng dẫn 30/HD-BCA-C01 (22/06/2025). Ngày 26/11/2026, QĐ 2323/QĐ-TTg sửa đổi mốc hoàn thành CSDL tập trung & dùng chung đến hết tháng 06/2027, giữ nguyên mục tiêu hoàn thành toàn quốc hết năm 2027.”',
       url: '',
       targetSection: '#archive'
     },
     'src-bacho': {
       badge: 'Huấn thị Bác Hồ',
       source: 'Thư gửi Công an Khu XII',
-      ref: 'Ngày 11/3/1948 & Lệnh số 34/LCT (1962)',
+      ref: 'Ngày 11/03/1948 & Lệnh số 34/LCT (1962)',
       quote: '“Đối với tự mình, phải cần, kiệm, liêm, chính. Đối với đồng sự, phải thân ái giúp đỡ. Đối với Chính phủ, phải tuyệt đối trung thành. Đối với Nhân dân, phải kính trọng, lễ phép. Đối với công việc, phải tận tụy. Đối với địch, phải cương quyết, khôn khéo.”',
       url: '',
       targetSection: '#achievements'
@@ -193,23 +193,23 @@ window.MUSEUM_EXTENDED = {
   quizQuestions: [
     {
       q: 'Ngày truyền thống lực lượng Văn phòng Cơ quan Cảnh sát điều tra là ngày nào?',
-      options: ['19/8/1945', '31/12/1951', '12/6/1981', '01/10/2004'],
+      options: ['19/08/1945', '31/12/1951', '12/06/1981', '01/10/2004'],
       answer: 1,
       explain: 'Ngày 31/12/1951, Bộ Nội vụ quyết nghị thành lập Phòng Chấp pháp thuộc Ty Bảo vệ chính trị – Nha Công an Trung ương.',
       sourceId: 'src-1951'
     },
     {
       q: 'Văn bản nào tách Cục Chấp pháp thành Cục An ninh điều tra xét hỏi và Cục Cảnh sát điều tra xét hỏi (3 cấp)?',
-      options: ['Sắc lệnh 141-SL (1953)', 'Nghị định 250/CP (12/6/1981)', 'Pháp lệnh 23/2004', 'Luật Tổ chức CQĐT 2015'],
+      options: ['Sắc lệnh 141-SL (1953)', 'Nghị định 250/CP (12/06/1981)', 'Pháp lệnh 23/2004', 'Luật Tổ chức CQĐT 2015'],
       answer: 1,
-      explain: 'Nghị định số 250/CP ngày 12/6/1981 là bước ngoặt chuyên sâu hóa hoạt động điều tra hình sự 3 cấp (Cục – Phòng – Đội).',
+      explain: 'Nghị định số 250/CP ngày 12/06/1981 là bước ngoặt chuyên sâu hóa hoạt động điều tra hình sự 3 cấp (Cục – Phòng – Đội).',
       sourceId: 'src-250'
     },
     {
       q: 'Đơn vị chính thức mang tên gọi “Văn phòng Cơ quan Cảnh sát điều tra” từ ngày nào?',
-      options: ['29/9/1961', '27/3/1992', '01/10/2004', '10/3/2026'],
+      options: ['29/09/1961', '27/03/1992', '01/10/2004', '10/03/2026'],
       answer: 2,
-      explain: 'Thực hiện Pháp lệnh 23/2004/PL-UBTVQH11 (20/8/2004), Văn phòng Cơ quan CSĐT chính thức mang tên gọi mới từ 01/10/2004.',
+      explain: 'Thực hiện Pháp lệnh 23/2004/PL-UBTVQH11 (20/08/2004), Văn phòng Cơ quan CSĐT chính thức mang tên gọi mới từ 01/10/2004.',
       sourceId: 'src-2004'
     },
     {
@@ -225,7 +225,7 @@ window.MUSEUM_EXTENDED = {
       sourceId: 'src-2026-speech'
     },
     {
-      q: 'Quyết định số 422/QĐ-TTg ngày 10/3/2026 của Thủ tướng Chính phủ phê duyệt đề án nào?',
+      q: 'Quyết định số 422/QĐ-TTg ngày 10/03/2026 của Thủ tướng Chính phủ phê duyệt đề án nào?',
       options: [
         'Xây dựng trụ sở tại Mỹ Hưng',
         'Chuyển đổi số trong tố tụng hình sự',
@@ -264,9 +264,9 @@ window.MUSEUM_EXTENDED = {
     },
     {
       q: 'Thư của Chủ tịch Hồ Chí Minh gửi Công an Khu XII (Sáu điều Bác Hồ dạy CAND) viết vào ngày nào?',
-      options: ['19/8/1945', '11/3/1948', '31/12/1951', '02/9/1954'],
+      options: ['19/08/1945', '11/03/1948', '31/12/1951', '02/09/1954'],
       answer: 1,
-      explain: 'Ngày 11/3/1948, Bác Hồ viết thư gửi Công an Khu XII nêu rõ Sáu điều dạy CAND – kim chỉ nam xuyên suốt 75 năm.',
+      explain: 'Ngày 11/03/1948, Bác Hồ viết thư gửi Công an Khu XII nêu rõ Sáu điều dạy CAND – kim chỉ nam xuyên suốt 75 năm.',
       sourceId: 'src-bacho'
     },
     {
@@ -284,7 +284,7 @@ window.MUSEUM_EXTENDED = {
       kicker: 'Mở đầu triển lãm',
       title: 'Bảo tàng Lịch sử 75 năm Văn phòng Cơ quan CSĐT',
       subtitle: '31/12/1951 – 31/12/2026 • Học viện Cảnh sát nhân dân',
-      body: 'Hành trình Truyền thống – Bản lĩnh – Cống hiến – Đổi mới – Phát triển, kết nối tư liệu số, 42 bộ thẻ hai mặt, AI Đại uý Nguyễn Phan Hiền Anh và không gian thực tế ảo VR 3D.',
+      body: 'Hành trình Truyền thống – Bản lĩnh – Cống hiến – Đổi mới – Phát triển, kết nối tư liệu số, 42 bộ thẻ hai mặt, AI Đại úy Nguyễn Phan Hiền Anh và không gian thực tế ảo VR 3D.',
       bullets: ['09 dấu mốc biên niên lịch sử (1945 – 2026)', '06 chương sách ảnh A3 số hóa có thuyết minh', '36 thẻ Chiến công + 06 thẻ Dấu ấn Lãnh đạo (84 mặt ảnh)'],
       image: './assets/images/hero-banner-official.jpg',
       sourceId: 'src-1951'
@@ -293,8 +293,8 @@ window.MUSEUM_EXTENDED = {
       kicker: 'Giai đoạn 1945 – 1954',
       title: 'Ra đời trong khói lửa kháng chiến',
       subtitle: 'Mốc son 31/12/1951: Thành lập Phòng Chấp pháp',
-      body: 'Từ Sở Liêm phóng, Sở Trinh sát và Quốc gia tự vệ cuộc (19/8/1945), đến ngày 31/12/1951 Phòng Chấp pháp chính thức ra đời – khai sinh lực lượng điều tra chuyên trách theo tố tụng hình sự.',
-      bullets: ['Sáu điều Bác Hồ dạy CAND (11/3/1948)', 'Khám phá vụ Liên tôn liên minh, gián điệp E Ly', 'Đóng góp vào Chiến thắng lịch sử Điện Biên Phủ (1954)'],
+      body: 'Từ Sở Liêm phóng, Sở Trinh sát và Quốc gia Tự vệ cuộc (19/08/1945), đến ngày 31/12/1951 Phòng Chấp pháp chính thức ra đời – khai sinh lực lượng điều tra chuyên trách theo tố tụng hình sự.',
+      bullets: ['Sáu điều Bác Hồ dạy CAND (11/03/1948)', 'Khám phá vụ Liên tôn liên minh, gián điệp E Ly', 'Đóng góp vào Chiến thắng lịch sử Điện Biên Phủ (1954)'],
       image: './assets/images/photos/chuong-01-dbp.jpg',
       sourceId: 'src-1951'
     },
@@ -303,7 +303,7 @@ window.MUSEUM_EXTENDED = {
       title: 'Trưởng thành & Chuyên sâu hóa tổ chức',
       subtitle: 'Sắc lệnh 141-SL • Nghị định 250/CP • Pháp lệnh 23/2004',
       body: 'Tổ chức lực lượng từng bước tinh gọn, thống nhất 3 cấp (Cục – Phòng – Đội) từ Trung ương đến cơ sở, hình thành Văn phòng Cơ quan CSĐT ngày 01/10/2004.',
-      bullets: ['12/6/1981: Nghị định 250/CP tách 2 hệ thống Điều tra', '28/6/1988: Thông qua Bộ luật TTHS đầu tiên', '01/10/2004: Mang tên gọi Văn phòng Cơ quan CSĐT'],
+      bullets: ['12/06/1981: Nghị định 250/CP tách 2 hệ thống Điều tra', '28/06/1988: Thông qua Bộ luật TTHS đầu tiên', '01/10/2004: Mang tên gọi Văn phòng Cơ quan CSĐT'],
       image: './assets/images/photos/moc-05-law.jpg',
       sourceId: 'src-250'
     },
@@ -312,7 +312,7 @@ window.MUSEUM_EXTENDED = {
       title: '“Cái đầu lạnh, trái tim nóng, hai bàn tay sạch”',
       subtitle: '06 dấu ấn chỉ đạo xuyên suốt 75 năm',
       body: 'Lãnh đạo Đảng, Nhà nước và Bộ Công an luôn xác lập chuẩn mực đạo đức, kỷ luật thép và vị thế “trái tim”, “đầu não”, “hệ thần kinh trung ương” của lực lượng.',
-      bullets: ['Chủ tịch Hồ Chí Minh (11/3/1948 & 1962)', 'Đại tướng Tô Lâm – Lễ kỷ niệm 70 năm (30/12/2021)', 'Tổng Bí thư, Chủ tịch nước Tô Lâm – Lễ 75 năm (20/12/2026)'],
+      bullets: ['Chủ tịch Hồ Chí Minh (11/03/1948 & 1962)', 'Đại tướng Tô Lâm – Lễ kỷ niệm 70 năm (30/12/2021)', 'Tổng Bí thư, Chủ tịch nước Tô Lâm – Lễ 75 năm (20/12/2026)'],
       image: './assets/images/real-cards/lanh-dao/04-back.webp',
       sourceId: 'src-2026-speech'
     },
@@ -337,7 +337,7 @@ window.MUSEUM_EXTENDED = {
     {
       kicker: 'Tương lai & Công nghệ',
       title: 'Chuyển đổi số & Lộ trình 2027 – 2030',
-      subtitle: 'Quyết định 422/QĐ-TTg (10/3/2026)',
+      subtitle: 'Quyết định 422/QĐ-TTg (10/03/2026)',
       body: 'Đẩy mạnh chuyển đổi số toàn trình tố tụng hình sự, làm chủ dữ liệu lớn truy vết dòng tiền, tài sản số; nòng cốt xây dựng “xã hội không tội phạm”.',
       bullets: ['Phương án 01/PA-BCA-C01 & Hướng dẫn 30/HD-BCA-C01', 'Hợp tác quốc tế Interpol Việt Nam', 'Hiện đại hóa toàn diện lực lượng trước năm 2030'],
       image: './assets/images/photos/moc-08-interpol.jpg',
@@ -355,7 +355,7 @@ window.MUSEUM_EXTENDED = {
     {
       kicker: 'Trải nghiệm tương tác',
       title: 'Khám phá Bảo tàng VR 3D & AI Hướng dẫn',
-      subtitle: 'Đại uý Nguyễn Phan Hiền Anh (Số hiệu 506-914)',
+      subtitle: 'Đại úy Nguyễn Phan Hiền Anh (Số hiệu 506-914)',
       body: 'Quét và trải nghiệm trực tiếp không gian 3D 360° (vr.html), trò chuyện hỏi đáp tiếng Việt với AI có giọng đọc & micro, và thử sức 10 câu trắc nghiệm 75 năm!',
       bullets: ['Phòng 3D 20×26m tích hợp bục lục giác 75 năm', '42 bộ thẻ lật 2 mặt sắc nét trên mọi thiết bị', 'Hoạt động mượt trên điện thoại 360–430px'],
       image: './assets/images/gallery/khu-06.jpg',
