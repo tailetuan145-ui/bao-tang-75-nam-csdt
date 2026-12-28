@@ -147,8 +147,8 @@ function buildExhibitCatalog() {
         'Loạt vụ án chống hàng giả thực phẩm năm 2025 bảo vệ người tiêu dùng.'
       ],
       companions: [
-        { img: './assets/images/real-cards/chien-cong/06-front.webp', badge: 'Thẻ #06', title: 'Chuyên án Năm Cam (Z5.01)', sub: 'Xóa sổ băng nhóm tội phạm lớn nhất VN.' },
-        { img: './assets/images/real-cards/chien-cong/32-front.webp', badge: 'Thẻ #32', title: 'Vạn Thịnh Phát – SCB', sub: 'Bảo vệ an ninh tài chính quốc gia.' }
+        { img: './assets/images/real-cards/chien-cong/09-front.webp', badge: 'Thẻ #09', title: 'Chuyên án Năm Cam (Z5.01)', sub: 'Xóa sổ băng nhóm tội phạm lớn nhất VN.' },
+        { img: './assets/images/real-cards/chien-cong/19-front.webp', badge: 'Thẻ #19', title: 'Đại án PVN/PVC', sub: 'Đinh La Thăng, Trịnh Xuân Thanh.' }
       ],
       x: -9.82, z: -7.0, rotY: Math.PI / 2,
       viewPos: { x: -4.4, z: -7.0 }, lookAt: { x: -9.82, y: 2.35, z: -7.0 }
@@ -157,8 +157,8 @@ function buildExhibitCatalog() {
       period: '2025 – 2026',
       aiPrompt: 'Quyết định 422/QĐ-TTg về chuyển đổi số trong tố tụng hình sự có nội dung gì?',
       highlights: [
-        'Phương án 01/PA-BCA-C01 (18/2/2025) & Hướng dẫn 30/HD-BCA-C01.',
-        'Quyết định 422/QĐ-TTg (10/3/2026): Đề án chuyển đổi số toàn trình.',
+        'Phương án 01/PA-BCA-C01 (18/02/2025) & Hướng dẫn 30/HD-BCA-C01 (22/06/2025).',
+        'QĐ 422/QĐ-TTg (10/03/2026) & QĐ 2323/QĐ-TTg (26/11/2026).',
         'Làm chủ dữ liệu lớn, truy vết dòng tiền và tài sản số.'
       ],
       companions: [
@@ -177,8 +177,8 @@ function buildExhibitCatalog() {
         '05 nhiệm vụ chiến lược gắn điều tra với kiến tạo phát triển.'
       ],
       companions: [
-        { img: './assets/images/real-cards/lanh-dao/04-back.webp', badge: '20/12/2026', title: '05 Nhiệm vụ chiến lược', sub: 'Kim chỉ nam trong kỷ nguyên mới.' },
-        { img: './assets/images/real-cards/lanh-dao/01-back.webp', badge: '11/3/1948', title: 'Sáu điều Bác Hồ dạy CAND', sub: 'Thư gửi Công an Khu XII.' }
+        { img: './assets/images/real-cards/lanh-dao/06-back.webp', badge: '20/12/2026', title: 'Chỉ đạo Tổng Bí thư Tô Lâm', sub: 'Chủ động nhận diện, đi trước tội phạm.' },
+        { img: './assets/images/real-cards/lanh-dao/01-back.webp', badge: '11/03/1948', title: 'Sáu điều Bác Hồ dạy CAND', sub: 'Thư gửi Công an Khu XII.' }
       ],
       x: 9.82, z: 0.0, rotY: -Math.PI / 2,
       viewPos: { x: 4.6, z: 0.0 }, lookAt: { x: 9.82, y: 2.35, z: 0.0 }
@@ -192,7 +192,7 @@ function buildExhibitCatalog() {
         'Kết nối trải nghiệm số: VR 3D & AI Đại úy Nguyễn Phan Hiền Anh.'
       ],
       companions: [
-        { img: './assets/images/real-cards/chien-cong/36-front.webp', badge: 'Thẻ #36', title: 'Vụ kẹo rau củ Kera (2025)', sub: 'Bảo vệ sức khỏe người tiêu dùng.' },
+        { img: './assets/images/real-cards/chien-cong/36-front.webp', badge: 'Thẻ #36', title: 'Sữa giả Rance Pharma – Hacofood', sub: 'Bảo vệ sức khỏe người tiêu dùng.' },
         { img: './assets/images/photos/khu-06-hvcsnd.jpg', badge: 'Học viện CSND', title: 'Biểu trưng nhà trường', sub: 'Bản lĩnh – Thể lực – Trí tuệ – Công nghệ.' }
       ],
       x: 9.82, z: 7.0, rotY: -Math.PI / 2,

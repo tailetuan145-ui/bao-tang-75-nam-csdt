@@ -1,5 +1,5 @@
 /* =====================================================================
-   DỮ LIỆU MỞ RỘNG – BỘ THẺ THẬT (42 CẶP / 84 MẶT), NGUỒN, QUIZ & SLIDE
+   DỮ LIỆU MỞ RỘNG – BỘ THẺ THẬT (51 CẶP / 102 MẶT), NGUỒN, QUIZ & SLIDE
    Bảo tàng Lịch sử 75 năm – Văn phòng Cơ quan CSĐT (1951 – 2026)
    Tất cả đường dẫn sử dụng ./ tương đối cho GitHub Pages subpath.
    ===================================================================== */
@@ -20,94 +20,148 @@ window.MUSEUM_EXTENDED = {
       name: 'Chủ tịch Hồ Chí Minh',
       role: 'Lãnh tụ kính yêu của Đảng và Dân tộc',
       date: '11/03/1948',
-      event: 'Thư gửi Công an Khu XII (Sáu điều Bác Hồ dạy CAND)',
-      front: './assets/images/real-cards/lanh-dao/01-front.webp',
-      back: './assets/images/real-cards/lanh-dao/01-back.webp'
+      event: 'Thư gửi Công an Khu XII (Sáu điều Bác Hồ dạy CAND)'
     },
     {
       id: 'ld-02', num: '02',
-      name: 'Đại tướng Tô Lâm',
-      role: 'Ủy viên Bộ Chính trị, Bí thư Đảng ủy CATW, Bộ trưởng Bộ Công an',
+      name: 'Đồng chí Tô Lâm',
+      role: 'Tổng Bí thư, Chủ tịch nước CHXHCN Việt Nam',
       date: '30/12/2021',
-      event: 'Lễ kỷ niệm 70 năm Ngày truyền thống lực lượng Điều tra CAND',
-      front: './assets/images/real-cards/lanh-dao/02-front.webp',
-      back: './assets/images/real-cards/lanh-dao/02-back.webp'
+      event: 'Lễ kỷ niệm 70 năm Ngày truyền thống lực lượng Điều tra CAND'
     },
     {
       id: 'ld-03', num: '03',
-      name: 'Lãnh đạo Chính phủ',
-      role: 'Thủ tướng Chính phủ; Phó Thủ tướng Trần Lưu Quang (thay mặt trao Thư khen)',
-      date: '2023 – 2024',
-      event: 'Ghi nhận, biểu dương thành tích đặc biệt xuất sắc của lực lượng',
-      front: './assets/images/real-cards/lanh-dao/03-front.webp',
-      back: './assets/images/real-cards/lanh-dao/03-back.webp'
-    },
-    {
-      id: 'ld-04', num: '04',
-      name: 'Đồng chí Tô Lâm',
-      role: 'Tổng Bí thư, Chủ tịch nước CHXHCN Việt Nam',
-      date: '20/12/2026',
-      event: 'Lễ kỷ niệm 75 năm lực lượng Văn phòng Cơ quan CSĐT (05 nhiệm vụ chiến lược)',
-      front: './assets/images/real-cards/lanh-dao/04-front.webp',
-      back: './assets/images/real-cards/lanh-dao/04-back.webp'
-    },
-    {
-      id: 'ld-05', num: '05',
       name: 'Thượng tướng Nguyễn Văn Long',
       role: 'Thứ trưởng Bộ Công an, Thủ trưởng Cơ quan CSĐT Bộ Công an',
       date: '20/12/2026',
-      event: 'Phát biểu tiếp thu chỉ đạo tại Lễ kỷ niệm 75 năm',
-      front: './assets/images/real-cards/lanh-dao/05-front.webp',
-      back: './assets/images/real-cards/lanh-dao/05-back.webp'
+      event: 'Lễ kỷ niệm 75 năm Ngày truyền thống lực lượng'
     },
     {
-      id: 'ld-06', num: '06',
+      id: 'ld-04', num: '04',
       name: 'Trung tướng Trần Minh Tiến',
       role: 'Chánh Văn phòng, Phó Thủ trưởng Thường trực Cơ quan CSĐT Bộ Công an',
       date: '20/12/2026',
-      event: 'Diễn văn kỷ niệm 75 năm Ngày truyền thống lực lượng',
-      front: './assets/images/real-cards/lanh-dao/06-front.webp',
-      back: './assets/images/real-cards/lanh-dao/06-back.webp'
+      event: 'Lễ kỷ niệm 75 năm lực lượng Văn phòng Cơ quan CSĐT'
+    },
+    {
+      id: 'ld-05', num: '05',
+      name: 'Chủ tịch Hồ Chí Minh',
+      role: 'Lãnh tụ kính yêu của Đảng và Dân tộc',
+      date: '25/12/1958',
+      event: 'Nói chuyện tại Trường Công an Trung ương'
+    },
+    {
+      id: 'ld-06', num: '06',
+      name: 'Đồng chí Tô Lâm',
+      role: 'Tổng Bí thư, Chủ tịch nước CHXHCN Việt Nam',
+      date: '20/12/2026',
+      event: 'Lễ kỷ niệm 75 năm lực lượng Văn phòng Cơ quan CSĐT'
+    },
+    {
+      id: 'ld-07', num: '07',
+      name: 'Đồng chí Phạm Minh Chính',
+      role: 'Nguyên Thủ tướng Chính phủ',
+      date: '26/12/2024',
+      event: 'Hội nghị Công an toàn quốc lần thứ 80'
+    },
+    {
+      id: 'ld-08', num: '08',
+      name: 'Đại tướng Lương Tam Quang',
+      role: 'Bộ trưởng Bộ Công an',
+      date: '29/07/2024',
+      event: 'Hội nghị sơ kết công tác CSĐT 6 tháng đầu năm 2024'
+    },
+    {
+      id: 'ld-09', num: '09',
+      name: 'Đại tướng Lương Tam Quang',
+      role: 'Bộ trưởng Bộ Công an',
+      date: '16/01/2025',
+      event: 'Hội nghị công tác Cảnh sát điều tra năm 2025'
+    },
+    {
+      id: 'ld-10', num: '10',
+      name: 'Đại tướng Lương Tam Quang',
+      role: 'Bộ trưởng Bộ Công an',
+      date: '16/07/2025',
+      event: 'Hội nghị sơ kết công tác CSĐT 6 tháng đầu năm 2025'
+    },
+    {
+      id: 'ld-11', num: '11',
+      name: 'Đại tướng Lương Tam Quang',
+      role: 'Bộ trưởng Bộ Công an',
+      date: '14/01/2026',
+      event: 'Hội nghị triển khai công tác Cảnh sát điều tra năm 2026'
+    },
+    {
+      id: 'ld-12', num: '12',
+      name: 'Đại tướng Lương Tam Quang',
+      role: 'Bộ trưởng Bộ Công an',
+      date: '18/07/2026',
+      event: 'Hội nghị sơ kết công tác CSĐT 6 tháng đầu năm 2026'
+    },
+    {
+      id: 'ld-13', num: '13',
+      name: 'Thượng tướng Lê Quý Vương',
+      role: 'Nguyên Thứ trưởng Bộ Công an',
+      date: '19/12/2016',
+      event: 'Lễ kỷ niệm 65 năm Ngày truyền thống Văn phòng CQCSĐT'
+    },
+    {
+      id: 'ld-14', num: '14',
+      name: 'Trung tướng Trần Minh Tiến',
+      role: 'Chánh Văn phòng, Phó Thủ trưởng Thường trực Cơ quan CSĐT Bộ Công an',
+      date: '12/2026',
+      event: 'Đón nhận danh hiệu Anh hùng LLVT nhân dân'
+    },
+    {
+      id: 'ld-15', num: '15',
+      name: 'Trung tướng Trần Minh Tiến',
+      role: 'Chánh Văn phòng, Phó Thủ trưởng Thường trực Cơ quan CSĐT Bộ Công an',
+      date: '20/12/2026',
+      event: 'Diễn văn Lễ kỷ niệm 75 năm lực lượng'
     }
-  ],
+  ].map(c => Object.assign({}, c, {
+    front: `./assets/images/real-cards/lanh-dao/${c.num}-front.webp`,
+    back: `./assets/images/real-cards/lanh-dao/${c.num}-back.webp`
+  })),
 
   realBattleCardsData: [
-    { id: 1, num: '01', title: 'Triệt phá băng nhóm Khánh “Trắng”', time: '1996–1998', place: 'TP. Hà Nội', cat: 'toipham' },
-    { id: 2, num: '02', title: 'Đường dây ma túy Vũ Xuân Trường', time: '1996–1997', place: 'TP. Hà Nội, tuyến Lào – Việt Nam', cat: 'toipham' },
-    { id: 3, num: '03', title: 'Vụ án Tamexco', time: '1996–1997', place: 'TP. Hồ Chí Minh, Bà Rịa – Vũng Tàu', cat: 'kinhte' },
-    { id: 4, num: '04', title: 'Vụ án Minh Phụng – EPCO', time: '1997–1999', place: 'TP. Hồ Chí Minh', cat: 'kinhte' },
-    { id: 5, num: '05', title: 'Vụ buôn lậu Tân Trường Sanh', time: '1997–1999', place: 'TP. Hồ Chí Minh', cat: 'kinhte' },
-    { id: 6, num: '06', title: 'Xóa sổ băng nhóm “Năm Cam”', time: '12/12/2001', place: 'TP. Hồ Chí Minh, tỉnh Tiền Giang', cat: 'toipham' },
-    { id: 7, num: '07', title: 'Vụ án Lã Thị Kim Oanh', time: '2001–2004', place: 'TP. Hà Nội', cat: 'kinhte' },
-    { id: 8, num: '08', title: 'Vụ án PMU18', time: '2006–2007', place: 'TP. Hà Nội', cat: 'thamnhung' },
-    { id: 9, num: '09', title: 'Vụ án Vinashin', time: '2010–2012', place: 'TP. Hải Phòng, TP. Hà Nội', cat: 'thamnhung' },
-    { id: 10, num: '10', title: 'Vụ án Huỳnh Thị Huyền Như', time: '2011–2015', place: 'TP. Hồ Chí Minh', cat: 'taichinh' },
-    { id: 11, num: '11', title: 'Vụ án Vinalines', time: '2012–2014', place: 'TP. Hồ Chí Minh, TP. Hà Nội', cat: 'thamnhung' },
-    { id: 12, num: '12', title: 'Vụ án “bầu” Kiên (ACB)', time: '2012–2014', place: 'TP. Hồ Chí Minh, TP. Hà Nội', cat: 'taichinh' },
-    { id: 13, num: '13', title: 'Vụ án Phạm Công Danh (VNCB)', time: '2014–2018', place: 'TP. Hồ Chí Minh, tỉnh Long An', cat: 'taichinh' },
-    { id: 14, num: '14', title: 'Vụ án Hà Văn Thắm (OceanBank)', time: '2014–2018', place: 'TP. Hà Nội', cat: 'taichinh' },
-    { id: 15, num: '15', title: 'Vụ án VN Pharma – Cục Quản lý Dược', time: '2014–2022', place: 'TP. Hồ Chí Minh, TP. Hà Nội', cat: 'congvu' },
-    { id: 16, num: '16', title: 'Vụ Đinh La Thăng, Trịnh Xuân Thanh (PVN/PVC)', time: '2016–2018', place: 'TP. Hà Nội, tỉnh Thái Bình', cat: 'thamnhung' },
-    { id: 17, num: '17', title: 'Đường dây đánh bạc nghìn tỷ qua mạng', time: '2017–2018', place: 'Tỉnh Phú Thọ và nhiều tỉnh khác', cat: 'toipham' },
-    { id: 18, num: '18', title: 'Vụ án Phan Văn Anh Vũ và đồng phạm', time: '2017–2020', place: 'TP. Đà Nẵng', cat: 'thamnhung' },
-    { id: 19, num: '19', title: 'Vụ án MobiFone mua AVG', time: '2018–2019', place: 'TP. Hà Nội', cat: 'thamnhung' },
-    { id: 20, num: '20', title: 'Gian lận thi THPT quốc gia 2018', time: '2018–2020', place: 'Hà Giang, Sơn La, Hòa Bình', cat: 'congvu' },
+    { id: 1, num: '01', title: 'Tiểu phỉ vùng Đông Bắc', time: '1955–1959', place: 'Vùng Đông Bắc', cat: 'toipham' },
+    { id: 2, num: '02', title: 'Vụ Nhân văn – Giai phẩm', time: '1956–1960', place: 'TP. Hà Nội', cat: 'toipham' },
+    { id: 3, num: '03', title: 'Đánh phỉ tấn công Đồn Pha Long', time: '03–04/09/1959', place: 'Pha Long, Mường Khương, Lào Cai', cat: 'toipham' },
+    { id: 4, num: '04', title: 'Dẹp bạo loạn Đồng Văn', time: '1959–1960', place: 'Đồng Văn, Yên Minh, Mèo Vạc (Hà Giang)', cat: 'toipham' },
+    { id: 5, num: '05', title: 'Vụ án Trương Việt Hùng', time: '1964', place: 'Bãi Cháy, Quảng Ninh', cat: 'toipham' },
+    { id: 6, num: '06', title: 'Triệt phá băng nhóm Khánh “Trắng”', time: '1996–1998', place: 'TP. Hà Nội', cat: 'toipham' },
+    { id: 7, num: '07', title: 'Vụ buôn lậu Tân Trường Sanh', time: '1997–1999', place: 'TP. Hồ Chí Minh', cat: 'kinhte' },
+    { id: 8, num: '08', title: 'Đường dây ma túy Nguyễn Văn Tám', time: '1998–2004', place: 'TP. Hà Nội và nhiều tỉnh', cat: 'toipham' },
+    { id: 9, num: '09', title: 'Xóa sổ băng nhóm “Năm Cam”', time: '12/12/2001', place: 'TP. Hồ Chí Minh, tỉnh Tiền Giang', cat: 'toipham' },
+    { id: 10, num: '10', title: 'Vụ án Lã Thị Kim Oanh', time: '2001–2004', place: 'TP. Hà Nội', cat: 'kinhte' },
+    { id: 11, num: '11', title: 'Vụ buôn lậu, trốn thuế tại Công ty Đông Nam', time: '2003–2006', place: 'TP. Hồ Chí Minh', cat: 'kinhte' },
+    { id: 12, num: '12', title: 'Vụ án tại Công ty XNK và xây dựng nông, lâm nghiệp Hà Nội', time: '2005–2009', place: 'TP. Hà Nội, Phú Yên, Đồng Nai', cat: 'thamnhung' },
+    { id: 13, num: '13', title: 'Vụ án PMU18', time: '2006–2007', place: 'TP. Hà Nội', cat: 'thamnhung' },
+    { id: 14, num: '14', title: 'Vụ án đất đai Đồ Sơn', time: '2006–2007', place: 'Thị xã Đồ Sơn, TP. Hải Phòng', cat: 'thamnhung' },
+    { id: 15, num: '15', title: 'Vụ án Dương Văn Mai', time: '2007–2012', place: 'TP. Hồ Chí Minh, Hải Phòng, Hà Nội', cat: 'kinhte' },
+    { id: 16, num: '16', title: 'Đường dây tội phạm xuyên quốc gia “Mattfeuter”', time: '2009–2013', place: 'TP. Hồ Chí Minh', cat: 'toipham' },
+    { id: 17, num: '17', title: 'Vụ buôn lậu tại sân bay Tân Sơn Nhất', time: '2010–2012', place: 'Sân bay Tân Sơn Nhất, TP. Hồ Chí Minh', cat: 'kinhte' },
+    { id: 18, num: '18', title: 'Vụ án Vinashin', time: '2010–2012', place: 'TP. Hải Phòng, TP. Hà Nội', cat: 'thamnhung' },
+    { id: 19, num: '19', title: 'Vụ Đinh La Thăng, Trịnh Xuân Thanh (PVN/PVC)', time: '2016–2018', place: 'TP. Hà Nội, tỉnh Thái Bình', cat: 'thamnhung' },
+    { id: 20, num: '20', title: 'Vụ án Phan Văn Anh Vũ và đồng phạm', time: '2017–2020', place: 'TP. Đà Nẵng', cat: 'thamnhung' },
     { id: 21, num: '21', title: 'Vụ đất 8-12 Lê Duẩn (Nguyễn Thành Tài)', time: '2018–2020', place: 'TP. Hồ Chí Minh', cat: 'thamnhung' },
     { id: 22, num: '22', title: 'Vụ án Sabeco (đất 2-4-6 Hai Bà Trưng)', time: '2018–2021', place: 'TP. Hồ Chí Minh, TP. Hà Nội', cat: 'thamnhung' },
-    { id: 23, num: '23', title: 'Vụ án Công ty Nhật Cường', time: '2019–2021', place: 'TP. Hà Nội', cat: 'kinhte' },
-    { id: 24, num: '24', title: 'Vụ án Gang thép Thái Nguyên (TISCO II)', time: '2019–2021', place: 'TP. Hà Nội, tỉnh Thái Nguyên', cat: 'thamnhung' },
-    { id: 25, num: '25', title: 'Vụ Bệnh viện Mắt TP.HCM', time: '2020–2022', place: 'TP. Hồ Chí Minh', cat: 'congvu' },
-    { id: 26, num: '26', title: 'Đường dây buôn lậu hơn 200 triệu lít xăng (920G)', time: '2021–2026', place: 'Đồng Nai, Long An, Khánh Hòa, Cần Thơ', cat: 'kinhte' },
-    { id: 27, num: '27', title: 'Vụ án Việt Á', time: '2021–2024', place: 'TP. Hà Nội, tỉnh Hải Dương', cat: 'congvu' },
-    { id: 28, num: '28', title: 'Vụ án AIC – Bệnh viện Đa khoa Đồng Nai', time: '2022–2023', place: 'Tỉnh Đồng Nai', cat: 'thamnhung' },
-    { id: 29, num: '29', title: 'Vụ án tiêu cực ngành đăng kiểm', time: '2022–2024', place: 'TP. Hà Nội, TP. Hồ Chí Minh', cat: 'congvu' },
-    { id: 30, num: '30', title: 'Vụ án FLC', time: '2022–2024', place: 'TP. Hà Nội, TP. Hồ Chí Minh', cat: 'taichinh' },
-    { id: 31, num: '31', title: 'Vụ án Tân Hoàng Minh', time: '2022–2024', place: 'TP. Hà Nội', cat: 'taichinh' },
-    { id: 32, num: '32', title: 'Vụ án Vạn Thịnh Phát – SCB', time: '2022–2025', place: 'TP. Hồ Chí Minh', cat: 'taichinh' },
-    { id: 33, num: '33', title: 'Vụ án Trần Quí Thanh', time: '2023–2024', place: 'TP. Hồ Chí Minh, tỉnh Đồng Nai', cat: 'toipham' },
-    { id: 34, num: '34', title: 'Vụ án Xuyên Việt Oil', time: '2023–2024', place: 'TP. Hồ Chí Minh, tỉnh Bến Tre', cat: 'thamnhung' },
-    { id: 35, num: '35', title: 'Vụ án Tập đoàn Phúc Sơn', time: '2024–2025', place: 'Vĩnh Phúc, Quảng Ngãi, Phú Thọ', cat: 'thamnhung' },
-    { id: 36, num: '36', title: 'Vụ án kẹo rau củ Kera (Công ty Chị Em Rọt)', time: '2025', place: 'TP. Hồ Chí Minh', cat: 'congvu' }
+    { id: 23, num: '23', title: 'Vụ Bệnh viện Mắt TP.HCM', time: '2020–2022', place: 'TP. Hồ Chí Minh', cat: 'congvu' },
+    { id: 24, num: '24', title: 'Vụ án FLC', time: '2022–2024', place: 'TP. Hà Nội, TP. Hồ Chí Minh', cat: 'taichinh' },
+    { id: 25, num: '25', title: 'Vụ án Trần Quí Thanh', time: '2023–2024', place: 'TP. Hồ Chí Minh, TP. Đồng Nai', cat: 'toipham' },
+    { id: 26, num: '26', title: 'Vụ án kẹo rau củ Kera (Công ty Chị Em Rọt)', time: '2025', place: 'TP. Hồ Chí Minh', cat: 'congvu' },
+    { id: 27, num: '27', title: 'Vụ án TSL – Avatek', time: '2025–2026', place: 'TP. Hồ Chí Minh và nhiều địa phương', cat: 'congvu' },
+    { id: 28, num: '28', title: 'Vụ án Z Holding (sữa HIUP giả)', time: '2025–2026', place: 'TP. Hà Nội', cat: 'congvu' },
+    { id: 29, num: '29', title: 'Vụ án Hoàng Hường', time: '2025–2026', place: 'TP. Hà Nội', cat: 'kinhte' },
+    { id: 30, num: '30', title: 'Vụ đưa, nhận hối lộ tại Cục An toàn thực phẩm', time: '2026', place: 'TP. Hà Nội', cat: 'congvu' },
+    { id: 31, num: '31', title: 'Vụ án Việt An', time: 'Tháng 03/2026', place: 'Nhiều địa phương', cat: 'kinhte' },
+    { id: 32, num: '32', title: 'Vụ án tại Trung tâm Quan trắc môi trường miền Bắc', time: 'Tháng 03/2026', place: 'Trung tâm Quan trắc môi trường miền Bắc', cat: 'congvu' },
+    { id: 33, num: '33', title: 'Vụ án Truyền tải điện quốc gia – PC1', time: 'Tháng 05/2026', place: 'Nhiều địa phương', cat: 'thamnhung' },
+    { id: 34, num: '34', title: 'Vụ án Herbitech', time: '2026', place: 'TP. Hà Nội', cat: 'congvu' },
+    { id: 35, num: '35', title: 'Vụ án Huấn “Hoa Hồng”, Hải “Sapa TV”, Phú Lê', time: 'Tháng 09/2026', place: 'TP. Hà Nội, tỉnh Lào Cai', cat: 'toipham' },
+    { id: 36, num: '36', title: 'Vụ án sữa giả Rance Pharma – Hacofood Group', time: '2026', place: 'TP. Hà Nội', cat: 'congvu' }
   ].map(c => Object.assign({}, c, {
     front: `./assets/images/real-cards/chien-cong/${c.num}-front.webp`,
     back: `./assets/images/real-cards/chien-cong/${c.num}-back.webp`
@@ -273,7 +327,7 @@ window.MUSEUM_EXTENDED = {
       q: 'Bộ thẻ chiến công 10×15cm trong triển lãm số này ghi nhận tổng cộng bao nhiêu chuyên án, đại án tiêu biểu?',
       options: ['12 thẻ', '24 thẻ', '36 thẻ', '48 thẻ'],
       answer: 2,
-      explain: 'Trọn bộ gồm 36 thẻ chiến công hai mặt (từ vụ Khánh “Trắng” 1996 đến vụ kẹo rau củ Kera 2025), kèm 06 thẻ lời chỉ đạo lãnh đạo.',
+      explain: 'Trọn bộ gồm 36 thẻ chiến công hai mặt (từ Tiểu phỉ vùng Đông Bắc 1955–1959 đến sữa giả Rance Pharma – Hacofood Group 2026), kèm 15 thẻ lời chỉ đạo lãnh đạo.',
       sourceId: 'src-awards'
     }
   ],
@@ -284,8 +338,8 @@ window.MUSEUM_EXTENDED = {
       kicker: 'Mở đầu triển lãm',
       title: 'Bảo tàng Lịch sử 75 năm Văn phòng Cơ quan CSĐT',
       subtitle: '31/12/1951 – 31/12/2026 • Học viện Cảnh sát nhân dân',
-      body: 'Hành trình Truyền thống – Bản lĩnh – Cống hiến – Đổi mới – Phát triển, kết nối tư liệu số, 42 bộ thẻ hai mặt, AI Đại úy Nguyễn Phan Hiền Anh và không gian thực tế ảo VR 3D.',
-      bullets: ['09 dấu mốc biên niên lịch sử (1945 – 2026)', '06 chương sách ảnh A3 số hóa có thuyết minh', '36 thẻ Chiến công + 06 thẻ Dấu ấn Lãnh đạo (84 mặt ảnh)'],
+      body: 'Hành trình Truyền thống – Bản lĩnh – Cống hiến – Đổi mới – Phát triển, kết nối tư liệu số, 51 bộ thẻ hai mặt, AI Đại úy Nguyễn Phan Hiền Anh và không gian thực tế ảo VR 3D.',
+      bullets: ['09 dấu mốc biên niên lịch sử (1945 – 2026)', '06 chương sách ảnh A3 số hóa có thuyết minh', '36 thẻ Chiến công + 15 thẻ Dấu ấn Lãnh đạo (102 mặt ảnh)'],
       image: './assets/images/hero-banner-official.jpg',
       sourceId: 'src-1951'
     },
@@ -313,16 +367,16 @@ window.MUSEUM_EXTENDED = {
       subtitle: '06 dấu ấn chỉ đạo xuyên suốt 75 năm',
       body: 'Lãnh đạo Đảng, Nhà nước và Bộ Công an luôn xác lập chuẩn mực đạo đức, kỷ luật thép và vị thế “trái tim”, “đầu não”, “hệ thần kinh trung ương” của lực lượng.',
       bullets: ['Chủ tịch Hồ Chí Minh (11/03/1948 & 1962)', 'Đại tướng Tô Lâm – Lễ kỷ niệm 70 năm (30/12/2021)', 'Tổng Bí thư, Chủ tịch nước Tô Lâm – Lễ 75 năm (20/12/2026)'],
-      image: './assets/images/real-cards/lanh-dao/04-back.webp',
+      image: './assets/images/real-cards/lanh-dao/06-back.webp',
       sourceId: 'src-2026-speech'
     },
     {
       kicker: 'Chiến công hiển hách',
-      title: '36 Đại án & Chuyên án tiêu biểu (1996 – 2025)',
+      title: '36 Đại án & Chuyên án tiêu biểu (1955 – 2026)',
       subtitle: '“Không có vùng cấm – Không có ngoại lệ”',
       body: 'Từ triệt phá băng nhóm tội phạm có tổ chức đến các đại án tham nhũng, tài chính – ngân hàng và bảo vệ sức khỏe người tiêu dùng trên không gian mạng.',
       bullets: ['Khánh “Trắng”, Vũ Xuân Trường, Năm Cam (Z5.01)', 'PVN/PVC, Vũ “nhôm”, FLC, Vạn Thịnh Phát – SCB', 'Việt Á, Đăng kiểm, Xuyên Việt Oil, Phúc Sơn, Kera 2025'],
-      image: './assets/images/real-cards/chien-cong/06-front.webp',
+      image: './assets/images/real-cards/chien-cong/09-front.webp',
       sourceId: 'src-awards'
     },
     {
@@ -357,7 +411,7 @@ window.MUSEUM_EXTENDED = {
       title: 'Khám phá Bảo tàng VR 3D & AI Hướng dẫn',
       subtitle: 'Đại úy Nguyễn Phan Hiền Anh (Số hiệu 506-914)',
       body: 'Quét và trải nghiệm trực tiếp không gian 3D 360° (vr.html), trò chuyện hỏi đáp tiếng Việt với AI có giọng đọc & micro, và thử sức 10 câu trắc nghiệm 75 năm!',
-      bullets: ['Phòng 3D 20×26m tích hợp bục lục giác 75 năm', '42 bộ thẻ lật 2 mặt sắc nét trên mọi thiết bị', 'Hoạt động mượt trên điện thoại 360–430px'],
+      bullets: ['Phòng 3D 20×26m tích hợp bục lục giác 75 năm', '51 bộ thẻ lật 2 mặt sắc nét trên mọi thiết bị', 'Hoạt động mượt trên điện thoại 360–430px'],
       image: './assets/images/gallery/khu-06.jpg',
       sourceId: 'src-awards'
     }

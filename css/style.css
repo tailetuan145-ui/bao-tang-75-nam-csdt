@@ -515,6 +515,10 @@ body.reduce-motion .gold-shimmer-text {
   outline: none;
 }
 
+.real-flip-card.is-battle {
+  aspect-ratio: 148 / 105;
+}
+
 .real-flip-card:focus-visible .real-flip-inner {
   box-shadow: 0 0 0 3px var(--cand-gold-light);
   border-radius: 0.9rem;
