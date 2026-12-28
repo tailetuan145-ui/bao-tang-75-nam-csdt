@@ -291,19 +291,78 @@
   <!-- ==================== (C) SÁCH ẢNH BIÊN NIÊN SỬ SỐ HÓA (06 CHƯƠNG) ==================== -->
   <section id="photobook" class="section-bg-band section-bg-photobook py-14 sm:py-20 border-y border-cand-gold/35 reveal">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="section-head-card rounded-2xl px-5 py-6 sm:px-8 text-center max-w-3xl mx-auto mb-8">
-        <span class="inline-block px-3 py-1 rounded-full bg-cand-gold/25 text-cand-navy font-bold text-xs uppercase tracking-wider mb-2.5">Phân khu II</span>
+      <div class="section-head-card rounded-2xl px-5 py-6 sm:px-8 text-center max-w-3xl mx-auto mb-7">
+        <span class="inline-block px-3 py-1 rounded-full bg-cand-gold/25 text-cand-navy font-bold text-xs uppercase tracking-wider mb-2.5">Phân khu II • Trọn bộ 56 trang</span>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cand-navy">Sách ảnh Biên niên sử – 75 năm Một chặng đường</h2>
-        <p class="text-slate-700 mt-2 text-sm sm:text-base">Trình đọc sách tương tác gồm 06 chương chuẩn hóa theo tư liệu chính thống, hỗ trợ phím mũi tên, vuốt ngang trên điện thoại và thuyết minh tiếng Việt.</p>
+        <p class="text-slate-700 mt-2 text-sm sm:text-base">Ấn phẩm <strong>56 trang A3/A4 ngang</strong> với hiệu ứng lật trang 3D chân thực. Chạm mép trái/phải, kéo thanh trượt, nhấn phím mũi tên hoặc vuốt ngang trên điện thoại để lật sách.</p>
       </div>
 
-      <!-- Mục lục nhảy nhanh 6 chương -->
-      <div class="flex flex-wrap justify-center gap-2 mb-7" id="bookToc">
-        <!-- Render bằng JS -->
+      <!-- ==================== TRÌNH ĐỌC LẬT TRANG 3D (56 TRANG SÁCH ẢNH) ==================== -->
+      <div id="sachAnhFlipbook" class="max-w-5xl mx-auto mb-10">
+        <!-- Mục lục nhảy nhanh tới từng chương -->
+        <div id="fbToc" class="flex flex-wrap justify-center gap-1.5 sm:gap-2 mb-5"></div>
+
+        <!-- Khung sách 3D -->
+        <div class="flipbook-desk">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-white mb-3 px-1">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="px-2.5 py-0.5 rounded-full bg-cand-gold text-cand-navy-dark text-[11px] font-extrabold shrink-0">LẬT SÁCH 3D</span>
+              <span id="fbChapterLabel" class="text-xs sm:text-sm font-semibold text-cand-gold-light truncate">Bìa trước</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="fbPageIndicator" class="text-xs font-bold text-white/95">Trang 1 / 56</span>
+              <button id="fbOpenFullscreenBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-cand-gold hover:text-cand-navy-dark border border-cand-gold/50 text-xs font-bold text-cand-gold-light transition">
+                ⛶ Phóng to
+              </button>
+            </div>
+          </div>
+
+          <div id="fbStage" class="flipbook-stage" aria-label="Trang sách ảnh 75 năm – chạm mép trái hoặc phải để lật trang">
+            <div class="flipbook-base-wrap">
+              <img id="fbBaseImg" src="./assets/images/sach-anh/trang-01.webp" alt="Sách ảnh 75 năm – Trang 1 / 56" class="flipbook-base-img" />
+              <div class="flipbook-spine-crease" aria-hidden="true"></div>
+              <div id="fbUnderShadow" class="flipbook-under-shadow" aria-hidden="true"></div>
+            </div>
+            <!-- Tờ giấy 3D lật -->
+            <div id="fbLeaf" class="flipbook-leaf" aria-hidden="true">
+              <div class="flipbook-leaf-face">
+                <img id="fbLeafFrontImg" src="./assets/images/sach-anh/trang-01.webp" alt="" />
+              </div>
+              <div class="flipbook-leaf-face flipbook-leaf-back">
+                <img id="fbLeafBackImg" src="./assets/images/sach-anh/trang-02.webp" alt="" />
+              </div>
+            </div>
+            <div class="flipbook-corner-curl" aria-hidden="true"></div>
+          </div>
+
+          <!-- Thanh điều khiển Trước / Thanh kéo 1–56 / Sau -->
+          <div class="mt-4 flex flex-col sm:flex-row items-center gap-3 px-1">
+            <button id="fbPrevPageBtn" type="button" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-white/10 hover:bg-cand-gold hover:text-cand-navy-dark border border-white/25 text-white font-bold text-xs sm:text-sm transition disabled:opacity-35 shrink-0">
+              ← Trang trước
+            </button>
+            <input id="fbPageRange" type="range" min="1" max="56" value="1" aria-label="Kéo để chọn trang sách ảnh" class="flipbook-range flex-1 w-full" />
+            <button id="fbNextPageBtn" type="button" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-cand-gold hover:bg-cand-gold-light text-cand-navy-dark font-bold text-xs sm:text-sm transition disabled:opacity-35 shrink-0">
+              Trang sau →
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-300 text-center mt-2">Mẹo: Chạm mép phải/trái trang sách, vuốt ngang trên điện thoại hoặc bấm <strong>⛶ Phóng to</strong> để đọc sắc nét toàn màn hình.</p>
+        </div>
       </div>
 
-      <!-- Khung Sách mở 2 trang (Desktop) / 1 trang (Mobile) -->
-      <div id="photobookFrame" class="max-w-5xl mx-auto bg-white rounded-2xl shadow-xl border-2 border-cand-gold/40 overflow-hidden">
+      <!-- Bản tóm tắt 06 chương dạng chữ (thu gọn gọn gàng, giữ nguyên thuyết minh & hỏi AI) -->
+      <details class="max-w-5xl mx-auto rounded-2xl bg-white/85 border border-cand-gold/40 shadow-sm overflow-hidden">
+        <summary class="cursor-pointer px-5 py-3.5 text-sm font-bold text-cand-navy hover:bg-cand-cream flex items-center justify-between gap-2 select-none">
+          <span>📖 Xem bản tóm tắt dạng chữ (06 chương • Nghe thuyết minh &amp; Hỏi AI)</span>
+          <span class="text-xs text-cand-red">Mở rộng ▾</span>
+        </summary>
+        <div class="p-4 sm:p-6 border-t border-cand-gold/25">
+          <!-- Mục lục nhảy nhanh 6 chương -->
+          <div class="flex flex-wrap justify-center gap-2 mb-6" id="bookToc">
+            <!-- Render bằng JS -->
+          </div>
+
+          <!-- Khung Sách mở 2 trang (Desktop) / 1 trang (Mobile) -->
+          <div id="photobookFrame" class="max-w-5xl mx-auto bg-white rounded-2xl shadow-xl border-2 border-cand-gold/40 overflow-hidden">
         <!-- Thanh công cụ trên đầu sách -->
         <div class="bg-cand-navy text-white px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex items-center gap-2 min-w-0">
@@ -350,6 +409,8 @@
           </button>
         </div>
       </div>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -830,11 +891,42 @@
   <!-- Toast thông báo (thay thế hoàn toàn alert()) -->
   <div id="toast" class="fixed top-20 right-4 z-50 hidden px-4 py-3 rounded-xl bg-cand-navy text-white border border-cand-gold shadow-xl text-sm font-medium max-w-xs" role="status" aria-live="polite"></div>
 
-  <!-- Scripts (thứ tự: dữ liệu gốc -> dữ liệu mở rộng -> AI engine -> app logic -> nâng cấp Gói 3) -->
+  <!-- ==================== MODAL PHÓNG TO SÁCH ẢNH 56 TRANG (FULLSCREEN) ==================== -->
+  <div id="fbFullscreenModal" class="fixed inset-0 z-[72] hidden flex-col bg-[#081222]/95 backdrop-blur-md text-white p-3 sm:p-5" style="background-color: rgba(8, 18, 34, 0.96);" role="dialog" aria-modal="true" aria-label="Đọc Sách ảnh 75 năm toàn màn hình">
+    <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/15 shrink-0">
+      <div class="min-w-0">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-cand-gold-light" id="fbFsChapterLabel">Bìa trước</span>
+        <span class="text-xs text-slate-300 ml-2" id="fbFsIndicator">Trang 1 / 56</span>
+      </div>
+      <button id="fbCloseFullscreenBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-cand-red text-white text-xs sm:text-sm font-bold shrink-0">✕ Đóng</button>
+    </div>
+    <div class="flex-1 min-h-0 flex items-center justify-center py-3">
+      <div id="fbFsStage" class="flipbook-stage max-h-full" style="max-width: min(1160px, 95vw, calc((100dvh - 150px) * 1.414));">
+        <div class="flipbook-base-wrap">
+          <img id="fbFsBaseImg" src="./assets/images/sach-anh/trang-01.webp" alt="Sách ảnh 75 năm" class="flipbook-base-img" />
+          <div class="flipbook-spine-crease" aria-hidden="true"></div>
+          <div id="fbFsUnderShadow" class="flipbook-under-shadow" aria-hidden="true"></div>
+        </div>
+        <div id="fbFsLeaf" class="flipbook-leaf" aria-hidden="true">
+          <div class="flipbook-leaf-face"><img id="fbFsLeafFrontImg" src="./assets/images/sach-anh/trang-01.webp" alt="" /></div>
+          <div class="flipbook-leaf-face flipbook-leaf-back"><img id="fbFsLeafBackImg" src="./assets/images/sach-anh/trang-02.webp" alt="" /></div>
+        </div>
+        <div class="flipbook-corner-curl" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="flex items-center gap-3 pt-2.5 border-t border-white/15 shrink-0 max-w-4xl w-full mx-auto ai-safe-form">
+      <button id="fbFsPrevBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-cand-gold hover:text-cand-navy-dark text-xs sm:text-sm font-bold transition shrink-0">← Trước</button>
+      <input id="fbFsRange" type="range" min="1" max="56" value="1" aria-label="Chọn trang sách ảnh" class="flipbook-range flex-1" />
+      <button id="fbFsNextBtn" type="button" class="px-3.5 py-2 rounded-xl bg-cand-gold hover:bg-cand-gold-light text-cand-navy-dark text-xs sm:text-sm font-bold transition shrink-0">Sau →</button>
+    </div>
+  </div>
+
+  <!-- Scripts (thứ tự: dữ liệu gốc -> dữ liệu mở rộng -> AI engine -> app logic -> nâng cấp Gói 3 -> sách ảnh 3D) -->
   <script src="./js/data.js"></script>
   <script src="./js/extended-data.js"></script>
   <script src="./js/ai-engine.js"></script>
   <script src="./js/app.js"></script>
   <script src="./js/enhancements.js"></script>
+  <script src="./js/flipbook.js"></script>
 </body>
 </html>

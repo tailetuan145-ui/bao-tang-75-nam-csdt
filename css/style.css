@@ -792,6 +792,352 @@ body.reduce-motion .gold-shimmer-text {
   }
 }
 
+/* =====================================================================
+   TRÌNH ĐỌC SÁCH ẢNH LẬT TRANG 3D (56 TRANG – BIÊN NIÊN HÌNH ẢNH 75 NĂM)
+   ===================================================================== */
+.flipbook-desk {
+  position: relative;
+  padding: 0.75rem;
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(229, 196, 102, 0.16) 0%, transparent 55%),
+    linear-gradient(145deg, #2b1a12 0%, #1c2434 55%, #341318 100%);
+  box-shadow: 0 26px 56px -22px rgba(16, 35, 64, 0.58);
+  border: 2px solid rgba(229, 196, 102, 0.45);
+}
+
+@media (min-width: 640px) {
+  .flipbook-desk {
+    padding: 1.25rem 1.5rem;
+  }
+}
+
+.flipbook-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2000 / 1414;
+  perspective: 2200px;
+  cursor: pointer;
+  border-radius: 0.65rem;
+  background: #FAF8F5;
+  /* Hiệu ứng chồng giấy nhiều lớp hai bên mép sách */
+  box-shadow:
+    -3px 0 0 #E5DEC9,
+    -6px 0 0 #F4EFE2,
+    -9px 0 0 #D8CEB3,
+    3px 0 0 #E5DEC9,
+    6px 0 0 #F4EFE2,
+    9px 0 0 #D8CEB3,
+    0 20px 38px -14px rgba(0, 0, 0, 0.65);
+  overflow: visible;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.flipbook-base-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background: #102340;
+}
+
+.flipbook-base-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Gáy sách & bóng đổ chiều sâu khi lật */
+.flipbook-spine-crease {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 24px;
+  background: linear-gradient(90deg, rgba(16, 35, 64, 0.36) 0%, rgba(16, 35, 64, 0.08) 45%, transparent 100%);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.flipbook-under-shadow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  background: linear-gradient(90deg, rgba(10, 18, 32, 0.55) 0%, rgba(10, 18, 32, 0.25) 38%, transparent 72%);
+}
+
+.flipbook-under-shadow.is-active {
+  animation: fbUnderShade 0.62s cubic-bezier(0.28, 0.11, 0.22, 1) forwards;
+}
+
+.flipbook-under-shadow.is-prev.is-active {
+  animation: fbUnderShadePrev 0.62s cubic-bezier(0.28, 0.11, 0.22, 1) forwards;
+}
+
+@keyframes fbUnderShade {
+  0% { opacity: 0.72; }
+  45% { opacity: 0.45; }
+  100% { opacity: 0; }
+}
+
+@keyframes fbUnderShadePrev {
+  0% { opacity: 0; }
+  45% { opacity: 0.55; }
+  100% { opacity: 0; }
+}
+
+/* Tờ giấy 3D lật quanh mép trái sách */
+.flipbook-leaf {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: none;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.flipbook-leaf.is-visible {
+  display: block;
+}
+
+.flipbook-leaf-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: #FAF8F5;
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.55);
+}
+
+.flipbook-leaf-face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.16) 0%, rgba(255, 255, 255, 0.18) 22%, transparent 55%, rgba(0, 0, 0, 0.12) 100%);
+}
+
+.flipbook-leaf-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.flipbook-leaf-back {
+  transform: rotateY(180deg);
+}
+
+.flipbook-leaf.is-flipping-next {
+  animation: fbTurnNext 0.62s cubic-bezier(0.28, 0.11, 0.22, 1) forwards;
+}
+
+.flipbook-leaf.is-flipping-prev {
+  animation: fbTurnPrev 0.62s cubic-bezier(0.28, 0.11, 0.22, 1) forwards;
+}
+
+@keyframes fbTurnNext {
+  0% {
+    transform: rotateY(0deg) skewY(0deg);
+    filter: brightness(1);
+  }
+  38% {
+    transform: rotateY(-58deg) skewY(-2.2deg);
+    filter: brightness(0.9);
+  }
+  70% {
+    transform: rotateY(-128deg) skewY(-1.1deg);
+    filter: brightness(0.84);
+  }
+  100% {
+    transform: rotateY(-180deg) skewY(0deg);
+    filter: brightness(0.96);
+  }
+}
+
+@keyframes fbTurnPrev {
+  0% {
+    transform: rotateY(-180deg) skewY(0deg);
+    filter: brightness(0.92);
+  }
+  38% {
+    transform: rotateY(-112deg) skewY(2deg);
+    filter: brightness(0.86);
+  }
+  70% {
+    transform: rotateY(-46deg) skewY(1.2deg);
+    filter: brightness(0.95);
+  }
+  100% {
+    transform: rotateY(0deg) skewY(0deg);
+    filter: brightness(1);
+  }
+}
+
+/* Gợi ý vùng bấm lật mép trang (hiện nhẹ khi hover trên desktop) */
+.flipbook-edge-hint {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 15;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 999px;
+  background: rgba(16, 35, 64, 0.72);
+  border: 1px solid rgba(229, 196, 102, 0.75);
+  color: #E5C466;
+  font-size: 1.35rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.55);
+  transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+}
+
+.flipbook-edge-hint:hover {
+  background: #8B1E24;
+  transform: translateY(-50%) scale(1.08);
+}
+
+.flipbook-edge-prev { left: 0.65rem; }
+.flipbook-edge-next { right: 0.65rem; }
+
+.flipbook-stage.at-start .flipbook-edge-prev,
+.flipbook-stage.at-end .flipbook-edge-next {
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+/* Hiệu ứng mép giấy cong nhẹ ở góc dưới phải mời gọi lật */
+.flipbook-corner-curl {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 34px;
+  height: 34px;
+  z-index: 14;
+  pointer-events: none;
+  background: linear-gradient(315deg, rgba(229, 196, 102, 0.9) 0%, rgba(252, 249, 242, 0.95) 42%, rgba(16, 35, 64, 0.22) 50%, transparent 52%);
+  border-top-left-radius: 6px;
+  transition: width 0.25s ease, height 0.25s ease;
+}
+
+.flipbook-stage:hover .flipbook-corner-curl {
+  width: 48px;
+  height: 48px;
+}
+
+.flipbook-stage.at-end .flipbook-corner-curl {
+  display: none;
+}
+
+/* Pills mục lục chương của Sách ảnh 56 trang */
+.flip-toc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgba(252, 249, 242, 0.92);
+  color: #1B365D;
+  border: 1px solid rgba(27, 54, 93, 0.2);
+  box-shadow: 0 3px 10px -6px rgba(16, 35, 64, 0.22);
+  transition: all 0.2s ease;
+}
+
+.flip-toc-pill:hover {
+  border-color: #C59B27;
+  background: #FFF9E6;
+}
+
+.flip-toc-pill.is-active {
+  background: #8B1E24;
+  color: #FFFFFF;
+  border-color: #E5C466;
+  box-shadow: 0 6px 14px -6px rgba(139, 30, 36, 0.48);
+}
+
+.flip-toc-pg {
+  font-size: 0.65rem;
+  opacity: 0.75;
+  font-weight: 600;
+}
+
+/* Thanh kéo lướt trang 1 -> 56 */
+.flipbook-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(229, 196, 102, 0.32);
+  outline: none;
+}
+
+.flipbook-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #E5C466;
+  border: 2px solid #8B1E24;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.flipbook-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #E5C466;
+  border: 2px solid #8B1E24;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* Gợi ý: luôn giữ nút mũi tên nhẹ ở 2 mép khi rê chuột */
+.flipbook-desk .flipbook-stage {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (max-width: 640px) {
+  .flipbook-stage {
+    box-shadow:
+      -2px 0 0 #E5DEC9,
+      -4px 0 0 #F4EFE2,
+      2px 0 0 #E5DEC9,
+      4px 0 0 #F4EFE2,
+      0 14px 28px -12px rgba(0, 0, 0, 0.55);
+  }
+  .flipbook-edge-hint {
+    width: 1.9rem;
+    height: 1.9rem;
+    font-size: 1.15rem;
+  }
+  .flipbook-corner-curl {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flipbook-leaf,
+  .flipbook-under-shadow {
+    animation: none !important;
+  }
+}
+
 .dong-son-bg-section {
   position: relative;
 }
