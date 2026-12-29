@@ -1,5 +1,5 @@
 /* =====================================================================
-   DỮ LIỆU MỞ RỘNG – BỘ THẺ THẬT (51 CẶP / 102 MẶT), NGUỒN, QUIZ & SLIDE
+   DỮ LIỆU MỞ RỘNG – BỘ THẺ THẬT (72 CẶP / 144 MẶT), NGUỒN, QUIZ & SLIDE
    Bảo tàng Lịch sử 75 năm – Văn phòng Cơ quan CSĐT (1951 – 2026)
    Tất cả đường dẫn sử dụng ./ tương đối cho GitHub Pages subpath.
    ===================================================================== */
@@ -15,111 +15,42 @@ window.MUSEUM_EXTENDED = {
   },
 
   realLeadershipCardsData: [
-    {
-      id: 'ld-01', num: '01',
-      name: 'Chủ tịch Hồ Chí Minh',
-      role: 'Lãnh tụ kính yêu của Đảng và Dân tộc',
-      date: '11/03/1948',
-      event: 'Thư gửi Công an Khu XII (Sáu điều Bác Hồ dạy CAND)'
-    },
-    {
-      id: 'ld-02', num: '02',
-      name: 'Đồng chí Tô Lâm',
-      role: 'Tổng Bí thư, Chủ tịch nước CHXHCN Việt Nam',
-      date: '30/12/2021',
-      event: 'Lễ kỷ niệm 70 năm Ngày truyền thống lực lượng Điều tra CAND'
-    },
-    {
-      id: 'ld-03', num: '03',
-      name: 'Thượng tướng Nguyễn Văn Long',
-      role: 'Thứ trưởng Bộ Công an, Thủ trưởng Cơ quan CSĐT Bộ Công an',
-      date: '20/12/2026',
-      event: 'Lễ kỷ niệm 75 năm Ngày truyền thống lực lượng'
-    },
-    {
-      id: 'ld-04', num: '04',
-      name: 'Trung tướng Trần Minh Tiến',
-      role: 'Chánh Văn phòng, Phó Thủ trưởng Thường trực Cơ quan CSĐT Bộ Công an',
-      date: '20/12/2026',
-      event: 'Lễ kỷ niệm 75 năm lực lượng Văn phòng Cơ quan CSĐT'
-    },
-    {
-      id: 'ld-05', num: '05',
-      name: 'Chủ tịch Hồ Chí Minh',
-      role: 'Lãnh tụ kính yêu của Đảng và Dân tộc',
-      date: '25/12/1958',
-      event: 'Nói chuyện tại Trường Công an Trung ương'
-    },
-    {
-      id: 'ld-06', num: '06',
-      name: 'Đồng chí Tô Lâm',
-      role: 'Tổng Bí thư, Chủ tịch nước CHXHCN Việt Nam',
-      date: '20/12/2026',
-      event: 'Lễ kỷ niệm 75 năm lực lượng Văn phòng Cơ quan CSĐT'
-    },
-    {
-      id: 'ld-07', num: '07',
-      name: 'Đồng chí Phạm Minh Chính',
-      role: 'Nguyên Thủ tướng Chính phủ',
-      date: '26/12/2024',
-      event: 'Hội nghị Công an toàn quốc lần thứ 80'
-    },
-    {
-      id: 'ld-08', num: '08',
-      name: 'Đại tướng Lương Tam Quang',
-      role: 'Bộ trưởng Bộ Công an',
-      date: '29/07/2024',
-      event: 'Hội nghị sơ kết công tác CSĐT 6 tháng đầu năm 2024'
-    },
-    {
-      id: 'ld-09', num: '09',
-      name: 'Đại tướng Lương Tam Quang',
-      role: 'Bộ trưởng Bộ Công an',
-      date: '16/01/2025',
-      event: 'Hội nghị công tác Cảnh sát điều tra năm 2025'
-    },
-    {
-      id: 'ld-10', num: '10',
-      name: 'Đại tướng Lương Tam Quang',
-      role: 'Bộ trưởng Bộ Công an',
-      date: '16/07/2025',
-      event: 'Hội nghị sơ kết công tác CSĐT 6 tháng đầu năm 2025'
-    },
-    {
-      id: 'ld-11', num: '11',
-      name: 'Đại tướng Lương Tam Quang',
-      role: 'Bộ trưởng Bộ Công an',
-      date: '14/01/2026',
-      event: 'Hội nghị triển khai công tác Cảnh sát điều tra năm 2026'
-    },
-    {
-      id: 'ld-12', num: '12',
-      name: 'Đại tướng Lương Tam Quang',
-      role: 'Bộ trưởng Bộ Công an',
-      date: '18/07/2026',
-      event: 'Hội nghị sơ kết công tác CSĐT 6 tháng đầu năm 2026'
-    },
-    {
-      id: 'ld-13', num: '13',
-      name: 'Thượng tướng Lê Quý Vương',
-      role: 'Nguyên Thứ trưởng Bộ Công an',
-      date: '19/12/2016',
-      event: 'Lễ kỷ niệm 65 năm Ngày truyền thống Văn phòng CQCSĐT'
-    },
-    {
-      id: 'ld-14', num: '14',
-      name: 'Trung tướng Trần Minh Tiến',
-      role: 'Chánh Văn phòng, Phó Thủ trưởng Thường trực Cơ quan CSĐT Bộ Công an',
-      date: '12/2026',
-      event: 'Đón nhận danh hiệu Anh hùng LLVT nhân dân'
-    },
-    {
-      id: 'ld-15', num: '15',
-      name: 'Trung tướng Trần Minh Tiến',
-      role: 'Chánh Văn phòng, Phó Thủ trưởng Thường trực Cơ quan CSĐT Bộ Công an',
-      date: '20/12/2026',
-      event: 'Diễn văn Lễ kỷ niệm 75 năm lực lượng'
-    }
+    { id: 'ld-01', num: '01', name: 'Chủ tịch Hồ Chí Minh', role: 'Lãnh tụ kính yêu của Đảng và Dân tộc', date: '11/03/1948', event: 'Thư gửi Công an Khu XII (Sáu điều Bác Hồ dạy CAND)' },
+    { id: 'ld-02', num: '02', name: 'Chủ tịch Hồ Chí Minh', role: 'Lãnh tụ kính yêu của Đảng và Dân tộc', date: '11/03/1948', event: 'Thư gửi đồng chí Hoàng Mai, Giám đốc Công an Khu XII' },
+    { id: 'ld-03', num: '03', name: 'Chủ tịch Hồ Chí Minh', role: 'Lãnh tụ kính yêu của Đảng và Dân tộc', date: '15/01/1950', event: 'Thư gửi Hội nghị Công an toàn quốc lần thứ 5' },
+    { id: 'ld-04', num: '04', name: 'Chủ tịch Hồ Chí Minh', role: 'Lãnh tụ kính yêu của Đảng và Dân tộc', date: '15/01/1950', event: 'Thư gửi Hội nghị Công an toàn quốc lần thứ 5' },
+    { id: 'ld-05', num: '05', name: 'Chủ tịch Hồ Chí Minh', role: 'Lãnh tụ kính yêu của Đảng và Dân tộc', date: '15/01/1950', event: 'Thư gửi Hội nghị Công an toàn quốc lần thứ 5' },
+    { id: 'ld-06', num: '06', name: 'Chủ tịch Hồ Chí Minh', role: 'Lãnh tụ kính yêu của Đảng và Dân tộc', date: '1951', event: 'Bài nói tại Trường Công an Trung cấp khóa II' },
+    { id: 'ld-07', num: '07', name: 'Chủ tịch Hồ Chí Minh', role: 'Lãnh tụ kính yêu của Đảng và Dân tộc', date: '1951', event: 'Bài nói tại Trường Công an Trung cấp khóa II' },
+    { id: 'ld-08', num: '08', name: 'Chủ tịch Hồ Chí Minh', role: 'Lãnh tụ kính yêu của Đảng và Dân tộc', date: '01/1956', event: 'Hội nghị Công an toàn quốc lần thứ 10' },
+    { id: 'ld-09', num: '09', name: 'Chủ tịch Hồ Chí Minh', role: 'Lãnh tụ kính yêu của Đảng và Dân tộc', date: '01/1956', event: 'Hội nghị Công an toàn quốc lần thứ 10' },
+    { id: 'ld-10', num: '10', name: 'Chủ tịch Hồ Chí Minh', role: 'Lãnh tụ kính yêu của Đảng và Dân tộc', date: '25/12/1958', event: 'Lớp nghiên cứu khóa I & lớp bổ túc khóa VI, Trường Công an TW' },
+    { id: 'ld-11', num: '11', name: 'Chủ tịch Hồ Chí Minh', role: 'Lãnh tụ kính yêu của Đảng và Dân tộc', date: '29/04/1963', event: 'Hội nghị cán bộ ngành Công an' },
+    { id: 'ld-12', num: '12', name: 'Chủ tịch Hồ Chí Minh', role: 'Lãnh tụ kính yêu của Đảng và Dân tộc', date: '02/08/2005', event: 'Báo Nhân Dân: “Chủ tịch Hồ Chí Minh giáo dục, rèn luyện CAND”' },
+    { id: 'ld-13', num: '13', name: 'Đồng chí Tô Lâm', role: 'Tổng Bí thư, Chủ tịch nước CHXHCN Việt Nam', date: '30/12/2021', event: 'Lễ kỷ niệm 70 năm Ngày truyền thống lực lượng Điều tra CAND' },
+    { id: 'ld-14', num: '14', name: 'Đồng chí Tô Lâm', role: 'Tổng Bí thư, Chủ tịch nước CHXHCN Việt Nam', date: '20/12/2026', event: 'Lễ kỷ niệm 75 năm lực lượng Văn phòng Cơ quan CSĐT' },
+    { id: 'ld-15', num: '15', name: 'Đồng chí Tô Lâm', role: 'Tổng Bí thư, Chủ tịch nước CHXHCN Việt Nam', date: '20/12/2026', event: 'Lễ kỷ niệm 75 năm Ngày truyền thống lực lượng Văn phòng CSĐT' },
+    { id: 'ld-16', num: '16', name: 'Đồng chí Tô Lâm', role: 'Tổng Bí thư, Chủ tịch nước CHXHCN Việt Nam', date: '20/12/2026', event: 'Lễ kỷ niệm 75 năm lực lượng Văn phòng Cơ quan CSĐT' },
+    { id: 'ld-17', num: '17', name: 'Đồng chí Tô Lâm', role: 'Tổng Bí thư, Chủ tịch nước CHXHCN Việt Nam', date: '20/12/2026', event: 'Lễ kỷ niệm 75 năm lực lượng Văn phòng Cơ quan CSĐT' },
+    { id: 'ld-18', num: '18', name: 'Đồng chí Trần Đại Quang', role: 'Đại tướng, nguyên Bộ trưởng Bộ Công an', date: '27/12/2011', event: 'Báo CAND đăng bài kỷ niệm 60 năm lực lượng Văn phòng Cơ quan CSĐT' },
+    { id: 'ld-19', num: '19', name: 'Đồng chí Phạm Minh Chính', role: 'Nguyên Thủ tướng Chính phủ', date: '26/12/2024', event: 'Hội nghị Công an toàn quốc lần thứ 80' },
+    { id: 'ld-20', num: '20', name: 'Đồng chí Phạm Minh Chính', role: 'Nguyên Thủ tướng Chính phủ', date: '26/12/2024', event: 'Hội nghị Công an toàn quốc lần thứ 80' },
+    { id: 'ld-21', num: '21', name: 'Đồng chí Nguyễn Duy Ngọc', role: 'Nguyên Thứ trưởng Bộ Công an', date: '26/05/2022', event: 'Hội thảo về ghi âm, ghi hình có âm thanh trong hỏi cung bị can' },
+    { id: 'ld-22', num: '22', name: 'Đại tướng Lương Tam Quang', role: 'Bộ trưởng Bộ Công an', date: '29/07/2024', event: 'Hội nghị sơ kết công tác CSĐT 6 tháng đầu năm 2024' },
+    { id: 'ld-23', num: '23', name: 'Đại tướng Lương Tam Quang', role: 'Bộ trưởng Bộ Công an', date: '16/01/2025', event: 'Hội nghị công tác Cảnh sát điều tra năm 2025' },
+    { id: 'ld-24', num: '24', name: 'Đại tướng Lương Tam Quang', role: 'Bộ trưởng Bộ Công an', date: '20/06/2025', event: 'Đại hội Đảng bộ Văn phòng Cơ quan CSĐT Bộ Công an lần thứ XV' },
+    { id: 'ld-25', num: '25', name: 'Đại tướng Lương Tam Quang', role: 'Bộ trưởng Bộ Công an', date: '16/07/2025', event: 'Hội nghị sơ kết công tác CSĐT 6 tháng đầu năm 2025' },
+    { id: 'ld-26', num: '26', name: 'Đại tướng Lương Tam Quang', role: 'Bộ trưởng Bộ Công an', date: '14/01/2026', event: 'Hội nghị triển khai công tác Cảnh sát điều tra năm 2026' },
+    { id: 'ld-27', num: '27', name: 'Đại tướng Lương Tam Quang', role: 'Bộ trưởng Bộ Công an', date: '18/07/2026', event: 'Hội nghị sơ kết công tác CSĐT 6 tháng đầu năm 2026' },
+    { id: 'ld-28', num: '28', name: 'Thượng tướng Nguyễn Văn Long', role: 'Thứ trưởng Bộ Công an, Thủ trưởng Cơ quan CSĐT', date: '22/12/2025', event: 'Hội nghị tổng kết công tác năm 2025 của Văn phòng CQCSĐT' },
+    { id: 'ld-29', num: '29', name: 'Thượng tướng Nguyễn Văn Long', role: 'Thứ trưởng Bộ Công an, Thủ trưởng Cơ quan CSĐT', date: '22/12/2025', event: 'Hội nghị tổng kết công tác năm 2025 của Văn phòng CQCSĐT' },
+    { id: 'ld-30', num: '30', name: 'Thượng tướng Nguyễn Văn Long', role: 'Thứ trưởng Bộ Công an, Thủ trưởng Cơ quan CSĐT', date: '20/12/2026', event: 'Lễ kỷ niệm 75 năm lực lượng Văn phòng Cơ quan CSĐT' },
+    { id: 'ld-31', num: '31', name: 'Thượng tướng Lê Quý Vương', role: 'Nguyên Thứ trưởng Bộ Công an', date: '19/12/2016', event: 'Lễ kỷ niệm 65 năm Ngày truyền thống Văn phòng CQCSĐT' },
+    { id: 'ld-32', num: '32', name: 'Trung tướng Trần Minh Tiến', role: 'Chánh Văn phòng, Phó Thủ trưởng Thường trực CQCSĐT', date: '12/2026', event: 'Đón nhận danh hiệu Anh hùng LLVT nhân dân' },
+    { id: 'ld-33', num: '33', name: 'Trung tướng Trần Minh Tiến', role: 'Chánh Văn phòng, Phó Thủ trưởng Thường trực CQCSĐT', date: '17/12/2026', event: 'Trả lời phỏng vấn Báo CAND về hành trình điều tra các đại án' },
+    { id: 'ld-34', num: '34', name: 'Trung tướng Trần Minh Tiến', role: 'Chánh Văn phòng, Phó Thủ trưởng Thường trực CQCSĐT', date: '20/12/2026', event: 'Lễ kỷ niệm 75 năm lực lượng Văn phòng Cơ quan CSĐT' },
+    { id: 'ld-35', num: '35', name: 'Trung tướng Trần Minh Tiến', role: 'Chánh Văn phòng, Phó Thủ trưởng Thường trực CQCSĐT', date: '20/12/2026', event: 'Diễn văn Lễ kỷ niệm 75 năm lực lượng Văn phòng Cơ quan CSĐT' },
+    { id: 'ld-36', num: '36', name: 'Trung tướng Trần Văn Vệ', role: 'Nguyên Chánh Văn phòng Cơ quan CSĐT Bộ Công an', date: '31/01/2019', event: 'Trả lời phỏng vấn Chuyên đề Cảnh sát toàn cầu, Báo CAND' }
   ].map(c => Object.assign({}, c, {
     front: `./assets/images/real-cards/lanh-dao/${c.num}-front.webp`,
     back: `./assets/images/real-cards/lanh-dao/${c.num}-back.webp`
@@ -327,7 +258,7 @@ window.MUSEUM_EXTENDED = {
       q: 'Bộ thẻ chiến công 10×15cm trong triển lãm số này ghi nhận tổng cộng bao nhiêu chuyên án, đại án tiêu biểu?',
       options: ['12 thẻ', '24 thẻ', '36 thẻ', '48 thẻ'],
       answer: 2,
-      explain: 'Trọn bộ gồm 36 thẻ chiến công hai mặt (từ Tiểu phỉ vùng Đông Bắc 1955–1959 đến sữa giả Rance Pharma – Hacofood Group 2026), kèm 15 thẻ lời chỉ đạo lãnh đạo.',
+      explain: 'Trọn bộ gồm 36 thẻ chiến công hai mặt (từ Tiểu phỉ vùng Đông Bắc 1955–1959 đến sữa giả Rance Pharma – Hacofood Group 2026), kèm 36 thẻ lời chỉ đạo lãnh đạo (tổng 72 bộ thẻ · 144 mặt ảnh).',
       sourceId: 'src-awards'
     }
   ],
@@ -338,8 +269,8 @@ window.MUSEUM_EXTENDED = {
       kicker: 'Mở đầu triển lãm',
       title: 'Bảo tàng Lịch sử 75 năm Văn phòng Cơ quan CSĐT',
       subtitle: '31/12/1951 – 31/12/2026 • Học viện Cảnh sát nhân dân',
-      body: 'Hành trình Truyền thống – Bản lĩnh – Cống hiến – Đổi mới – Phát triển, kết nối tư liệu số, 51 bộ thẻ hai mặt, AI Đại úy Nguyễn Phan Hiền Anh và không gian thực tế ảo VR 3D.',
-      bullets: ['09 dấu mốc biên niên lịch sử (1945 – 2026)', '06 chương sách ảnh A3 số hóa có thuyết minh', '36 thẻ Chiến công + 15 thẻ Dấu ấn Lãnh đạo (102 mặt ảnh)'],
+      body: 'Hành trình Truyền thống – Bản lĩnh – Cống hiến – Đổi mới – Phát triển, kết nối tư liệu số, 72 bộ thẻ hai mặt, AI Đại úy Nguyễn Phan Hiền Anh và không gian thực tế ảo VR 3D.',
+      bullets: ['09 dấu mốc biên niên lịch sử (1945 – 2026)', '56 trang Sách ảnh lật cong kiểu FlipHTML5', '36 thẻ Chiến công + 36 thẻ Dấu ấn Lãnh đạo (144 mặt ảnh)'],
       image: './assets/images/hero-banner-official.jpg',
       sourceId: 'src-1951'
     },
@@ -367,7 +298,7 @@ window.MUSEUM_EXTENDED = {
       subtitle: '06 dấu ấn chỉ đạo xuyên suốt 75 năm',
       body: 'Lãnh đạo Đảng, Nhà nước và Bộ Công an luôn xác lập chuẩn mực đạo đức, kỷ luật thép và vị thế “trái tim”, “đầu não”, “hệ thần kinh trung ương” của lực lượng.',
       bullets: ['Chủ tịch Hồ Chí Minh (11/03/1948 & 1962)', 'Đại tướng Tô Lâm – Lễ kỷ niệm 70 năm (30/12/2021)', 'Tổng Bí thư, Chủ tịch nước Tô Lâm – Lễ 75 năm (20/12/2026)'],
-      image: './assets/images/real-cards/lanh-dao/06-back.webp',
+      image: './assets/images/real-cards/lanh-dao/14-back.webp',
       sourceId: 'src-2026-speech'
     },
     {
@@ -411,7 +342,7 @@ window.MUSEUM_EXTENDED = {
       title: 'Khám phá Bảo tàng VR 3D & AI Hướng dẫn',
       subtitle: 'Đại úy Nguyễn Phan Hiền Anh (Số hiệu 506-914)',
       body: 'Quét và trải nghiệm trực tiếp không gian 3D 360° (vr.html), trò chuyện hỏi đáp tiếng Việt với AI có giọng đọc & micro, và thử sức 10 câu trắc nghiệm 75 năm!',
-      bullets: ['Phòng 3D 20×26m tích hợp bục lục giác 75 năm', '51 bộ thẻ lật 2 mặt sắc nét trên mọi thiết bị', 'Hoạt động mượt trên điện thoại 360–430px'],
+      bullets: ['Phòng 3D 20×26m tích hợp bục lục giác 75 năm', '72 bộ thẻ lật 2 mặt sắc nét trên mọi thiết bị', 'Hoạt động mượt trên điện thoại 360–430px'],
       image: './assets/images/gallery/khu-06.jpg',
       sourceId: 'src-awards'
     }

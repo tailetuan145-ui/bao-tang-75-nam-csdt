@@ -2,7 +2,7 @@
    CÁC TÍNH NĂNG NÂNG CẤP GÓI 3
    1. Biểu đồ vòng tròn tương tác "Hoa Lịch Sử 75 Năm" (SVG)
    2. Ngăn kéo "Xem nguồn nguyên văn" (Source Provenance Drawer)
-   3. Bộ 51 cặp thẻ thật (36 Chiến công + 15 Lãnh đạo = 102 mặt WebP)
+   3. Bộ 72 cặp thẻ thật (36 Chiến công + 36 Lãnh đạo = 144 mặt WebP)
       kèm bản đồ ô số 01->36, lọc lĩnh vực, tìm không dấu & phóng to
    4. Trắc nghiệm nhanh 10 câu "Hành trình 75 năm"
    5. Chế độ Trình chiếu thuyết trình toàn màn hình (Presentation Mode)
@@ -101,7 +101,7 @@
 
     const pillars = [
       { id: 'to-chuc', label: 'Tổ chức', target: '#timeline', info: '9 dấu mốc tổ chức từ Phòng Chấp pháp (1951) đến Văn phòng Cơ quan CSĐT (2004–2026).', src: 'src-2004' },
-      { id: 'chi-dao', label: '15 Chỉ đạo', target: '#realCardsSection', info: '15 bộ thẻ hai mặt lời chỉ đạo của Chủ tịch Hồ Chí Minh, Lãnh đạo Đảng, Chính phủ & Bộ Công an.', src: 'src-bacho' },
+      { id: 'chi-dao', label: '36 Chỉ đạo', target: '#realCardsSection', info: '36 bộ thẻ hai mặt lời chỉ đạo của Chủ tịch Hồ Chí Minh, Lãnh đạo Đảng, Chính phủ & Bộ Công an.', src: 'src-bacho' },
       { id: 'chien-cong', label: '36 Án', target: '#realCardsSection', info: '36 bộ thẻ chiến công hai mặt (1996–2025) khẳng định “không có vùng cấm, không có ngoại lệ”.', src: 'src-awards' },
       { id: 'cds', label: 'QĐ 422', target: '#archive', info: 'Đề án chuyển đổi số toàn trình tố tụng hình sự (10/3/2026).', src: 'src-qd422' },
       { id: 't2030', label: '2030', target: '#photobook', info: 'Nòng cốt xây dựng “xã hội không tội phạm” theo lộ trình 2027 – 2030.', src: 'src-2026-speech' }
@@ -279,7 +279,7 @@
 
       grid.innerHTML = list.map((c, idx) => `
         <div class="space-y-2">
-          <div class="real-flip-card" data-real-idx="${idx}" tabindex="0" role="button" aria-label="Lật thẻ lãnh đạo ${esc(c.name)}">
+          <div class="real-flip-card is-battle" data-real-idx="${idx}" tabindex="0" role="button" aria-label="Lật thẻ lãnh đạo ${esc(c.name)}">
             <div class="real-flip-inner">
               <div class="real-flip-face"><img src="${esc(c.front)}" alt="Mặt trước: ${esc(c.name)}" loading="lazy" /></div>
               <div class="real-flip-face real-flip-back"><img src="${esc(c.back)}" alt="Mặt sau lời chỉ đạo: ${esc(c.name)}" loading="lazy" /></div>

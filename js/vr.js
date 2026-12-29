@@ -177,7 +177,7 @@ function buildExhibitCatalog() {
         '05 nhiệm vụ chiến lược gắn điều tra với kiến tạo phát triển.'
       ],
       companions: [
-        { img: './assets/images/real-cards/lanh-dao/06-back.webp', badge: '20/12/2026', title: 'Chỉ đạo Tổng Bí thư Tô Lâm', sub: 'Chủ động nhận diện, đi trước tội phạm.' },
+        { img: './assets/images/real-cards/lanh-dao/14-back.webp', badge: '20/12/2026', title: 'Chỉ đạo Tổng Bí thư Tô Lâm', sub: 'Chủ động nhận diện, đi trước tội phạm.' },
         { img: './assets/images/real-cards/lanh-dao/01-back.webp', badge: '11/03/1948', title: 'Sáu điều Bác Hồ dạy CAND', sub: 'Thư gửi Công an Khu XII.' }
       ],
       x: 9.82, z: 0.0, rotY: -Math.PI / 2,
