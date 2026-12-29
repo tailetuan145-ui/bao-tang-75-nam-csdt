@@ -3458,8 +3458,8 @@ async function init3D() {
 
 // -------------------- CỔNG KHÓA TẠM THỜI BẢO TÀNG VR 3D --------------------
 const VR_LOCK_CONFIG = {
-  // Đổi thành false khi muốn mở lại Bảo tàng VR 3D công khai
-  enabled: true,
+  // Đổi thành true khi muốn tạm khóa lại Bảo tàng VR 3D bằng mật khẩu
+  enabled: false,
   passHashHex: 'ba997341a7c7608bd68c0b9b3ebae13de3193532917d91e174e6a8b35dcba577',
   storageKey: 'csdt_vr_unlocked_v1'
 };
