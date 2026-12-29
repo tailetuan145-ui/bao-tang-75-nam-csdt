@@ -1068,6 +1068,8 @@ async function init3D() {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.06;
+  renderer.xr.enabled = true;
+  renderer.xr.setReferenceSpaceType('local-floor');
 
   const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy() || 1);
   const textureLoader = new THREE.TextureLoader();
@@ -1076,8 +1078,20 @@ async function init3D() {
   scene.background = new THREE.Color('#E9E4DA');
   scene.fog = new THREE.Fog('#E9E4DA', 24, 42);
 
+  // CameraRig bọc camera để tương thích hoàn toàn 6DoF WebXR trên Meta Quest 2
+  const cameraRig = new THREE.Group();
+  scene.add(cameraRig);
+
   const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 60);
   camera.rotation.order = 'YXZ';
+  cameraRig.add(camera);
+
+  const tmpWorldPos = new THREE.Vector3();
+  const tmpWorldDir = new THREE.Vector3();
+  const tmpRightDir = new THREE.Vector3();
+  const tmpQuat = new THREE.Quaternion();
+  const tmpRayOrigin = new THREE.Vector3();
+  const tmpRayDir = new THREE.Vector3();
 
   // Camera trạng thái
   const state = {
@@ -1087,10 +1101,13 @@ async function init3D() {
     joyX: 0, joyY: 0,
     started: false,
     sbsMode: false,
+    inXR: false,
     autoTour: false,
     tourIndex: 0,
     tourHold: 0,
-    tween: null
+    tween: null,
+    xrSession: null,
+    snapTurnReady: true
   };
 
   // -------------------- ÁNH SÁNG BẢO TÀNG DỊU ẤM --------------------
@@ -2276,7 +2293,32 @@ async function init3D() {
     }
   }
 
+  function placeGroupInFrontOfViewer(group, dist, yOffset) {
+    if (state.inXR) {
+      camera.getWorldPosition(tmpWorldPos);
+      camera.getWorldDirection(tmpWorldDir);
+      tmpWorldDir.y = 0;
+      if (tmpWorldDir.lengthSq() < 0.0001) tmpWorldDir.set(0, 0, -1);
+      tmpWorldDir.normalize();
+      group.position.set(
+        tmpWorldPos.x + tmpWorldDir.x * dist,
+        tmpWorldPos.y + (yOffset || -0.04),
+        tmpWorldPos.z + tmpWorldDir.z * dist
+      );
+      group.lookAt(tmpWorldPos.x, group.position.y, tmpWorldPos.z);
+    } else {
+      const fx = -Math.sin(state.yaw);
+      const fz = -Math.cos(state.yaw);
+      group.position.set(state.x + fx * dist, EYE_HEIGHT + (yOffset || -0.02), state.z + fz * dist);
+      group.rotation.set(0, state.yaw, 0);
+    }
+  }
+
   function positionVr3DBookInFront() {
+    if (state.inXR) {
+      placeGroupInFrontOfViewer(vr3DBookGroup, 1.55, -0.06);
+      return;
+    }
     const vFovRad = ((camera.fov || 60) * Math.PI) / 180;
     const eyeAspect = state.sbsMode
       ? (window.innerWidth / 2) / Math.max(1, window.innerHeight)
@@ -2288,10 +2330,7 @@ async function init3D() {
     const distW = halfNeedW / (tanHalfH * 0.90);
     const distH = halfNeedH / (tanHalfV * 0.78);
     const dist = Math.max(1.55, Math.min(5.2, Math.max(distW, distH)));
-    const fx = -Math.sin(state.yaw);
-    const fz = -Math.cos(state.yaw);
-    vr3DBookGroup.position.set(state.x + fx * dist, EYE_HEIGHT - 0.02, state.z + fz * dist);
-    vr3DBookGroup.rotation.set(0, state.yaw, 0);
+    placeGroupInFrontOfViewer(vr3DBookGroup, dist, -0.02);
   }
 
   function openVr3DBook(startPage) {
@@ -2401,6 +2440,461 @@ async function init3D() {
     syncVrSoundButtons();
     if (vrBookSoundEnabled) playVrFlipSound();
   });
+
+  // -------------------- BẢNG THÔNG TIN HIỆN VẬT 3D (DÙNG TRONG META QUEST 2 WEBXR) --------------------
+  const vr3DInfo = { isOpen: false, exhibitIdx: 0 };
+  const vr3DInfoGroup = new THREE.Group();
+  vr3DInfoGroup.visible = false;
+  scene.add(vr3DInfoGroup);
+
+  const infoCanvas = document.createElement('canvas');
+  infoCanvas.width = 1280;
+  infoCanvas.height = 800;
+  const infoCtx = infoCanvas.getContext('2d');
+  const infoTex = new THREE.CanvasTexture(infoCanvas);
+  infoTex.colorSpace = THREE.SRGBColorSpace;
+  infoTex.anisotropy = maxAniso;
+
+  const infoBoard = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.62, 1.01),
+    new THREE.MeshBasicMaterial({ map: infoTex, side: THREE.DoubleSide })
+  );
+  vr3DInfoGroup.add(infoBoard);
+
+  const infoFrame = new THREE.Mesh(
+    new THREE.BoxGeometry(1.68, 1.07, 0.028),
+    matGold
+  );
+  infoFrame.position.z = -0.018;
+  vr3DInfoGroup.add(infoFrame);
+
+  function makeInfoActionBtn(label, xPos, bg, border, txtColor, action) {
+    const c = document.createElement('canvas');
+    c.width = 320;
+    c.height = 86;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = bg;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(6, 6, 308, 74, 22);
+    else ctx.rect(6, 6, 308, 74);
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = border;
+    ctx.stroke();
+    ctx.fillStyle = txtColor;
+    ctx.font = 'bold 28px "Be Vietnam Pro", Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(label, 160, 44);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    const m = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.36, 0.098),
+      new THREE.MeshBasicMaterial({ map: t, transparent: true, side: THREE.DoubleSide })
+    );
+    m.position.set(xPos, -0.60, 0.015);
+    m.userData.infoAction = action;
+    vr3DInfoGroup.add(m);
+    return m;
+  }
+
+  const vr3DInfoMeshes = [
+    makeInfoActionBtn('← Trước', -0.58, '#1B365D', '#E5C466', '#FFFFFF', 'prev'),
+    makeInfoActionBtn('🔊 Thuyết minh', -0.18, '#8B1E24', '#E5C466', '#E5C466', 'speak'),
+    makeInfoActionBtn('Tiếp →', 0.22, '#C59B27', '#FFF3C4', '#102340', 'next'),
+    makeInfoActionBtn('✕ Đóng', 0.60, '#102340', '#F87171', '#FECACA', 'close')
+  ];
+
+  const infoImgCache = new Map();
+  function drawVr3DInfoPanel(item) {
+    if (!item) return;
+    const ctx = infoCtx;
+    const W = infoCanvas.width;
+    const H = infoCanvas.height;
+
+    const grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, '#0E203C');
+    grad.addColorStop(0.6, '#1B365D');
+    grad.addColorStop(1, '#581217');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = '#E5C466';
+    ctx.lineWidth = 8;
+    ctx.strokeRect(18, 18, W - 36, H - 36);
+
+    // Khung ảnh bên trái
+    const px = 52; const py = 128; const pw = 490; const ph = 560;
+    ctx.fillStyle = '#091527';
+    ctx.fillRect(px, py, pw, ph);
+    ctx.strokeStyle = 'rgba(229,196,102,0.55)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(px, py, pw, ph);
+
+    const drawPhoto = img => {
+      const iw = img.naturalWidth || img.width;
+      const ih = img.naturalHeight || img.height;
+      const sc = Math.min((pw - 16) / Math.max(1, iw), (ph - 16) / Math.max(1, ih));
+      const dw = iw * sc;
+      const dh = ih * sc;
+      ctx.drawImage(img, px + (pw - dw) / 2, py + (ph - dh) / 2, dw, dh);
+      infoTex.needsUpdate = true;
+    };
+
+    if (item.image) {
+      const cached = infoImgCache.get(item.image);
+      if (cached && cached.complete && cached.naturalWidth > 0) {
+        drawPhoto(cached);
+      } else if (!cached) {
+        const im = new Image();
+        im.crossOrigin = 'anonymous';
+        im.onload = () => {
+          infoImgCache.set(item.image, im);
+          if (vr3DInfo.isOpen && EXHIBITS[vr3DInfo.exhibitIdx] === item) drawVr3DInfoPanel(item);
+        };
+        im.src = item.image;
+        infoImgCache.set(item.image, im);
+      }
+    }
+
+    // Header badge
+    ctx.fillStyle = '#C59B27';
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(52, 48, 330, 50, 14);
+    else ctx.rect(52, 48, 330, 50);
+    ctx.fill();
+    ctx.fillStyle = '#102340';
+    ctx.font = 'bold 24px "Be Vietnam Pro", Arial, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(String(item.badge || 'TƯ LIỆU').toUpperCase().slice(0, 22), 72, 74);
+
+    ctx.fillStyle = '#E5C466';
+    ctx.font = 'bold 24px "Be Vietnam Pro", Arial, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(`${item.period || '1951 – 2026'}  •  ${vr3DInfo.exhibitIdx + 1}/${EXHIBITS.length}`, W - 52, 74);
+
+    // Tiêu đề & nội dung bên phải
+    const rx = 582;
+    const rw = W - rx - 58;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 42px "Playfair Display", Georgia, serif';
+    const tLines = wrapLines(ctx, item.title || '', rw).slice(0, 2);
+    let ty = 132;
+    tLines.forEach(line => { ctx.fillText(line, rx, ty); ty += 52; });
+
+    ctx.strokeStyle = '#E5C466';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(rx, ty + 6);
+    ctx.lineTo(rx + 180, ty + 6);
+    ctx.stroke();
+
+    ctx.fillStyle = '#E2E8F0';
+    ctx.font = '25px "Be Vietnam Pro", Arial, sans-serif';
+    let dy = ty + 32;
+    wrapLines(ctx, item.desc || '', rw).slice(0, 7).forEach(line => {
+      ctx.fillText(line, rx, dy);
+      dy += 36;
+    });
+
+    if (Array.isArray(item.highlights) && item.highlights.length > 0 && dy < H - 140) {
+      dy += 18;
+      ctx.fillStyle = '#E5C466';
+      ctx.font = 'bold 22px "Be Vietnam Pro", Arial, sans-serif';
+      item.highlights.slice(0, 3).forEach(h => {
+        if (dy > H - 72) return;
+        const lines = wrapLines(ctx, `✦ ${h}`, rw).slice(0, 2);
+        lines.forEach(l => {
+          if (dy <= H - 72) { ctx.fillText(l, rx, dy); dy += 32; }
+        });
+      });
+    }
+
+    infoTex.needsUpdate = true;
+  }
+
+  function closeVr3DInfoPanel() {
+    vr3DInfo.isOpen = false;
+    vr3DInfoGroup.visible = false;
+    stopSpeech();
+  }
+
+  function openVr3DInfoPanel(exhibitId) {
+    const idx = EXHIBITS.findIndex(e => e.id === exhibitId);
+    if (idx < 0) return;
+    closeVr3DBook();
+    vr3DInfo.exhibitIdx = idx;
+    vr3DInfo.isOpen = true;
+    drawVr3DInfoPanel(EXHIBITS[idx]);
+    placeGroupInFrontOfViewer(vr3DInfoGroup, 1.85, -0.02);
+    vr3DInfoGroup.visible = true;
+  }
+
+  function stepVr3DInfoPanel(delta) {
+    if (!vr3DInfo.isOpen) return;
+    stopSpeech();
+    vr3DInfo.exhibitIdx = (vr3DInfo.exhibitIdx + delta + EXHIBITS.length) % EXHIBITS.length;
+    drawVr3DInfoPanel(EXHIBITS[vr3DInfo.exhibitIdx]);
+  }
+
+  // -------------------- HỖ TRỢ WEBXR / META QUEST 2 (TAY CẦM TOUCH & TIA LASER) --------------------
+  const questControllers = [];
+  const controllerRayLength = 10;
+
+  function buildQuestController(index) {
+    const ctrl = renderer.xr.getController(index);
+    ctrl.visible = false;
+    cameraRig.add(ctrl);
+
+    // Tia laser chỉ chọn hiện vật
+    const lineGeo = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(0, 0, 0),
+      new THREE.Vector3(0, 0, -controllerRayLength)
+    ]);
+    const lineMat = new THREE.LineBasicMaterial({ color: '#E5C466', transparent: true, opacity: 0.72 });
+    const rayLine = new THREE.Line(lineGeo, lineMat);
+    ctrl.add(rayLine);
+
+    // Chấm tròn đầu tia khi chạm mặt vật thể
+    const dot = new THREE.Mesh(
+      new THREE.SphereGeometry(0.022, 12, 12),
+      new THREE.MeshBasicMaterial({ color: '#38BDF8' })
+    );
+    dot.visible = false;
+    ctrl.add(dot);
+
+    // Tay cầm low-poly gọn nhẹ (không cần tải file .glb ngoài)
+    const handle = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.018, 0.022, 0.14, 10),
+      new THREE.MeshStandardMaterial({ color: '#1E293B', roughness: 0.55, metalness: 0.35 })
+    );
+    handle.rotation.x = Math.PI / 2.2;
+    handle.position.set(0, -0.025, 0.04);
+    ctrl.add(handle);
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(0.042, 0.008, 8, 20),
+      matGold
+    );
+    ring.position.set(0, 0.01, -0.03);
+    ring.rotation.x = Math.PI / 3;
+    ctrl.add(ring);
+
+    const getCtrlRay = () => {
+      ctrl.getWorldPosition(tmpRayOrigin);
+      tmpQuat.setFromRotationMatrix(ctrl.matrixWorld);
+      tmpRayDir.set(0, 0, -1).applyQuaternion(tmpQuat).normalize();
+      raycaster.set(tmpRayOrigin, tmpRayDir);
+    };
+
+    ctrl.addEventListener('selectstart', () => {
+      if (!state.inXR) return;
+      getCtrlRay();
+
+      if (vr3DInfo.isOpen) {
+        const iHits = raycaster.intersectObjects(vr3DInfoMeshes, false);
+        if (iHits.length > 0) {
+          const act = iHits[0].object.userData.infoAction;
+          if (act === 'prev') stepVr3DInfoPanel(-1);
+          else if (act === 'next') stepVr3DInfoPanel(1);
+          else if (act === 'close') closeVr3DInfoPanel();
+          else if (act === 'speak') {
+            if (isSpeaking) stopSpeech();
+            else {
+              const it = EXHIBITS[vr3DInfo.exhibitIdx];
+              if (it) speakText(`${it.badge}: ${it.title}. ${it.desc}`);
+            }
+          }
+          return;
+        }
+      }
+
+      if (vr3DBook.isOpen) {
+        const bHits = raycaster.intersectObjects(vr3DBookMeshes.filter(m => m.visible), false);
+        if (bHits.length > 0) {
+          const act = bHits[0].object.userData.bookAction;
+          if (act === 'next') flipVr3DBook(1);
+          else if (act === 'prev') flipVr3DBook(-1);
+          else if (act === 'close') closeVr3DBook();
+        }
+        return;
+      }
+
+      const hits = raycaster.intersectObjects(interactiveMeshes, false);
+      if (hits.length > 0 && hits[0].distance < 15) {
+        const exId = hits[0].object.userData.exhibitId;
+        if (exId && exId.startsWith('sach-')) {
+          openVr3DBook(vrLastBookPage);
+        } else {
+          openVr3DInfoPanel(exId);
+        }
+      }
+    });
+
+    ctrl.userData = { rayLine, dot, getCtrlRay };
+    questControllers.push(ctrl);
+  }
+  buildQuestController(0);
+  buildQuestController(1);
+
+  function updateQuestControllerRays() {
+    if (!state.inXR) return;
+    questControllers.forEach(ctrl => {
+      ctrl.visible = true;
+      const { rayLine, dot, getCtrlRay } = ctrl.userData;
+      getCtrlRay();
+      let hit = null;
+      if (vr3DInfo.isOpen) {
+        const h = raycaster.intersectObjects(vr3DInfoMeshes, false);
+        if (h.length > 0) hit = h[0];
+      } else if (vr3DBook.isOpen) {
+        const h = raycaster.intersectObjects(vr3DBookMeshes.filter(m => m.visible), false);
+        if (h.length > 0) hit = h[0];
+      } else {
+        const h = raycaster.intersectObjects(interactiveMeshes, false);
+        if (h.length > 0 && h[0].distance < 15) hit = h[0];
+      }
+
+      if (hit) {
+        const d = Math.min(controllerRayLength, hit.distance);
+        rayLine.scale.z = d / controllerRayLength;
+        rayLine.material.color.set('#38BDF8');
+        dot.position.set(0, 0, -d);
+        dot.visible = true;
+      } else {
+        rayLine.scale.z = 1;
+        rayLine.material.color.set('#E5C466');
+        dot.visible = false;
+      }
+    });
+  }
+
+  function pollQuestThumbsticks(dt) {
+    const session = state.xrSession;
+    if (!session || !session.inputSources) return;
+    let moveFwd = 0;
+    let moveStrafe = 0;
+    let turnX = 0;
+
+    for (const src of session.inputSources) {
+      const gp = src.gamepad;
+      if (!gp || !gp.axes || gp.axes.length < 2) continue;
+      // Quest Touch: axes[2], axes[3] là thumbstick chính; fallback axes[0], axes[1]
+      const axX = gp.axes.length >= 4 ? gp.axes[2] : gp.axes[0];
+      const axY = gp.axes.length >= 4 ? gp.axes[3] : gp.axes[1];
+      if (src.handedness === 'left') {
+        if (Math.abs(axX) > 0.14) moveStrafe += axX;
+        if (Math.abs(axY) > 0.14) moveFwd -= axY;
+      } else if (src.handedness === 'right') {
+        if (Math.abs(axX) > 0.14) turnX = axX;
+      }
+    }
+
+    // Comfort snap-turn ±30° bằng cần gạt phải (tránh chóng mặt)
+    if (Math.abs(turnX) > 0.65 && state.snapTurnReady) {
+      state.yaw -= Math.sign(turnX) * (Math.PI / 6);
+      state.snapTurnReady = false;
+    } else if (Math.abs(turnX) < 0.3) {
+      state.snapTurnReady = true;
+    }
+
+    // Di chuyển mượt theo hướng nhìn thực tế của kính Quest 2
+    if ((Math.abs(moveFwd) > 0.05 || Math.abs(moveStrafe) > 0.05) && !vr3DBook.isOpen && !vr3DInfo.isOpen) {
+      camera.getWorldDirection(tmpWorldDir);
+      tmpWorldDir.y = 0;
+      if (tmpWorldDir.lengthSq() > 0.0001) tmpWorldDir.normalize();
+      tmpRightDir.set(-tmpWorldDir.z, 0, tmpWorldDir.x);
+      const speed = 3.2 * dt;
+      state.x += (tmpWorldDir.x * moveFwd + tmpRightDir.x * moveStrafe) * speed;
+      state.z += (tmpWorldDir.z * moveFwd + tmpRightDir.z * moveStrafe) * speed;
+      clampCollision();
+    }
+  }
+
+  // Phát hiện & kích hoạt nút Vào Meta Quest 2 (WebXR)
+  const enterQuestBtn = document.getElementById('enterQuestVrBtn');
+  const startQuestBtn = document.getElementById('startQuestVrBtn');
+
+  async function toggleQuestWebXR() {
+    if (state.xrSession) {
+      try { await state.xrSession.end(); } catch (_) {}
+      return;
+    }
+    if (!navigator.xr) {
+      showToast('Trình duyệt hiện tại chưa hỗ trợ WebXR. Hãy mở trang này trên Meta Quest Browser.');
+      return;
+    }
+    try {
+      const supported = await navigator.xr.isSessionSupported('immersive-vr');
+      if (!supported) {
+        showToast('Thiết bị chưa có kính VR WebXR. Bạn vẫn có thể xem bình thường hoặc dùng nút “Kính VR”.');
+        return;
+      }
+      const session = await navigator.xr.requestSession('immersive-vr', {
+        optionalFeatures: ['local-floor', 'bounded-floor', 'hand-tracking']
+      });
+      state.xrSession = session;
+      state.inXR = true;
+      state.started = true;
+      state.sbsMode = false;
+      state.tween = null;
+      stopAutoTour();
+
+      // Tắt SBS & modal 2D khi vào không gian WebXR thật của Quest 2
+      document.getElementById('vrLanding')?.classList.add('is-hidden');
+      document.getElementById('sbsDivider')?.classList.add('hidden');
+      document.getElementById('sbsBadge')?.classList.add('hidden');
+      document.getElementById('sbsReticleLeft')?.classList.add('hidden');
+      document.getElementById('sbsReticleRight')?.classList.add('hidden');
+      sbsBtn?.classList.remove('is-active');
+      const had2DBookOpen = isVrBookModalOpen();
+      closeExhibitModal();
+      closeVrBookModal();
+
+      // Đặt lại rig ở vị trí người dùng đứng (floor level y = 0)
+      cameraRig.position.set(state.x, 0, state.z);
+      cameraRig.rotation.set(0, state.yaw, 0);
+      camera.position.set(0, EYE_HEIGHT, 0);
+      camera.rotation.set(0, 0, 0);
+
+      await renderer.xr.setSession(session);
+      if (had2DBookOpen || vr3DBook.isOpen) {
+        openVr3DBook(vrLastBookPage);
+      }
+
+      session.addEventListener('end', () => {
+        state.xrSession = null;
+        state.inXR = false;
+        questControllers.forEach(c => { c.visible = false; });
+        closeVr3DInfoPanel();
+        cameraRig.position.set(0, 0, 0);
+        cameraRig.rotation.set(0, 0, 0);
+        camera.position.set(state.x, EYE_HEIGHT, state.z);
+        camera.rotation.set(state.pitch, state.yaw, 0);
+        if (vr3DBook.isOpen) positionVr3DBookInFront();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        showToast('Đã thoát chế độ Meta Quest VR.');
+      });
+    } catch (err) {
+      showToast('Không thể khởi tạo phiên WebXR trên kính VR. Vui lòng thử lại trong Meta Quest Browser.');
+    }
+  }
+
+  enterQuestBtn?.addEventListener('click', toggleQuestWebXR);
+  startQuestBtn?.addEventListener('click', toggleQuestWebXR);
+
+  if (navigator.xr && typeof navigator.xr.isSessionSupported === 'function') {
+    navigator.xr.isSessionSupported('immersive-vr').then(ok => {
+      if (ok) {
+        enterQuestBtn?.classList.remove('hidden');
+        startQuestBtn?.classList.remove('hidden');
+      }
+    }).catch(() => {});
+  }
 
   // -------------------- RAYCASTING HOVER & CHẠM --------------------
   const raycaster = new THREE.Raycaster();
@@ -2780,6 +3274,7 @@ async function init3D() {
 
   // Resize
   window.addEventListener('resize', () => {
+    if (state.inXR) return;
     const w = window.innerWidth;
     const h = window.innerHeight;
     renderer.setSize(w, h);
@@ -2795,6 +3290,10 @@ async function init3D() {
   let rafId = 0;
 
   function renderScene() {
+    if (state.inXR) {
+      renderer.render(scene, camera);
+      return;
+    }
     const w = window.innerWidth;
     const h = window.innerHeight;
     if (!state.sbsMode) {
@@ -2831,9 +3330,14 @@ async function init3D() {
   }
 
   function animate(now) {
-    rafId = requestAnimationFrame(animate);
-    const dt = Math.min(0.05, (now - lastFrame) / 1000);
-    lastFrame = now;
+    const tNow = typeof now === 'number' ? now : performance.now();
+    const dt = Math.min(0.05, (tNow - lastFrame) / 1000);
+    lastFrame = tNow;
+
+    if (state.inXR) {
+      pollQuestThumbsticks(dt);
+      updateQuestControllerRays();
+    }
 
     // Xoay nhẹ huy chương phần thưởng trong lồng kính
     awardExhibits.forEach((_, idx) => {
@@ -2868,9 +3372,9 @@ async function init3D() {
       }
     }
 
-    if (state.started && !document.getElementById('exhibitModal').classList.contains('is-open') && !isVrBookModalOpen() && !vr3DBook.isOpen) {
+    if (!state.inXR && state.started && !document.getElementById('exhibitModal').classList.contains('is-open') && !isVrBookModalOpen() && !vr3DBook.isOpen) {
       if (state.tween) {
-        const t = Math.min(1, (now - state.tween.startTime) / state.tween.duration);
+        const t = Math.min(1, (tNow - state.tween.startTime) / state.tween.duration);
         const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
         state.x = state.tween.fromX + (state.tween.toX - state.tween.fromX) * ease;
         state.z = state.tween.fromZ + (state.tween.toZ - state.tween.fromZ) * ease;
@@ -2913,16 +3417,25 @@ async function init3D() {
       }
     }
 
-    camera.position.set(state.x, EYE_HEIGHT, state.z);
-    camera.rotation.y = state.yaw;
-    camera.rotation.x = state.pitch;
+    if (state.inXR) {
+      // Trong WebXR Quest 2: chỉ di chuyển & xoay Rig, KHÔNG ghi đè head-tracking của camera
+      cameraRig.position.set(state.x, 0, state.z);
+      cameraRig.rotation.set(0, state.yaw, 0);
+    } else {
+      cameraRig.position.set(0, 0, 0);
+      cameraRig.rotation.set(0, 0, 0);
+      camera.position.set(state.x, EYE_HEIGHT, state.z);
+      camera.rotation.y = state.yaw;
+      camera.rotation.x = state.pitch;
+    }
 
     renderScene();
-    drawMiniMap();
+    if (!state.inXR) drawMiniMap();
   }
 
   // Giải phóng tài nguyên GPU khi rời trang
   window.addEventListener('beforeunload', () => {
+    renderer.setAnimationLoop(null);
     cancelAnimationFrame(rafId);
     stopSpeech();
     renderer.dispose();
@@ -2940,7 +3453,7 @@ async function init3D() {
     });
   }
 
-  animate(performance.now());
+  renderer.setAnimationLoop(animate);
 }
 
 // -------------------- CỔNG KHÓA TẠM THỜI BẢO TÀNG VR 3D --------------------

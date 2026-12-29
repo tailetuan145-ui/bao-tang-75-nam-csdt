@@ -205,6 +205,18 @@ body {
   border-color: var(--cand-gold-light);
 }
 
+.hud-quest-btn {
+  background: linear-gradient(135deg, rgba(139, 30, 36, 0.94), rgba(102, 18, 23, 0.94));
+  border-color: var(--cand-gold-light);
+  color: var(--cand-gold-light);
+  font-weight: 800;
+}
+
+.hud-quest-btn:hover {
+  background: linear-gradient(135deg, var(--cand-gold), #d97706);
+  color: var(--cand-navy-dark);
+}
+
 .hud-icon-btn {
   padding: 0.5rem 0.65rem;
 }
