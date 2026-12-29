@@ -221,21 +221,22 @@ function buildExhibitCatalog() {
     });
   }
 
-  // 02 Sách ảnh A3 trên bục lục giác trung tâm
-  const book1 = b[0] || { num: 1, title: 'Cội nguồn lịch sử (1945 – 1954)', badge: '31/12/1951', content: '', highlights: [], image: './assets/images/book/chuong-01.jpg' };
-  const book2 = b[3] || { num: 4, title: 'Sự lãnh đạo, chỉ đạo chiến lược', badge: 'Chỉ đạo 75 năm', content: '', highlights: [], image: './assets/images/book/chuong-04.jpg' };
-  [book1, book2].forEach((bk, idx) => {
+  // 02 vị trí trưng bày Sách ảnh 56 trang (trên bục lục giác & bàn trưng bày đỏ)
+  [
+    { id: 'sach-1', badge: 'Sách ảnh 56 trang', title: 'Biên niên Hình ảnh 75 năm (1951 – 2026)', period: '1951 – 2026' },
+    { id: 'sach-2', badge: 'Sách ảnh 56 trang', title: 'Biên niên Hình ảnh 75 năm (1951 – 2026)', period: '1951 – 2026' }
+  ].forEach(bk => {
     exhibits.push({
-      id: `sach-${idx + 1}`,
+      id: bk.id,
       kind: 'book',
-      badge: `Sách ảnh A3 • Quyển ${idx + 1}`,
-      title: `Chương ${bk.num}: ${bk.title}`,
-      period: bk.badge,
-      desc: bk.content,
-      highlights: bk.highlights || [],
-      image: bk.image,
-      color: idx === 0 ? PALETTE.redDark : PALETTE.navy,
-      aiPrompt: `Giới thiệu chi tiết Chương ${bk.num} Sách ảnh: ${bk.title}`
+      badge: bk.badge,
+      title: bk.title,
+      period: bk.period,
+      desc: 'Ấn phẩm Sách ảnh 56 trang hoàn chỉnh. Chạm để mở lật từng trang giống sách thật (FlipHTML5) hoặc xem hiệu ứng lật cong 3D ngay trong Kính VR.',
+      highlights: [],
+      image: './assets/images/sach-anh/trang-01.webp',
+      color: PALETTE.redDark,
+      aiPrompt: 'Tóm tắt các chương chính của Sách ảnh Biên niên Hình ảnh 75 năm Văn phòng Cơ quan CSĐT'
     });
   });
 
@@ -263,6 +264,295 @@ function buildExhibitCatalog() {
 
 const EXHIBITS = buildExhibitCatalog();
 const ZONE_EXHIBITS = EXHIBITS.filter(e => e.kind === 'zone');
+
+// -------------------- CẤU HÌNH SÁCH ẢNH 56 TRANG (CHUNG 2D & 3D VR) --------------------
+const BOOK_TOTAL_PAGES = 56;
+const BOOK_IMG_DIR = './assets/images/sach-anh';
+const BOOK_CHAPTERS = [
+  { label: 'Bìa trước', short: 'Bìa', page: 1, end: 1 },
+  { label: 'Lời mở đầu', short: 'Mở đầu', page: 2, end: 2 },
+  { label: 'Chương 1: Cội nguồn lịch sử', short: 'Ch.1', page: 3, end: 12 },
+  { label: 'Chương 2: Xây dựng & trưởng thành', short: 'Ch.2', page: 13, end: 22 },
+  { label: 'Chương 3: Chiến công tiêu biểu', short: 'Ch.3', page: 23, end: 38 },
+  { label: 'Chương 4: Dấu ấn & sự kiện', short: 'Ch.4', page: 39, end: 47 },
+  { label: 'Chương 5: Tiếp nối tương lai', short: 'Ch.5', page: 48, end: 55 },
+  { label: 'Bìa sau', short: 'Bìa sau', page: 56, end: 56 }
+];
+
+function bookPageSrc(num) {
+  return `${BOOK_IMG_DIR}/trang-${String(Math.max(1, Math.min(BOOK_TOTAL_PAGES, num))).padStart(2, '0')}.webp`;
+}
+
+function findBookChapter(page1) {
+  return BOOK_CHAPTERS.find(c => page1 >= c.page && page1 <= c.end) || BOOK_CHAPTERS[0];
+}
+
+function formatSpreadLabel(page1) {
+  const p = Math.max(1, Math.min(BOOK_TOTAL_PAGES, page1));
+  if (p === 1 || p === BOOK_TOTAL_PAGES) return `Trang ${p} / ${BOOK_TOTAL_PAGES}`;
+  const left = p % 2 === 0 ? p : p - 1;
+  const right = Math.min(BOOK_TOTAL_PAGES, left + 1);
+  return left === right ? `Trang ${left} / ${BOOK_TOTAL_PAGES}` : `Trang ${left}–${right} / ${BOOK_TOTAL_PAGES}`;
+}
+
+function pageToSpread(page1) {
+  const p = Math.max(1, Math.min(BOOK_TOTAL_PAGES, page1));
+  if (p <= 1) return 0;
+  if (p >= BOOK_TOTAL_PAGES) return Math.floor(BOOK_TOTAL_PAGES / 2);
+  return Math.floor(p / 2);
+}
+
+function spreadLeftPage(spread) {
+  if (spread <= 0) return null;
+  if (spread >= Math.floor(BOOK_TOTAL_PAGES / 2)) return BOOK_TOTAL_PAGES;
+  return spread * 2;
+}
+
+function spreadRightPage(spread) {
+  if (spread <= 0) return 1;
+  if (spread >= Math.floor(BOOK_TOTAL_PAGES / 2)) return null;
+  return spread * 2 + 1;
+}
+
+function spreadToFirstPage(spread) {
+  const l = spreadLeftPage(spread);
+  if (l) return l;
+  return spreadRightPage(spread) || 1;
+}
+
+// Âm thanh lật giấy nhẹ bằng Web Audio API
+let vrBookSoundEnabled = false;
+let vrAudioCtx = null;
+function playVrFlipSound() {
+  if (!vrBookSoundEnabled) return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!vrAudioCtx) vrAudioCtx = new AC();
+    if (vrAudioCtx.state === 'suspended') vrAudioCtx.resume();
+    const dur = 0.22;
+    const sr = vrAudioCtx.sampleRate;
+    const buf = vrAudioCtx.createBuffer(1, Math.floor(sr * dur), sr);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) {
+      const t = i / data.length;
+      data[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * t) * Math.pow(1 - t, 0.7) * 0.28;
+    }
+    const src = vrAudioCtx.createBufferSource();
+    src.buffer = buf;
+    const filter = vrAudioCtx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(1600, vrAudioCtx.currentTime);
+    filter.frequency.exponentialRampToValueAtTime(620, vrAudioCtx.currentTime + dur);
+    filter.Q.value = 0.85;
+    const gain = vrAudioCtx.createGain();
+    gain.gain.setValueAtTime(0.45, vrAudioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, vrAudioCtx.currentTime + dur);
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(vrAudioCtx.destination);
+    src.start();
+  } catch (_) {}
+}
+
+function syncVrSoundButtons() {
+  const b2d = document.getElementById('vrBookSoundBtn');
+  if (b2d) {
+    b2d.textContent = vrBookSoundEnabled ? '🔊 Âm lật: Bật' : '🔇 Âm lật';
+    b2d.setAttribute('aria-pressed', String(vrBookSoundEnabled));
+  }
+  const b3d = document.getElementById('vr3DBookSoundBtn');
+  if (b3d) {
+    b3d.textContent = vrBookSoundEnabled ? '🔊' : '🔇';
+    b3d.setAttribute('aria-pressed', String(vrBookSoundEnabled));
+  }
+}
+
+// Trình đọc FlipHTML5 (StPageFlip) trong modal vr.html
+let vrLastBookPage = 1;
+let vrFlipBookApi = null;
+let onRequestSwitch3DBook = null;
+
+function ensureVrModalNeighborImages(container, page1) {
+  if (!container) return;
+  const min = Math.max(1, page1 - 3);
+  const max = Math.min(BOOK_TOTAL_PAGES, page1 + 4);
+  for (let p = min; p <= max; p++) {
+    const img = container.querySelector(`img[data-pg="${p}"]`);
+    if (img && img.dataset.src && !img.getAttribute('src')) {
+      img.setAttribute('src', img.dataset.src);
+    }
+  }
+}
+
+function isVrBookModalOpen() {
+  const m = document.getElementById('vrBookModal');
+  return Boolean(m && m.classList.contains('is-open'));
+}
+
+function closeVrBookModal() {
+  const m = document.getElementById('vrBookModal');
+  if (m) m.classList.remove('is-open');
+}
+
+function openVrBookModal(startPage) {
+  const modal = document.getElementById('vrBookModal');
+  const mount = document.getElementById('vrBookMount');
+  if (!modal || !mount) return;
+  const targetPage = Math.max(1, Math.min(BOOK_TOTAL_PAGES, startPage || vrLastBookPage || 1));
+  vrLastBookPage = targetPage;
+
+  if (!window.St || !window.St.PageFlip) {
+    if (typeof onRequestSwitch3DBook === 'function') {
+      onRequestSwitch3DBook(targetPage);
+    } else {
+      showToast('Không tải được thư viện lật trang StPageFlip.');
+    }
+    return;
+  }
+
+  closeExhibitModal();
+  modal.classList.add('is-open');
+
+  const tocEl = document.getElementById('vrBookToc');
+  const indicatorEl = document.getElementById('vrBookIndicator');
+  const chapterEl = document.getElementById('vrBookChapterLabel');
+  const rangeEl = document.getElementById('vrBookRange');
+  const prevBtn = document.getElementById('vrBookPrevBtn');
+  const nextBtn = document.getElementById('vrBookNextBtn');
+
+  const syncUI = page1 => {
+    vrLastBookPage = Math.max(1, Math.min(BOOK_TOTAL_PAGES, page1));
+    const ch = findBookChapter(vrLastBookPage);
+    let isPortrait = false;
+    try {
+      isPortrait = vrFlipBookApi && vrFlipBookApi.getOrientation() === 'portrait';
+    } catch (_) {}
+    if (indicatorEl) {
+      indicatorEl.textContent = (isPortrait || vrLastBookPage === 1 || vrLastBookPage === BOOK_TOTAL_PAGES)
+        ? `Trang ${vrLastBookPage} / ${BOOK_TOTAL_PAGES}`
+        : formatSpreadLabel(vrLastBookPage);
+    }
+    if (chapterEl) chapterEl.textContent = ch.label;
+    if (rangeEl) rangeEl.value = String(vrLastBookPage);
+    if (prevBtn) prevBtn.disabled = vrLastBookPage <= 1;
+    if (nextBtn) nextBtn.disabled = vrLastBookPage >= BOOK_TOTAL_PAGES;
+    if (tocEl) {
+      tocEl.querySelectorAll('[data-vrb-jump]').forEach(btn => {
+        const p = Number(btn.dataset.vrbJump);
+        const item = BOOK_CHAPTERS.find(c => c.page === p);
+        btn.classList.toggle('is-active', Boolean(item && vrLastBookPage >= item.page && vrLastBookPage <= item.end));
+      });
+    }
+    ensureVrModalNeighborImages(mount, vrLastBookPage);
+  };
+
+  // Chờ 1 nhịp nhỏ để modal display:flex -> StPageFlip đo đúng kích thước khung
+  setTimeout(() => {
+    if (!vrFlipBookApi) {
+      let html = '';
+      for (let p = 1; p <= BOOK_TOTAL_PAGES; p++) {
+        const isHard = p === 1 || p === BOOK_TOTAL_PAGES;
+        const density = isHard ? 'hard' : 'soft';
+        const coverCls = p === 1 ? 'fb-cover-front' : (p === BOOK_TOTAL_PAGES ? 'fb-cover-back' : (p % 2 === 0 ? 'fb-page-left' : 'fb-page-right'));
+        const eager = p <= 6 || p >= BOOK_TOTAL_PAGES - 1 || Math.abs(p - targetPage) <= 4;
+        const srcAttr = eager ? `src="${bookPageSrc(p)}"` : '';
+        html += `
+          <div class="fb-sheet ${coverCls}" data-density="${density}">
+            <div class="fb-sheet-inner">
+              <img ${srcAttr} data-src="${bookPageSrc(p)}" data-pg="${p}" alt="Sách ảnh 75 năm – Trang ${p} / ${BOOK_TOTAL_PAGES}" decoding="async" draggable="false" />
+              ${isHard ? '' : `<span class="fb-sheet-num ${p % 2 === 0 ? 'is-left' : 'is-right'}">${p}</span>`}
+            </div>
+          </div>
+        `;
+      }
+      mount.innerHTML = html;
+
+      vrFlipBookApi = new window.St.PageFlip(mount, {
+        width: 560,
+        height: 396,
+        size: 'stretch',
+        minWidth: 240,
+        maxWidth: 880,
+        minHeight: 170,
+        maxHeight: 622,
+        maxShadowOpacity: 0.58,
+        showCover: true,
+        usePortrait: true,
+        mobileScrollSupport: false,
+        drawShadow: true,
+        flippingTime: 760,
+        startPage: targetPage - 1,
+        autoSize: true,
+        clickEventForward: true,
+        useMouseEvents: true,
+        swipeDistance: 22,
+        showPageCorners: true,
+        disableFlipByClick: false
+      });
+      vrFlipBookApi.loadFromHTML(mount.querySelectorAll('.fb-sheet'));
+      vrFlipBookApi.on('flip', e => {
+        playVrFlipSound();
+        syncUI(e.data + 1);
+      });
+      vrFlipBookApi.on('changeOrientation', () => {
+        try { syncUI(vrFlipBookApi.getCurrentPageIndex() + 1); } catch (_) {}
+      });
+
+      if (tocEl) {
+        tocEl.innerHTML = BOOK_CHAPTERS.map(ch => `
+          <button type="button" data-vrb-jump="${ch.page}" class="vr-toc-pill">${escapeHtml(ch.short)}</button>
+        `).join('');
+        tocEl.querySelectorAll('[data-vrb-jump]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = Number(btn.dataset.vrbJump);
+            ensureVrModalNeighborImages(mount, p);
+            vrFlipBookApi.flip(p - 1, p > vrLastBookPage ? 'top' : 'bottom');
+          });
+        });
+      }
+
+      prevBtn?.addEventListener('click', () => {
+        ensureVrModalNeighborImages(mount, vrLastBookPage - 2);
+        vrFlipBookApi.flipPrev('top');
+      });
+      nextBtn?.addEventListener('click', () => {
+        ensureVrModalNeighborImages(mount, vrLastBookPage + 2);
+        vrFlipBookApi.flipNext('top');
+      });
+      rangeEl?.addEventListener('input', () => {
+        const p = Math.max(1, Math.min(BOOK_TOTAL_PAGES, Number(rangeEl.value)));
+        if (indicatorEl) indicatorEl.textContent = formatSpreadLabel(p);
+        if (chapterEl) chapterEl.textContent = findBookChapter(p).label;
+      });
+      rangeEl?.addEventListener('change', () => {
+        const p = Math.max(1, Math.min(BOOK_TOTAL_PAGES, Number(rangeEl.value)));
+        ensureVrModalNeighborImages(mount, p);
+        vrFlipBookApi.turnToPage(p - 1);
+        syncUI(p);
+      });
+      document.getElementById('vrBookSoundBtn')?.addEventListener('click', () => {
+        vrBookSoundEnabled = !vrBookSoundEnabled;
+        syncVrSoundButtons();
+        if (vrBookSoundEnabled) playVrFlipSound();
+      });
+      document.getElementById('vrBookCloseBtn')?.addEventListener('click', closeVrBookModal);
+      document.getElementById('vrBookSwitch3DBtn')?.addEventListener('click', () => {
+        closeVrBookModal();
+        if (typeof onRequestSwitch3DBook === 'function') {
+          onRequestSwitch3DBook(vrLastBookPage);
+        }
+      });
+    } else {
+      try {
+        vrFlipBookApi.update();
+        ensureVrModalNeighborImages(mount, targetPage);
+        vrFlipBookApi.turnToPage(targetPage - 1);
+      } catch (_) {}
+    }
+    syncUI(targetPage);
+  }, 55);
+}
 
 // -------------------- VẼ CANVAS TEXTURE (ĐÔNG SƠN / ĐÁ / TRANH DỰ PHÒNG) --------------------
 function drawDongSonOnCtx(ctx, cx, cy, radius, strokeStyle) {
@@ -623,7 +913,7 @@ function activate2DFallback(reasonMsg) {
   if (landing) landing.classList.add('is-hidden');
   const stage = document.getElementById('vrStage');
   if (stage) stage.classList.add('hidden');
-  ['vrTopBar', 'miniMapBox', 'vrDock', 'joystickZone'].forEach(id => {
+  ['vrTopBar', 'miniMapBox', 'vrDock', 'joystickZone', 'vr3DBookHud'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.classList.add('hidden');
   });
@@ -633,7 +923,9 @@ function activate2DFallback(reasonMsg) {
   if (notice && reasonMsg) notice.textContent = reasonMsg;
   fb.classList.add('is-active');
 
-  const slides = ZONE_EXHIBITS.concat(EXHIBITS.filter(e => e.kind === 'award').slice(0, 2));
+  const slides = ZONE_EXHIBITS
+    .concat(EXHIBITS.filter(e => e.kind === 'book').slice(0, 1))
+    .concat(EXHIBITS.filter(e => e.kind === 'award').slice(0, 2));
   const dotsWrap = document.getElementById('fbDots');
 
   function renderSlide(idx) {
@@ -1057,7 +1349,9 @@ async function init3D() {
 
   function registerInteractive(mesh, exhibit, outlineMesh) {
     mesh.userData.exhibitId = exhibit.id;
-    mesh.userData.exhibitTitle = `${exhibit.badge}: ${exhibit.title}`;
+    mesh.userData.exhibitTitle = exhibit.kind === 'book'
+      ? 'Sách ảnh 56 trang – Biên niên Hình ảnh 75 năm'
+      : `${exhibit.badge}: ${exhibit.title}`;
     interactiveMeshes.push(mesh);
     if (outlineMesh) highlightMap.set(mesh, outlineMesh);
   }
@@ -1765,6 +2059,349 @@ async function init3D() {
     }
   }
 
+  // -------------------- SÁCH ẢNH 3D NỔI (HIỆU ỨNG LẬT CONG CHO KÍNH VR SBS) --------------------
+  const PAGE_W = 0.72;
+  const PAGE_H = 0.509; // đúng tỷ lệ 2000×1414 (1.414:1)
+  const MAX_SPREAD = Math.floor(BOOK_TOTAL_PAGES / 2); // 28
+  const PAGE_SEGS_X = 24;
+  const vrPageTexCache = new Map();
+  const vrPageTexLoading = new Set();
+
+  function getBookPageTexture(pageNum) {
+    if (!pageNum || pageNum < 1 || pageNum > BOOK_TOTAL_PAGES) return null;
+    if (vrPageTexCache.has(pageNum)) return vrPageTexCache.get(pageNum);
+    if (vrPageTexLoading.has(pageNum)) return null;
+    vrPageTexLoading.add(pageNum);
+    const t = texLoaderAlpha.load(
+      bookPageSrc(pageNum),
+      tex => {
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = maxAniso;
+        tex.needsUpdate = true;
+        vrPageTexCache.set(pageNum, tex);
+        vrPageTexLoading.delete(pageNum);
+        refreshVr3DBookStaticFaces();
+      },
+      undefined,
+      () => { vrPageTexLoading.delete(pageNum); }
+    );
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = maxAniso;
+    vrPageTexCache.set(pageNum, t);
+    return t;
+  }
+
+  function preloadBookSpreadTextures(spread) {
+    const base = spreadToFirstPage(spread);
+    for (let p = Math.max(1, base - 4); p <= Math.min(BOOK_TOTAL_PAGES, base + 5); p++) {
+      getBookPageTexture(p);
+    }
+  }
+
+  function make3DBookBtnCanvas(symbol, bgColor, borderColor, textColor) {
+    const c = document.createElement('canvas');
+    c.width = 160;
+    c.height = 160;
+    const ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, 160, 160);
+    ctx.beginPath();
+    ctx.arc(80, 80, 68, 0, Math.PI * 2);
+    ctx.fillStyle = bgColor;
+    ctx.fill();
+    ctx.lineWidth = 7;
+    ctx.strokeStyle = borderColor;
+    ctx.stroke();
+    ctx.fillStyle = textColor;
+    ctx.font = 'bold 64px "Be Vietnam Pro", Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(symbol, 80, 84);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  const vr3DBook = {
+    isOpen: false,
+    spread: 0,
+    isFlipping: false,
+    flipDir: 1, // 1 = next (right -> left), -1 = prev (left -> right)
+    flipProgress: 0,
+    flipFromSpread: 0,
+    flipToSpread: 0,
+    flipDuration: 0.72,
+    centerOffsetX: -PAGE_W / 2
+  };
+
+  const vr3DBookGroup = new THREE.Group();
+  vr3DBookGroup.visible = false;
+  scene.add(vr3DBookGroup);
+
+  const vr3DBookSlide = new THREE.Group();
+  vr3DBookGroup.add(vr3DBookSlide);
+
+  // Đế bìa cứng & gáy da đỏ đô viền vàng đồng
+  const coverMat = new THREE.MeshStandardMaterial({ color: '#4A0F14', roughness: 0.58, metalness: 0.14 });
+  const coverBoardL = new THREE.Mesh(new THREE.BoxGeometry(PAGE_W + 0.04, PAGE_H + 0.04, 0.022), coverMat);
+  coverBoardL.position.set(-PAGE_W / 2 - 0.01, 0, -0.022);
+  vr3DBookSlide.add(coverBoardL);
+  const coverBoardR = new THREE.Mesh(new THREE.BoxGeometry(PAGE_W + 0.04, PAGE_H + 0.04, 0.022), coverMat);
+  coverBoardR.position.set(PAGE_W / 2 + 0.01, 0, -0.022);
+  vr3DBookSlide.add(coverBoardR);
+
+  const spineMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, PAGE_H + 0.04, 16), matGold);
+  spineMesh.position.set(0, 0, -0.026);
+  vr3DBookSlide.add(spineMesh);
+
+  // Đèn rọi nhẹ riêng theo sách 3D để trang sách rõ ràng kể cả khi quay lưng về đèn sảnh
+  const bookLight = new THREE.PointLight('#FFF9EE', 2.4, 4.5, 1.2);
+  bookLight.position.set(0, 0.45, 1.05);
+  vr3DBookGroup.add(bookLight);
+
+  // 2 trang tĩnh nền (trái & phải)
+  const leftPageMat = new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.62, metalness: 0.02 });
+  const leftPageMesh = new THREE.Mesh(new THREE.PlaneGeometry(PAGE_W, PAGE_H), leftPageMat);
+  leftPageMesh.position.set(-PAGE_W / 2, 0, 0.002);
+  leftPageMesh.userData.bookAction = 'prev';
+  vr3DBookSlide.add(leftPageMesh);
+
+  const rightPageMat = new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.62, metalness: 0.02 });
+  const rightPageMesh = new THREE.Mesh(new THREE.PlaneGeometry(PAGE_W, PAGE_H), rightPageMat);
+  rightPageMesh.position.set(PAGE_W / 2, 0, 0.002);
+  rightPageMesh.userData.bookAction = 'next';
+  vr3DBookSlide.add(rightPageMesh);
+
+  // Lưới giấy uốn cong 3D hai mặt (FrontSide + BackSide lật ngang UV -> không bao giờ ngược chữ!)
+  const flipFrontGeo = new THREE.PlaneGeometry(PAGE_W, PAGE_H, PAGE_SEGS_X, 1);
+  flipFrontGeo.translate(PAGE_W / 2, 0, 0);
+  const flipBackGeo = flipFrontGeo.clone();
+  const backUvAttr = flipBackGeo.attributes.uv;
+  for (let i = 0; i < backUvAttr.count; i++) {
+    backUvAttr.setX(i, 1 - backUvAttr.getX(i));
+  }
+  backUvAttr.needsUpdate = true;
+
+  // Lưu tọa độ phẳng gốc để biến dạng chính xác từng khung hình
+  const flipRestPos = Float32Array.from(flipFrontGeo.attributes.position.array);
+
+  const flipFrontMat = new THREE.MeshStandardMaterial({
+    color: '#FFFFFF',
+    roughness: 0.58,
+    metalness: 0.02,
+    side: THREE.FrontSide
+  });
+  const flipBackMat = new THREE.MeshStandardMaterial({
+    color: '#FFFFFF',
+    roughness: 0.58,
+    metalness: 0.02,
+    side: THREE.BackSide
+  });
+  const flipSheetGroup = new THREE.Group();
+  flipSheetGroup.visible = false;
+  const flipFrontMesh = new THREE.Mesh(flipFrontGeo, flipFrontMat);
+  const flipBackMesh = new THREE.Mesh(flipBackGeo, flipBackMat);
+  flipSheetGroup.add(flipFrontMesh, flipBackMesh);
+  vr3DBookSlide.add(flipSheetGroup);
+
+  function deformFlipSheet(progress) {
+    // progress: 0 = nằm phẳng bên phải (+X), 1 = nằm phẳng bên trái (-X)
+    const clamped = Math.max(0, Math.min(1, progress));
+    const arcEnv = Math.sin(Math.PI * clamped);
+    const fArr = flipFrontGeo.attributes.position.array;
+    const bArr = flipBackGeo.attributes.position.array;
+    for (let i = 0; i < flipRestPos.length; i += 3) {
+      const dist = flipRestPos[i]; // 0 -> PAGE_W
+      const y = flipRestPos[i + 1];
+      const t = dist / PAGE_W;
+      // Độ cong uốn mềm kiểu giấy thật: sát gáy bám trục, mép ngoài vồng lên & trễ nhẹ
+      const theta = clamped * Math.PI - arcEnv * 0.52 * Math.sin(t * Math.PI * 0.85);
+      const px = Math.cos(theta) * dist;
+      const pz = 0.008 + Math.sin(theta) * dist + arcEnv * 0.075 * Math.sin(t * Math.PI);
+      fArr[i] = px; fArr[i + 1] = y; fArr[i + 2] = pz;
+      bArr[i] = px; bArr[i + 1] = y; bArr[i + 2] = pz;
+    }
+    flipFrontGeo.attributes.position.needsUpdate = true;
+    flipBackGeo.attributes.position.needsUpdate = true;
+    flipFrontGeo.computeVertexNormals();
+    flipBackGeo.computeVertexNormals();
+  }
+
+  // Nút 3D nổi hai bên & góc trên phải (xem/bấm tốt trong cả Kính VR SBS!)
+  const btnPrev3D = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.18, 0.18),
+    new THREE.MeshBasicMaterial({ map: make3DBookBtnCanvas('◀', 'rgba(16,35,64,0.9)', '#E5C466', '#E5C466'), transparent: true, side: THREE.DoubleSide })
+  );
+  btnPrev3D.position.set(-PAGE_W - 0.16, 0, 0.03);
+  btnPrev3D.userData.bookAction = 'prev';
+  btnPrev3D.userData.bookLabel = 'Lật trang trước';
+  vr3DBookGroup.add(btnPrev3D);
+
+  const btnNext3D = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.18, 0.18),
+    new THREE.MeshBasicMaterial({ map: make3DBookBtnCanvas('▶', 'rgba(139,30,36,0.94)', '#E5C466', '#FFFFFF'), transparent: true, side: THREE.DoubleSide })
+  );
+  btnNext3D.position.set(PAGE_W + 0.16, 0, 0.03);
+  btnNext3D.userData.bookAction = 'next';
+  btnNext3D.userData.bookLabel = 'Lật trang sau';
+  vr3DBookGroup.add(btnNext3D);
+
+  const btnClose3D = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.14, 0.14),
+    new THREE.MeshBasicMaterial({ map: make3DBookBtnCanvas('✕', 'rgba(16,35,64,0.92)', '#F87171', '#FECACA'), transparent: true, side: THREE.DoubleSide })
+  );
+  btnClose3D.position.set(PAGE_W + 0.14, PAGE_H / 2 + 0.05, 0.03);
+  btnClose3D.userData.bookAction = 'close';
+  btnClose3D.userData.bookLabel = 'Đóng sách 3D';
+  vr3DBookGroup.add(btnClose3D);
+
+  const vr3DBookMeshes = [leftPageMesh, rightPageMesh, btnPrev3D, btnNext3D, btnClose3D];
+
+  function refreshVr3DBookStaticFaces() {
+    const lp = spreadLeftPage(vr3DBook.spread);
+    const rp = spreadRightPage(vr3DBook.spread);
+    coverBoardL.visible = Boolean(lp);
+    coverBoardR.visible = Boolean(rp);
+    spineMesh.visible = Boolean(lp && rp);
+    leftPageMesh.visible = Boolean(lp);
+    rightPageMesh.visible = Boolean(rp);
+    if (lp) { leftPageMat.map = getBookPageTexture(lp); leftPageMat.needsUpdate = true; }
+    if (rp) { rightPageMat.map = getBookPageTexture(rp); rightPageMat.needsUpdate = true; }
+
+    btnPrev3D.visible = vr3DBook.spread > 0;
+    btnNext3D.visible = vr3DBook.spread < MAX_SPREAD;
+
+    const statusEl = document.getElementById('vr3DBookStatus');
+    if (statusEl) {
+      statusEl.textContent = formatSpreadLabel(spreadToFirstPage(vr3DBook.spread));
+    }
+  }
+
+  function positionVr3DBookInFront() {
+    const vFovRad = ((camera.fov || 60) * Math.PI) / 180;
+    const eyeAspect = state.sbsMode
+      ? (window.innerWidth / 2) / Math.max(1, window.innerHeight)
+      : window.innerWidth / Math.max(1, window.innerHeight);
+    const tanHalfV = Math.tan(vFovRad / 2);
+    const tanHalfH = Math.max(0.18, tanHalfV * eyeAspect);
+    const halfNeedW = PAGE_W + 0.30; // đủ chỗ cho cả 2 trang mở + 2 nút ◀ ▶
+    const halfNeedH = PAGE_H / 2 + 0.14;
+    const distW = halfNeedW / (tanHalfH * 0.90);
+    const distH = halfNeedH / (tanHalfV * 0.78);
+    const dist = Math.max(1.55, Math.min(5.2, Math.max(distW, distH)));
+    const fx = -Math.sin(state.yaw);
+    const fz = -Math.cos(state.yaw);
+    vr3DBookGroup.position.set(state.x + fx * dist, EYE_HEIGHT - 0.02, state.z + fz * dist);
+    vr3DBookGroup.rotation.set(0, state.yaw, 0);
+  }
+
+  function openVr3DBook(startPage) {
+    closeExhibitModal();
+    closeVrBookModal();
+    clearHover();
+    stopAutoTour();
+    state.tween = null;
+
+    const page1 = Math.max(1, Math.min(BOOK_TOTAL_PAGES, startPage || vrLastBookPage || 1));
+    vr3DBook.spread = pageToSpread(page1);
+    vrLastBookPage = spreadToFirstPage(vr3DBook.spread);
+    vr3DBook.isFlipping = false;
+    vr3DBook.isOpen = true;
+    vr3DBook.centerOffsetX = vr3DBook.spread === 0 ? -PAGE_W / 2 : (vr3DBook.spread === MAX_SPREAD ? PAGE_W / 2 : 0);
+    vr3DBookSlide.position.x = vr3DBook.centerOffsetX;
+    flipSheetGroup.visible = false;
+    vr3DBookGroup.visible = true;
+
+    preloadBookSpreadTextures(vr3DBook.spread);
+    refreshVr3DBookStaticFaces();
+    positionVr3DBookInFront();
+
+    document.getElementById('vr3DBookHud')?.classList.remove('hidden');
+    document.getElementById('vrDock')?.classList.add('hidden');
+    if (state.sbsMode && mapBox) mapBox.classList.add('is-collapsed');
+    syncVrSoundButtons();
+    showToast(state.sbsMode
+      ? 'Sách 3D đã mở trong Kính VR! Chạm nửa trái/phải hoặc nút ◀/▶ để lật trang.'
+      : 'Đang xem Sách ảnh lật 3D! Bấm “Kính VR” để xem hiệu ứng nổi SBS.');
+  }
+
+  function closeVr3DBook() {
+    if (!vr3DBook.isOpen) return;
+    vr3DBook.isOpen = false;
+    vr3DBook.isFlipping = false;
+    vr3DBookGroup.visible = false;
+    flipSheetGroup.visible = false;
+    vrLastBookPage = spreadToFirstPage(vr3DBook.spread);
+    document.getElementById('vr3DBookHud')?.classList.add('hidden');
+    document.getElementById('vrDock')?.classList.remove('hidden');
+  }
+
+  function flipVr3DBook(dir) {
+    if (!vr3DBook.isOpen || vr3DBook.isFlipping) return;
+    const nextSpread = vr3DBook.spread + (dir > 0 ? 1 : -1);
+    if (nextSpread < 0 || nextSpread > MAX_SPREAD) return;
+
+    vr3DBook.isFlipping = true;
+    vr3DBook.flipDir = dir > 0 ? 1 : -1;
+    vr3DBook.flipFromSpread = vr3DBook.spread;
+    vr3DBook.flipToSpread = nextSpread;
+    vr3DBook.flipProgress = vr3DBook.flipDir > 0 ? 0 : 1;
+
+    preloadBookSpreadTextures(nextSpread);
+    playVrFlipSound();
+
+    if (vr3DBook.flipDir > 0) {
+      // Lật tiến (phải -> trái): mặt trước = trang phải cũ, mặt sau = trang trái mới, bên dưới phải = trang phải mới
+      const fp = spreadRightPage(vr3DBook.flipFromSpread);
+      const bp = spreadLeftPage(nextSpread);
+      const underR = spreadRightPage(nextSpread);
+      flipFrontMat.map = getBookPageTexture(fp); flipFrontMat.needsUpdate = true;
+      flipBackMat.map = getBookPageTexture(bp); flipBackMat.needsUpdate = true;
+      coverBoardR.visible = Boolean(underR);
+      rightPageMesh.visible = Boolean(underR);
+      if (underR) { rightPageMat.map = getBookPageTexture(underR); rightPageMat.needsUpdate = true; }
+      spineMesh.visible = true;
+    } else {
+      // Lật lùi (trái -> phải): mặt trước = trang phải mới, mặt sau = trang trái cũ, bên dưới trái = trang trái mới
+      const fp = spreadRightPage(nextSpread);
+      const bp = spreadLeftPage(vr3DBook.flipFromSpread);
+      const underL = spreadLeftPage(nextSpread);
+      flipFrontMat.map = getBookPageTexture(fp); flipFrontMat.needsUpdate = true;
+      flipBackMat.map = getBookPageTexture(bp); flipBackMat.needsUpdate = true;
+      coverBoardL.visible = Boolean(underL);
+      leftPageMesh.visible = Boolean(underL);
+      if (underL) { leftPageMat.map = getBookPageTexture(underL); leftPageMat.needsUpdate = true; }
+      spineMesh.visible = true;
+    }
+
+    deformFlipSheet(vr3DBook.flipProgress);
+    flipSheetGroup.visible = true;
+    const statusEl = document.getElementById('vr3DBookStatus');
+    if (statusEl) statusEl.textContent = formatSpreadLabel(spreadToFirstPage(nextSpread));
+  }
+
+  onRequestSwitch3DBook = p => openVr3DBook(p);
+
+  function openBookSmart(startPage) {
+    if (state.sbsMode) openVr3DBook(startPage);
+    else openVrBookModal(startPage);
+  }
+
+  // Nút thanh điều khiển Sách 3D
+  document.getElementById('vr3DBookPrevBtn')?.addEventListener('click', () => flipVr3DBook(-1));
+  document.getElementById('vr3DBookNextBtn')?.addEventListener('click', () => flipVr3DBook(1));
+  document.getElementById('vr3DBookRecenterBtn')?.addEventListener('click', positionVr3DBookInFront);
+  document.getElementById('vr3DBookCloseBtn')?.addEventListener('click', closeVr3DBook);
+  document.getElementById('vr3DBook2DBtn')?.addEventListener('click', () => {
+    const pg = spreadToFirstPage(vr3DBook.spread);
+    closeVr3DBook();
+    openVrBookModal(pg);
+  });
+  document.getElementById('vr3DBookSoundBtn')?.addEventListener('click', () => {
+    vrBookSoundEnabled = !vrBookSoundEnabled;
+    syncVrSoundButtons();
+    if (vrBookSoundEnabled) playVrFlipSound();
+  });
+
   // -------------------- RAYCASTING HOVER & CHẠM --------------------
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
@@ -1782,15 +2419,35 @@ async function init3D() {
   }
 
   function updateHoverAtClient(clientX, clientY) {
-    if (!state.started || document.getElementById('exhibitModal').classList.contains('is-open')) {
+    if (!state.started || document.getElementById('exhibitModal').classList.contains('is-open') || isVrBookModalOpen()) {
       clearHover();
       return;
     }
     const rect = canvas.getBoundingClientRect();
-    pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
-    pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    if (state.sbsMode) {
+      pointer.set(0, 0);
+    } else {
+      pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    }
 
     raycaster.setFromCamera(pointer, camera);
+    if (vr3DBook.isOpen) {
+      const bHits = raycaster.intersectObjects(vr3DBookMeshes.filter(m => m.visible), false);
+      if (bHits.length > 0) {
+        const obj = bHits[0].object;
+        canvas.classList.add('is-hovering-exhibit');
+        if (hoverTooltip) {
+          hoverTooltip.textContent = obj.userData.bookLabel
+            || (obj.userData.bookAction === 'prev' ? 'Chạm lật trang trước' : 'Chạm lật trang sau');
+          hoverTooltip.classList.remove('hidden');
+        }
+      } else {
+        clearHover();
+      }
+      return;
+    }
+
     const hits = raycaster.intersectObjects(interactiveMeshes, false);
     if (hits.length > 0 && hits[0].distance < 15) {
       const obj = hits[0].object;
@@ -1802,7 +2459,9 @@ async function init3D() {
       }
       canvas.classList.add('is-hovering-exhibit');
       if (hoverTooltip) {
-        hoverTooltip.textContent = `Chạm xem: ${obj.userData.exhibitTitle || ''}`;
+        hoverTooltip.textContent = obj.userData.exhibitId && obj.userData.exhibitId.startsWith('sach-')
+          ? `Chạm mở: ${obj.userData.exhibitTitle || 'Sách ảnh 56 trang'}`
+          : `Chạm xem: ${obj.userData.exhibitTitle || ''}`;
         hoverTooltip.classList.remove('hidden');
       }
     } else {
@@ -1848,12 +2507,38 @@ async function init3D() {
     // Phân biệt chạm/click ngắn (< 8px) với thao tác xoay camera
     if (state.dragMoved < 8) {
       const rect = canvas.getBoundingClientRect();
-      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      if (state.sbsMode) {
+        pointer.set(0, 0);
+      } else {
+        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      }
       raycaster.setFromCamera(pointer, camera);
+
+      // Ưu tiên tương tác Sách ảnh 3D nổi khi đang mở
+      if (vr3DBook.isOpen) {
+        const bHits = raycaster.intersectObjects(vr3DBookMeshes.filter(m => m.visible), false);
+        if (bHits.length > 0) {
+          const act = bHits[0].object.userData.bookAction;
+          if (act === 'next') flipVr3DBook(1);
+          else if (act === 'prev') flipVr3DBook(-1);
+          else if (act === 'close') closeVr3DBook();
+        } else if (state.sbsMode) {
+          // Trong kính VR, chạm nửa phải = trang sau, nửa trái = trang trước cho cực dễ dùng
+          if (e.clientX >= rect.left + rect.width / 2) flipVr3DBook(1);
+          else flipVr3DBook(-1);
+        }
+        return;
+      }
+
       const hits = raycaster.intersectObjects(interactiveMeshes, false);
       if (hits.length > 0 && hits[0].distance < 15) {
-        openExhibitModal(hits[0].object.userData.exhibitId);
+        const exId = hits[0].object.userData.exhibitId;
+        if (exId && exId.startsWith('sach-')) {
+          openBookSmart(vrLastBookPage);
+        } else {
+          openExhibitModal(exId);
+        }
       }
     }
   };
@@ -1861,6 +2546,17 @@ async function init3D() {
   canvas.addEventListener('pointercancel', endDrag);
 
   window.addEventListener('keydown', e => {
+    if (isVrBookModalOpen()) {
+      if (e.key === 'Escape') { closeVrBookModal(); return; }
+      if (e.key === 'ArrowRight' && vrFlipBookApi) { e.preventDefault(); vrFlipBookApi.flipNext('top'); }
+      if (e.key === 'ArrowLeft' && vrFlipBookApi) { e.preventDefault(); vrFlipBookApi.flipPrev('top'); }
+      return;
+    }
+    if (vr3DBook.isOpen) {
+      if (e.key === 'Escape') { closeVr3DBook(); return; }
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); flipVr3DBook(1); return; }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); flipVr3DBook(-1); return; }
+    }
     if (e.key === 'Escape') {
       closeExhibitModal();
       return;
@@ -2021,18 +2717,34 @@ async function init3D() {
   const sbsBtn = document.getElementById('toggleSbsBtn');
   const sbsDivider = document.getElementById('sbsDivider');
   const sbsBadge = document.getElementById('sbsBadge');
+  const sbsRetL = document.getElementById('sbsReticleLeft');
+  const sbsRetR = document.getElementById('sbsReticleRight');
   sbsBtn?.addEventListener('click', () => {
     state.sbsMode = !state.sbsMode;
     sbsBtn.classList.toggle('is-active', state.sbsMode);
     sbsDivider?.classList.toggle('hidden', !state.sbsMode);
     sbsBadge?.classList.toggle('hidden', !state.sbsMode);
+    sbsRetL?.classList.toggle('hidden', !state.sbsMode);
+    sbsRetR?.classList.toggle('hidden', !state.sbsMode);
     if (!state.sbsMode) {
       renderer.setScissorTest(false);
       renderer.setViewport(0, 0, window.innerWidth, window.innerHeight);
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
+      if (vr3DBook.isOpen) positionVr3DBookInFront();
     } else {
-      showToast('Đã bật chế độ Kính VR chia đôi màn hình (xoay ngang điện thoại để xem tốt nhất).');
+      // Thu gọn mini-map trong chế độ Kính VR để không che mắt phải
+      if (mapBox) {
+        mapBox.classList.add('is-collapsed');
+        mapToggleBtn?.classList.remove('is-active');
+      }
+      // Nếu đang mở modal sách ảnh 2D mà bật Kính VR -> tự chuyển mượt sang sách lật cong 3D nổi trong cảnh VR
+      if (isVrBookModalOpen()) {
+        openVr3DBook(vrLastBookPage);
+      } else if (vr3DBook.isOpen) {
+        positionVr3DBookInFront();
+      }
+      showToast('Đã bật Kính VR (SBS)! Đưa tâm ngắm vàng vào hiện vật / sách ảnh rồi chạm để mở & lật.');
     }
   });
 
@@ -2073,6 +2785,7 @@ async function init3D() {
     renderer.setSize(w, h);
     camera.aspect = state.sbsMode ? (w / 2) / h : w / h;
     camera.updateProjectionMatrix();
+    if (vr3DBook.isOpen) positionVr3DBookInFront();
   });
 
   // -------------------- VÒNG LẶP RENDER 60FPS --------------------
@@ -2130,7 +2843,32 @@ async function init3D() {
       }
     });
 
-    if (state.started && !document.getElementById('exhibitModal').classList.contains('is-open')) {
+    // Hoạt ảnh lật trang cong 3D của Sách ảnh trong VR / Kính VR SBS
+    if (vr3DBook.isOpen) {
+      const targetOff = vr3DBook.isFlipping
+        ? (vr3DBook.flipToSpread === 0 ? -PAGE_W / 2 : (vr3DBook.flipToSpread === MAX_SPREAD ? PAGE_W / 2 : 0))
+        : (vr3DBook.spread === 0 ? -PAGE_W / 2 : (vr3DBook.spread === MAX_SPREAD ? PAGE_W / 2 : 0));
+      vr3DBook.centerOffsetX += (targetOff - vr3DBook.centerOffsetX) * Math.min(1, dt * 6);
+      vr3DBookSlide.position.x = vr3DBook.centerOffsetX;
+
+      if (vr3DBook.isFlipping) {
+        const step = dt / vr3DBook.flipDuration;
+        vr3DBook.flipProgress += vr3DBook.flipDir > 0 ? step : -step;
+        if ((vr3DBook.flipDir > 0 && vr3DBook.flipProgress >= 1) || (vr3DBook.flipDir < 0 && vr3DBook.flipProgress <= 0)) {
+          vr3DBook.isFlipping = false;
+          vr3DBook.spread = vr3DBook.flipToSpread;
+          vrLastBookPage = spreadToFirstPage(vr3DBook.spread);
+          flipSheetGroup.visible = false;
+          refreshVr3DBookStaticFaces();
+        } else {
+          const raw = vr3DBook.flipProgress;
+          const eased = raw < 0.5 ? 2 * raw * raw : 1 - Math.pow(-2 * raw + 2, 2) / 2;
+          deformFlipSheet(eased);
+        }
+      }
+    }
+
+    if (state.started && !document.getElementById('exhibitModal').classList.contains('is-open') && !isVrBookModalOpen() && !vr3DBook.isOpen) {
       if (state.tween) {
         const t = Math.min(1, (now - state.tween.startTime) / state.tween.duration);
         const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;

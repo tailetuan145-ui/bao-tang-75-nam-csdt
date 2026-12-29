@@ -43,7 +43,7 @@
     };
   </script>
 
-  <link rel="stylesheet" href="./css/vr.css" />
+  <link rel="stylesheet" href="./css/vr.css?v=20261229c" />
 
   <!-- Import map ghim phiên bản Three.js ổn định từ jsDelivr (không cần npm/build) -->
   <script type="importmap">
@@ -307,11 +307,66 @@
     </div>
   </section>
 
+  <!-- ==================== MODAL SÁCH ẢNH 56 TRANG (FLIPHTML5 / STPAGEFLIP) ==================== -->
+  <div id="vrBookModal" role="dialog" aria-modal="true" aria-label="Sách ảnh 75 năm – 56 trang">
+    <div class="vr-book-header">
+      <div class="min-w-0 flex items-center gap-2">
+        <span class="px-2 py-0.5 rounded bg-cand-gold text-cand-navy-dark text-[10px] font-extrabold uppercase shrink-0">Sách ảnh 56 trang</span>
+        <span id="vrBookChapterLabel" class="text-xs sm:text-sm font-bold text-cand-gold-light truncate">Bìa trước</span>
+        <span id="vrBookIndicator" class="text-xs font-semibold text-slate-200 shrink-0">Trang 1 / 56</span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="vrBookSwitch3DBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-cand-red hover:bg-red-800 border border-cand-gold/60 text-[11px] font-bold text-cand-gold-light whitespace-nowrap transition" title="Mở sách ảnh nổi 3D để lật trang ngay trong không gian VR / Kính VR">
+          🥽 Lật 3D (Kính VR)
+        </button>
+        <button id="vrBookSoundBtn" type="button" aria-pressed="false" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-slate-100 whitespace-nowrap transition">
+          🔇 Âm lật
+        </button>
+        <button id="vrBookCloseBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-cand-red text-white text-xs sm:text-sm font-bold shrink-0 transition" aria-label="Đóng sách ảnh">
+          ✕ Đóng
+        </button>
+      </div>
+    </div>
+
+    <div id="vrBookToc" class="vr-book-toc"></div>
+
+    <div class="vr-book-stage-wrap">
+      <div id="vrBookMount" class="vr-book-mount" aria-label="Kéo hoặc chạm góc trang để lật sách ảnh 56 trang"></div>
+    </div>
+
+    <div class="vr-book-footer">
+      <button id="vrBookPrevBtn" type="button" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-cand-gold hover:text-cand-navy-dark text-white text-xs sm:text-sm font-bold transition shrink-0 disabled:opacity-35">
+        ← Trước
+      </button>
+      <input id="vrBookRange" type="range" min="1" max="56" value="1" aria-label="Kéo để chọn trang sách ảnh" class="vr-book-range flex-1" />
+      <button id="vrBookNextBtn" type="button" class="px-3.5 py-2 rounded-xl bg-cand-gold hover:bg-cand-gold-light text-cand-navy-dark text-xs sm:text-sm font-bold transition shrink-0 disabled:opacity-35">
+        Sau →
+      </button>
+    </div>
+    <p class="vr-book-tip">Kéo giữ góc trang bằng chuột/ngón tay để uốn cong giấy • Phím ←/→ để lật • Bấm <strong>🥽 Lật 3D (Kính VR)</strong> để xem lật cong trong không gian 3D &amp; Kính VR SBS.</p>
+  </div>
+
+  <!-- Thanh điều khiển gọn khi đang đọc Sách ảnh 3D nổi trong cảnh VR / SBS -->
+  <div id="vr3DBookHud" class="hidden" role="toolbar" aria-label="Điều khiển Sách ảnh 3D">
+    <button id="vr3DBookPrevBtn" type="button" class="vr3d-btn">← Trang trước</button>
+    <span id="vr3DBookStatus" class="vr3d-status">Trang 1 / 56</span>
+    <button id="vr3DBookNextBtn" type="button" class="vr3d-btn is-gold">Trang sau →</button>
+    <button id="vr3DBookRecenterBtn" type="button" class="vr3d-btn" title="Đưa sách lại chính giữa tầm nhìn">⟲ Giữa</button>
+    <button id="vr3DBookSoundBtn" type="button" aria-pressed="false" class="vr3d-btn" title="Bật/tắt tiếng lật giấy">🔇</button>
+    <button id="vr3DBook2DBtn" type="button" class="vr3d-btn" title="Chuyển về trình đọc FlipHTML5 2D kéo góc giấy">📖 2D</button>
+    <button id="vr3DBookCloseBtn" type="button" class="vr3d-btn is-danger" title="Đóng sách 3D">✕</button>
+  </div>
+
+  <!-- Tâm ngắm nhỏ khi bật chế độ Kính VR (SBS) -->
+  <div id="sbsReticleLeft" class="sbs-reticle hidden" aria-hidden="true"></div>
+  <div id="sbsReticleRight" class="sbs-reticle hidden" aria-hidden="true"></div>
+
   <!-- Toast thông báo -->
   <div id="vrToast" class="hidden" role="status" aria-live="polite"></div>
 
-  <!-- Kho dữ liệu dùng chung (classic script) -> Logic 3D (module) -->
+  <!-- Kho dữ liệu dùng chung + StPageFlip (classic script) -> Logic 3D (module) -->
   <script src="./js/data.js"></script>
-  <script type="module" src="./js/vr.js?v=20261229b"></script>
+  <script src="./js/vendor/page-flip.browser.js"></script>
+  <script type="module" src="./js/vr.js?v=20261229d"></script>
 </body>
 </html>
