@@ -3241,12 +3241,27 @@ async function init3D() {
     {
       id: 'phong-2',
       title: 'Phòng 02: Hành trình 75 năm – Dòng chảy tổ chức',
-      desc: 'Tranh 1 và bục Sách ảnh 56 trang đặt đối xứng hai bên thảm đỏ, dẫn tới Sơ đồ tổ chức 3 cấp 1992, trục pháp lý 1988–2015 và 22 ảnh tư liệu.',
-      narration: 'Tiếp nối dòng chảy lịch sử là Phòng số 2: Hành trình 75 năm xây dựng và trưởng thành. Hai bên thảm đỏ đặt đối xứng bức Tranh số 1 — Dòng chảy tổ chức qua các thời kỳ, và bục Sách ảnh 56 trang hỗ trợ hiệu ứng lật trang như sách thật cả ở chế độ 2D lẫn kính VR. Đi sâu về tường hậu là sơ đồ mô hình ba cấp Cục — Phòng — Đội năm 1992 cùng trục hoàn thiện pháp lý từ Bộ luật Tố tụng hình sự 1988 đến Luật Tổ chức cơ quan điều tra hình sự năm 2015.',
+      desc: 'Tranh 1 và bục Sách ảnh 56 trang đặt đối xứng hai bên thảm đỏ, dẫn tới Sơ đồ tổ chức 3 cấp 1992, trục pháp lý 1988–2015 và 22 ảnh tư liệu kèm 03 audio thuyết minh theo góc quay.',
+      narration: 'Kính mời các đồng chí đến với Phòng số 2: Hành trình 75 năm – Dòng chảy tổ chức. Không gian này tái hiện quá trình xây dựng, kiện toàn và phát triển của lực lượng qua từng giai đoạn lịch sử, gắn liền với yêu cầu nhiệm vụ bảo đảm an ninh, trật tự và đấu tranh phòng, chống tội phạm.',
       shots: [
-        { label: 'Toàn cảnh thảm đỏ & Sơ đồ 1992', x: -10.9, z: 0.0, lookAt: { x: -22.3, y: 2.35, z: 0.0 }, duration: 1.5, hold: 6.0 },
-        { label: 'Tranh 1 (thuyết minh ?page=57)', x: -12.3, z: 0.4, lookAt: { x: -14.7, y: 1.8, z: 2.46 }, duration: 1.9, hold: 5.0 },
-        { label: 'Bục Sách ảnh 56 trang', x: -12.3, z: -0.4, lookAt: { x: -14.7, y: 1.15, z: -2.46 }, duration: 1.9, hold: 5.0 }
+        {
+          label: 'Toàn cảnh thảm đỏ & Sơ đồ 1992',
+          x: -10.9, z: 0.0, lookAt: { x: -22.3, y: 2.35, z: 0.0 }, duration: 1.5, hold: 15.8,
+          audioUrl: './assets/audio/p2-goc-1.mp3',
+          narration: 'Kính mời các đồng chí đến với Phòng số 2: Hành trình 75 năm – Dòng chảy tổ chức. Không gian này tái hiện quá trình xây dựng, kiện toàn và phát triển của lực lượng qua từng giai đoạn lịch sử, gắn liền với yêu cầu nhiệm vụ bảo đảm an ninh, trật tự và đấu tranh phòng, chống tội phạm.'
+        },
+        {
+          label: 'Tranh 1 – Dòng chảy tổ chức',
+          x: -12.3, z: 0.4, lookAt: { x: -14.7, y: 1.8, z: 2.46 }, duration: 1.9, hold: 17.8,
+          audioUrl: './assets/audio/p2-goc-2.mp3',
+          narration: 'Điểm nhấn tại đây là Tranh số 1 – Dòng chảy tổ chức qua các thời kỳ, khái quát những dấu mốc quan trọng trong quá trình hình thành và phát triển của lực lượng. Qua từng giai đoạn, tổ chức bộ máy không ngừng được kiện toàn, chức năng và nhiệm vụ ngày càng hoàn thiện, đáp ứng yêu cầu công tác điều tra trong tình hình mới.'
+        },
+        {
+          label: 'Sách ảnh 56 trang & trục pháp lý',
+          x: -12.3, z: -0.4, lookAt: { x: -14.7, y: 1.15, z: -2.46 }, duration: 1.9, hold: 29.8,
+          audioUrl: './assets/audio/p2-goc-3.mp3',
+          narration: 'Bên cạnh đó, cuốn Sách ảnh 56 trang lưu giữ những hình ảnh, tư liệu tiêu biểu về chặng đường 75 năm xây dựng và trưởng thành. Phía tường hậu là sơ đồ tổ chức ba cấp Cục – Phòng – Đội năm 1992 cùng hệ thống dấu mốc pháp lý, từ Bộ luật Tố tụng hình sự năm 1988 đến Luật Tổ chức cơ quan điều tra hình sự năm 2015. Tất cả đã góp phần khắc họa một hành trình liên tục đổi mới, kiện toàn và phát triển, tạo nền tảng để lực lượng hoàn thành tốt nhiệm vụ được giao.'
+        }
       ]
     },
     {
