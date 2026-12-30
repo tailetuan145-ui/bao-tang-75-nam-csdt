@@ -416,14 +416,16 @@
     <p class="vr-book-tip">Kéo giữ góc trang bằng chuột/ngón tay để uốn cong giấy • Phím ←/→ để lật • Bấm <strong>🥽 Lật 3D (Kính VR)</strong> để xem lật cong trong không gian 3D &amp; Kính VR SBS.</p>
   </div>
 
-  <!-- Thanh điều khiển gọn khi đang đọc Sách ảnh 3D nổi trong cảnh VR / SBS -->
-  <div id="vr3DBookHud" class="hidden" role="toolbar" aria-label="Điều khiển Sách ảnh 3D">
+  <!-- Thanh điều khiển gọn khi đang đọc Sách ảnh / Sách Thuyết minh 3D nổi trong cảnh VR / SBS -->
+  <div id="vr3DBookHud" class="hidden" role="toolbar" aria-label="Điều khiển Sách 3D">
     <button id="vr3DBookPrevBtn" type="button" class="vr3d-btn">← Trang trước</button>
     <span id="vr3DBookStatus" class="vr3d-status">Trang 1 / 56</span>
     <button id="vr3DBookNextBtn" type="button" class="vr3d-btn is-gold">Trang sau →</button>
+    <button id="vr3DBookAudioBtn" type="button" class="vr3d-btn hidden" title="Nghe / dừng audio thuyết minh">🔊 Nghe</button>
     <button id="vr3DBookRecenterBtn" type="button" class="vr3d-btn" title="Đưa sách lại chính giữa tầm nhìn">⟲ Giữa</button>
     <button id="vr3DBookSoundBtn" type="button" aria-pressed="false" class="vr3d-btn" title="Bật/tắt tiếng lật giấy">🔇</button>
     <button id="vr3DBook2DBtn" type="button" class="vr3d-btn" title="Chuyển về trình đọc FlipHTML5 2D kéo góc giấy">📖 2D</button>
+    <button id="vr3DBookExtBtn" type="button" class="vr3d-btn hidden" title="Mở giao diện web thuyet-minh-sach-anh đầy đủ">🌐 Web gốc</button>
     <button id="vr3DBookCloseBtn" type="button" class="vr3d-btn is-danger" title="Đóng sách 3D">✕</button>
   </div>
 
@@ -575,6 +577,6 @@
   <script src="./js/data.js"></script>
   <script src="./js/extended-data.js"></script>
   <script src="./js/vendor/page-flip.browser.js"></script>
-  <script type="module" src="./js/vr.js?v=20261230i"></script>
+  <script type="module" src="./js/vr.js?v=20261230j"></script>
 </body>
 </html>

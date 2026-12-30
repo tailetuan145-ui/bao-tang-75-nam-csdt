@@ -2558,7 +2558,7 @@ async function init3D() {
       t1Back.position.set(0, 1.82, -0.08);
       t1Back.rotation.y = Math.PI;
       t1Grp.add(t1Back);
-      const t1Label = 'Tranh 1: Nghe & đọc thuyết minh trong VR (Trang 57)';
+      const t1Label = 'Tranh 1: Mở sách lật thuyết minh 3D (Trang 57)';
       registerCustomAction(t1Front, 'open-tranh1-web', t1Label);
       registerCustomAction(t1Back, 'open-tranh1-web', t1Label);
 
@@ -2600,7 +2600,7 @@ async function init3D() {
       t2Mesh.position.set(farInX - rm.side * 0.08, 2.45, 0);
       t2Mesh.rotation.y = farFaceRotY;
       grp.add(t2Mesh);
-      registerCustomAction(t2Mesh, 'open-tranh2-web', 'Tranh 2: Nghe & đọc thuyết minh trong VR (Trang 58)');
+      registerCustomAction(t2Mesh, 'open-tranh2-web', 'Tranh 2: Mở sách lật thuyết minh 3D (Trang 58)');
 
       // 02 bục trưng bày 2 bộ thẻ (Chiến công & Lãnh đạo)
       [
@@ -2638,7 +2638,7 @@ async function init3D() {
       t3Mesh.position.set(farInX - rm.side * 0.08, 2.45, 0);
       t3Mesh.rotation.y = farFaceRotY;
       grp.add(t3Mesh);
-      registerCustomAction(t3Mesh, 'open-tranh3-web', 'Tranh 3: Nghe & đọc thuyết minh trong VR (Trang 59)');
+      registerCustomAction(t3Mesh, 'open-tranh3-web', 'Tranh 3: Mở sách lật thuyết minh 3D (Trang 59)');
 
       // Bảng điểm nhấn chuyển đổi số QĐ 422 & QĐ 2323 ở giữa phòng
       const techPed = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.96, 1.25), matNavy);
@@ -3384,11 +3384,11 @@ async function init3D() {
     else if (act === 'open-deck-battle') openVrDeckModal('battle');
     else if (act === 'open-deck-leader') openVrDeckModal('leader');
     else if (act === 'open-quiz') openVrQuizModal();
-    else if (act === 'open-script') openVrScriptModal('ch1');
-    else if (act === 'open-script-2') openVrScriptModal('ch2');
-    else if (act === 'open-tranh1-web') openVrNarratorModal(57);
-    else if (act === 'open-tranh2-web') openVrNarratorModal(58);
-    else if (act === 'open-tranh3-web') openVrNarratorModal(59);
+    else if (act === 'open-script') openVr3DScriptBook('ch1');
+    else if (act === 'open-script-2') openVr3DScriptBook('ch2');
+    else if (act === 'open-tranh1-web') openVr3DScriptBook('p57');
+    else if (act === 'open-tranh2-web') openVr3DScriptBook('p58');
+    else if (act === 'open-tranh3-web') openVr3DScriptBook('p59');
     else if (typeof act === 'string' && act.startsWith('open-p1:')) {
       openVrPhotoModal(Number(act.slice(8)) || 0, P1_GALLERY);
     }
@@ -3461,7 +3461,253 @@ async function init3D() {
     return tex;
   }
 
+  // ---- KHO SÁCH THUYẾT MINH LẬT 3D (CHƯƠNG 1, CHƯƠNG 2, TRANH 1/2/3) ----
+  const SCRIPT_BOOK_AUDIO_BASE = 'https://tailetuan145-ui.github.io/thuyet-minh-sach-anh/assets/audio/';
+  const SCRIPT_BOOKS = {
+    ch1: {
+      badge: 'PHÒNG 01 • CHƯƠNG 1',
+      title: 'Cội nguồn Lịch sử (1945 – 1979)',
+      subtitle: 'Từ Cách mạng tháng Tám đến dấu mốc Phòng Chấp pháp 31/12/1951 và vụ án NS Thanh Nga',
+      coverImg: './assets/images/vr-p1/p1-13-nha-ca-tw.webp',
+      audioUrl: '',
+      narrPage: null,
+      accent1: '#4A0F14',
+      accent2: '#102340',
+      pages: CH1_SECTIONS
+    },
+    ch2: {
+      badge: 'PHÒNG 02 • CHƯƠNG 2',
+      title: 'Hành trình 75 năm Xây dựng & Trưởng thành',
+      subtitle: 'Từ Sắc lệnh 141/SL (1953) đến Văn phòng Cơ quan CSĐT ngày nay',
+      coverImg: './assets/images/vr-p2/p2-34-hoi-nghi-vp-2025.webp',
+      audioUrl: `${SCRIPT_BOOK_AUDIO_BASE}page-57.mp3`,
+      narrPage: 57,
+      accent1: '#102340',
+      accent2: '#5B1218',
+      pages: CH2_SECTIONS
+    },
+    p57: {
+      badge: 'TRANH TRƯNG BÀY SỐ 1 • TRANG 57',
+      title: '75 năm – Dòng chảy tổ chức qua các thời kỳ',
+      subtitle: 'Infographic dòng thời gian tổ chức lực lượng (31/12/1951 – 31/12/2026)',
+      coverImg: './assets/images/vr/tranh-01.webp',
+      audioUrl: `${SCRIPT_BOOK_AUDIO_BASE}page-57.mp3`,
+      narrPage: 57,
+      accent1: '#5C1116',
+      accent2: '#102340',
+      pages: [
+        { heading: 'Lời mở đầu', text: 'Kính thưa các đồng chí! Bức tranh đầu tiên đưa chúng ta đi dọc hành trình 75 năm xây dựng, chiến đấu và trưởng thành của lực lượng Văn phòng Cơ quan Cảnh sát điều tra. Dòng chảy xuyên suốt ở trung tâm kết nối các dấu mốc lịch sử qua từng thời kỳ – dù tên gọi và mô hình tổ chức nhiều lần thay đổi theo yêu cầu nhiệm vụ, mạch nguồn truyền thống vẫn luôn được gìn giữ, kế thừa và phát huy.' },
+        { heading: 'Giai đoạn 1951 – 1961', text: 'Mở ra ngày 31/12/1951 khi Bộ Nội vụ (nay là Bộ Công an) quyết nghị thành lập Phòng Chấp pháp thuộc Ty Bảo vệ chính trị, Nha Công an Trung ương. Năm 1953, theo Sắc lệnh 141 của Chủ tịch Hồ Chí Minh, Nha Công an đổi thành Thứ Bộ Công an; thành lập Vụ Chấp pháp. Ngày 17/02/1955 tách thành Phòng Chấp pháp làm nhiệm vụ điều tra và Vụ Lao cải quản lý trại giam. Tháng 4/1957 trực thuộc Bộ Công an, nâng lên Vụ Chấp pháp (28/08/1959) và Cục Chấp pháp (29/09/1961).' },
+        { heading: 'Giai đoạn 1981 – 2004', text: 'Năm 1981, thực hiện Nghị định 250, Cục Chấp pháp tách thành Cục An ninh điều tra xét hỏi và Cục Cảnh sát điều tra xét hỏi. Hệ thống pháp luật hoàn thiện với Bộ luật Tố tụng hình sự đầu tiên (28/06/1988) và Pháp lệnh Tổ chức điều tra hình sự (04/1989). Ngày 27/03/1992 kiện toàn Cục – Phòng – Đội CSĐT. Ngày 20/08/2004 ban hành Pháp lệnh mới; từ 01/10/2004 đổi tên thành Văn phòng Cơ quan Cảnh sát điều tra và thành lập Đội Điều tra tổng hợp cấp huyện.' },
+        { heading: 'Giai đoạn 2015 – 2026', text: 'Luật Tổ chức cơ quan điều tra hình sự năm 2015 tiếp tục khẳng định vị trí của đơn vị. Ngày 06/08/2018 (Nghị định 01/2018), Văn phòng trực thuộc Bộ Công an, đồng thời đảm nhiệm Văn phòng INTERPOL Việt Nam. Ngày 01/03/2025 kiện toàn mô hình hai cấp (Bộ – tỉnh). Ngày 05/12/2026 vinh dự đón nhận danh hiệu Anh hùng LLVTND – nối tiếp bảng vàng 2015–2025: 2 Huân chương Quân công, 4 Huân chương Chiến công hạng Nhất, 6 Cờ thi đua Chính phủ và 10 Cờ thi đua Bộ Công an.' },
+        { heading: 'Lời kết', text: 'Bảy mươi lăm năm đổi mới, kiện toàn và phát triển đã hun đúc nên bản lĩnh, ý chí và niềm tự hào sâu sắc của lực lượng Văn phòng Cơ quan Cảnh sát điều tra. Dòng chảy truyền thống vẻ vang ấy chính là nền tảng vững chắc để các thế hệ cán bộ, chiến sĩ hôm nay và mai sau tiếp tục kế thừa, phát huy và viết tiếp những trang sử tự hào trên chặng đường phía trước!' }
+      ]
+    },
+    p58: {
+      badge: 'TRANH TRƯNG BÀY SỐ 2 • TRANG 58',
+      title: 'Bản lĩnh – Chiến công',
+      subtitle: 'Bảng vàng phần thưởng cao quý, những con số ấn tượng và các chiến công tiêu biểu',
+      coverImg: './assets/images/vr/tranh-03.webp',
+      audioUrl: `${SCRIPT_BOOK_AUDIO_BASE}page-58.mp3`,
+      narrPage: 58,
+      accent1: '#661217',
+      accent2: '#1B365D',
+      pages: [
+        { heading: 'Lời mở đầu & Dấu mốc vinh quang', text: 'Dừng chân trước bức tranh thứ hai, chúng ta cùng chiêm ngưỡng bảng vàng phần thưởng cao quý. Ngày 31/12/1951 là Ngày truyền thống (QĐ 3032 ngày 01/10/2009). Ngày 05/12/2026 vinh dự đón danh hiệu Anh hùng LLVTND. Ngày 20/12/2026 tại Lễ kỷ niệm 75 năm ở Hà Nội, đồng chí Tổng Bí thư, Chủ tịch nước Tô Lâm trao tặng Huân chương Hồ Chí Minh – cùng 6 Huân chương Quân công, 4 Huân chương Chiến công, 6 Cờ Chính phủ và 10 Cờ Bộ Công an.' },
+        { heading: 'Những con số biết nói', text: 'Giai đoạn 2020 – 2025, lực lượng tiếp nhận, phân loại và chuyển giải quyết 5.099 lượt tin báo, tố giác tội phạm và kiến nghị khởi tố, hoàn thành 97,1% vụ việc thuộc thẩm quyền. Riêng năm 2025, đơn vị trực tiếp điều tra, giải quyết 25 vụ án với 342 bị can cùng 13 vụ việc, trong đó có 5 vụ án thuộc diện Ban Chỉ đạo Trung ương theo dõi, chỉ đạo.' },
+        { heading: 'Thời kỳ Đổi mới & Khắc phục oan sai', text: 'Bản lĩnh kiên quyết được khắc họa qua các chuyên án chấn động dư luận: chuyên án Năm Cam (183 bị can), chuyên án Khánh “trắng” (hơn 40 đối tượng). Không chỉ tấn công quyết liệt tội phạm, lực lượng còn đề cao tinh thần bảo vệ công lý, góp phần minh oan cho các ông Huỳnh Văn Nén, Nguyễn Thanh Chấn và Trần Văn Thêm, đồng thời mở rộng đấu tranh tội phạm công nghệ cao và môi trường.' },
+        { heading: 'Chống tham nhũng & Tội phạm kinh tế', text: 'Giai đoạn 2015 – 2025, nổi bật với vụ Phan Văn Anh Vũ (thiệt hại >5.424 tỷ đồng, kê biên >6.250 tỷ đồng); vụ Sabeco khu đất 2-4-6 Hai Bà Trưng (>3.816 tỷ đồng, 11 bị can); vụ FLC thao túng chứng khoán (51 bị can); vụ Trần Quý Thanh (15 cuộc họp liên ngành phân định dân sự – hình sự). Từ vụ SAGRI và đất đai, đơn vị chủ động kiến nghị hoàn thiện quy định pháp luật về giá đất.' },
+        { heading: 'Chống hàng giả & Hợp tác quốc tế', text: 'Năm 2025 ghi dấu các vụ kẹo rau củ Kera; vụ TSL – Avitech – Cục ATTP (100 bị can, >200.000 phiếu kiểm nghiệm giả); vụ Rance Pharma – Hancofood – Herbitech (29 bị can). Trên trường quốc tế, chuyên án Mattfeuter triệt phá đường dây xuyên quốc gia chiếm hưởng ~200 triệu USD. Công tác truy nã khẳng định: không có vùng cấm, không có nơi ẩn náu an toàn.' },
+        { heading: 'Lời kết', text: 'Từ những phần thưởng cao quý đến những chiến công thầm lặng, từ cuộc đấu tranh với tội phạm truyền thống đến những mặt trận mới đầy cam go, tất cả đã khắc họa trọn vẹn bản lĩnh, trí tuệ và tinh thần trách nhiệm của các thế hệ cán bộ, chiến sĩ Văn phòng Cơ quan Cảnh sát điều tra!' }
+      ]
+    },
+    p59: {
+      badge: 'TRANH TRƯNG BÀY SỐ 3 • TRANG 59',
+      title: 'Chuyển đổi số – Tầm nhìn 2030',
+      subtitle: 'Số hóa toàn trình, bộ máy gọn – cơ sở mạnh, xã hội không tội phạm & hiện đại hóa 2030',
+      coverImg: './assets/images/vr/tranh-02.webp',
+      audioUrl: `${SCRIPT_BOOK_AUDIO_BASE}page-59.mp3`,
+      narrPage: 59,
+      accent1: '#0B2340',
+      accent2: '#0369A1',
+      pages: [
+        { heading: '1. Số hóa toàn trình hoạt động điều tra', text: 'Theo Quyết định số 422 (10/03/2026) của Thủ tướng Chính phủ, mỗi vụ án hình sự có một mã hồ sơ điện tử duy nhất xuyên suốt điều tra – truy tố – xét xử – thi hành án. Lộ trình: hết 06/2027 hoàn thành CSDL tập trung; 07/2027 thí điểm & điều chỉnh; hết 09/2027 thí điểm cấp Cục và một số địa phương; hết 12/2027 chính thức vận hành toàn trình trên toàn quốc.' },
+        { heading: '2. Bộ máy gọn – Cơ sở mạnh', text: 'Theo phương châm “tỉnh toàn diện, xã vững mạnh, bám cơ sở”, thực hiện Phương án 01 (18/02/2025) và Hướng dẫn 30 (22/06/2025): chuyển 8 nhóm nhiệm vụ lên cấp tỉnh và 3 nhóm về cấp xã. Đầu mối Văn phòng tiếp tục tinh gọn từ 10 → 8 → 6 qua các mốc 2018, 2020 và 2023.' },
+        { heading: '3. Hướng tới Xã hội không tội phạm', text: 'Lộ trình xây dựng xã không tội phạm năm 2027 và tỉnh không tội phạm năm 2030. Quán triệt chỉ đạo ngày 20/12/2026 của Tổng Bí thư, Chủ tịch nước Tô Lâm về chủ động nhận diện, dự báo tội phạm từ sớm, từ xa, từ cơ sở – chuyển mạnh từ tư duy xử lý sang chủ động phòng ngừa từ gốc.' },
+        { heading: '4. Hiện đại hóa lực lượng trước năm 2030', text: 'Ba trọng tâm lớn: (1) Làm chủ dữ liệu lớn, điều tra truy vết dòng tiền & tài sản số; (2) Chủ động đấu tranh tội phạm lừa đảo trực tuyến, tham mưu thành lập Trung tâm phòng, chống lừa đảo trực tuyến; (3) Đẩy mạnh hợp tác quốc tế, vươn lên giữ vai trò dẫn dắt phòng, chống tội phạm.' },
+        { heading: 'Thông điệp tương lai', text: '“Phát huy truyền thống – Đổi mới sáng tạo – Vững bước tương lai”. Đó là quyết tâm sắt son của lực lượng Văn phòng Cơ quan Cảnh sát điều tra trên hành trình tiếp nối truyền thống, đổi mới toàn diện và hoàn thành xuất sắc mọi nhiệm vụ trong tình hình mới!' }
+      ]
+    }
+  };
+
+  const scriptBookTexCache = new Map();
+  let scriptAudioEl = null;
+  let scriptAudioPlaying = false;
+
+  function makeScriptCoverTex(book) {
+    const c = document.createElement('canvas');
+    c.width = 1024; c.height = 724;
+    const ctx = c.getContext('2d');
+    const drawBase = (img) => {
+      const g = ctx.createLinearGradient(0, 0, 1024, 724);
+      g.addColorStop(0, book.accent1 || '#102340');
+      g.addColorStop(1, book.accent2 || '#4A0F14');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 1024, 724);
+      drawDongSonOnCtx(ctx, 512, 362, 270, 'rgba(229,196,102,0.10)');
+      ctx.strokeStyle = '#E5C466'; ctx.lineWidth = 10; ctx.strokeRect(20, 20, 984, 684);
+      ctx.strokeStyle = 'rgba(229,196,102,0.45)'; ctx.lineWidth = 2; ctx.strokeRect(34, 34, 956, 656);
+
+      // Khung ảnh lớn bên trên
+      const ix = 68, iy = 64, iw = 888, ih = 432;
+      ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.fillRect(ix, iy, iw, ih);
+      if (img && img.naturalWidth > 0) {
+        const sc = Math.min((iw - 16) / img.naturalWidth, (ih - 16) / img.naturalHeight);
+        const dw = img.naturalWidth * sc;
+        const dh = img.naturalHeight * sc;
+        ctx.drawImage(img, ix + (iw - dw) / 2, iy + (ih - dh) / 2, dw, dh);
+      }
+      ctx.strokeStyle = '#E5C466'; ctx.lineWidth = 4; ctx.strokeRect(ix, iy, iw, ih);
+
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#E5C466'; ctx.font = '800 22px "Be Vietnam Pro", Arial, sans-serif';
+      ctx.fillText(book.badge, 512, 534);
+      ctx.fillStyle = '#FFFFFF'; ctx.font = '800 34px "Playfair Display", Georgia, serif';
+      wrapLines(ctx, book.title, 890).slice(0, 2).forEach((ln, i) => ctx.fillText(ln, 512, 582 + i * 42));
+      ctx.fillStyle = '#CBD5E1'; ctx.font = '600 18px "Be Vietnam Pro", Arial, sans-serif';
+      ctx.fillText('Chạm ◀ / ▶ để lật trang thuyết minh • 🔊 để nghe', 512, 668);
+      tex.needsUpdate = true;
+    };
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = maxAniso;
+    drawBase(null);
+    if (book.coverImg) {
+      const im = new Image();
+      im.onload = () => drawBase(im);
+      im.src = book.coverImg;
+    }
+    return tex;
+  }
+
+  function makeScriptPageTex(section, pageNum, totalPages, bookBadge, isClosing = false) {
+    const c = document.createElement('canvas');
+    c.width = 1024; c.height = 724;
+    const ctx = c.getContext('2d');
+
+    // Nền giấy kem cổ điển + đổ bóng gáy sách nhẹ
+    ctx.fillStyle = '#FAF5EA';
+    ctx.fillRect(0, 0, 1024, 724);
+    const isLeft = pageNum % 2 === 1;
+    const gutter = ctx.createLinearGradient(isLeft ? 950 : 0, 0, isLeft ? 1024 : 74, 0);
+    gutter.addColorStop(0, isLeft ? 'rgba(90,58,36,0)' : 'rgba(90,58,36,0.14)');
+    gutter.addColorStop(1, isLeft ? 'rgba(90,58,36,0.14)' : 'rgba(90,58,36,0)');
+    ctx.fillStyle = gutter;
+    ctx.fillRect(isLeft ? 950 : 0, 0, 74, 724);
+
+    drawDongSonOnCtx(ctx, 512, 362, 210, 'rgba(139,30,36,0.055)');
+    ctx.strokeStyle = '#C59B27'; ctx.lineWidth = 6; ctx.strokeRect(22, 22, 980, 680);
+    ctx.strokeStyle = 'rgba(197,155,39,0.45)'; ctx.lineWidth = 2; ctx.strokeRect(34, 34, 956, 656);
+
+    if (isClosing) {
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#8B1E24'; ctx.font = '800 28px "Be Vietnam Pro", Arial, sans-serif';
+      ctx.fillText('BẢO TÀNG LỊCH SỬ 75 NĂM', 512, 220);
+      ctx.fillStyle = '#102340'; ctx.font = '800 42px "Playfair Display", Georgia, serif';
+      ctx.fillText('Văn phòng Cơ quan CSĐT', 512, 290);
+      ctx.fillStyle = '#C59B27'; ctx.font = '800 32px "Be Vietnam Pro", Arial, sans-serif';
+      ctx.fillText('31/12/1951  –  31/12/2026', 512, 355);
+      ctx.strokeStyle = '#C59B27'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(340, 405); ctx.lineTo(684, 405); ctx.stroke();
+      ctx.fillStyle = '#334155'; ctx.font = '600 24px "Be Vietnam Pro", Arial, sans-serif';
+      ctx.fillText('Cảm ơn bạn đã xem và lắng nghe thuyết minh!', 512, 465);
+      ctx.fillStyle = '#64748B'; ctx.font = 'italic 20px "Be Vietnam Pro", Arial, sans-serif';
+      ctx.fillText('Bấm ✕ để tiếp tục tham quan Bảo tàng VR 3D', 512, 520);
+    } else {
+      // Badge đầu trang
+      ctx.fillStyle = '#8B1E24';
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(62, 56, 460, 40, 12);
+      else ctx.rect(62, 56, 460, 40);
+      ctx.fill();
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#FDE68A'; ctx.font = '800 19px "Be Vietnam Pro", Arial, sans-serif';
+      ctx.fillText(bookBadge.slice(0, 34), 82, 77);
+
+      // Tiêu đề mục
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = '#102340'; ctx.font = '800 32px "Playfair Display", Georgia, serif';
+      let hy = 122;
+      wrapLines(ctx, section.heading || '', 900).slice(0, 2).forEach(ln => {
+        ctx.fillText(ln, 62, hy);
+        hy += 42;
+      });
+      ctx.fillStyle = '#C59B27';
+      ctx.fillRect(62, hy + 8, 160, 5);
+
+      // Nội dung (tự chỉnh cỡ chữ vừa khít trang, không bao giờ bị cắt!)
+      const maxW = 900;
+      const bodyTop = hy + 36;
+      const bodyBottom = 640;
+      let fontSize = 26;
+      let lines = [];
+      while (fontSize >= 18) {
+        ctx.font = `500 ${fontSize}px "Be Vietnam Pro", Arial, sans-serif`;
+        lines = wrapLines(ctx, section.text || '', maxW);
+        if (lines.length * (fontSize * 1.48) <= bodyBottom - bodyTop) break;
+        fontSize -= 2;
+      }
+      ctx.fillStyle = '#1E293B';
+      const lh = Math.round(fontSize * 1.48);
+      let cy = bodyTop;
+      lines.forEach(ln => {
+        if (cy + lh <= bodyBottom + 16) {
+          ctx.fillText(ln, 62, cy);
+          cy += lh;
+        }
+      });
+    }
+
+    // Chân trang
+    ctx.strokeStyle = 'rgba(197,155,39,0.45)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(62, 658); ctx.lineTo(962, 658); ctx.stroke();
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#64748B'; ctx.font = '600 18px "Be Vietnam Pro", Arial, sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText('Bảo tàng Lịch sử 75 năm • Sách Thuyết minh 3D', 62, 678);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#8B1E24'; ctx.font = '800 19px "Be Vietnam Pro", Arial, sans-serif';
+    ctx.fillText(`Trang ${pageNum} / ${totalPages}`, 962, 678);
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = maxAniso;
+    return tex;
+  }
+
+  function getScriptBookTextures(key) {
+    if (scriptBookTexCache.has(key)) return scriptBookTexCache.get(key);
+    const book = SCRIPT_BOOKS[key] || SCRIPT_BOOKS.p57;
+    const rawPages = book.pages || [];
+    // Trang 1 = ảnh bìa (trái); các trang sau = section; thêm trang kết nếu lẻ
+    const needClosing = (1 + rawPages.length) % 2 === 1;
+    const totalPages = 1 + rawPages.length + (needClosing ? 1 : 0);
+    const textures = [makeScriptCoverTex(book)];
+    rawPages.forEach((sec, idx) => {
+      textures.push(makeScriptPageTex(sec, idx + 2, totalPages, book.badge, false));
+    });
+    if (needClosing) {
+      textures.push(makeScriptPageTex(null, totalPages, totalPages, book.badge, true));
+    }
+    scriptBookTexCache.set(key, textures);
+    return textures;
+  }
+
   const vr3DBook = {
+    mode: 'photo', // 'photo' | 'script'
+    scriptKey: 'p57',
+    scriptTextures: [],
+    maxSpread: MAX_SPREAD,
     isOpen: false,
     spread: 0,
     isFlipping: false,
@@ -3594,25 +3840,109 @@ async function init3D() {
   btnClose3D.userData.bookLabel = 'Đóng sách 3D';
   vr3DBookGroup.add(btnClose3D);
 
-  const vr3DBookMeshes = [leftPageMesh, rightPageMesh, btnPrev3D, btnNext3D, btnClose3D];
+  const btnAudio3D = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.15, 0.15),
+    new THREE.MeshBasicMaterial({ map: make3DBookBtnCanvas('🔊', 'rgba(139,30,36,0.94)', '#E5C466', '#FFFFFF'), transparent: true, side: THREE.DoubleSide })
+  );
+  btnAudio3D.position.set(0, -PAGE_H / 2 - 0.11, 0.03);
+  btnAudio3D.visible = false;
+  btnAudio3D.userData.bookAction = 'audio';
+  btnAudio3D.userData.bookLabel = 'Nghe / dừng thuyết minh';
+  vr3DBookGroup.add(btnAudio3D);
+
+  const vr3DBookMeshes = [leftPageMesh, rightPageMesh, btnPrev3D, btnNext3D, btnClose3D, btnAudio3D];
+
+  function syncScriptAudioUI() {
+    const playing = Boolean((scriptAudioEl && !scriptAudioEl.paused) || (vr3DBook.mode === 'script' && isSpeaking));
+    const hudAudioBtn = document.getElementById('vr3DBookAudioBtn');
+    if (hudAudioBtn) hudAudioBtn.textContent = playing ? '⏹ Dừng nghe' : '🔊 Nghe audio';
+    btnAudio3D.material.map = make3DBookBtnCanvas(
+      playing ? '⏹' : '🔊',
+      playing ? 'rgba(197,155,39,0.95)' : 'rgba(139,30,36,0.94)',
+      '#E5C466',
+      playing ? '#102340' : '#FFFFFF'
+    );
+    btnAudio3D.material.needsUpdate = true;
+  }
+
+  function stopScriptAudio() {
+    if (scriptAudioEl) {
+      try { scriptAudioEl.pause(); scriptAudioEl.currentTime = 0; } catch (_) {}
+      scriptAudioPlaying = false;
+    }
+    if (vr3DBook.mode === 'script' && isSpeaking) stopSpeech();
+    syncScriptAudioUI();
+  }
+
+  function toggleVr3DBookAudio(forcePlay = false) {
+    if (vr3DBook.mode !== 'script') return;
+    const book = SCRIPT_BOOKS[vr3DBook.scriptKey];
+    if (!book) return;
+    if (window.__vrMusicPause) window.__vrMusicPause();
+
+    if (book.audioUrl) {
+      if (scriptAudioEl && !scriptAudioEl.paused && !forcePlay) {
+        scriptAudioEl.pause();
+        scriptAudioPlaying = false;
+        syncScriptAudioUI();
+        return;
+      }
+      if (!scriptAudioEl) scriptAudioEl = new Audio();
+      if (scriptAudioEl.src !== book.audioUrl) scriptAudioEl.src = book.audioUrl;
+      scriptAudioEl.onended = () => { scriptAudioPlaying = false; syncScriptAudioUI(); };
+      scriptAudioEl.onpause = syncScriptAudioUI;
+      scriptAudioEl.onplay = syncScriptAudioUI;
+      scriptAudioEl.play().then(() => { scriptAudioPlaying = true; syncScriptAudioUI(); }).catch(syncScriptAudioUI);
+    } else {
+      if (isSpeaking && !forcePlay) {
+        stopSpeech();
+        syncScriptAudioUI();
+        return;
+      }
+      const textAll = `${book.title}. ${book.pages.map(s => `${s.heading}. ${s.text}`).join(' ')}`;
+      speakText(textAll, syncScriptAudioUI, syncScriptAudioUI);
+    }
+  }
+
+  function getActiveSpreadTex(spreadIdx) {
+    if (vr3DBook.mode === 'script') {
+      const list = vr3DBook.scriptTextures;
+      const lp = list[spreadIdx * 2] || null;
+      const rp = list[spreadIdx * 2 + 1] || null;
+      return { left: lp, right: rp };
+    }
+    const lp = spreadLeftPage(spreadIdx);
+    const rp = spreadRightPage(spreadIdx);
+    return {
+      left: lp ? getBookPageTexture(lp) : null,
+      right: rp ? getBookPageTexture(rp) : null
+    };
+  }
 
   function refreshVr3DBookStaticFaces() {
-    const lp = spreadLeftPage(vr3DBook.spread);
-    const rp = spreadRightPage(vr3DBook.spread);
-    coverBoardL.visible = Boolean(lp);
-    coverBoardR.visible = Boolean(rp);
-    spineMesh.visible = Boolean(lp && rp);
-    leftPageMesh.visible = Boolean(lp);
-    rightPageMesh.visible = Boolean(rp);
-    if (lp) { leftPageMat.map = getBookPageTexture(lp); leftPageMat.needsUpdate = true; }
-    if (rp) { rightPageMat.map = getBookPageTexture(rp); rightPageMat.needsUpdate = true; }
+    const pair = getActiveSpreadTex(vr3DBook.spread);
+    coverBoardL.visible = Boolean(pair.left);
+    coverBoardR.visible = Boolean(pair.right);
+    spineMesh.visible = Boolean(pair.left && pair.right);
+    leftPageMesh.visible = Boolean(pair.left);
+    rightPageMesh.visible = Boolean(pair.right);
+    if (pair.left) { leftPageMat.map = pair.left; leftPageMat.needsUpdate = true; }
+    if (pair.right) { rightPageMat.map = pair.right; rightPageMat.needsUpdate = true; }
 
     btnPrev3D.visible = vr3DBook.spread > 0;
-    btnNext3D.visible = vr3DBook.spread < MAX_SPREAD;
+    btnNext3D.visible = vr3DBook.spread < vr3DBook.maxSpread;
+    btnAudio3D.visible = vr3DBook.mode === 'script';
 
     const statusEl = document.getElementById('vr3DBookStatus');
     if (statusEl) {
-      statusEl.textContent = formatSpreadLabel(spreadToFirstPage(vr3DBook.spread));
+      if (vr3DBook.mode === 'script') {
+        const total = vr3DBook.scriptTextures.length;
+        const p1 = vr3DBook.spread * 2 + 1;
+        const p2 = Math.min(total, p1 + 1);
+        statusEl.textContent = `${SCRIPT_BOOKS[vr3DBook.scriptKey]?.badge?.split('•')[0]?.trim() || 'Thuyết minh'} • Tr ${p1}–${p2}/${total}`;
+      } else {
+        statusEl.textContent = formatSpreadLabel(spreadToFirstPage(vr3DBook.spread));
+      }
     }
   }
 
@@ -3649,7 +3979,7 @@ async function init3D() {
     const tanHalfV = Math.tan(vFovRad / 2);
     const tanHalfH = Math.max(0.18, tanHalfV * eyeAspect);
     const halfNeedW = PAGE_W + 0.30; // đủ chỗ cho cả 2 trang mở + 2 nút ◀ ▶
-    const halfNeedH = PAGE_H / 2 + 0.14;
+    const halfNeedH = PAGE_H / 2 + 0.20;
     const distW = halfNeedW / (tanHalfH * 0.90);
     const distH = halfNeedH / (tanHalfV * 0.78);
     const dist = Math.max(1.55, Math.min(5.2, Math.max(distW, distH)));
@@ -3659,11 +3989,14 @@ async function init3D() {
   function openVr3DBook(startPage) {
     closeExhibitModal();
     closeVrBookModal();
+    stopScriptAudio();
     clearHover();
     stopAutoTour();
     state.tween = null;
 
     const page1 = Math.max(1, Math.min(BOOK_TOTAL_PAGES, startPage || vrLastBookPage || 1));
+    vr3DBook.mode = 'photo';
+    vr3DBook.maxSpread = MAX_SPREAD;
     vr3DBook.spread = pageToSpread(page1);
     vrLastBookPage = spreadToFirstPage(vr3DBook.spread);
     vr3DBook.isFlipping = false;
@@ -3677,6 +4010,9 @@ async function init3D() {
     refreshVr3DBookStaticFaces();
     positionVr3DBookInFront();
 
+    document.getElementById('vr3DBookAudioBtn')?.classList.add('hidden');
+    document.getElementById('vr3DBookExtBtn')?.classList.add('hidden');
+    document.getElementById('vr3DBook2DBtn')?.classList.remove('hidden');
     document.getElementById('vr3DBookHud')?.classList.remove('hidden');
     document.getElementById('vrDock')?.classList.add('hidden');
     if (state.sbsMode && mapBox) mapBox.classList.add('is-collapsed');
@@ -3686,13 +4022,54 @@ async function init3D() {
       : 'Đang xem Sách ảnh lật 3D! Bấm “Kính VR” để xem hiệu ứng nổi SBS.');
   }
 
+  function openVr3DScriptBook(key = 'p57') {
+    const book = SCRIPT_BOOKS[key] || SCRIPT_BOOKS.p57;
+    closeExhibitModal();
+    closeVrBookModal();
+    closeVrNarratorModal();
+    stopScriptAudio();
+    clearHover();
+    stopAutoTour();
+    state.tween = null;
+    if (window.__vrMusicPause) window.__vrMusicPause();
+
+    vr3DBook.mode = 'script';
+    vr3DBook.scriptKey = SCRIPT_BOOKS[key] ? key : 'p57';
+    vr3DBook.scriptTextures = getScriptBookTextures(vr3DBook.scriptKey);
+    vr3DBook.maxSpread = Math.max(0, Math.ceil(vr3DBook.scriptTextures.length / 2) - 1);
+    vr3DBook.spread = 0;
+    vr3DBook.isFlipping = false;
+    vr3DBook.isOpen = true;
+    vr3DBook.centerOffsetX = 0;
+    vr3DBookSlide.position.x = 0;
+    flipSheetGroup.visible = false;
+    vr3DBookGroup.visible = true;
+
+    refreshVr3DBookStaticFaces();
+    positionVr3DBookInFront();
+    syncScriptAudioUI();
+
+    document.getElementById('vr3DBookAudioBtn')?.classList.remove('hidden');
+    document.getElementById('vr3DBook2DBtn')?.classList.add('hidden');
+    document.getElementById('vr3DBookExtBtn')?.classList.toggle('hidden', !book.narrPage);
+    document.getElementById('vr3DBookHud')?.classList.remove('hidden');
+    document.getElementById('vrDock')?.classList.add('hidden');
+    if (state.sbsMode && mapBox) mapBox.classList.add('is-collapsed');
+    syncVrSoundButtons();
+    if (book.audioUrl) toggleVr3DBookAudio(true);
+    showToast(`Đang mở Sách thuyết minh 3D: ${book.title} — Bấm ◀ / ▶ để lật trang!`);
+  }
+
   function closeVr3DBook() {
     if (!vr3DBook.isOpen) return;
+    stopScriptAudio();
     vr3DBook.isOpen = false;
     vr3DBook.isFlipping = false;
     vr3DBookGroup.visible = false;
     flipSheetGroup.visible = false;
-    vrLastBookPage = spreadToFirstPage(vr3DBook.spread);
+    if (vr3DBook.mode === 'photo') {
+      vrLastBookPage = spreadToFirstPage(vr3DBook.spread);
+    }
     document.getElementById('vr3DBookHud')?.classList.add('hidden');
     document.getElementById('vrDock')?.classList.remove('hidden');
   }
@@ -3700,7 +4077,7 @@ async function init3D() {
   function flipVr3DBook(dir) {
     if (!vr3DBook.isOpen || vr3DBook.isFlipping) return;
     const nextSpread = vr3DBook.spread + (dir > 0 ? 1 : -1);
-    if (nextSpread < 0 || nextSpread > MAX_SPREAD) return;
+    if (nextSpread < 0 || nextSpread > vr3DBook.maxSpread) return;
 
     vr3DBook.isFlipping = true;
     vr3DBook.flipDir = dir > 0 ? 1 : -1;
@@ -3708,37 +4085,43 @@ async function init3D() {
     vr3DBook.flipToSpread = nextSpread;
     vr3DBook.flipProgress = vr3DBook.flipDir > 0 ? 0 : 1;
 
-    preloadBookSpreadTextures(nextSpread);
+    if (vr3DBook.mode === 'photo') preloadBookSpreadTextures(nextSpread);
     playVrFlipSound();
+
+    const curPair = getActiveSpreadTex(vr3DBook.flipFromSpread);
+    const nextPair = getActiveSpreadTex(nextSpread);
 
     if (vr3DBook.flipDir > 0) {
       // Lật tiến (phải -> trái): mặt trước = trang phải cũ, mặt sau = trang trái mới, bên dưới phải = trang phải mới
-      const fp = spreadRightPage(vr3DBook.flipFromSpread);
-      const bp = spreadLeftPage(nextSpread);
-      const underR = spreadRightPage(nextSpread);
-      flipFrontMat.map = getBookPageTexture(fp); flipFrontMat.needsUpdate = true;
-      flipBackMat.map = getBookPageTexture(bp); flipBackMat.needsUpdate = true;
-      coverBoardR.visible = Boolean(underR);
-      rightPageMesh.visible = Boolean(underR);
-      if (underR) { rightPageMat.map = getBookPageTexture(underR); rightPageMat.needsUpdate = true; }
+      flipFrontMat.map = curPair.right; flipFrontMat.needsUpdate = true;
+      flipBackMat.map = nextPair.left; flipBackMat.needsUpdate = true;
+      coverBoardR.visible = Boolean(nextPair.right);
+      rightPageMesh.visible = Boolean(nextPair.right);
+      if (nextPair.right) { rightPageMat.map = nextPair.right; rightPageMat.needsUpdate = true; }
       spineMesh.visible = true;
     } else {
       // Lật lùi (trái -> phải): mặt trước = trang phải mới, mặt sau = trang trái cũ, bên dưới trái = trang trái mới
-      const fp = spreadRightPage(nextSpread);
-      const bp = spreadLeftPage(vr3DBook.flipFromSpread);
-      const underL = spreadLeftPage(nextSpread);
-      flipFrontMat.map = getBookPageTexture(fp); flipFrontMat.needsUpdate = true;
-      flipBackMat.map = getBookPageTexture(bp); flipBackMat.needsUpdate = true;
-      coverBoardL.visible = Boolean(underL);
-      leftPageMesh.visible = Boolean(underL);
-      if (underL) { leftPageMat.map = getBookPageTexture(underL); leftPageMat.needsUpdate = true; }
+      flipFrontMat.map = nextPair.right; flipFrontMat.needsUpdate = true;
+      flipBackMat.map = curPair.left; flipBackMat.needsUpdate = true;
+      coverBoardL.visible = Boolean(nextPair.left);
+      leftPageMesh.visible = Boolean(nextPair.left);
+      if (nextPair.left) { leftPageMat.map = nextPair.left; leftPageMat.needsUpdate = true; }
       spineMesh.visible = true;
     }
 
     deformFlipSheet(vr3DBook.flipProgress);
     flipSheetGroup.visible = true;
     const statusEl = document.getElementById('vr3DBookStatus');
-    if (statusEl) statusEl.textContent = formatSpreadLabel(spreadToFirstPage(nextSpread));
+    if (statusEl) {
+      if (vr3DBook.mode === 'script') {
+        const total = vr3DBook.scriptTextures.length;
+        const p1 = nextSpread * 2 + 1;
+        const p2 = Math.min(total, p1 + 1);
+        statusEl.textContent = `${SCRIPT_BOOKS[vr3DBook.scriptKey]?.badge?.split('•')[0]?.trim() || 'Thuyết minh'} • Tr ${p1}–${p2}/${total}`;
+      } else {
+        statusEl.textContent = formatSpreadLabel(spreadToFirstPage(nextSpread));
+      }
+    }
   }
 
   onRequestSwitch3DBook = p => openVr3DBook(p);
@@ -3751,6 +4134,14 @@ async function init3D() {
   // Nút thanh điều khiển Sách 3D
   document.getElementById('vr3DBookPrevBtn')?.addEventListener('click', () => flipVr3DBook(-1));
   document.getElementById('vr3DBookNextBtn')?.addEventListener('click', () => flipVr3DBook(1));
+  document.getElementById('vr3DBookAudioBtn')?.addEventListener('click', () => toggleVr3DBookAudio(false));
+  document.getElementById('vr3DBookExtBtn')?.addEventListener('click', () => {
+    const book = SCRIPT_BOOKS[vr3DBook.scriptKey];
+    if (!book || !book.narrPage) return;
+    const p = book.narrPage;
+    closeVr3DBook();
+    openVrNarratorModal(p);
+  });
   document.getElementById('vr3DBookRecenterBtn')?.addEventListener('click', positionVr3DBookInFront);
   document.getElementById('vr3DBookCloseBtn')?.addEventListener('click', closeVr3DBook);
   document.getElementById('vr3DBook2DBtn')?.addEventListener('click', () => {
@@ -4040,6 +4431,7 @@ async function init3D() {
           const act = bHits[0].object.userData.bookAction;
           if (act === 'next') flipVr3DBook(1);
           else if (act === 'prev') flipVr3DBook(-1);
+          else if (act === 'audio') toggleVr3DBookAudio(false);
           else if (act === 'close') closeVr3DBook();
         }
         return;
@@ -4342,6 +4734,7 @@ async function init3D() {
           const act = bHits[0].object.userData.bookAction;
           if (act === 'next') flipVr3DBook(1);
           else if (act === 'prev') flipVr3DBook(-1);
+          else if (act === 'audio') toggleVr3DBookAudio(false);
           else if (act === 'close') closeVr3DBook();
         } else if (state.sbsMode) {
           // Trong kính VR, chạm nửa phải = trang sau, nửa trái = trang trước cho cực dễ dùng
@@ -4708,11 +5101,13 @@ async function init3D() {
       }
     });
 
-    // Hoạt ảnh lật trang cong 3D của Sách ảnh trong VR / Kính VR SBS
+    // Hoạt ảnh lật trang cong 3D của Sách ảnh & Sách Thuyết minh trong VR / Kính VR SBS
     if (vr3DBook.isOpen) {
-      const targetOff = vr3DBook.isFlipping
-        ? (vr3DBook.flipToSpread === 0 ? -PAGE_W / 2 : (vr3DBook.flipToSpread === MAX_SPREAD ? PAGE_W / 2 : 0))
-        : (vr3DBook.spread === 0 ? -PAGE_W / 2 : (vr3DBook.spread === MAX_SPREAD ? PAGE_W / 2 : 0));
+      const targetOff = vr3DBook.mode === 'script'
+        ? 0
+        : (vr3DBook.isFlipping
+          ? (vr3DBook.flipToSpread === 0 ? -PAGE_W / 2 : (vr3DBook.flipToSpread === vr3DBook.maxSpread ? PAGE_W / 2 : 0))
+          : (vr3DBook.spread === 0 ? -PAGE_W / 2 : (vr3DBook.spread === vr3DBook.maxSpread ? PAGE_W / 2 : 0)));
       vr3DBook.centerOffsetX += (targetOff - vr3DBook.centerOffsetX) * Math.min(1, dt * 6);
       vr3DBookSlide.position.x = vr3DBook.centerOffsetX;
 
@@ -4722,7 +5117,7 @@ async function init3D() {
         if ((vr3DBook.flipDir > 0 && vr3DBook.flipProgress >= 1) || (vr3DBook.flipDir < 0 && vr3DBook.flipProgress <= 0)) {
           vr3DBook.isFlipping = false;
           vr3DBook.spread = vr3DBook.flipToSpread;
-          vrLastBookPage = spreadToFirstPage(vr3DBook.spread);
+          if (vr3DBook.mode === 'photo') vrLastBookPage = spreadToFirstPage(vr3DBook.spread);
           flipSheetGroup.visible = false;
           refreshVr3DBookStaticFaces();
         } else {
