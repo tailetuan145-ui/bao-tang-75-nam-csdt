@@ -3219,12 +3219,27 @@ async function init3D() {
     {
       id: 'lobby',
       title: 'Sảnh trung tâm – Không gian trưng bày 1:1',
-      desc: 'Giữa sảnh là mô hình lục giác 75 năm, 04 giá tranh infographic gắn sách lật thuyết minh 3D, standee 75 năm, Đại úy Nguyễn Phan Hiền Anh và bàn trưng bày sách ảnh.',
-      narration: 'Bước vào Sảnh trung tâm, điểm nhấn nổi bật nhất chính là mô hình lục giác kỷ niệm 75 năm với cụm năm cánh đỏ vàng và bốn huân chương cao quý. Bao quanh mô hình là bốn bức tranh infographic dựng trên giá gỗ hai mặt — chạm trực tiếp vào bất kỳ bức tranh nào bạn đều có thể mở sách lật thuyết minh ba đê kèm âm thanh gốc. Hai bên thảm đỏ là standee truyền thống, hình ảnh Đại úy Nguyễn Phan Hiền Anh cùng bàn trưng bày sách ảnh biên niên.',
+      desc: 'Giữa sảnh là mô hình lục giác 75 năm, 04 giá tranh infographic gắn sách lật thuyết minh 3D, standee 75 năm, Đại úy Nguyễn Phan Hiền Anh và bàn trưng bày sách ảnh kèm 03 audio thuyết minh theo góc quay.',
+      narration: 'Kính mời các đồng chí đến với Sảnh trung tâm – không gian trưng bày khái quát hành trình 75 năm xây dựng và trưởng thành của lực lượng Văn phòng Cơ quan Cảnh sát điều tra. Nổi bật tại vị trí trung tâm là mô hình lục giác kỷ niệm 75 năm, với cụm năm cánh đỏ vàng cùng hình ảnh bốn huân chương cao quý. Đây là điểm nhấn biểu trưng cho truyền thống vẻ vang, những đóng góp và thành tích đáng tự hào của các thế hệ cán bộ, chiến sĩ trong suốt chặng đường lịch sử.',
       shots: [
-        { label: 'Toàn cảnh mô hình 75 năm', x: 0, z: 9.2, lookAt: { x: 0, y: 1.78, z: -0.45 }, duration: 1.6, hold: 6.5 },
-        { label: 'Cụm giá tranh & standee trái', x: -2.4, z: 6.6, lookAt: { x: -2.7, y: 1.62, z: -1.4 }, duration: 2.0, hold: 5.0 },
-        { label: 'Standee Đại úy & bàn sách ảnh', x: 2.6, z: 6.6, lookAt: { x: 3.1, y: 1.55, z: -0.2 }, duration: 2.0, hold: 5.0 }
+        {
+          label: 'Toàn cảnh mô hình 75 năm',
+          x: 0, z: 9.2, lookAt: { x: 0, y: 1.78, z: -0.45 }, duration: 1.6, hold: 23.8,
+          audioUrl: './assets/audio/sanh-goc-1.mp3',
+          narration: 'Kính mời các đồng chí đến với Sảnh trung tâm – không gian trưng bày khái quát hành trình 75 năm xây dựng và trưởng thành của lực lượng Văn phòng Cơ quan Cảnh sát điều tra. Nổi bật tại vị trí trung tâm là mô hình lục giác kỷ niệm 75 năm, với cụm năm cánh đỏ vàng cùng hình ảnh bốn huân chương cao quý. Đây là điểm nhấn biểu trưng cho truyền thống vẻ vang, những đóng góp và thành tích đáng tự hào của các thế hệ cán bộ, chiến sĩ trong suốt chặng đường lịch sử.'
+        },
+        {
+          label: 'Cụm giá tranh & standee trái',
+          x: -2.4, z: 6.6, lookAt: { x: -2.7, y: 1.62, z: -1.4 }, duration: 2.0, hold: 16.8,
+          audioUrl: './assets/audio/sanh-goc-2.mp3',
+          narration: 'Bao quanh mô hình trung tâm là hệ thống bốn bức tranh infographic, khái quát những nội dung và dấu mốc quan trọng trong lịch sử hình thành, xây dựng và phát triển của lực lượng. Mỗi bức tranh là một lát cắt tư liệu, giúp các đồng chí có cái nhìn tổng quan về truyền thống, tổ chức và những thành tựu nổi bật qua từng thời kỳ. Bên cạnh đó, hình ảnh trưng bày về truyền thống lực lượng góp phần kết nối các giá trị lịch sử với nhiệm vụ công tác trong giai đoạn hiện nay.'
+        },
+        {
+          label: 'Standee Đại úy & bàn sách ảnh',
+          x: 2.6, z: 6.6, lookAt: { x: 3.1, y: 1.55, z: -0.2 }, duration: 2.0, hold: 27.8,
+          audioUrl: './assets/audio/sanh-goc-3.mp3',
+          narration: 'Tiếp nối không gian trưng bày là hình ảnh Trợ lý ảo AI Đại úy Nguyễn Phan Hiền Anh, cùng bàn trưng bày sách ảnh biên niên ghi lại những dấu ấn tiêu biểu trong hành trình 75 năm. Thông qua hệ thống tư liệu và hình ảnh, các đồng chí có thể hiểu rõ hơn về chặng đường đã qua, những thành tích đáng tự hào và sự tiếp nối truyền thống của các thế hệ cán bộ, chiến sĩ. Từ không gian trung tâm này, hành trình tham quan sẽ đưa các đồng chí đến với những phòng chuyên đề, khám phá sâu hơn từng giai đoạn lịch sử của lực lượng.'
+        }
       ]
     },
     {
