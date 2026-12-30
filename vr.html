@@ -545,6 +545,29 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL THUYẾT MINH SÁCH ẢNH TRỰC TIẾP TRONG VR (TRANH 1/2/3) ==================== -->
+  <div id="vrNarratorModal" class="vr-sub-modal" role="dialog" aria-modal="true" aria-label="Thuyết minh Sách ảnh & Tranh trực tiếp trong VR">
+    <div class="vr-sub-panel w-[96vw] max-w-6xl h-[90dvh]">
+      <div class="vr-sub-head flex-wrap gap-2">
+        <div class="min-w-0">
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-cand-gold-light">Trực tiếp trong Bảo tàng VR 3D • thuyet-minh-sach-anh</span>
+          <h3 id="vrNarratorTitle" class="font-serif text-sm sm:text-base font-bold text-white truncate">Tranh 1: 75 năm – Dòng chảy tổ chức qua các thời kỳ</h3>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-narr-page="57" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-cand-gold text-cand-navy-dark transition">Tranh 1 (57)</button>
+          <button type="button" data-narr-page="58" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/10 text-white hover:bg-white/20 transition">Tranh 2 (58)</button>
+          <button type="button" data-narr-page="59" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/10 text-white hover:bg-white/20 transition">Tranh 3 (59)</button>
+          <a id="vrNarratorExtLink" href="https://tailetuan145-ui.github.io/thuyet-minh-sach-anh/?page=57" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/10 hover:bg-white/20 text-cand-gold-light border border-cand-gold/40 transition">Tab mới ↗</a>
+          <button id="vrNarratorCloseBtn" type="button" class="px-3 py-1 rounded-lg text-[11px] font-extrabold bg-cand-red hover:bg-red-800 text-white transition" aria-label="Đóng và quay lại VR">← Quay lại VR</button>
+        </div>
+      </div>
+      <div class="flex-1 relative bg-[#0A1811] overflow-hidden">
+        <div id="vrNarratorLoader" class="absolute inset-0 flex items-center justify-center text-cand-gold-light text-sm font-semibold pointer-events-none">Đang mở giao diện thuyết minh ngay trong VR...</div>
+        <iframe id="vrNarratorFrame" title="Thuyết minh Sách ảnh 75 năm" class="w-full h-full border-0 relative z-10" allow="autoplay; fullscreen" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast thông báo -->
   <div id="vrToast" class="hidden" role="status" aria-live="polite"></div>
 
@@ -552,6 +575,6 @@
   <script src="./js/data.js"></script>
   <script src="./js/extended-data.js"></script>
   <script src="./js/vendor/page-flip.browser.js"></script>
-  <script type="module" src="./js/vr.js?v=20261230h"></script>
+  <script type="module" src="./js/vr.js?v=20261230i"></script>
 </body>
 </html>

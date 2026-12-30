@@ -2558,7 +2558,7 @@ async function init3D() {
       t1Back.position.set(0, 1.82, -0.08);
       t1Back.rotation.y = Math.PI;
       t1Grp.add(t1Back);
-      const t1Label = 'Tranh 1: Mở trang web thuyết minh (?page=57) ↗';
+      const t1Label = 'Tranh 1: Nghe & đọc thuyết minh trong VR (Trang 57)';
       registerCustomAction(t1Front, 'open-tranh1-web', t1Label);
       registerCustomAction(t1Back, 'open-tranh1-web', t1Label);
 
@@ -2600,7 +2600,7 @@ async function init3D() {
       t2Mesh.position.set(farInX - rm.side * 0.08, 2.45, 0);
       t2Mesh.rotation.y = farFaceRotY;
       grp.add(t2Mesh);
-      registerInteractive(t2Mesh, exObj);
+      registerCustomAction(t2Mesh, 'open-tranh2-web', 'Tranh 2: Nghe & đọc thuyết minh trong VR (Trang 58)');
 
       // 02 bục trưng bày 2 bộ thẻ (Chiến công & Lãnh đạo)
       [
@@ -2638,7 +2638,7 @@ async function init3D() {
       t3Mesh.position.set(farInX - rm.side * 0.08, 2.45, 0);
       t3Mesh.rotation.y = farFaceRotY;
       grp.add(t3Mesh);
-      registerInteractive(t3Mesh, exObj);
+      registerCustomAction(t3Mesh, 'open-tranh3-web', 'Tranh 3: Nghe & đọc thuyết minh trong VR (Trang 59)');
 
       // Bảng điểm nhấn chuyển đổi số QĐ 422 & QĐ 2323 ở giữa phòng
       const techPed = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.96, 1.25), matNavy);
@@ -3316,6 +3316,68 @@ async function init3D() {
   document.getElementById('vrPhotoCloseBtn')?.addEventListener('click', closeVrPhotoModal);
   vrPhotoModal?.addEventListener('click', e => { if (e.target === vrPhotoModal) closeVrPhotoModal(); });
 
+  // ---- MODAL THUYẾT MINH TRỰC TIẾP TRONG VR (NHÚNG LIVE thuyet-minh-sach-anh/?page=57..59) ----
+  const NARR_BASE = 'https://tailetuan145-ui.github.io/thuyet-minh-sach-anh/';
+  const NARR_META = {
+    57: { title: 'Tranh 1: 75 năm – Dòng chảy tổ chức qua các thời kỳ', exhibitId: 'khu-2' },
+    58: { title: 'Tranh 2: Bản lĩnh – Chiến công', exhibitId: 'khu-3' },
+    59: { title: 'Tranh 3: Chuyển đổi số – Tầm nhìn 2030', exhibitId: 'khu-4' }
+  };
+  const vrNarrModal = document.getElementById('vrNarratorModal');
+  const vrNarrFrame = document.getElementById('vrNarratorFrame');
+  const vrNarrTitle = document.getElementById('vrNarratorTitle');
+  const vrNarrExt = document.getElementById('vrNarratorExtLink');
+  const vrNarrLoader = document.getElementById('vrNarratorLoader');
+  let xrNarrAudio = null;
+
+  function openVrNarratorModal(pageNum = 57) {
+    const p = NARR_META[pageNum] ? pageNum : 57;
+    const meta = NARR_META[p];
+    const url = `${NARR_BASE}?page=${p}`;
+    clearHover();
+    if (window.__vrMusicPause) window.__vrMusicPause();
+
+    // Khi đang đeo kính Meta Quest 2 (WebXR không hiện HTML iframe trong tròng kính) -> phát audio trực tiếp + bảng 3D
+    if (state.inXR) {
+      if (xrNarrAudio) { try { xrNarrAudio.pause(); } catch (_) {} }
+      xrNarrAudio = new Audio(`${NARR_BASE}assets/audio/page-${p}.mp3`);
+      xrNarrAudio.play().catch(() => {});
+      openVr3DInfoPanel(meta.exhibitId);
+      return;
+    }
+
+    if (!vrNarrModal || !vrNarrFrame) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    if (vrNarrTitle) vrNarrTitle.textContent = meta.title;
+    if (vrNarrExt) vrNarrExt.href = url;
+    if (vrNarrLoader) vrNarrLoader.classList.remove('hidden');
+    vrNarrModal.querySelectorAll('[data-narr-page]').forEach(btn => {
+      const active = Number(btn.dataset.narrPage) === p;
+      btn.className = active
+        ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-cand-gold text-cand-navy-dark transition'
+        : 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/10 text-white hover:bg-white/20 transition';
+    });
+    vrNarrFrame.src = url;
+    vrNarrModal.classList.add('is-open');
+  }
+  function closeVrNarratorModal() {
+    vrNarrModal?.classList.remove('is-open');
+    if (vrNarrFrame) vrNarrFrame.src = 'about:blank';
+    if (xrNarrAudio) { try { xrNarrAudio.pause(); } catch (_) {} }
+  }
+  vrNarrFrame?.addEventListener('load', () => {
+    if (vrNarrFrame.src && vrNarrFrame.src !== 'about:blank') {
+      vrNarrLoader?.classList.add('hidden');
+    }
+  });
+  document.getElementById('vrNarratorCloseBtn')?.addEventListener('click', closeVrNarratorModal);
+  vrNarrModal?.addEventListener('click', e => { if (e.target === vrNarrModal) closeVrNarratorModal(); });
+  vrNarrModal?.querySelectorAll('[data-narr-page]').forEach(btn => {
+    btn.addEventListener('click', () => openVrNarratorModal(Number(btn.dataset.narrPage)));
+  });
+
   function handleCustomAction(act) {
     if (act === 'open-video') openVrVideoModal(0);
     else if (act === 'open-book') openBookSmart(vrLastBookPage);
@@ -3324,11 +3386,9 @@ async function init3D() {
     else if (act === 'open-quiz') openVrQuizModal();
     else if (act === 'open-script') openVrScriptModal('ch1');
     else if (act === 'open-script-2') openVrScriptModal('ch2');
-    else if (act === 'open-tranh1-web') {
-      const url = 'https://tailetuan145-ui.github.io/thuyet-minh-sach-anh/?page=57';
-      const w = window.open(url, '_blank', 'noopener,noreferrer');
-      if (!w) window.location.href = url;
-    }
+    else if (act === 'open-tranh1-web') openVrNarratorModal(57);
+    else if (act === 'open-tranh2-web') openVrNarratorModal(58);
+    else if (act === 'open-tranh3-web') openVrNarratorModal(59);
     else if (typeof act === 'string' && act.startsWith('open-p1:')) {
       openVrPhotoModal(Number(act.slice(8)) || 0, P1_GALLERY);
     }
@@ -4325,6 +4385,7 @@ async function init3D() {
       if (e.key === 'ArrowLeft') { e.preventDefault(); stepVrPhoto(-1); return; }
     }
     if (e.key === 'Escape') {
+      if (vrNarrModal?.classList.contains('is-open')) { closeVrNarratorModal(); return; }
       if (vrScriptModal?.classList.contains('is-open')) { closeVrScriptModal(); return; }
       if (vrVidModal?.classList.contains('is-open')) { vrVidPlayer?.pause(); vrVidModal.classList.remove('is-open'); return; }
       if (vrDeckModal?.classList.contains('is-open')) { vrDeckModal.classList.remove('is-open'); return; }
