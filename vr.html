@@ -497,6 +497,47 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL THUYẾT MINH CHƯƠNG 1 (PHÒNG 01) ==================== -->
+  <div id="vrScriptModal" class="vr-sub-modal" role="dialog" aria-modal="true" aria-label="Thuyết minh Chương 1 – Cội nguồn lịch sử">
+    <div class="vr-sub-panel max-w-3xl max-h-[88dvh]">
+      <div class="vr-sub-head">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-cand-gold-light">Phòng 01 • Toàn văn tóm tắt theo thuyết minh gốc</span>
+          <h3 class="font-serif text-base sm:text-lg font-bold text-white">Chương 1: Cội nguồn lịch sử (1945 – 1979)</h3>
+        </div>
+        <button id="vrScriptCloseBtn" type="button" class="vr-music-close" aria-label="Đóng thuyết minh">✕</button>
+      </div>
+      <div id="vrScriptBody" class="p-5 overflow-y-auto flex-1 bg-cand-cream text-slate-800 text-sm leading-relaxed space-y-3"></div>
+      <div class="px-5 py-3 bg-white border-t border-slate-200 flex items-center justify-between gap-2 shrink-0">
+        <button id="vrScriptSpeakBtn" type="button" class="px-4 py-2 rounded-xl bg-cand-red hover:bg-red-800 text-white text-xs sm:text-sm font-bold transition">🔊 Nghe thuyết minh</button>
+        <button id="vrScriptOkBtn" type="button" class="px-4 py-2 rounded-xl bg-cand-navy text-white text-xs sm:text-sm font-bold hover:bg-cand-navy-dark transition">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL PHÓNG TO ẢNH TƯ LIỆU (PHÒNG 01) ==================== -->
+  <div id="vrPhotoModal" class="vr-sub-modal" role="dialog" aria-modal="true" aria-label="Xem ảnh tư liệu Phòng 01">
+    <div class="vr-sub-panel max-w-3xl">
+      <div class="vr-sub-head">
+        <div class="min-w-0">
+          <span id="vrPhotoGroup" class="text-[10px] font-extrabold uppercase tracking-wider text-cand-gold-light">Tư liệu Chương 1</span>
+          <h3 id="vrPhotoTitle" class="font-serif text-base font-bold text-white truncate"></h3>
+        </div>
+        <button id="vrPhotoCloseBtn" type="button" class="vr-music-close" aria-label="Đóng ảnh">✕</button>
+      </div>
+      <div class="bg-[#091526] p-3 flex items-center justify-center">
+        <img id="vrPhotoImg" src="" alt="" class="max-h-[60dvh] w-auto object-contain rounded-lg" />
+      </div>
+      <div class="p-4 bg-cand-navy-dark border-t border-white/15 flex items-center justify-between gap-3">
+        <p id="vrPhotoCaption" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+        <div class="flex gap-1.5 shrink-0">
+          <button id="vrPhotoPrevBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-cand-gold hover:text-cand-navy-dark text-white text-xs font-bold">← Trước</button>
+          <button id="vrPhotoNextBtn" type="button" class="px-3 py-1.5 rounded-lg bg-cand-gold text-cand-navy-dark text-xs font-extrabold">Tiếp →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast thông báo -->
   <div id="vrToast" class="hidden" role="status" aria-live="polite"></div>
 
@@ -504,6 +545,6 @@
   <script src="./js/data.js"></script>
   <script src="./js/extended-data.js"></script>
   <script src="./js/vendor/page-flip.browser.js"></script>
-  <script type="module" src="./js/vr.js?v=20261230e"></script>
+  <script type="module" src="./js/vr.js?v=20261230f"></script>
 </body>
 </html>

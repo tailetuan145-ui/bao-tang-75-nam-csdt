@@ -1325,15 +1325,15 @@ async function init3D() {
   addTrim(ROOM.W, 0.14, 0.14, 0, ROOM.H - 0.07, -ROOM.halfD + 0.04, matWainscot);
   addTrim(ROOM.W, 0.05, 0.16, 0, ROOM.H - 0.16, -ROOM.halfD + 0.04, matGold);
 
-  // Tường trái (x=-10) & phải (x=+10) chừa 3 cửa vòm thông sang 6 phòng (z = +7.9, 0.0, -7.9; rộng 2.8m, cao 3.85m)
-  const PORTAL_Z = [7.9, 0.0, -7.9];
-  const PORTAL_W = 2.8;
-  const PORTAL_H = 3.85;
+  // Tường trái (x=-10) & phải (x=+10) chừa 3 cửa vòm lớn thông sang 6 phòng (z = +8.5, 0.0, -8.5; rộng 3.4m, cao 4.1m)
+  const PORTAL_Z = [8.5, 0.0, -8.5];
+  const PORTAL_W = 3.4;
+  const PORTAL_H = 4.1;
   const SIDE_SEGS = [
-    [-13.0, -9.3],
-    [-6.5, -1.4],
-    [1.4, 6.5],
-    [9.3, 13.0]
+    [-13.0, -10.2],
+    [-6.8, -1.7],
+    [1.7, 6.8],
+    [10.2, 13.0]
   ];
   const wallThick = 0.24;
   [-1, 1].forEach(sideSign => {
@@ -2086,25 +2086,45 @@ async function init3D() {
 
   setProgress(78, 'Đang xây dựng 06 phòng chuyên đề & nội dung tương tác...');
 
-  // -------------------- HỆ THỐNG 06 PHÒNG CHUYÊN ĐỀ KHÉP KÍN --------------------
+  // -------------------- DỮ LIỆU 22 ẢNH TƯ LIỆU CHƯƠNG 1 (PHÒNG 01 – TẢI CỤC BỘ WEBP) --------------------
+  const P1_GALLERY = [
+    { src: './assets/images/vr-p1/p1-01-cm-thang-tam.webp', group: '01 • Cách mạng tháng Tám', title: 'Tổng khởi nghĩa tại Hà Nội (19/8/1945)', caption: 'Quần chúng nhân dân Hà Nội giành chính quyền tại Nhà hát Lớn ngày 19/8/1945. Nguồn: VietnamPlus.' },
+    { src: './assets/images/vr-p1/p1-02-quoc-khanh.webp', group: '01 • Quốc khánh 2/9', title: 'Lễ Độc lập ngày 02/9/1945', caption: 'Quảng trường Ba Đình – dấu mốc khai sinh nước Việt Nam Dân chủ Cộng hòa.' },
+    { src: './assets/images/vr-p1/p1-03-sau-cm-t8.webp', group: '01 • Cách mạng tháng Tám', title: 'Bối cảnh sau Cách mạng tháng Tám', caption: 'Những khó khăn, thách thức đặt ra cho chính quyền cách mạng non trẻ.' },
+    { src: './assets/images/vr-p1/p1-05-liem-phong-bb.webp', group: '02 • Công an 3 miền', title: 'Sở Liêm phóng Bắc Bộ', caption: 'Tổ chức tiền thân của lực lượng Công an nhân dân tại Bắc Bộ.' },
+    { src: './assets/images/vr-p1/p1-06-trinh-sat-tb.webp', group: '02 • Công an 3 miền', title: 'Sở Trinh sát Trung Bộ', caption: 'Tổ chức Công an đầu tiên thành lập tại Trung Bộ năm 1945.' },
+    { src: './assets/images/vr-p1/p1-07-quoc-gia-tu-ve.webp', group: '02 • Công an 3 miền', title: 'Quốc gia Tự vệ Cuộc Nam Bộ', caption: 'Tổ chức Công an đầu tiên tại Nam Bộ góp phần bảo vệ chính quyền cách mạng. Nguồn: Báo An Giang.' },
+    { src: './assets/images/vr-p1/p1-09-sac-lenh-23.webp', group: '03 • Sắc lệnh năm 1946', title: 'Tư liệu Sắc lệnh số 23 (21/02/1946)', caption: 'Hợp nhất các Sở Cảnh sát và Sở Liêm phóng thành Việt Nam Công an vụ. Nguồn: Công an tỉnh Tuyên Quang.' },
+    { src: './assets/images/vr-p1/p1-10-vn-ca-vu.webp', group: '03 • Sắc lệnh năm 1946', title: 'Hoạt động Việt Nam Công an vụ', caption: 'Tư liệu hoạt động nghiệp vụ và bảo vệ an ninh trật tự thời kỳ đầu.' },
+    { src: './assets/images/vr-p1/p1-13-nha-ca-tw.webp', group: '04 • Phòng Chấp pháp 1951', title: 'Nha Công an Trung ương thời kháng chiến', caption: 'Cán bộ Công an trong kháng chiến chống thực dân Pháp. Nguồn: VietnamPlus.' },
+    { src: './assets/images/vr-p1/p1-15-tai-lieu-tw.webp', group: '04 • Phòng Chấp pháp 1951', title: 'Nội san “Rèn luyện” – Nha CA Trung ương', caption: 'Tài liệu tuyên truyền, bồi dưỡng chính trị trong chiến khu. Nguồn: Báo CAND.' },
+    { src: './assets/images/vr-p1/p1-19-nghien-cuu-ho-so.webp', group: '05 • Hoạt động Chấp pháp', title: 'Cán bộ Công an nghiên cứu hồ sơ', caption: 'Ảnh minh họa bối cảnh lịch sử công tác nghiên cứu, xác minh tài liệu.' },
+    { src: './assets/images/vr-p1/p1-23-lien-ton-th.webp', group: '05 • Chuyên án đầu tiên', title: 'Tư liệu vùng Thanh Hóa (vụ Liên tôn, liên minh)', caption: 'Tư liệu liên quan đấu tranh phá vụ án “Liên tôn, liên minh” tại Thanh Hóa.' },
+    { src: './assets/images/vr-p1/p1-25-tan-phong.webp', group: '05 • Chuyên án đầu tiên', title: 'Đấu tranh chống Tân Phong cách mạng hội', caption: 'Bóc gỡ tổ chức phản động tại Hà Nội, Hà Đông, Hưng Yên, Hải Phòng.' },
+    { src: './assets/images/vr-p1/p1-28-dong-van.webp', group: '06 • Tiễu phỉ & Kháng chiến Pháp', title: 'Tiễu phỉ tại Đồng Văn (Hà Giang)', caption: 'Bám sát cơ sở, dựa vào Nhân dân bảo vệ an ninh vùng biên giới.' },
+    { src: './assets/images/vr-p1/p1-29-pha-long-lc.webp', group: '06 • Tiễu phỉ & Kháng chiến Pháp', title: 'Chiến dịch tiễu phỉ vùng Lào Cai (Pha Long)', caption: 'Công tác đấu tranh, giữ vững an ninh tại địa bàn miền núi biên giới. Nguồn: Báo Lào Cai.' },
+    { src: './assets/images/vr-p1/p1-31-chong-my-ban-do.webp', group: '07 • Kháng chiến chống Mỹ', title: 'Nghiên cứu bản đồ, tài liệu chống Mỹ', caption: 'Cán bộ Công an trong kháng chiến chống Mỹ cứu nước (1955–1975). Nguồn: TTXVN.' },
+    { src: './assets/images/vr-p1/p1-32-chong-biet-kich.webp', group: '07 • Kháng chiến chống Mỹ', title: 'Đấu tranh chống gián điệp, biệt kích', caption: 'Góp phần đập tan các kế hoạch phá hoại, bảo vệ hậu phương miền Bắc. Nguồn: Báo CAND.' },
+    { src: './assets/images/vr-p1/p1-40-sbc-tphcm.webp', group: '08 • Sau năm 1975', title: 'Lực lượng trọng án Công an TP.HCM', caption: 'Mở rộng điều tra trọng án hình sự, bảo vệ bình yên sau thống nhất. Nguồn: Vietnam.vn.' },
+    { src: './assets/images/vr-p1/p1-42-vp-csdt-2025.webp', group: '09 • Kế thừa ngày nay', title: 'Cán bộ Văn phòng Cơ quan CSĐT ngày nay', caption: 'Bảo đảm mỗi Công an cấp xã có ít nhất 01 Điều tra viên từ 01/03/2025.' },
+    { src: './assets/images/vr-p1/p1-45-tiep-noi-75nam.webp', group: '09 • Kế thừa ngày nay', title: 'Tiếp nối truyền thống 75 năm vẻ vang', caption: 'Bộ trưởng Tô Lâm dự Lễ kỷ niệm 70 năm lực lượng Điều tra CAND. Nguồn: HV ANND.' },
+    { src: './assets/images/vr-p1/p1-18-trung-bay-80nam.webp', group: '04 • Hiện vật đặc biệt', title: 'Nội san “Rèn luyện” (1948) & Sách “Sáu lời dạy” (1951)', caption: 'Hiện vật trưng bày chuyên đề “CAND – 80 năm khắc ghi lời Bác”. Nguồn: Bảo tàng CAND.' },
+    { src: './assets/images/vr-p1/p1-39-thanh-nga-1978.webp', group: '08 • Điểm nhấn 1978–1979', title: 'Khám nghiệm hiện trường vụ án NS Thanh Nga (1978)', caption: 'Công an TP.HCM khám nghiệm hiện trường năm 1978 – dấu mốc điều tra trọng án. Nguồn: Znews.' }
+  ];
+
+  // -------------------- HỆ THỐNG 06 PHÒNG CHUYÊN ĐỀ KHÉP KÍN MỞ RỘNG --------------------
   const EXT_DATA = window.MUSEUM_EXTENDED || {};
   const ROOM_SPEC = [
     {
-      id: 'phong-1', num: 'PHÒNG 01', short: 'P.01', side: -1, cz: 7.9,
+      id: 'phong-1', num: 'PHÒNG 01', short: 'P.01', side: -1, cz: 8.5, rd: 11.5, rw: 8.0, rh: 5.8,
       title: 'Cội nguồn lịch sử – Những dấu mốc đầu tiên',
-      guide: 'Phòng 01 tái hiện cội nguồn 1945 – 1954 với mô hình lục giác 75 năm cỡ lớn, bộ ảnh tư liệu kháng chiến và màn hình phim tư liệu CAND (chạm màn hình để xem video).',
-      accent: PALETTE.red, floorTint: '#ECE6DA',
-      wallPhotos: [
-        { img: './assets/images/timeline-real/moc01-cover.webp', title: 'Bắc Bộ phủ 19/08/1945' },
-        { img: './assets/images/timeline-real/moc01-phu1.webp', title: 'Bảo vệ Lễ Tuyên ngôn 02/09/1945' },
-        { img: './assets/images/timeline-real/moc02-cover.webp', title: 'Đổi tên thành Bộ Công an (1953)' },
-        { img: './assets/images/timeline-real/moc02-phu2.webp', title: 'Phục vụ Chiến dịch Điện Biên Phủ' }
-      ]
+      guide: 'Từ 19/8 & 02/9/1945, ba tổ chức tiền thân (Sở Liêm phóng, Sở Trinh sát, Quốc gia Tự vệ cuộc), Sắc lệnh 23 & 131 (1946) đến dấu mốc Phòng Chấp pháp 31/12/1951, kháng chiến chống Pháp – Mỹ và vụ án NS Thanh Nga (1978–1979). Phòng trưng bày Mô hình lớn, Màn hình phim CAND, Bục thuyết minh Chương 1 và 22 ảnh tư liệu quý.',
+      accent: PALETTE.red, floorTint: '#ECE6DA', wallPhotos: []
     },
     {
-      id: 'phong-2', num: 'PHÒNG 02', short: 'P.02', side: -1, cz: 0.0,
+      id: 'phong-2', num: 'PHÒNG 02', short: 'P.02', side: -1, cz: 0.0, rd: 9.5, rw: 8.0, rh: 5.8,
       title: 'Hành trình 75 năm',
-      guide: 'Phòng 02 trưng bày Tranh 1 “Dòng chảy tổ chức qua các thời kỳ” cùng Sách ảnh 56 trang trên bục đọc trung tâm (chạm sách để lật trang FlipHTML5 hoặc lật 3D trong Kính VR).',
+      guide: 'Từ Sắc lệnh 141-SL (16/02/1953), Nghị định 132/CP (1961), Nghị định 250/CP (12/06/1981), BLTTHS (1988), Pháp lệnh 23/2004 (20/08/2004) đến Luật Tổ chức CQĐT 99/2015/QH13 (hiệu lực 01/07/2016). Trưng bày Tranh 1 & Sách ảnh 56 trang.',
       accent: PALETTE.navy, floorTint: '#E8ECF2',
       wallPhotos: [
         { img: './assets/images/photos/moc-05-law.jpg', title: 'Nhà Quốc hội Việt Nam' },
@@ -2114,9 +2134,9 @@ async function init3D() {
       ]
     },
     {
-      id: 'phong-3', num: 'PHÒNG 03', short: 'P.03', side: -1, cz: -7.9,
+      id: 'phong-3', num: 'PHÒNG 03', short: 'P.03', side: -1, cz: -8.5, rd: 9.5, rw: 8.0, rh: 5.8,
       title: 'Bản lĩnh – Chiến công – Cống hiến',
-      guide: 'Phòng 03 nổi bật với Tranh 2 “Bản lĩnh – Chiến công” và 02 bộ thẻ trưng bày (36 Thẻ Chiến công + 36 Thẻ Lãnh đạo — chạm bục thẻ để lật xem trọn bộ 144 mặt ảnh & video vụ án).',
+      guide: 'Khắc họa K596 Khánh “Trắng” (24 bị cáo), Z501 Năm Cam, Lã Thị Kim Oanh, PMU18, PVN/PVC, 8–12 Lê Duẩn, Vũ Nhôm, FLC (>723 tỷ), Kera (135.325 hộp) và Rance Pharma – Hacofood – TSL (26.740 hộp/lon). Trưng bày Tranh 2 & 02 bộ thẻ 72 cặp.',
       accent: '#7F1D1D', floorTint: '#EFE7E3',
       wallPhotos: [
         { img: './assets/images/timeline-real/moc07-phu1.webp', title: 'Xét xử vụ Phan Văn Anh Vũ' },
@@ -2126,9 +2146,9 @@ async function init3D() {
       ]
     },
     {
-      id: 'phong-4', num: 'PHÒNG 04', short: 'P.04', side: 1, cz: -7.9,
+      id: 'phong-4', num: 'PHÒNG 04', short: 'P.04', side: 1, cz: -8.5, rd: 9.5, rw: 8.0, rh: 5.8,
       title: 'Chuyển đổi số – Khát vọng tương lai',
-      guide: 'Phòng 04 giới thiệu Tranh 3 “Chuyển đổi số – Tầm nhìn 2030”, QĐ 422/QĐ-TTg, QĐ 2323/QĐ-TTg, trụ sở Mỹ Hưng và dấu ấn hợp tác quốc tế Interpol Việt Nam.',
+      guide: 'Cất nóc trụ sở Mỹ Hưng (02/2025), Hội nghị INTERPOL Việt Nam – Hàn Quốc lần thứ 8 (14/05/2025), QĐ 422/QĐ-TTg (10/03/2026) & QĐ 2323/QĐ-TTg (26/11/2026) hướng tới “xã hội không tội phạm” trước 2030. Trưng bày Tranh 3.',
       accent: '#0369A1', floorTint: '#E5EFF7',
       wallPhotos: [
         { img: './assets/images/photos/moc-08-interpol.jpg', title: 'Trụ sở Interpol tại Lyon' },
@@ -2138,9 +2158,9 @@ async function init3D() {
       ]
     },
     {
-      id: 'phong-5', num: 'PHÒNG 05', short: 'P.05', side: 1, cz: 0.0,
+      id: 'phong-5', num: 'PHÒNG 05', short: 'P.05', side: 1, cz: 0.0, rd: 9.5, rw: 8.0, rh: 5.8,
       title: 'Trải nghiệm số – Kết nối tri thức web',
-      guide: 'Phòng 05 đặt Hộp mica câu hỏi trắc nghiệm ở giữa cùng trạm kết nối Web tư liệu & AI Đại úy Nguyễn Phan Hiền Anh. Chạm Hộp mica để trả lời 10 câu hỏi 75 năm!',
+      guide: 'Phòng 05 đặt Hộp mica câu hỏi trắc nghiệm ở trung tâm cùng 02 trạm kết nối Web tư liệu & AI Đại úy Nguyễn Phan Hiền Anh (506-914). Chạm Hộp mica để trả lời 10 câu hỏi 75 năm!',
       accent: '#0284C7', floorTint: '#EAF2F8',
       wallPhotos: [
         { img: './assets/images/book/chuong-06.jpg', title: 'Chuyển đổi số toàn trình' },
@@ -2150,9 +2170,9 @@ async function init3D() {
       ]
     },
     {
-      id: 'phong-6', num: 'PHÒNG 06', short: 'P.06', side: 1, cz: 7.9,
+      id: 'phong-6', num: 'PHÒNG 06', short: 'P.06', side: 1, cz: 8.5, rd: 9.5, rw: 8.0, rh: 5.8,
       title: 'Học viện CSND tiếp bước truyền thống',
-      guide: 'Phòng 06 tôn vinh các hoạt động học tập, rèn luyện của Học viện Cảnh sát nhân dân với 04 phẩm chất: Bản lĩnh chính trị – Thể lực tinh nhuệ – Trí tuệ sắc bén – Làm chủ công nghệ.',
+      guide: 'Tôn vinh các hoạt động đào tạo, thực hành, phiên tòa giả định, điều lệnh, võ thuật & địa chỉ đỏ của Học viện Cảnh sát nhân dân với 04 phẩm chất thế hệ mới.',
       accent: '#92400E', floorTint: '#F2ECE1',
       wallPhotos: [
         { img: './assets/images/photos/khu-06-hvcsnd.jpg', title: 'Biểu trưng Học viện CSND' },
@@ -2242,96 +2262,150 @@ async function init3D() {
     return t;
   }
 
-  // Dựng vỏ 06 phòng (sàn, trần, 3 tường bao, đèn, biển cửa vòm) và nội dung riêng từng phòng
-  const RD = 6.2; // chiều sâu dọc trục X
-  const RW = 6.4; // chiều rộng dọc trục Z
-  const RH = 5.2;
-
+  // Dựng vỏ 06 phòng mở rộng (Phòng 01: 11.5×8.0m • Phòng 02–06: 9.5×8.0m • cao 5.8m)
   ROOM_SPEC.forEach((rm, rIdx) => {
+    const RD = rm.rd || 9.5;
+    const RW = rm.rw || 8.0;
+    const RH = rm.rh || 5.8;
     const grp = new THREE.Group();
-    const cx = rm.side * (ROOM.halfW + RD / 2); // -13.1 hoặc +13.1
+    const cx = rm.side * (ROOM.halfW + RD / 2);
     grp.position.set(cx, 0, rm.cz);
     scene.add(grp);
 
     // Biển tên phòng treo trên cửa phía trong Sảnh trung tâm
     const doorSign = new THREE.Mesh(
-      new THREE.PlaneGeometry(3.2, 0.74),
+      new THREE.PlaneGeometry(3.8, 0.84),
       new THREE.MeshStandardMaterial({ map: makePortalSignCanvas(rm.num, rm.title, rm.accent), roughness: 0.35 })
     );
-    doorSign.position.set(rm.side * (ROOM.halfW - 0.22), 4.65, rm.cz);
+    doorSign.position.set(rm.side * (ROOM.halfW - 0.22), 4.88, rm.cz);
     doorSign.rotation.y = rm.side < 0 ? Math.PI / 2 : -Math.PI / 2;
     scene.add(doorSign);
 
-    // Sàn, trần, 3 tường khép kín của phòng
+    // Sàn, thảm, trần & đèn chiếu rộng đều khắp phòng
     const rFloor = new THREE.Mesh(new THREE.PlaneGeometry(RD, RW), new THREE.MeshStandardMaterial({ color: rm.floorTint, roughness: 0.48, metalness: 0.05 }));
     rFloor.rotation.x = -Math.PI / 2; rFloor.position.y = 0.006; grp.add(rFloor);
 
-    const rCarpet = new THREE.Mesh(new THREE.PlaneGeometry(RD - 1.2, 2.2), matCarpet);
+    const rCarpet = new THREE.Mesh(new THREE.PlaneGeometry(RD - 1.4, 2.8), matCarpet);
     rCarpet.rotation.x = -Math.PI / 2; rCarpet.position.y = 0.014; grp.add(rCarpet);
 
     const rCeil = new THREE.Mesh(new THREE.PlaneGeometry(RD, RW), matCeiling);
     rCeil.rotation.x = Math.PI / 2; rCeil.position.y = RH; grp.add(rCeil);
 
-    const rLightP = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.3), matLightPanel);
-    rLightP.rotation.x = Math.PI / 2; rLightP.position.y = RH - 0.02; grp.add(rLightP);
-    const rLamp = new THREE.PointLight('#FFF5E2', 14, 14, 1.3);
-    rLamp.position.set(0, RH - 0.6, 0);
-    grp.add(rLamp);
+    const lightOffsets = rm.id === 'phong-1' ? [-3.4, 0, 3.4] : [-2.4, 2.4];
+    lightOffsets.forEach(lx => {
+      const lp = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.15), matLightPanel);
+      lp.rotation.x = Math.PI / 2; lp.position.set(lx, RH - 0.02, 0); grp.add(lp);
+      const pl = new THREE.PointLight('#FFF5E2', 12, 18, 1.2);
+      pl.position.set(lx, RH - 0.65, 0); grp.add(pl);
+    });
 
     const roomWallMat = new THREE.MeshStandardMaterial({ color: '#FAF8F5', roughness: 0.88 });
-    const farX = rm.side * (RD / 2); // mặt tường xa cửa
-    const farWall = new THREE.Mesh(new THREE.BoxGeometry(0.22, RH, RW), roomWallMat);
+    const farX = rm.side * (RD / 2);
+    const farWall = new THREE.Mesh(new THREE.BoxGeometry(0.24, RH, RW), roomWallMat);
     farWall.position.set(farX, RH / 2, 0); grp.add(farWall);
-    const farAccent = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.72, RW), new THREE.MeshStandardMaterial({ color: rm.accent, roughness: 0.6 }));
+    const farAccent = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.72, RW), new THREE.MeshStandardMaterial({ color: rm.accent, roughness: 0.6 }));
     farAccent.position.set(farX, 0.36, 0); grp.add(farAccent);
 
     [-RW / 2, RW / 2].forEach(sz => {
-      const sw = new THREE.Mesh(new THREE.BoxGeometry(RD, RH, 0.22), roomWallMat);
+      const sw = new THREE.Mesh(new THREE.BoxGeometry(RD, RH, 0.24), roomWallMat);
       sw.position.set(0, RH / 2, sz); grp.add(sw);
-      const sb = new THREE.Mesh(new THREE.BoxGeometry(RD, 0.72, 0.26), matWainscot);
+      const sb = new THREE.Mesh(new THREE.BoxGeometry(RD, 0.72, 0.28), matWainscot);
       sb.position.set(0, 0.36, sz); grp.add(sb);
     });
 
-    // Hệ tọa độ trong phòng: farWallFacing = góc nhìn quay về cửa sảnh
     const farFaceRotY = rm.side < 0 ? Math.PI / 2 : -Math.PI / 2;
     const farInX = farX - rm.side * 0.16;
     const exObj = ZONE_EXHIBITS[rIdx];
 
-    // 4 ảnh tư liệu treo dọc 2 vách bên của phòng
-    const wp = rm.wallPhotos;
-    addRoomWallPhoto(grp, wp[0].img, wp[0].title, -1.15, 2.35, -RW / 2 + 0.15, 0, 1.8, 1.25, exObj);
-    addRoomWallPhoto(grp, wp[1].img, wp[1].title, 1.15, 2.35, -RW / 2 + 0.15, 0, 1.8, 1.25, exObj);
-    addRoomWallPhoto(grp, wp[2].img, wp[2].title, -1.15, 2.35, RW / 2 - 0.15, Math.PI, 1.8, 1.25, exObj);
-    addRoomWallPhoto(grp, wp[3].img, wp[3].title, 1.15, 2.35, RW / 2 - 0.15, Math.PI, 1.8, 1.25, exObj);
+    // Phòng 02–06: treo 4 ảnh tư liệu lớn dọc 2 vách dài
+    if (rm.wallPhotos && rm.wallPhotos.length >= 4) {
+      const wp = rm.wallPhotos;
+      addRoomWallPhoto(grp, wp[0].img, wp[0].title, -2.0, 2.55, -RW / 2 + 0.16, 0, 2.5, 1.72, exObj);
+      addRoomWallPhoto(grp, wp[1].img, wp[1].title, 2.0, 2.55, -RW / 2 + 0.16, 0, 2.5, 1.72, exObj);
+      addRoomWallPhoto(grp, wp[2].img, wp[2].title, -2.0, 2.55, RW / 2 - 0.16, Math.PI, 2.5, 1.72, exObj);
+      addRoomWallPhoto(grp, wp[3].img, wp[3].title, 2.0, 2.55, RW / 2 - 0.16, Math.PI, 2.5, 1.72, exObj);
+    }
 
     // ---- NỘI DUNG RIÊNG ĐÚNG YÊU CẦU TỪNG PHÒNG ----
     if (rm.id === 'phong-1') {
-      // PHÒNG 01: MÔ HÌNH TO + PHIM TƯ LIỆU CAND
+      // PHÒNG 01 (92 m²): MÔ HÌNH TO + MÀN HÌNH PHIM + BỤC THUYẾT MINH CHƯƠNG 1 + TOÀN BỘ 22 ẢNH TƯ LIỆU
       const bigModel = modelGrp.clone(true);
-      bigModel.position.set(0.35, 0.02, 1.55);
+      bigModel.position.set(2.35, 0.02, 1.85);
       bigModel.rotation.y = Math.PI / 2;
-      bigModel.scale.setScalar(0.86);
+      bigModel.scale.setScalar(0.88);
       grp.add(bigModel);
 
-      // Màn hình chiếu phim tư liệu CAND lớn ở tường hậu phòng 01
-      const screenFrame = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.26, 3.86), matGold);
-      screenFrame.position.set(farInX, 2.55, -0.2);
+      // Bục Thuyết minh Chương 1 (bấm mở toàn văn & nghe thuyết minh!)
+      const scPed = new THREE.Mesh(new THREE.BoxGeometry(0.82, 1.02, 1.24), matNavy);
+      scPed.position.set(2.55, 0.51, -1.95);
+      grp.add(scPed);
+      const scPlaque = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.22, 0.78),
+        new THREE.MeshBasicMaterial({ map: makeActionPosterCanvas('THUYẾT MINH CHƯƠNG 1', 'Cội nguồn Lịch sử', 'Chạm để đọc & nghe (1945 – 1979)', '#661217', '#102340') })
+      );
+      scPlaque.position.set(2.12, 1.44, -1.95);
+      scPlaque.rotation.y = farFaceRotY;
+      grp.add(scPlaque);
+      registerCustomAction(scPed, 'open-script', 'Đọc & nghe Thuyết minh Chương 1 (1945 – 1979)');
+      registerCustomAction(scPlaque, 'open-script', 'Đọc & nghe Thuyết minh Chương 1 (1945 – 1979)');
+
+      // Màn hình chiếu phim tư liệu CAND lớn giữa tường hậu + 2 ảnh đặc biệt hai bên (p1-18 & p1-39)
+      const screenFrame = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.52, 4.38), matGold);
+      screenFrame.position.set(farInX, 2.7, 0);
       grp.add(screenFrame);
-      const vidPosterMat = new THREE.MeshBasicMaterial({ map: loadRealTex('./assets/videos/le-ky-niem-75-nam-poster.webp') });
-      const vidScreen = new THREE.Mesh(new THREE.PlaneGeometry(3.62, 2.04), vidPosterMat);
-      vidScreen.position.set(farInX - rm.side * 0.09, 2.55, -0.2);
+      const vidScreen = new THREE.Mesh(
+        new THREE.PlaneGeometry(4.12, 2.32),
+        new THREE.MeshBasicMaterial({ map: loadRealTex('./assets/videos/le-ky-niem-75-nam-poster.webp') })
+      );
+      vidScreen.position.set(farInX - rm.side * 0.09, 2.7, 0);
       vidScreen.rotation.y = farFaceRotY;
       grp.add(vidScreen);
-      // Nút Play vàng trên màn hình
       const playBadge = new THREE.Mesh(
-        new THREE.PlaneGeometry(0.68, 0.68),
+        new THREE.PlaneGeometry(0.76, 0.76),
         new THREE.MeshBasicMaterial({ map: make3DBookBtnCanvas('▶', 'rgba(139,30,36,0.92)', '#E5C466', '#FFFFFF'), transparent: true })
       );
-      playBadge.position.set(farInX - rm.side * 0.12, 2.55, -0.2);
+      playBadge.position.set(farInX - rm.side * 0.12, 2.7, 0);
       playBadge.rotation.y = farFaceRotY;
       grp.add(playBadge);
       registerCustomAction(vidScreen, 'open-video', 'Xem Phim tư liệu CAND (02 video MP4)');
       registerCustomAction(playBadge, 'open-video', 'Xem Phim tư liệu CAND (02 video MP4)');
+
+      // helper gắn ảnh tư liệu bấm phóng to + chú thích
+      const addP1Photo = (idx, x, y, z, rotY, w, h) => {
+        const it = P1_GALLERY[idx];
+        if (!it) return;
+        const fr = new THREE.Mesh(new THREE.BoxGeometry(w + 0.11, h + 0.11, 0.06), matGold);
+        fr.position.set(x, y, z); fr.rotation.y = rotY; grp.add(fr);
+        const pm = new THREE.Mesh(
+          new THREE.PlaneGeometry(w, h),
+          new THREE.MeshStandardMaterial({ map: loadRealTex(it.src), roughness: 0.45 })
+        );
+        pm.position.set(x + Math.sin(rotY) * 0.04, y, z + Math.cos(rotY) * 0.04);
+        pm.rotation.y = rotY;
+        grp.add(pm);
+        registerCustomAction(pm, `open-p1:${idx}`, `${it.group} — ${it.title}`);
+      };
+
+      // 2 ảnh điểm nhấn đặc biệt hai bên màn hình phim trên tường hậu
+      addP1Photo(20, farInX - rm.side * 0.04, 2.7, -3.05, farFaceRotY, 1.48, 1.05); // Nội san Rèn luyện & Sáu lời dạy 1951
+      addP1Photo(21, farInX - rm.side * 0.04, 2.7, 3.05, farFaceRotY, 1.48, 1.05);  // Khám nghiệm hiện trường NS Thanh Nga 1978
+
+      // 10 ảnh trên tường Bắc (z = -RW/2 + 0.16, rotY = 0) — 2 hàng × 5 cột
+      for (let i = 0; i < 10; i++) {
+        const col = i % 5;
+        const row = Math.floor(i / 5);
+        const px = -4.25 + col * 2.12;
+        const py = row === 0 ? 3.55 : 1.72;
+        addP1Photo(i, px, py, -RW / 2 + 0.16, 0, 1.76, 1.24);
+      }
+      // 10 ảnh trên tường Nam (z = +RW/2 - 0.16, rotY = Math.PI) — 2 hàng × 5 cột
+      for (let i = 0; i < 10; i++) {
+        const col = i % 5;
+        const row = Math.floor(i / 5);
+        const px = -4.25 + col * 2.12;
+        const py = row === 0 ? 3.55 : 1.72;
+        addP1Photo(10 + i, px, py, RW / 2 - 0.16, Math.PI, 1.76, 1.24);
+      }
     } else if (rm.id === 'phong-2') {
       // PHÒNG 02: TRANH 1 (Dòng chảy tổ chức) + SÁCH ẢNH 56 TRANG
       const t1Frame = new THREE.Mesh(new THREE.BoxGeometry(0.12, 3.16, 2.16), matGold);
@@ -2448,7 +2522,7 @@ async function init3D() {
 
       const micaBox = new THREE.Mesh(
         new THREE.BoxGeometry(0.84, 0.72, 0.84),
-        new THREE.MeshPhysicalMaterial({ color: '#E0F2FE', transparent: true, opacity: 0.32, roughness: 0.08, metalness: 0.1 })
+        new THREE.MeshPhysicalMaterial({ color: '#E0F2FE', transparent: true, opacity: 0.18, roughness: 0.06, metalness: 0.1, depthWrite: false })
       );
       micaBox.position.set(-0.35, 1.34, 0);
       grp.add(micaBox);
@@ -2571,12 +2645,12 @@ async function init3D() {
   const VIEWPOINTS = {
     gate: { x: 0, z: 26.2, lookAt: { x: 0, y: 5.2, z: 13.8 }, label: 'Cổng chào Bảo tàng' },
     lobby: { x: 0, z: 8.8, lookAt: { x: 0, y: 1.85, z: -0.4 }, label: 'Sảnh trung tâm – Mô hình 75 năm' },
-    'phong-1': { x: -10.4, z: 7.9, lookAt: { x: -15.4, y: 2.2, z: 7.9 }, label: 'Phòng 01: Cội nguồn lịch sử' },
-    'phong-2': { x: -10.4, z: 0.0, lookAt: { x: -15.4, y: 2.1, z: 0.0 }, label: 'Phòng 02: Hành trình 75 năm' },
-    'phong-3': { x: -10.4, z: -7.9, lookAt: { x: -15.4, y: 2.0, z: -7.9 }, label: 'Phòng 03: Bản lĩnh – Chiến công' },
-    'phong-4': { x: 10.4, z: -7.9, lookAt: { x: 15.4, y: 2.1, z: -7.9 }, label: 'Phòng 04: Chuyển đổi số' },
-    'phong-5': { x: 10.4, z: 0.0, lookAt: { x: 15.4, y: 1.8, z: 0.0 }, label: 'Phòng 05: Trải nghiệm số – Hộp mica' },
-    'phong-6': { x: 10.4, z: 7.9, lookAt: { x: 15.4, y: 2.1, z: 7.9 }, label: 'Phòng 06: Học viện CSND' }
+    'phong-1': { x: -11.4, z: 8.5, lookAt: { x: -21.2, y: 2.35, z: 8.5 }, label: 'Phòng 01: Cội nguồn lịch sử (92 m²)' },
+    'phong-2': { x: -11.4, z: 0.0, lookAt: { x: -19.2, y: 2.25, z: 0.0 }, label: 'Phòng 02: Hành trình 75 năm (76 m²)' },
+    'phong-3': { x: -11.4, z: -8.5, lookAt: { x: -19.2, y: 2.15, z: -8.5 }, label: 'Phòng 03: Bản lĩnh – Chiến công (76 m²)' },
+    'phong-4': { x: 11.4, z: -8.5, lookAt: { x: 19.2, y: 2.25, z: -8.5 }, label: 'Phòng 04: Chuyển đổi số (76 m²)' },
+    'phong-5': { x: 11.4, z: 0.0, lookAt: { x: 19.2, y: 1.95, z: 0.0 }, label: 'Phòng 05: Trải nghiệm số – Hộp mica (76 m²)' },
+    'phong-6': { x: 11.4, z: 8.5, lookAt: { x: 19.2, y: 2.25, z: 8.5 }, label: 'Phòng 06: Học viện CSND (76 m²)' }
   };
   const GUIDED_STEPS = [
     { id: 'gate', title: 'Cổng chào Bảo tàng 75 năm', desc: 'Chào mừng bạn đến Bảo tàng Lịch sử 75 năm Văn phòng Cơ quan CSĐT (1951 – 2026), thiết kế lấy cảm hứng từ kiến trúc trụ sở Bộ Công an.' },
@@ -2693,6 +2767,7 @@ async function init3D() {
   function teleportTo(id, duration = 1.1) {
     const vp = VIEWPOINTS[id];
     if (!vp) return;
+    clearHover();
     const targetAng = computeAnglesToward(vp.x, vp.z, vp.lookAt);
     state.tween = {
       startTime: performance.now(),
@@ -2746,19 +2821,24 @@ async function init3D() {
       return;
     }
 
-    // Bên trong 06 phòng chuyên đề (|x| > 9.4)
-    if (Math.abs(state.x) > 9.4) {
+    // Bên trong 06 phòng chuyên đề mở rộng (|x| > 9.45)
+    if (Math.abs(state.x) > 9.45) {
       const inRoom = ROOM_SPEC.find(rm =>
-        Math.sign(state.x) === rm.side && Math.abs(state.z - rm.cz) <= 2.95
+        Math.sign(state.x) === rm.side && Math.abs(state.z - rm.cz) <= (rm.rw / 2 - 0.35)
       );
       if (inRoom) {
-        const minX = inRoom.side < 0 ? -15.4 : 9.4;
-        const maxX = inRoom.side < 0 ? -9.4 : 15.4;
-        state.x = Math.max(minX, Math.min(maxX, state.x));
-        state.z = Math.max(inRoom.cz - 2.9, Math.min(inRoom.cz + 2.9, state.z));
+        const minX = inRoom.side < 0 ? -(ROOM.halfW + inRoom.rd - 0.65) : 9.45;
+        const maxX = inRoom.side < 0 ? -9.45 : (ROOM.halfW + inRoom.rd - 0.65);
+        // Ngăn đi xuyên đoạn tường sát hai bên cửa ra vào phòng
+        if (Math.abs(state.x) < ROOM.halfW + 0.38 && Math.abs(state.z - inRoom.cz) > PORTAL_W / 2 - 0.32) {
+          state.x = Math.sign(state.x) * (Math.abs(state.x) >= ROOM.halfW ? ROOM.halfW + 0.42 : 9.38);
+        } else {
+          state.x = Math.max(minX, Math.min(maxX, state.x));
+        }
+        state.z = Math.max(inRoom.cz - (inRoom.rw / 2 - 0.42), Math.min(inRoom.cz + (inRoom.rw / 2 - 0.42), state.z));
       } else {
         // Không đứng trên khe tường giữa hai phòng -> kéo về phía Sảnh
-        state.x = Math.sign(state.x) * 9.35;
+        state.x = Math.sign(state.x) * 9.38;
       }
       return;
     }
@@ -2894,12 +2974,124 @@ async function init3D() {
   });
   document.getElementById('vrQuizCloseBtn')?.addEventListener('click', () => vrQuizModal?.classList.remove('is-open'));
 
+  // ---- MODAL THUYẾT MINH CHƯƠNG 1 (PHÒNG 01) ----
+  const CH1_SECTIONS = [
+    {
+      heading: '1. Cách mạng tháng Tám & Quốc khánh 02/9/1945',
+      text: 'Ngày 19/8/1945, cuộc Tổng khởi nghĩa giành thắng lợi tại Hà Nội. Ngày 02/9/1945, tại Quảng trường Ba Đình lịch sử, Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn Độc lập khai sinh nước Việt Nam Dân chủ Cộng hòa. Trước muôn vàn âm mưu chống phá của các thế lực thực dân, đế quốc và gián điệp, yêu cầu cấp bách đặt ra là xây dựng lực lượng chuyên trách bảo vệ chính quyền cách mạng non trẻ.'
+    },
+    {
+      heading: '2. Những tổ chức Công an đầu tiên tại ba miền',
+      text: 'Tại Bắc Bộ có Sở Liêm phóng, Trung Bộ có Sở Trinh sát, Nam Bộ có Quốc gia Tự vệ Cuộc. Dù tên gọi và điều kiện công tác khác nhau, cả ba tổ chức đều chung mục tiêu bảo vệ chính quyền, đấu tranh chống phá hoại, giữ gìn an ninh trật tự và bảo vệ Nhân dân.'
+    },
+    {
+      heading: '3. Kiện toàn tổ chức năm 1946 (Sắc lệnh số 23 & 131)',
+      text: 'Ngày 21/02/1946, Chủ tịch Hồ Chí Minh ký Sắc lệnh số 23 hợp nhất các Sở Cảnh sát và Sở Liêm phóng thành Việt Nam Công an vụ. Tiếp đó, ngày 20/7/1946, Sắc lệnh số 131 thành lập Tổ chức Tư pháp Công an, giao nhiệm vụ truy tìm người phạm pháp, thu thập tang chứng và chuyển giao cho cơ quan xét xử.'
+    },
+    {
+      heading: '4. Dấu mốc lịch sử 31/12/1951 – Thành lập Phòng Chấp pháp',
+      text: 'Ngày 31/12/1951, Bộ Nội vụ quyết nghị thành lập Phòng Chấp pháp thuộc Ty Bảo vệ chính trị, Nha Công an Trung ương (và Ban Chấp pháp tại các Liên khu). Đây là tổ chức tiền thân trực tiếp của lực lượng Văn phòng Cơ quan Cảnh sát điều tra ngày nay. Trong điều kiện hết sức thiếu thốn, các cán bộ Chấp pháp đầu tiên vừa bắt, hỏi cung, xác minh vụ án gián điệp, phản động, vừa tham mưu xử lý đúng chính sách của Đảng và Chính phủ.'
+    },
+    {
+      heading: '5. Các vụ án, chuyên án tiêu biểu thời kỳ kháng chiến chống Pháp',
+      text: 'Lực lượng Chấp pháp cùng các đơn vị Công an đấu tranh bóc gỡ nhiều vụ án phức tạp như vụ “Liên tôn, liên minh” ở Thanh Hóa, vụ gián điệp E Ly tại Ninh Thuận và “Tân Phong cách mạng hội” tại Hà Nội, Hà Đông, Hưng Yên, Hải Phòng — khẳng định bản lĩnh bám sát thực tiễn, kiên trì xác minh và giữ vững nguyên tắc điều tra.'
+    },
+    {
+      heading: '6. Tiễu phỉ vùng biên giới & Kháng chiến chống Mỹ cứu nước',
+      text: 'Tại Đồng Văn (Hà Giang), Pha Long (Lào Cai) và vùng Đông Bắc, cán bộ điều tra bám sát cơ sở, dựa vào Nhân dân giữ vững an ninh vùng biên. Trong kháng chiến chống Mỹ cứu nước, lực lượng Chấp pháp phối hợp khám phá hàng trăm vụ án gián điệp, gián điệp biệt kích và tổ chức phản động, góp phần bảo vệ vững chắc hậu phương miền Bắc.'
+    },
+    {
+      heading: '7. Sau năm 1975 & Dấu mốc trọng án nghệ sĩ Thanh Nga (1978 – 1979)',
+      text: 'Đất nước thống nhất, công tác điều tra mở rộng mạnh sang lĩnh vực hình sự và kinh tế. Vụ sát hại nghệ sĩ Thanh Nga năm 1978 (được Công an TP.HCM điều tra, khám phá năm 1979) là dấu mốc tiêu biểu của điều tra trọng án, cho thấy bước trưởng thành vượt bậc cả về đấu tranh phòng chống tội phạm xâm phạm an ninh quốc gia lẫn trọng án hình sự bảo vệ sự bình yên của Nhân dân.'
+    }
+  ];
+  const CH1_SPEAK_FULL = CH1_SECTIONS.map(s => `${s.heading}. ${s.text}`).join(' ');
+
+  const vrScriptModal = document.getElementById('vrScriptModal');
+  const vrScriptBody = document.getElementById('vrScriptBody');
+  const vrScriptSpeakBtn = document.getElementById('vrScriptSpeakBtn');
+
+  function openVrScriptModal() {
+    if (!vrScriptModal) return;
+    clearHover();
+    if (vrScriptBody && !vrScriptBody.dataset.loaded) {
+      vrScriptBody.innerHTML = CH1_SECTIONS.map(s => `
+        <section class="rounded-xl bg-white border border-cand-gold/35 p-4 shadow-sm">
+          <h4 class="font-serif font-bold text-cand-navy text-base mb-1.5">${escapeHtml(s.heading)}</h4>
+          <p class="text-slate-700 leading-relaxed">${escapeHtml(s.text)}</p>
+        </section>
+      `).join('');
+      vrScriptBody.dataset.loaded = '1';
+    }
+    vrScriptModal.classList.add('is-open');
+  }
+  function closeVrScriptModal() {
+    stopSpeech();
+    if (vrScriptSpeakBtn) vrScriptSpeakBtn.textContent = '🔊 Nghe thuyết minh';
+    vrScriptModal?.classList.remove('is-open');
+  }
+  document.getElementById('vrScriptCloseBtn')?.addEventListener('click', closeVrScriptModal);
+  document.getElementById('vrScriptOkBtn')?.addEventListener('click', closeVrScriptModal);
+  vrScriptModal?.addEventListener('click', e => { if (e.target === vrScriptModal) closeVrScriptModal(); });
+  vrScriptSpeakBtn?.addEventListener('click', () => {
+    if (isSpeaking) {
+      stopSpeech();
+      vrScriptSpeakBtn.textContent = '🔊 Nghe thuyết minh';
+      return;
+    }
+    speakText(
+      `Chương 1: Cội nguồn lịch sử (1945 đến 1979). ${CH1_SPEAK_FULL}`,
+      () => { vrScriptSpeakBtn.textContent = '⏹ Dừng đọc'; },
+      () => { vrScriptSpeakBtn.textContent = '🔊 Nghe thuyết minh'; }
+    );
+  });
+
+  // ---- MODAL PHÓNG TO 22 ẢNH TƯ LIỆU (PHÒNG 01) ----
+  const vrPhotoModal = document.getElementById('vrPhotoModal');
+  let vrPhotoIdx = 0;
+
+  function renderVrPhoto() {
+    const it = P1_GALLERY[vrPhotoIdx];
+    if (!it || !vrPhotoModal) return;
+    const gEl = document.getElementById('vrPhotoGroup');
+    const tEl = document.getElementById('vrPhotoTitle');
+    const iEl = document.getElementById('vrPhotoImg');
+    const cEl = document.getElementById('vrPhotoCaption');
+    if (gEl) gEl.textContent = `${it.group}  •  Ảnh ${vrPhotoIdx + 1} / ${P1_GALLERY.length}`;
+    if (tEl) tEl.textContent = it.title;
+    if (iEl) { iEl.src = it.src; iEl.alt = it.title; }
+    if (cEl) cEl.textContent = it.caption;
+  }
+  function openVrPhotoModal(idx = 0) {
+    if (!P1_GALLERY.length || !vrPhotoModal) return;
+    clearHover();
+    vrPhotoIdx = ((idx % P1_GALLERY.length) + P1_GALLERY.length) % P1_GALLERY.length;
+    renderVrPhoto();
+    vrPhotoModal.classList.add('is-open');
+  }
+  function stepVrPhoto(delta) {
+    if (!P1_GALLERY.length) return;
+    vrPhotoIdx = (vrPhotoIdx + delta + P1_GALLERY.length) % P1_GALLERY.length;
+    renderVrPhoto();
+  }
+  function closeVrPhotoModal() {
+    vrPhotoModal?.classList.remove('is-open');
+  }
+  document.getElementById('vrPhotoPrevBtn')?.addEventListener('click', () => stepVrPhoto(-1));
+  document.getElementById('vrPhotoNextBtn')?.addEventListener('click', () => stepVrPhoto(1));
+  document.getElementById('vrPhotoCloseBtn')?.addEventListener('click', closeVrPhotoModal);
+  vrPhotoModal?.addEventListener('click', e => { if (e.target === vrPhotoModal) closeVrPhotoModal(); });
+
   function handleCustomAction(act) {
     if (act === 'open-video') openVrVideoModal(0);
     else if (act === 'open-book') openBookSmart(vrLastBookPage);
     else if (act === 'open-deck-battle') openVrDeckModal('battle');
     else if (act === 'open-deck-leader') openVrDeckModal('leader');
     else if (act === 'open-quiz') openVrQuizModal();
+    else if (act === 'open-script') openVrScriptModal();
+    else if (typeof act === 'string' && act.startsWith('open-p1:')) {
+      openVrPhotoModal(Number(act.slice(8)) || 0);
+    }
     else if (act === 'open-web') window.location.href = './index.html';
     else if (act === 'open-ai') window.location.href = './ai-huong-dan.html';
   }
@@ -3884,7 +4076,13 @@ async function init3D() {
       if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); flipVr3DBook(1); return; }
       if (e.key === 'ArrowLeft') { e.preventDefault(); flipVr3DBook(-1); return; }
     }
+    if (vrPhotoModal?.classList.contains('is-open')) {
+      if (e.key === 'Escape') { closeVrPhotoModal(); return; }
+      if (e.key === 'ArrowRight') { e.preventDefault(); stepVrPhoto(1); return; }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stepVrPhoto(-1); return; }
+    }
     if (e.key === 'Escape') {
+      if (vrScriptModal?.classList.contains('is-open')) { closeVrScriptModal(); return; }
       if (vrVidModal?.classList.contains('is-open')) { vrVidPlayer?.pause(); vrVidModal.classList.remove('is-open'); return; }
       if (vrDeckModal?.classList.contains('is-open')) { vrDeckModal.classList.remove('is-open'); return; }
       if (vrQuizModal?.classList.contains('is-open')) { vrQuizModal.classList.remove('is-open'); return; }
@@ -3967,9 +4165,9 @@ async function init3D() {
     const w = mapCanvas.width;
     const h = mapCanvas.height;
     const pad = 14;
-    // Toàn mặt bằng: x ∈ [-16.6, +16.6] (33.2m), z ∈ [-13.5, +26.0] (39.5m)
-    const minX = -16.8; const spanX = 33.6;
-    const minZ = -13.6; const spanZ = 39.8;
+    // Toàn mặt bằng mở rộng: x ∈ [-22.4, +20.4] (42.8m), z ∈ [-13.8, +26.4] (40.2m)
+    const minX = -22.5; const spanX = 43.2;
+    const minZ = -13.8; const spanZ = 40.4;
     const scale = Math.min((w - pad * 2) / spanX, (h - pad * 2) / spanZ);
     const ox = (w - spanX * scale) / 2;
     const oy = (h - spanZ * scale) / 2;
@@ -4004,19 +4202,19 @@ async function init3D() {
     mapCtx.strokeStyle = PALETTE.goldLight;
     mapCtx.strokeRect(tx(-5.2), tz(-2.6), 10.4 * scale, 5.8 * scale);
 
-    // 06 phòng chuyên đề hai bên cánh
-    mapCtx.font = 'bold 15px "Be Vietnam Pro", Arial, sans-serif';
+    // 06 phòng chuyên đề mở rộng hai bên cánh (P1: 11.5×8m, P2–P6: 9.5×8m)
+    mapCtx.font = 'bold 14px "Be Vietnam Pro", Arial, sans-serif';
     ROOM_SPEC.forEach(rm => {
-      const rx = rm.side < 0 ? -16.2 : 10.0;
+      const rx = rm.side < 0 ? -(ROOM.halfW + rm.rd) : ROOM.halfW;
       const stepIdx = TOUR_ORDER.indexOf(rm.id);
       const locked = state.tourMode === 'guided' && stepIdx > state.maxUnlockedStep;
       mapCtx.fillStyle = locked ? 'rgba(51,65,85,0.65)' : rm.accent;
-      mapCtx.fillRect(tx(rx), tz(rm.cz - 3.2), 6.2 * scale, 6.4 * scale);
+      mapCtx.fillRect(tx(rx), tz(rm.cz - rm.rw / 2), rm.rd * scale, rm.rw * scale);
       mapCtx.strokeStyle = locked ? 'rgba(148,163,184,0.5)' : PALETTE.goldLight;
       mapCtx.lineWidth = 1.6;
-      mapCtx.strokeRect(tx(rx), tz(rm.cz - 3.2), 6.2 * scale, 6.4 * scale);
+      mapCtx.strokeRect(tx(rx), tz(rm.cz - rm.rw / 2), rm.rd * scale, rm.rw * scale);
       mapCtx.fillStyle = locked ? '#CBD5E1' : '#FFFFFF';
-      mapCtx.fillText(locked ? '🔒' : rm.short.replace('P.0', 'P'), tx(rx + 3.1), tz(rm.cz));
+      mapCtx.fillText(locked ? '🔒' : rm.short.replace('P.0', 'P'), tx(rx + rm.rd / 2), tz(rm.cz));
     });
 
     // Vị trí & hướng nhìn người xem
