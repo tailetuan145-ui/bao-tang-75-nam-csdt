@@ -1600,27 +1600,8 @@ async function init3D() {
 
   // -------------------- TRUNG TÂM: KHÔNG GIAN TRIỂN LÃM 75 NĂM (ĐÚNG PHỐI CẢNH & FILE IN GỐC 1:1) --------------------
   const realTexCache = new Map();
-  let sharedFallbackCanvas = null;
-  function getSharedFallbackCanvas() {
-    if (sharedFallbackCanvas) return sharedFallbackCanvas;
-    const c = document.createElement('canvas');
-    c.width = 512; c.height = 384;
-    const ctx = c.getContext('2d');
-    const g = ctx.createLinearGradient(0, 0, 512, 384);
-    g.addColorStop(0, '#102340'); g.addColorStop(1, '#661217');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 384);
-    ctx.strokeStyle = '#E5C466'; ctx.lineWidth = 6; ctx.strokeRect(10, 10, 492, 364);
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#E5C466'; ctx.font = '800 22px "Be Vietnam Pro", Arial, sans-serif';
-    ctx.fillText('BẢO TÀNG LỊCH SỬ 75 NĂM', 256, 174);
-    ctx.fillStyle = '#E2E8F0'; ctx.font = '600 18px "Be Vietnam Pro", Arial, sans-serif';
-    ctx.fillText('Đang tải tư liệu...', 256, 218);
-    sharedFallbackCanvas = c;
-    return c;
-  }
   function loadRealTex(path) {
     if (realTexCache.has(path)) return realTexCache.get(path);
-    const isCutout = /(model-wings|model-75-ribbon|model-emblem-flags|award-|standee-nu)/i.test(path);
     const finalize = tex => {
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.minFilter = THREE.LinearFilter;
@@ -1629,44 +1610,24 @@ async function init3D() {
       tex.anisotropy = 1;
       return tex;
     };
-    if (isCutout) {
-      const t = finalize(texLoaderAlpha.load(path, tex => { finalize(tex); tex.needsUpdate = true; }));
-      realTexCache.set(path, t);
-      return t;
-    }
-    const t = finalize(new THREE.Texture(getSharedFallbackCanvas()));
-    t.needsUpdate = true;
+    const t = finalize(texLoaderAlpha.load(
+      path,
+      loaded => {
+        finalize(loaded);
+        loaded.needsUpdate = true;
+      },
+      undefined,
+      () => {
+        // Thử tải lại 1 lần nếu mạng chập chờn
+        texLoaderAlpha.load(`${path}${path.includes('?') ? '&' : '?'}r=1`, retryTex => {
+          finalize(retryTex);
+          t.image = retryTex.image;
+          t.needsUpdate = true;
+        });
+      }
+    ));
     realTexCache.set(path, t);
-    // Hàng đợi tối đa 6 ảnh đồng thời tránh nghẽn mạng / VRAM mobile -> không bị đen texture!
-    realImgQueue.push({ path, tex: t, retried: false });
-    pumpRealImgQueue();
     return t;
-  }
-  const realImgQueue = [];
-  let realImgActive = 0;
-  function pumpRealImgQueue() {
-    while (realImgActive < 6 && realImgQueue.length > 0) {
-      const job = realImgQueue.shift();
-      realImgActive++;
-      const img = new Image();
-      img.decoding = 'async';
-      img.crossOrigin = 'anonymous';
-      img.onload = () => {
-        job.tex.image = img;
-        job.tex.needsUpdate = true;
-        realImgActive--;
-        pumpRealImgQueue();
-      };
-      img.onerror = () => {
-        realImgActive--;
-        if (!job.retried) {
-          job.retried = true;
-          realImgQueue.push({ path: `${job.path}${job.path.includes('?') ? '&' : '?'}r=1`, tex: job.tex, retried: true });
-        }
-        pumpRealImgQueue();
-      };
-      img.src = job.path;
-    }
   }
 
   function addEaselPoster(opts) {
