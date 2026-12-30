@@ -1492,7 +1492,8 @@ async function init3D() {
 
   // Cụm ngôi sao 5 cánh đỏ viền vàng + cánh chim/cánh hoa đỏ + huy hiệu 75 năm nổi bật ngay dưới mái hiên (đúng tinh thần ảnh mẫu!)
   const starCrestGrp = new THREE.Group();
-  starCrestGrp.position.set(0, 5.15, 18.25);
+  starCrestGrp.position.set(0, 4.72, 18.62);
+  starCrestGrp.scale.setScalar(0.84);
   gateGroup.add(starCrestGrp);
 
   const wingsGate = new THREE.Mesh(
@@ -2539,7 +2540,7 @@ async function init3D() {
 
   // -------------------- ĐIỂM TELEPORT, LỘ TRÌNH HƯỚNG DẪN & THAM QUAN TỰ DO --------------------
   const VIEWPOINTS = {
-    gate: { x: 0, z: 24.4, lookAt: { x: 0, y: 4.8, z: 13.5 }, label: 'Cổng chào Bảo tàng' },
+    gate: { x: 0, z: 26.2, lookAt: { x: 0, y: 5.2, z: 13.8 }, label: 'Cổng chào Bảo tàng' },
     lobby: { x: 0, z: 8.8, lookAt: { x: 0, y: 1.85, z: -0.4 }, label: 'Sảnh trung tâm – Mô hình 75 năm' },
     'phong-1': { x: -10.4, z: 7.9, lookAt: { x: -15.4, y: 2.2, z: 7.9 }, label: 'Phòng 01: Cội nguồn lịch sử' },
     'phong-2': { x: -10.4, z: 0.0, lookAt: { x: -15.4, y: 2.1, z: 0.0 }, label: 'Phòng 02: Hành trình 75 năm' },
