@@ -1614,11 +1614,45 @@ async function init3D() {
 
   // -------------------- TRUNG TÂM: KHÔNG GIAN TRIỂN LÃM 75 NĂM (ĐÚNG PHỐI CẢNH & FILE IN GỐC 1:1) --------------------
   const realTexCache = new Map();
+  let sharedFallbackCanvas = null;
+  function getSharedFallbackCanvas() {
+    if (sharedFallbackCanvas) return sharedFallbackCanvas;
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 384;
+    const ctx = c.getContext('2d');
+    const g = ctx.createLinearGradient(0, 0, 512, 384);
+    g.addColorStop(0, '#102340'); g.addColorStop(1, '#661217');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 384);
+    ctx.strokeStyle = '#E5C466'; ctx.lineWidth = 6; ctx.strokeRect(10, 10, 492, 364);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#E5C466'; ctx.font = '800 22px "Be Vietnam Pro", Arial, sans-serif';
+    ctx.fillText('BẢO TÀNG LỊCH SỬ 75 NĂM', 256, 174);
+    ctx.fillStyle = '#E2E8F0'; ctx.font = '600 18px "Be Vietnam Pro", Arial, sans-serif';
+    ctx.fillText('Đang tải tư liệu...', 256, 218);
+    sharedFallbackCanvas = c;
+    return c;
+  }
   function loadRealTex(path) {
     if (realTexCache.has(path)) return realTexCache.get(path);
-    const t = texLoaderAlpha.load(path);
+    const isCutout = /(model-wings|model-75-ribbon|model-emblem-flags|award-|standee-nu)/i.test(path);
+    if (isCutout) {
+      const t = texLoaderAlpha.load(path);
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = maxAniso;
+      realTexCache.set(path, t);
+      return t;
+    }
+    const t = new THREE.Texture(getSharedFallbackCanvas());
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = maxAniso;
+    t.needsUpdate = true;
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      t.image = img;
+      t.needsUpdate = true;
+    };
+    img.src = path;
     realTexCache.set(path, t);
     return t;
   }
