@@ -336,6 +336,15 @@ window.MUSEUM_DATA = {
     },
     {
       cat: 'article',
+      badge: 'Báo Nhân Dân',
+      date: '13/09/2025',
+      source: 'congan.nhandan.vn',
+      title: 'Những chiến công thầm lặng trên mặt trận “không tiếng súng”',
+      desc: 'Ghi nhận nỗ lực của tập thể cán bộ bản lĩnh, sắc bén, tận tụy ở Văn phòng Cơ quan CSĐT (C01) – Bộ Công an trong thẩm định, hướng dẫn và trực tiếp điều tra những vụ án đặc biệt lớn, nhạy cảm, phức tạp, nhiều vụ thuộc diện Ban Chỉ đạo Trung ương theo dõi, chỉ đạo.',
+      url: 'https://congan.nhandan.vn/nhung-chien-cong-tham-lang-tren-mat-tran-khong-tieng-sung-1955.html'
+    },
+    {
+      cat: 'article',
       badge: 'Báo Công an nhân dân',
       date: '30/12/2021',
       source: 'cand.vn (trích lưu tư liệu)',
@@ -627,6 +636,53 @@ window.MUSEUM_DATA = {
     'Kể tên các đại án, chiến công tiêu biểu?',
     'Nghị định 250/CP năm 1981 có ý nghĩa gì?',
     'Hướng dẫn tôi trải nghiệm Bảo tàng VR 3D'
+  ],
+
+  videoData: [
+    {
+      id: 'vid-75-nam',
+      title: 'Tổng Bí thư, Chủ tịch nước Tô Lâm dự Lễ kỷ niệm 75 năm Ngày truyền thống Lực lượng Văn phòng Cơ quan CSĐT',
+      source: 'VNA Media (TTXVN)',
+      date: '20/12/2026',
+      duration: '04:49',
+      desc: 'Ghi hình toàn cảnh Lễ kỷ niệm 75 năm Ngày truyền thống lực lượng Văn phòng Cơ quan Cảnh sát điều tra (31/12/1951 – 31/12/2026) và phát biểu chỉ đạo của Tổng Bí thư, Chủ tịch nước Tô Lâm.',
+      src: './assets/videos/le-ky-niem-75-nam.mp4',
+      poster: './assets/videos/le-ky-niem-75-nam-poster.webp'
+    },
+    {
+      id: 'vid-2019',
+      title: 'Văn phòng Cơ quan Cảnh sát điều tra Bộ Công an triển khai công tác năm 2019',
+      source: 'ANTV HD',
+      date: '2019',
+      duration: '03:09',
+      desc: 'Phóng sự ghi nhận Hội nghị tổng kết công tác năm 2018 và triển khai nhiệm vụ năm 2019 tại Văn phòng Cơ quan Cảnh sát điều tra Bộ Công an.',
+      src: './assets/videos/trien-khai-cong-tac-2019.mp4',
+      poster: './assets/videos/trien-khai-cong-tac-2019-poster.webp'
+    }
+  ],
+
+  musicTracks: [
+    {
+      id: 'track-1',
+      title: 'Chúng ta là chiến sĩ Công an',
+      artist: 'Nhạc sĩ Trọng Bằng',
+      duration: '02:42',
+      src: './assets/audio/chung-ta-nguoi-chien-si-ca.mp3'
+    },
+    {
+      id: 'track-2',
+      title: 'Tự hào người chiến sĩ Công an',
+      artist: 'Nhạc sĩ An Hiếu',
+      duration: '03:24',
+      src: './assets/audio/tu-hao-nguoi-chien-si-ca.mp3'
+    },
+    {
+      id: 'track-3',
+      title: 'Giữ cho cuộc sống bình yên',
+      artist: 'Đức Tùng Official',
+      duration: '04:46',
+      src: './assets/audio/giu-cho-cuoc-song-binh-yen.mp3'
+    }
   ],
 
   aiSystemPrompt: `Bạn là Đại úy Nguyễn Phan Hiền Anh (Số hiệu 506-914), hướng dẫn viên AI chính thức của Bảo tàng Lịch sử 75 năm lực lượng Văn phòng Cơ quan Cảnh sát điều tra (31/12/1951 – 31/12/2026) tại Học viện Cảnh sát nhân dân.

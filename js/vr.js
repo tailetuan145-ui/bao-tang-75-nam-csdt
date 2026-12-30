@@ -2860,6 +2860,7 @@ async function init3D() {
       camera.rotation.set(0, 0, 0);
 
       await renderer.xr.setSession(session);
+      if (window.__vrMusicAutoStart) window.__vrMusicAutoStart();
       if (had2DBookOpen || vr3DBook.isOpen) {
         openVr3DBook(vrLastBookPage);
       }
@@ -3227,11 +3228,12 @@ async function init3D() {
       camera.updateProjectionMatrix();
       if (vr3DBook.isOpen) positionVr3DBookInFront();
     } else {
-      // Thu gọn mini-map trong chế độ Kính VR để không che mắt phải
+      // Thu gọn mini-map & bảng nhạc trong chế độ Kính VR để không che mắt
       if (mapBox) {
         mapBox.classList.add('is-collapsed');
         mapToggleBtn?.classList.remove('is-active');
       }
+      document.getElementById('vrMusicPanel')?.classList.add('hidden');
       // Nếu đang mở modal sách ảnh 2D mà bật Kính VR -> tự chuyển mượt sang sách lật cong 3D nổi trong cảnh VR
       if (isVrBookModalOpen()) {
         openVr3DBook(vrLastBookPage);
@@ -3450,11 +3452,153 @@ async function init3D() {
       document.getElementById('vrLanding')?.classList.add('is-hidden');
       joyZone?.classList.add('is-enabled');
       teleportTo('lobby', 0.4);
+      if (window.__vrMusicAutoStart) window.__vrMusicAutoStart();
     });
   }
 
   renderer.setAnimationLoop(animate);
 }
+
+// -------------------- BẢNG CHỌN NHẠC NỀN TRONG VR 3D --------------------
+function setupVrMusicPlayer() {
+  const tracks = DATA.musicTracks || [];
+  const toggleBtn = document.getElementById('toggleMusicBtn');
+  const panel = document.getElementById('vrMusicPanel');
+  if (!tracks.length || !toggleBtn || !panel) return;
+
+  const STORAGE_KEY = 'csdt_music_state_v1';
+  const saved = (() => {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; } catch (_) { return {}; }
+  })();
+
+  let idx = Number.isInteger(saved.trackIndex) && saved.trackIndex >= 0 && saved.trackIndex < tracks.length
+    ? saved.trackIndex : 0;
+  let vol = typeof saved.volume === 'number' && saved.volume >= 0 && saved.volume <= 1 ? saved.volume : 0.34;
+  let userPaused = Boolean(saved.userPaused);
+
+  const audio = new Audio();
+  audio.preload = 'metadata';
+  audio.volume = vol;
+  audio.src = tracks[idx].src;
+
+  const titleEl = document.getElementById('vrMusicTitle');
+  const artistEl = document.getElementById('vrMusicArtist');
+  const playBtn = document.getElementById('vrMusicPlayBtn');
+  const seekEl = document.getElementById('vrMusicSeek');
+  const curEl = document.getElementById('vrMusicCur');
+  const durEl = document.getElementById('vrMusicDur');
+  const volEl = document.getElementById('vrMusicVol');
+  const listEl = document.getElementById('vrMusicList');
+  if (volEl) volEl.value = String(vol);
+
+  const fmt = s => {
+    if (!Number.isFinite(s) || s < 0) return '0:00';
+    return `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  };
+  const persist = () => {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ trackIndex: idx, volume: vol, userPaused })); } catch (_) {}
+  };
+
+  const renderList = () => {
+    if (!listEl) return;
+    listEl.innerHTML = tracks.map((t, i) => `
+      <li>
+        <button type="button" data-vr-track="${i}" class="vr-track-item ${i === idx ? 'is-active' : ''}">
+          <span class="vr-track-num">${i === idx && !audio.paused ? '♫' : String(i + 1).padStart(2, '0')}</span>
+          <span class="min-w-0 flex-1 text-left">
+            <span class="block truncate font-semibold">${escapeHtml(t.title)}</span>
+            <span class="block truncate text-[10px] opacity-75">${escapeHtml(t.artist)}</span>
+          </span>
+          <span class="text-[10px] opacity-80 shrink-0">${escapeHtml(t.duration)}</span>
+        </button>
+      </li>
+    `).join('');
+    listEl.querySelectorAll('[data-vr-track]').forEach(btn => {
+      btn.addEventListener('click', () => loadTrack(Number(btn.dataset.vrTrack), true));
+    });
+  };
+
+  const sync = () => {
+    const t = tracks[idx];
+    const playing = !audio.paused;
+    if (titleEl) titleEl.textContent = t.title;
+    if (artistEl) artistEl.textContent = t.artist;
+    if (durEl) durEl.textContent = Number.isFinite(audio.duration) ? fmt(audio.duration) : t.duration;
+    if (playBtn) playBtn.textContent = playing ? '⏸' : '▶';
+    toggleBtn.classList.toggle('is-active', !panel.classList.contains('hidden') || playing);
+    renderList();
+  };
+
+  const playSafe = fromUser => {
+    if (fromUser) { userPaused = false; persist(); }
+    const p = audio.play();
+    if (p && typeof p.then === 'function') p.then(sync).catch(sync);
+    else sync();
+  };
+
+  const loadTrack = (newIdx, autoPlay) => {
+    idx = (newIdx + tracks.length) % tracks.length;
+    audio.src = tracks[idx].src;
+    audio.currentTime = 0;
+    if (seekEl) seekEl.value = '0';
+    if (curEl) curEl.textContent = '0:00';
+    persist();
+    if (autoPlay) playSafe(true);
+    else sync();
+  };
+
+  // Hạ nhỏ âm lượng nhạc nền nhẹ khi đang đọc thuyết minh tiếng Việt
+  setInterval(() => {
+    const target = isSpeaking ? Math.min(vol, 0.08) : vol;
+    if (Math.abs(audio.volume - target) > 0.01) {
+      audio.volume = audio.volume + (target - audio.volume) * 0.25;
+    }
+  }, 180);
+
+  toggleBtn.addEventListener('click', () => {
+    const closed = panel.classList.toggle('hidden');
+    toggleBtn.setAttribute('aria-expanded', String(!closed));
+    sync();
+  });
+  document.getElementById('vrMusicCloseBtn')?.addEventListener('click', () => {
+    panel.classList.add('hidden');
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    sync();
+  });
+  playBtn?.addEventListener('click', () => {
+    if (audio.paused) playSafe(true);
+    else { userPaused = true; audio.pause(); persist(); sync(); }
+  });
+  document.getElementById('vrMusicPrevBtn')?.addEventListener('click', () => loadTrack(idx - 1, true));
+  document.getElementById('vrMusicNextBtn')?.addEventListener('click', () => loadTrack(idx + 1, true));
+  volEl?.addEventListener('input', () => {
+    vol = Number(volEl.value);
+    audio.volume = isSpeaking ? Math.min(vol, 0.08) : vol;
+    persist();
+  });
+  seekEl?.addEventListener('change', () => {
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+      audio.currentTime = (Number(seekEl.value) / 100) * audio.duration;
+    }
+  });
+  audio.addEventListener('timeupdate', () => {
+    if (seekEl && Number.isFinite(audio.duration) && audio.duration > 0) {
+      seekEl.value = String((audio.currentTime / audio.duration) * 100);
+      if (curEl) curEl.textContent = fmt(audio.currentTime);
+    }
+  });
+  audio.addEventListener('loadedmetadata', sync);
+  audio.addEventListener('play', sync);
+  audio.addEventListener('pause', sync);
+  audio.addEventListener('ended', () => loadTrack(idx + 1, true));
+
+  window.__vrMusicAutoStart = () => {
+    if (!userPaused && audio.paused) playSafe(false);
+  };
+
+  sync();
+}
+setupVrMusicPlayer();
 
 // -------------------- CỔNG KHÓA TẠM THỜI BẢO TÀNG VR 3D --------------------
 const VR_LOCK_CONFIG = {

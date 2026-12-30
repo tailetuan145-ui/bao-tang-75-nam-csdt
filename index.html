@@ -434,6 +434,58 @@
       <div id="archiveGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
         <!-- Render bằng JS -->
       </div>
+
+      <!-- Phim & Video tư liệu lịch sử -->
+      <div id="videoArchive" class="mt-12 pt-10 border-t border-cand-gold/35">
+        <div class="section-head-card rounded-2xl px-5 py-4 sm:px-7 max-w-2xl mx-auto text-center mb-7">
+          <span class="inline-block px-3 py-0.5 rounded-full bg-cand-red/10 text-cand-red font-bold text-xs uppercase tracking-wider mb-1.5">Tư liệu nghe nhìn</span>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-cand-navy">Phim &amp; Video Tư liệu Lịch sử</h3>
+          <p class="text-slate-600 text-xs sm:text-sm mt-1">Khi bật video, nhạc nền sẽ tự động tạm dừng để âm thanh rõ nét nhất.</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <article class="museum-paper-card rounded-2xl overflow-hidden border border-cand-gold/40 shadow-md flex flex-col">
+            <div class="relative aspect-video bg-cand-navy-dark">
+              <video controls playsinline preload="metadata" poster="./assets/videos/le-ky-niem-75-nam-poster.webp" class="w-full h-full object-cover">
+                <source src="./assets/videos/le-ky-niem-75-nam.mp4" type="video/mp4" />
+                Trình duyệt của bạn chưa hỗ trợ phát video HTML5.
+              </video>
+            </div>
+            <div class="p-4 sm:p-5 flex-1 flex flex-col">
+              <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold mb-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-cand-red text-cand-gold-light">VNA Media (TTXVN)</span>
+                <span class="text-cand-navy/80">20/12/2026 • 04:49</span>
+              </div>
+              <h4 class="font-serif font-bold text-base sm:text-lg text-cand-navy leading-snug">
+                Tổng Bí thư, Chủ tịch nước Tô Lâm dự Lễ kỷ niệm 75 năm Ngày truyền thống Lực lượng Văn phòng Cơ quan Cảnh sát điều tra
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                Toàn cảnh Lễ kỷ niệm 75 năm (31/12/1951 – 31/12/2026) và phát biểu chỉ đạo của Tổng Bí thư, Chủ tịch nước Tô Lâm.
+              </p>
+            </div>
+          </article>
+
+          <article class="museum-paper-card rounded-2xl overflow-hidden border border-cand-gold/40 shadow-md flex flex-col">
+            <div class="relative aspect-video bg-cand-navy-dark">
+              <video controls playsinline preload="metadata" poster="./assets/videos/trien-khai-cong-tac-2019-poster.webp" class="w-full h-full object-cover">
+                <source src="./assets/videos/trien-khai-cong-tac-2019.mp4" type="video/mp4" />
+                Trình duyệt của bạn chưa hỗ trợ phát video HTML5.
+              </video>
+            </div>
+            <div class="p-4 sm:p-5 flex-1 flex flex-col">
+              <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold mb-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-cand-navy text-cand-gold-light">ANTV HD</span>
+                <span class="text-cand-navy/80">2019 • 03:09</span>
+              </div>
+              <h4 class="font-serif font-bold text-base sm:text-lg text-cand-navy leading-snug">
+                Văn phòng Cơ quan Cảnh sát điều tra Bộ Công an triển khai công tác năm 2019
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                Phóng sự Hội nghị tổng kết công tác và triển khai nhiệm vụ năm 2019 tại Văn phòng Cơ quan Cảnh sát điều tra Bộ Công an.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -913,5 +965,6 @@
   <script src="./js/enhancements.js"></script>
   <script src="./js/vendor/page-flip.browser.js"></script>
   <script src="./js/flipbook.js"></script>
+  <script src="./js/music.js"></script>
 </body>
 </html>

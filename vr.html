@@ -43,7 +43,7 @@
     };
   </script>
 
-  <link rel="stylesheet" href="./css/vr.css?v=20261229e" />
+  <link rel="stylesheet" href="./css/vr.css?v=20261230a" />
 
   <!-- Import map ghim phiên bản Three.js ổn định từ jsDelivr (không cần npm/build) -->
   <script type="importmap">
@@ -124,6 +124,10 @@
         <span aria-hidden="true">💬</span>
         <span class="hud-label-hide-sm">Hỏi AI</span>
       </a>
+      <button id="toggleMusicBtn" type="button" class="hud-pill hud-icon-btn" title="Mở bảng chọn nhạc nền trong VR" aria-label="Bảng chọn nhạc nền" aria-expanded="false">
+        <span aria-hidden="true">♪</span>
+        <span class="hud-label-hide-sm">Nhạc</span>
+      </button>
       <button id="toggleMapBtn" type="button" class="hud-pill hud-icon-btn is-active" title="Ẩn/hiện bản đồ mặt bằng" aria-label="Ẩn/hiện bản đồ mặt bằng">
         <span aria-hidden="true">🗺</span>
         <span class="hud-label-hide-sm">Bản đồ</span>
@@ -149,6 +153,38 @@
       <span class="text-[9px] text-slate-300">20×26m</span>
     </div>
     <canvas id="miniMapCanvas" width="280" height="356"></canvas>
+  </aside>
+
+  <!-- ==================== BẢNG CHỌN NHẠC TRONG VR ==================== -->
+  <aside id="vrMusicPanel" class="hidden" role="dialog" aria-label="Bảng chọn nhạc nền trong Bảo tàng VR 3D">
+    <div class="vr-music-head">
+      <div class="min-w-0">
+        <span class="vr-music-badge">Âm nhạc truyền thống CAND</span>
+        <p id="vrMusicTitle" class="vr-music-title truncate">Đang chuẩn bị...</p>
+        <p id="vrMusicArtist" class="vr-music-artist truncate"></p>
+      </div>
+      <button id="vrMusicCloseBtn" type="button" class="vr-music-close" aria-label="Đóng bảng nhạc">✕</button>
+    </div>
+
+    <div class="vr-music-seek-wrap">
+      <input id="vrMusicSeek" type="range" min="0" max="100" value="0" aria-label="Tua bài hát" class="vr-music-range" />
+      <div class="vr-music-times">
+        <span id="vrMusicCur">0:00</span>
+        <span id="vrMusicDur">0:00</span>
+      </div>
+    </div>
+
+    <div class="vr-music-controls">
+      <button id="vrMusicPrevBtn" type="button" class="vr-music-btn" title="Bài trước" aria-label="Bài trước">⏮</button>
+      <button id="vrMusicPlayBtn" type="button" class="vr-music-btn is-play" title="Phát / Tạm dừng" aria-label="Phát hoặc tạm dừng">▶</button>
+      <button id="vrMusicNextBtn" type="button" class="vr-music-btn" title="Bài tiếp theo" aria-label="Bài tiếp theo">⏭</button>
+      <div class="vr-music-vol">
+        <span aria-hidden="true">🔈</span>
+        <input id="vrMusicVol" type="range" min="0" max="1" step="0.02" value="0.34" aria-label="Âm lượng nhạc VR" class="vr-music-range" />
+      </div>
+    </div>
+
+    <ul id="vrMusicList" class="vr-music-list"></ul>
   </aside>
 
   <!-- ==================== NHÃN GỢI Ý KHI HOVER HIỆN VẬT ==================== -->
@@ -374,6 +410,6 @@
   <!-- Kho dữ liệu dùng chung + StPageFlip (classic script) -> Logic 3D (module) -->
   <script src="./js/data.js"></script>
   <script src="./js/vendor/page-flip.browser.js"></script>
-  <script type="module" src="./js/vr.js?v=20261229g"></script>
+  <script type="module" src="./js/vr.js?v=20261230a"></script>
 </body>
 </html>
