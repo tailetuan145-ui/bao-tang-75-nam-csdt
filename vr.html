@@ -43,7 +43,7 @@
     };
   </script>
 
-  <link rel="stylesheet" href="./css/vr.css?v=20261230c" />
+  <link rel="stylesheet" href="./css/vr.css?v=20261231b" />
 
   <!-- Import map ghim phiên bản Three.js ổn định từ jsDelivr (không cần npm/build) -->
   <script type="importmap">
@@ -199,12 +199,17 @@
     <div id="joystickKnob"></div>
   </div>
 
-  <!-- ==================== BẢNG HƯỚNG DẪN TỪNG PHÒNG (GUIDED TOUR HUD) ==================== -->
-  <div id="guidedHud" class="hidden" role="region" aria-label="Hướng dẫn tham quan theo lộ trình">
+  <!-- ==================== BẢNG HƯỚNG DẪN TỪNG PHÒNG (GUIDED & AUTO TOUR HUD) ==================== -->
+  <div id="guidedHud" class="hidden" role="region" aria-label="Hướng dẫn tham quan & thuyết minh theo lộ trình">
     <div class="guided-head">
       <span id="guidedStepBadge" class="guided-badge">Bước 1 / 8</span>
       <strong id="guidedTitle" class="guided-title truncate">Cổng chào Bảo tàng</strong>
-      <button id="guidedSpeakBtn" type="button" class="guided-mini-btn" title="Nghe thuyết minh phòng này">🔊 Nghe</button>
+      <button id="guidedAutoVoiceBtn" type="button" class="guided-mini-btn is-on" title="Bật/tắt tự động đọc lời thuyết minh khi chuyển điểm" aria-pressed="true">🎙 Tự đọc</button>
+      <button id="guidedSpeakBtn" type="button" class="guided-mini-btn" title="Nghe hoặc dừng thuyết minh điểm này">🔊 Nghe</button>
+    </div>
+    <div class="guided-meta">
+      <span id="guidedShotLabel" class="guided-shot-label">Góc quay: Toàn cảnh</span>
+      <div id="guidedShotChips" class="guided-shot-chips" role="group" aria-label="Chọn góc quay"></div>
     </div>
     <p id="guidedDesc" class="guided-desc"></p>
     <div class="guided-actions">
@@ -577,6 +582,6 @@
   <script src="./js/data.js"></script>
   <script src="./js/extended-data.js"></script>
   <script src="./js/vendor/page-flip.browser.js"></script>
-  <script type="module" src="./js/vr.js?v=20261231a"></script>
+  <script type="module" src="./js/vr.js?v=20261231b"></script>
 </body>
 </html>

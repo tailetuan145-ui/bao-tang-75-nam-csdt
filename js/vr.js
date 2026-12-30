@@ -76,6 +76,11 @@ function stopSpeech() {
   if (lbl) lbl.textContent = 'Nghe thuyết minh';
   const fbBtn = document.getElementById('fbSpeakBtn');
   if (fbBtn) fbBtn.textContent = '🔊 Nghe thuyết minh';
+  const guidedSpeakBtn = document.getElementById('guidedSpeakBtn');
+  if (guidedSpeakBtn) {
+    guidedSpeakBtn.textContent = '🔊 Nghe';
+    guidedSpeakBtn.classList.remove('is-on');
+  }
 }
 
 function speakText(text, onStart, onEnd) {
@@ -1223,8 +1228,8 @@ async function init3D() {
   const matFloor = new THREE.MeshStandardMaterial({ map: marbleTex, roughness: 0.42, metalness: 0.06 });
   const matWall = new THREE.MeshStandardMaterial({ color: '#FAF8F5', roughness: 0.88, metalness: 0.0 });
   const matWainscot = new THREE.MeshStandardMaterial({ color: PALETTE.navyDark, roughness: 0.65, metalness: 0.08 });
-  const matGold = new THREE.MeshStandardMaterial({ color: PALETTE.gold, roughness: 0.28, metalness: 0.82 });
-  const matGoldLight = new THREE.MeshStandardMaterial({ color: PALETTE.goldLight, roughness: 0.25, metalness: 0.88 });
+  const matGold = new THREE.MeshStandardMaterial({ color: PALETTE.gold, roughness: 0.36, metalness: 0.32, emissive: '#3B2B06', emissiveIntensity: 0.24 });
+  const matGoldLight = new THREE.MeshStandardMaterial({ color: PALETTE.goldLight, roughness: 0.30, metalness: 0.28, emissive: '#4F3908', emissiveIntensity: 0.26 });
   const matCrimson = new THREE.MeshStandardMaterial({ color: PALETTE.red, roughness: 0.55, metalness: 0.08 });
   const matNavy = new THREE.MeshStandardMaterial({ color: PALETTE.navy, roughness: 0.6, metalness: 0.1 });
   const matCeiling = new THREE.MeshStandardMaterial({ color: '#F3EFE6', roughness: 0.92, metalness: 0.0 });
@@ -1630,42 +1635,131 @@ async function init3D() {
     return t;
   }
 
+  function addEaselStrut(parent, pA, pB, rTop, rBot, mat) {
+    const dir = new THREE.Vector3().subVectors(pB, pA);
+    const len = dir.length();
+    const strut = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, len, 8), mat);
+    strut.position.copy(pA).addScaledVector(dir, 0.5);
+    strut.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+    parent.add(strut);
+    return strut;
+  }
+
+  let easelBackTex = null;
+  function getEaselBackTex() {
+    if (easelBackTex) return easelBackTex;
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 768;
+    const ctx = c.getContext('2d');
+    const g = ctx.createLinearGradient(0, 0, 512, 768);
+    g.addColorStop(0, '#5A3620'); g.addColorStop(0.5, '#462917'); g.addColorStop(1, '#3A2112');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 512, 768);
+    ctx.strokeStyle = 'rgba(229,196,102,0.55)'; ctx.lineWidth = 10; ctx.strokeRect(20, 20, 472, 728);
+    ctx.strokeStyle = 'rgba(229,196,102,0.22)'; ctx.lineWidth = 3; ctx.strokeRect(36, 36, 440, 696);
+    drawDongSonOnCtx(ctx, 256, 384, 145, 'rgba(229,196,102,0.12)');
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(229,196,102,0.72)'; ctx.font = '800 22px "Be Vietnam Pro", Arial, sans-serif';
+    ctx.fillText('BẢO TÀNG LỊCH SỬ 75 NĂM', 256, 355);
+    ctx.fillStyle = 'rgba(255,248,230,0.65)'; ctx.font = '600 18px "Be Vietnam Pro", Arial, sans-serif';
+    ctx.fillText('VP CƠ QUAN CSĐT (1951 – 2026)', 256, 392);
+    ctx.fillText('Học viện Cảnh sát nhân dân', 256, 424);
+    easelBackTex = new THREE.CanvasTexture(c);
+    easelBackTex.colorSpace = THREE.SRGBColorSpace;
+    easelBackTex.minFilter = THREE.LinearFilter;
+    easelBackTex.magFilter = THREE.LinearFilter;
+    easelBackTex.generateMipmaps = false;
+    return easelBackTex;
+  }
+
   function addEaselPoster(opts) {
     const { x, z, rotY, imgPath, w = 1.02, h = 1.53, exhibit, actionId, actionLabel } = opts;
     const grp = new THREE.Group();
     grp.position.set(x, 0, z);
     grp.rotation.y = rotY;
 
-    // Giá vẽ gỗ chữ A (2 chân trước đặt lùi sau tranh, 1 chân sau chống đỡ, thanh ngang đỡ tranh)
-    const legGeo = new THREE.CylinderGeometry(0.022, 0.026, 2.15, 8);
-    const legL = new THREE.Mesh(legGeo, matWood);
-    legL.position.set(-0.34, 1.00, -0.14);
-    legL.rotation.set(0.08, 0, 0.09);
-    grp.add(legL);
-    const legR = new THREE.Mesh(legGeo, matWood);
-    legR.position.set(0.34, 1.00, -0.14);
-    legR.rotation.set(0.08, 0, -0.09);
-    grp.add(legR);
-    const legB = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, 2.02, 8), matWood);
-    legB.position.set(0, 0.94, -0.58);
-    legB.rotation.x = -0.44;
-    grp.add(legB);
+    // Góc nghiêng nhẹ ra sau 5.2° chuẩn giá vẽ bảo tàng
+    const tilt = -0.09;
+    const cosT = Math.cos(tilt);
+    const sinT = Math.sin(tilt); // âm (-0.0899)
+    const ledgeY = 0.72;
+    const frameH = h + 0.08;
+    const frameW = w + 0.08;
+    const boardCy = ledgeY + 0.028 + (frameH / 2) * cosT;
+    const ledgeFrontZ = 0.085;
+    const boardCz = ledgeFrontZ - (frameH / 2) * (-sinT); // đáy tranh tỳ đúng lên gờ đỡ
 
-    const ledge = new THREE.Mesh(new THREE.BoxGeometry(w + 0.14, 0.05, 0.14), matWood);
-    ledge.position.set(0, 0.72, 0.05);
+    // Mặt sau khung gỗ có hoạ tiết trống đồng & bản lề đỉnh chuẩn xác
+    const topBoardY = boardCy + (frameH / 2) * cosT;
+    const topBoardZ = boardCz + (frameH / 2) * sinT;
+    const hingeY = topBoardY - 0.05;
+    const hingeZ = topBoardZ - 0.075; // lùi ngay sát mặt sau tranh
+    const slopeZPerY = sinT / cosT; // ~ -0.0902 (càng xuống thấp z càng dương)
+    const baseFrontZ = hingeZ + (0 - hingeY) * slopeZPerY; // chạm đúng sàn y=0 dọc theo độ nghiêng khung!
+    const rearFootZ = -0.80;
+
+    // 2 chân trước chữ A nối chính xác từ sàn tới khớp bản lề đỉnh
+    const footL = new THREE.Vector3(-0.38, 0, baseFrontZ);
+    const footR = new THREE.Vector3(0.38, 0, baseFrontZ);
+    const topL = new THREE.Vector3(-0.085, hingeY, hingeZ);
+    const topR = new THREE.Vector3(0.085, hingeY, hingeZ);
+    addEaselStrut(grp, footL, topL, 0.022, 0.028, matWood);
+    addEaselStrut(grp, footR, topR, 0.022, 0.028, matWood);
+
+    // 1 chân chống sau bắt ĐÚNG vào tâm khớp bản lề đỉnh -> chạm đất y = 0
+    const rearTop = new THREE.Vector3(0, hingeY, hingeZ - 0.03);
+    const rearFoot = new THREE.Vector3(0, 0, rearFootZ);
+    addEaselStrut(grp, rearFoot, rearTop, 0.022, 0.028, matWood);
+
+    // Khối bản lề gỗ + chốt đồng tại đỉnh giá vẽ
+    const hingeBlock = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.075, 0.11), matWood);
+    hingeBlock.position.set(0, hingeY, hingeZ - 0.015);
+    grp.add(hingeBlock);
+    const hingePin = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.27, 8), matGoldLight);
+    hingePin.rotation.z = Math.PI / 2;
+    hingePin.position.set(0, hingeY, hingeZ - 0.015);
+    grp.add(hingePin);
+
+    // Thanh ngang liên kết 2 chân trước ngay dưới gờ đỡ tranh
+    const crossT = (ledgeY - 0.03) / hingeY;
+    const crossX = 0.38 + (0.085 - 0.38) * crossT;
+    const crossZ = baseFrontZ + (hingeZ - baseFrontZ) * crossT;
+    addEaselStrut(grp, new THREE.Vector3(-crossX, ledgeY - 0.03, crossZ), new THREE.Vector3(crossX, ledgeY - 0.03, crossZ), 0.018, 0.018, matWood);
+
+    // Thanh giằng chống giữ giữa thanh ngang trước và chân sau (đẹp từ mọi góc quay!)
+    const stayT = 0.62 / hingeY;
+    const stayBackZ = rearFootZ + (rearTop.z - rearFootZ) * stayT;
+    addEaselStrut(grp, new THREE.Vector3(0, ledgeY - 0.03, crossZ), new THREE.Vector3(0, 0.62, stayBackZ), 0.012, 0.012, matGold);
+
+    // Gờ đỡ tranh gỗ nghiêng khớp góc tranh
+    const ledge = new THREE.Mesh(new THREE.BoxGeometry(w + 0.16, 0.048, 0.13), matWood);
+    ledge.position.set(0, ledgeY, ledgeFrontZ + 0.012);
+    ledge.rotation.x = tilt;
     grp.add(ledge);
+    const ledgeTrim = new THREE.Mesh(new THREE.BoxGeometry(w + 0.165, 0.016, 0.014), matGoldLight);
+    ledgeTrim.position.set(0, ledgeY + 0.012, ledgeFrontZ + 0.075);
+    ledgeTrim.rotation.x = tilt;
+    grp.add(ledgeTrim);
 
-    const boardFrame = new THREE.Mesh(new THREE.BoxGeometry(w + 0.08, h + 0.08, 0.04), matGold);
-    boardFrame.position.set(0, 0.72 + h / 2 + 0.02, 0.04);
-    boardFrame.rotation.x = -0.06;
+    // Khung tranh viền vàng satin + mặt sau gỗ hoàn thiện có họa tiết bảo tàng
+    const boardFrame = new THREE.Mesh(new THREE.BoxGeometry(frameW, frameH, 0.042), matGold);
+    boardFrame.position.set(0, boardCy, boardCz);
+    boardFrame.rotation.x = tilt;
     grp.add(boardFrame);
+
+    const backPanel = new THREE.Mesh(
+      new THREE.PlaneGeometry(frameW - 0.04, frameH - 0.04),
+      new THREE.MeshBasicMaterial({ map: getEaselBackTex() })
+    );
+    backPanel.position.set(0, boardCy - 0.002, boardCz - 0.023);
+    backPanel.rotation.set(-tilt, Math.PI, 0);
+    grp.add(backPanel);
 
     const posterMat = new THREE.MeshBasicMaterial({
       map: loadRealTex(imgPath)
     });
     const posterMesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), posterMat);
-    posterMesh.position.set(0, 0.72 + h / 2 + 0.02, 0.066);
-    posterMesh.rotation.x = -0.06;
+    posterMesh.position.set(0, boardCy, boardCz + 0.024);
+    posterMesh.rotation.x = tilt;
     grp.add(posterMesh);
 
     if (actionId) {
@@ -3049,38 +3143,192 @@ async function init3D() {
   addPlant(-8.7, -11.7);
   addPlant(8.7, -11.7);
 
-  // -------------------- ĐIỂM TELEPORT, LỘ TRÌNH HƯỚNG DẪN & THAM QUAN TỰ DO --------------------
+  // -------------------- ĐIỂM TELEPORT, LỘ TRÌNH THUYẾT MINH & GÓC QUAY ĐỒNG BỘ --------------------
   const VIEWPOINTS = {
-    gate: { x: 0, z: 26.2, lookAt: { x: 0, y: 5.2, z: 13.8 }, label: 'Cổng chào Bảo tàng' },
-    lobby: { x: 0, z: 8.8, lookAt: { x: 0, y: 1.85, z: -0.4 }, label: 'Sảnh trung tâm – Mô hình 75 năm' },
-    'phong-1': { x: -11.4, z: 8.5, lookAt: { x: -21.2, y: 2.35, z: 8.5 }, label: 'Phòng 01: Cội nguồn lịch sử (92 m²)' },
-    'phong-2': { x: -11.2, z: 0.0, lookAt: { x: -22.2, y: 2.25, z: 0.0 }, label: 'Phòng 02: Hành trình 75 năm (100 m²)' },
-    'phong-3': { x: -11.2, z: -8.5, lookAt: { x: -22.2, y: 2.25, z: -8.5 }, label: 'Phòng 03: Bản lĩnh – Chiến công (100 m²)' },
-    'phong-4': { x: 11.2, z: -8.5, lookAt: { x: 22.2, y: 2.25, z: -8.5 }, label: 'Phòng 04: Dấu ấn & Chuyển đổi số (100 m²)' },
-    'phong-5': { x: 11.2, z: 0.0, lookAt: { x: 20.2, y: 1.95, z: 0.0 }, label: 'Phòng 05: Sáu điều Bác dạy & Trải nghiệm số (84 m²)' },
-    'phong-6': { x: 11.2, z: 8.5, lookAt: { x: 20.2, y: 2.25, z: 8.5 }, label: 'Phòng 06: Học viện CSND tiếp bước (84 m²)' }
+    gate: { x: 0, z: 25.8, lookAt: { x: 0, y: 4.5, z: 13.5 }, label: 'Cổng chào Bảo tàng' },
+    lobby: { x: 0, z: 9.2, lookAt: { x: 0, y: 1.78, z: -0.45 }, label: 'Sảnh trung tâm – Mô hình 75 năm' },
+    'phong-1': { x: -10.8, z: 8.5, lookAt: { x: -21.3, y: 2.55, z: 8.5 }, label: 'Phòng 01: Cội nguồn lịch sử (92 m²)' },
+    'phong-2': { x: -10.9, z: 0.0, lookAt: { x: -22.3, y: 2.35, z: 0.0 }, label: 'Phòng 02: Hành trình 75 năm (100 m²)' },
+    'phong-3': { x: -10.9, z: -8.5, lookAt: { x: -22.3, y: 2.35, z: -8.5 }, label: 'Phòng 03: Bản lĩnh – Chiến công (100 m²)' },
+    'phong-4': { x: 10.9, z: -8.5, lookAt: { x: 22.3, y: 2.38, z: -8.5 }, label: 'Phòng 04: Dấu ấn & Chuyển đổi số (100 m²)' },
+    'phong-5': { x: 10.9, z: 0.0, lookAt: { x: 20.1, y: 1.92, z: 0.0 }, label: 'Phòng 05: Sáu điều Bác dạy & Trải nghiệm số (84 m²)' },
+    'phong-6': { x: 10.9, z: 8.5, lookAt: { x: 20.1, y: 2.15, z: 8.5 }, label: 'Phòng 06: Học viện CSND tiếp bước (84 m²)' }
   };
+
   const GUIDED_STEPS = [
-    { id: 'gate', title: 'Cổng chào Bảo tàng 75 năm', desc: 'Chào mừng bạn đến Bảo tàng Lịch sử 75 năm Văn phòng Cơ quan CSĐT (1951 – 2026), thiết kế lấy cảm hứng từ kiến trúc trụ sở Bộ Công an.' },
-    { id: 'lobby', title: 'Sảnh trung tâm – Không gian trưng bày 1:1', desc: 'Nổi bật giữa sảnh là mô hình lục giác 75 năm, 04 bảng 60×90, standee 75 năm, standee nữ Cảnh sát, bàn cổ điển và bàn trưng bày sách ảnh.' },
-    ...ROOM_SPEC.map(rm => ({ id: rm.id, title: `${rm.num}: ${rm.title}`, desc: rm.guide }))
+    {
+      id: 'gate',
+      title: 'Cổng chào Bảo tàng 75 năm',
+      desc: 'Lấy cảm hứng từ kiến trúc trang trọng của trụ sở Bộ Công an, chào mừng bạn bước vào hành trình 75 năm lực lượng Văn phòng Cơ quan CSĐT (31/12/1951 – 31/12/2026).',
+      narration: 'Nhiệt liệt chào mừng quý thầy cô, ban giám khảo và các bạn đến với Bảo tàng Lịch sử 75 năm Văn phòng Cơ quan Cảnh sát điều tra, giai đoạn 31 tháng 12 năm 1951 đến 31 tháng 12 năm 2026. Trước mắt chúng ta là Cổng chào trang trọng mang đường nét kiến trúc trụ sở Bộ Công an, mở ra không gian trưng bày thực tế ảo gồm Sảnh trung tâm và sáu phòng chuyên đề liền mạch. Xin mời cùng bước qua cổng để bắt đầu hành trình tự hào này.',
+      shots: [
+        { label: 'Toàn cảnh cổng chào', x: 0, z: 25.8, lookAt: { x: 0, y: 4.5, z: 13.5 }, duration: 1.4, hold: 7.0 },
+        { label: 'Tiến vào sảnh đón tiếp', x: 0, z: 18.2, lookAt: { x: 0, y: 2.6, z: 12.2 }, duration: 2.2, hold: 5.5 }
+      ]
+    },
+    {
+      id: 'lobby',
+      title: 'Sảnh trung tâm – Không gian trưng bày 1:1',
+      desc: 'Giữa sảnh là mô hình lục giác 75 năm, 04 giá tranh infographic gắn sách lật thuyết minh 3D, standee 75 năm, Đại úy Nguyễn Phan Hiền Anh và bàn trưng bày sách ảnh.',
+      narration: 'Bước vào Sảnh trung tâm, điểm nhấn nổi bật nhất chính là mô hình lục giác kỷ niệm 75 năm với cụm năm cánh đỏ vàng và bốn huân chương cao quý. Bao quanh mô hình là bốn bức tranh infographic dựng trên giá gỗ hai mặt — chạm trực tiếp vào bất kỳ bức tranh nào bạn đều có thể mở sách lật thuyết minh ba đê kèm âm thanh gốc. Hai bên thảm đỏ là standee truyền thống, hình ảnh Đại úy Nguyễn Phan Hiền Anh cùng bàn trưng bày sách ảnh biên niên.',
+      shots: [
+        { label: 'Toàn cảnh mô hình 75 năm', x: 0, z: 9.2, lookAt: { x: 0, y: 1.78, z: -0.45 }, duration: 1.6, hold: 6.5 },
+        { label: 'Cụm giá tranh & standee trái', x: -2.4, z: 6.6, lookAt: { x: -2.7, y: 1.62, z: -1.4 }, duration: 2.0, hold: 5.0 },
+        { label: 'Standee Đại úy & bàn sách ảnh', x: 2.6, z: 6.6, lookAt: { x: 3.1, y: 1.55, z: -0.2 }, duration: 2.0, hold: 5.0 }
+      ]
+    },
+    {
+      id: 'phong-1',
+      title: 'Phòng 01: Cội nguồn lịch sử (1945 – 1979)',
+      desc: 'Từ Cách mạng Tháng Tám, ba tổ chức tiền thân, dấu mốc Phòng Chấp pháp 31/12/1951 đến 22 ảnh tư liệu quý, bục thuyết minh Chương 1 và màn hình phim CAND.',
+      narration: 'Rời sảnh chính sang cánh trái, mời bạn đến Phòng số 1: Cội nguồn lịch sử — Những dấu mốc đầu tiên. Phòng trưng bày 22 bức ảnh tư liệu quý ghi lại từ mùa Thu Cách mạng Tháng Tám 1945, ba tổ chức tiền thân Sở Liêm phóng, Sở Trinh sát, Quốc gia Tự vệ cuộc, cho đến dấu mốc lịch sử ngày 31 tháng 12 năm 1951 thành lập Phòng Chấp pháp. Phía trước là màn hình chiếu phim tư liệu CAND, bên cạnh là bục thuyết minh Chương 1 và mô hình thu nhỏ để bạn tương tác trực tiếp.',
+      shots: [
+        { label: 'Toàn cảnh & màn hình phim', x: -10.8, z: 8.5, lookAt: { x: -21.3, y: 2.55, z: 8.5 }, duration: 1.5, hold: 6.0 },
+        { label: 'Bục thuyết minh Chương 1', x: -11.4, z: 6.2, lookAt: { x: -13.6, y: 1.45, z: 6.55 }, duration: 2.0, hold: 5.0 },
+        { label: 'Dãy ảnh tư liệu tường Nam', x: -15.6, z: 6.6, lookAt: { x: -16.8, y: 2.4, z: 12.2 }, duration: 2.2, hold: 5.0 }
+      ]
+    },
+    {
+      id: 'phong-2',
+      title: 'Phòng 02: Hành trình 75 năm – Dòng chảy tổ chức',
+      desc: 'Tranh 1 và bục Sách ảnh 56 trang đặt đối xứng hai bên thảm đỏ, dẫn tới Sơ đồ tổ chức 3 cấp 1992, trục pháp lý 1988–2015 và 22 ảnh tư liệu.',
+      narration: 'Tiếp nối dòng chảy lịch sử là Phòng số 2: Hành trình 75 năm xây dựng và trưởng thành. Hai bên thảm đỏ đặt đối xứng bức Tranh số 1 — Dòng chảy tổ chức qua các thời kỳ, và bục Sách ảnh 56 trang hỗ trợ hiệu ứng lật trang như sách thật cả ở chế độ 2D lẫn kính VR. Đi sâu về tường hậu là sơ đồ mô hình ba cấp Cục — Phòng — Đội năm 1992 cùng trục hoàn thiện pháp lý từ Bộ luật Tố tụng hình sự 1988 đến Luật Tổ chức cơ quan điều tra hình sự năm 2015.',
+      shots: [
+        { label: 'Toàn cảnh thảm đỏ & Sơ đồ 1992', x: -10.9, z: 0.0, lookAt: { x: -22.3, y: 2.35, z: 0.0 }, duration: 1.5, hold: 6.0 },
+        { label: 'Tranh 1 (thuyết minh ?page=57)', x: -12.3, z: 0.4, lookAt: { x: -14.7, y: 1.8, z: 2.46 }, duration: 1.9, hold: 5.0 },
+        { label: 'Bục Sách ảnh 56 trang', x: -12.3, z: -0.4, lookAt: { x: -14.7, y: 1.15, z: -2.46 }, duration: 1.9, hold: 5.0 }
+      ]
+    },
+    {
+      id: 'phong-3',
+      title: 'Phòng 03: Bản lĩnh – Chiến công – Cống hiến',
+      desc: 'Trưng bày Tranh 2, hai bục 72 cặp thẻ chiến công & lời chỉ đạo hai mặt đối xứng hai bên thảm đỏ cùng 16 ảnh tư liệu chuyên án lớn đã phân loại rõ nguồn.',
+      narration: 'Chào mừng đến Phòng số 3: Bản lĩnh — Chiến công — Cống hiến. Nổi bật hai bên thảm đỏ là hai bục trưng bày trọn bộ 72 cặp thẻ hai mặt: 36 thẻ chiến công hiển hách và 36 thẻ lời chỉ đạo sâu sắc của lãnh đạo Bộ Công an. Trên các mảng tường là 16 ảnh tư liệu những đại án khắc sâu bản lĩnh người chiến sĩ điều tra, từ K596, Z501, PMU18 đến PVN — PVC, FLC và các vụ hàng giả năm 2025, quy tụ về bức Tranh số 2 ở chính diện tường hậu.',
+      shots: [
+        { label: 'Toàn cảnh Tranh 2 & hai bộ thẻ', x: -10.9, z: -8.5, lookAt: { x: -22.3, y: 2.35, z: -8.5 }, duration: 1.5, hold: 6.0 },
+        { label: 'Bục 36 thẻ chiến công', x: -12.3, z: -8.1, lookAt: { x: -14.9, y: 1.25, z: -6.12 }, duration: 1.9, hold: 4.8 },
+        { label: 'Tranh 2 & chuyên án K596, FLC', x: -16.8, z: -8.5, lookAt: { x: -22.3, y: 2.45, z: -8.5 }, duration: 2.0, hold: 5.2 }
+      ]
+    },
+    {
+      id: 'phong-4',
+      title: 'Phòng 04: Dấu ấn trọng đại – Chuyển đổi số 2030',
+      desc: 'Không gian 100 m² quy tụ Tranh 3, bảng 03 Phẩm chất người cán bộ điều tra, trục 05 mốc trọng đại (2016–2026) và 14 ảnh chính thống đã kiểm duyệt.',
+      narration: 'Bước sang cánh phải là Phòng số 4: Dấu ấn trọng đại và Chuyển đổi số tầm nhìn 2030. Tại trung tâm tường hậu là bức Tranh số 3, đối xứng hai bên là bảng khắc ghi Ba phẩm chất người cán bộ điều tra: Cái đầu lạnh, Trái tim nóng, Hai bàn tay trong sạch — cùng trục năm mốc trọng đại từ lễ kỷ niệm 65 năm, 70 năm, cất nóc trụ sở mới tại Mỹ Hưng, hội nghị INTERPOL lần thứ 8 cho đến lễ kỷ niệm 75 năm đón nhận phần thưởng cao quý ngày 20 tháng 12 năm 2026.',
+      shots: [
+        { label: 'Toàn cảnh Tranh 3 & 02 bục số', x: 10.9, z: -8.5, lookAt: { x: 22.3, y: 2.38, z: -8.5 }, duration: 1.5, hold: 6.0 },
+        { label: '03 phẩm chất & Tranh 3', x: 16.6, z: -9.3, lookAt: { x: 22.3, y: 2.5, z: -9.8 }, duration: 2.0, hold: 5.0 },
+        { label: 'Trục 05 dấu mốc (2016–2026)', x: 16.6, z: -7.6, lookAt: { x: 22.3, y: 2.5, z: -6.4 }, duration: 2.0, hold: 5.0 }
+      ]
+    },
+    {
+      id: 'phong-5',
+      title: 'Phòng 05: Sáu điều Bác Hồ dạy – Trải nghiệm số',
+      desc: 'Điểm dừng tương tác với Hộp mica 10 câu hỏi trắc nghiệm, 02 kiosk kết nối Web Tư liệu & AI Đại úy Hiền Anh (506-914) cùng 08 ảnh tư liệu Chương 5.',
+      narration: 'Mời bạn đến Phòng số 5: Sáu điều Bác Hồ dạy — Trải nghiệm số và kết nối tri thức. Ở chính giữa là Hộp mica trong suốt chứa 10 câu hỏi trắc nghiệm nhanh để bạn thử tài hiểu biết về 75 năm truyền thống. Ngay phía sau là hai trạm kết nối trực tiếp tới Web Tư liệu và Trợ lý ảo Đại úy Nguyễn Phan Hiền Anh, số hiệu 506-914. Dọc hai bên tường là tám bức ảnh về thư Bác Hồ ngày 11 tháng 3 năm 1948, công tác chuyển đổi số và phòng ngừa tội phạm từ cơ sở.',
+      shots: [
+        { label: 'Toàn cảnh Hộp mica & Kiosk', x: 10.9, z: 0.0, lookAt: { x: 20.1, y: 1.92, z: 0.0 }, duration: 1.5, hold: 6.0 },
+        { label: 'Hộp mica & trạm AI 506-914', x: 13.0, z: 0.9, lookAt: { x: 16.0, y: 1.45, z: 1.0 }, duration: 1.9, hold: 5.0 },
+        { label: 'Tư liệu Sáu điều Bác dạy', x: 14.8, z: 0.8, lookAt: { x: 14.8, y: 2.55, z: -3.8 }, duration: 2.0, hold: 5.0 }
+      ]
+    },
+    {
+      id: 'phong-6',
+      title: 'Phòng 06: Học viện CSND tiếp bước truyền thống',
+      desc: 'Tôn vinh 04 phẩm chất thế hệ mới cùng 08 ảnh chính thức Học viện Cảnh sát nhân dân: mô hình T32, NCKH châu Á 2025, phiên tòa giả định và tốt nghiệp Khóa D46.',
+      narration: 'Điểm dừng cuối cùng trong hành trình là Phòng số 6: Học viện Cảnh sát nhân dân tiếp bước truyền thống. Phòng tôn vinh bốn phẩm chất của thế hệ cán bộ điều tra trẻ: Bản lĩnh chính trị, Thể lực tinh nhuệ, Trí tuệ sắc bén và Làm chủ công nghệ. Tám bức ảnh chính thức dọc hai bên tường tái hiện nhịp sống học tập, nghiên cứu khoa học đạt giải Ba châu Á 2025, thực hành điều tra, phiên tòa giả định và lễ tốt nghiệp Khóa D46. Cảm ơn bạn đã đồng hành cùng Bảo tàng Lịch sử 75 năm!',
+      shots: [
+        { label: 'Toàn cảnh & 04 phẩm chất mới', x: 10.9, z: 8.5, lookAt: { x: 20.1, y: 2.15, z: 8.5 }, duration: 1.5, hold: 6.0 },
+        { label: 'Standee & hoạt động HVCSND', x: 12.8, z: 7.4, lookAt: { x: 17.5, y: 1.95, z: 8.6 }, duration: 2.0, hold: 5.2 },
+        { label: 'Ảnh lễ tốt nghiệp & rèn luyện', x: 15.2, z: 7.8, lookAt: { x: 15.6, y: 2.5, z: 12.2 }, duration: 2.0, hold: 5.0 }
+      ]
+    }
   ];
+
   const TOUR_ORDER = GUIDED_STEPS.map(s => s.id);
   state.tourMode = 'free'; // 'guided' | 'free'
   state.guidedStep = 0;
+  state.currentShotIdx = 0;
+  state.autoVoice = true;
+  state.tourShotTimer = 0;
+  state.tourSpeechDone = false;
+  state.tourSpeechWait = 0;
   state.maxUnlockedStep = GUIDED_STEPS.length - 1;
 
   const guidedHud = document.getElementById('guidedHud');
   const tourModeBtn = document.getElementById('toggleTourModeBtn');
   const tourModeIcon = document.getElementById('tourModeIcon');
   const tourModeLabel = document.getElementById('tourModeLabel');
+  const guidedAutoVoiceBtn = document.getElementById('guidedAutoVoiceBtn');
+  const guidedSpeakBtn = document.getElementById('guidedSpeakBtn');
+  const guidedShotLabel = document.getElementById('guidedShotLabel');
+  const guidedShotChips = document.getElementById('guidedShotChips');
+
+  function syncSpeakButtonUI() {
+    if (guidedSpeakBtn) {
+      guidedSpeakBtn.textContent = isSpeaking ? '⏹ Dừng' : '🔊 Nghe';
+      guidedSpeakBtn.classList.toggle('is-on', isSpeaking);
+    }
+    if (guidedAutoVoiceBtn) {
+      guidedAutoVoiceBtn.textContent = state.autoVoice ? '🎙 Tự đọc' : '🔇 Tắt đọc';
+      guidedAutoVoiceBtn.classList.toggle('is-on', state.autoVoice);
+      guidedAutoVoiceBtn.setAttribute('aria-pressed', String(state.autoVoice));
+    }
+  }
+
+  function renderGuidedShotUI(step) {
+    const shots = (step && step.shots) || [];
+    const cur = shots[state.currentShotIdx] || shots[0];
+    if (guidedShotLabel) {
+      guidedShotLabel.textContent = cur ? `Góc ${state.currentShotIdx + 1}/${shots.length}: ${cur.label}` : '';
+    }
+    if (guidedShotChips) {
+      guidedShotChips.innerHTML = shots.map((sh, i) => `
+        <button type="button" data-shot-idx="${i}" class="guided-shot-chip ${i === state.currentShotIdx ? 'is-active' : ''}" title="${escapeHtml(sh.label)}">Góc ${i + 1}</button>
+      `).join('');
+      guidedShotChips.querySelectorAll('[data-shot-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.shotIdx);
+          if (!step || !step.shots[i]) return;
+          state.currentShotIdx = i;
+          state.tourShotTimer = 0;
+          flyToShot(step.shots[i], step.shots[i].duration || 1.4, step.id);
+          renderGuidedShotUI(step);
+        });
+      });
+    }
+  }
+
+  function narrateCurrentStep(onDoneCallback) {
+    const step = GUIDED_STEPS[state.guidedStep];
+    if (!step) { if (onDoneCallback) onDoneCallback(); return; }
+    state.tourSpeechDone = false;
+    state.tourSpeechWait = 0;
+    const text = step.narration || `${step.title}. ${step.desc}`;
+    if (!('speechSynthesis' in window)) {
+      state.tourSpeechDone = true;
+      if (onDoneCallback) onDoneCallback();
+      return;
+    }
+    speakText(
+      text,
+      () => syncSpeakButtonUI(),
+      () => {
+        state.tourSpeechDone = true;
+        syncSpeakButtonUI();
+        if (onDoneCallback) onDoneCallback();
+      }
+    );
+    syncSpeakButtonUI();
+  }
 
   function syncTourModeUI() {
     const isGuided = state.tourMode === 'guided';
+    const showHud = (isGuided || state.autoTour) && state.started && !vr3DBook.isOpen;
     if (tourModeIcon) tourModeIcon.textContent = isGuided ? '🧭' : '🚶';
     if (tourModeLabel) tourModeLabel.textContent = isGuided ? 'Hướng dẫn' : 'Tự do';
     tourModeBtn?.classList.toggle('is-active', isGuided);
-    if (guidedHud) guidedHud.classList.toggle('hidden', !isGuided || !state.started || vr3DBook.isOpen);
+    if (guidedHud) guidedHud.classList.toggle('hidden', !showHud);
 
     document.querySelectorAll('#vrDock .dock-btn[data-tp]').forEach(btn => {
       const idx = TOUR_ORDER.indexOf(btn.dataset.tp);
@@ -3091,59 +3339,111 @@ async function init3D() {
       btn.textContent = locked ? `🔒 ${baseLbl}` : baseLbl;
     });
 
-    if (isGuided) {
+    if (showHud) {
       const step = GUIDED_STEPS[state.guidedStep] || GUIDED_STEPS[0];
       const badge = document.getElementById('guidedStepBadge');
       const title = document.getElementById('guidedTitle');
       const desc = document.getElementById('guidedDesc');
       const prevBtn = document.getElementById('guidedPrevBtn');
       const nextBtn = document.getElementById('guidedNextBtn');
-      if (badge) badge.textContent = `Bước ${state.guidedStep + 1} / ${GUIDED_STEPS.length}`;
+      if (badge) badge.textContent = state.autoTour ? `Tour ${state.guidedStep + 1} / ${GUIDED_STEPS.length}` : `Bước ${state.guidedStep + 1} / ${GUIDED_STEPS.length}`;
       if (title) title.textContent = step.title;
-      if (desc) desc.textContent = step.desc;
+      if (desc) desc.textContent = step.narration || step.desc;
       if (prevBtn) prevBtn.disabled = state.guidedStep <= 0;
       if (nextBtn) {
-        nextBtn.textContent = state.guidedStep >= GUIDED_STEPS.length - 1 ? '✓ Hoàn thành (Tự do)' : 'Tiếp theo →';
+        nextBtn.textContent = state.guidedStep >= GUIDED_STEPS.length - 1
+          ? (state.autoTour ? '↺ Lặp lại' : '✓ Hoàn thành (Tự do)')
+          : 'Tiếp theo →';
       }
+      renderGuidedShotUI(step);
+      syncSpeakButtonUI();
+    }
+  }
+
+  function enterStep(idx, opts = {}) {
+    const clamped = Math.max(0, Math.min(GUIDED_STEPS.length - 1, idx));
+    state.guidedStep = clamped;
+    state.tourIndex = clamped;
+    state.currentShotIdx = 0;
+    state.tourShotTimer = 0;
+    state.tourSpeechDone = false;
+    state.tourSpeechWait = 0;
+    if (state.tourMode === 'guided') {
+      state.maxUnlockedStep = Math.max(state.maxUnlockedStep, clamped);
+    }
+    const step = GUIDED_STEPS[clamped];
+    const shot0 = step.shots && step.shots[0];
+    if (shot0) flyToShot(shot0, opts.duration || shot0.duration || 1.35, step.id);
+    else teleportTo(step.id, opts.duration || 1.2);
+    syncTourModeUI();
+    stopSpeech();
+    if (opts.autoSpeak !== false && state.autoVoice) {
+      setTimeout(() => {
+        if (state.guidedStep === clamped && (state.tourMode === 'guided' || state.autoTour) && state.autoVoice) {
+          narrateCurrentStep();
+        }
+      }, 420);
+    } else {
+      state.tourSpeechDone = true;
+      syncSpeakButtonUI();
     }
   }
 
   function enterTourMode(mode) {
     state.tourMode = mode === 'guided' ? 'guided' : 'free';
     if (state.tourMode === 'guided') {
-      state.guidedStep = 0;
       state.maxUnlockedStep = 0;
       stopAutoTour();
-      teleportTo('gate', 0.9);
-      showToast('Chế độ Hướng dẫn: bấm “Tiếp theo →” để đi lần lượt Cổng chào → Sảnh → P.01 → P.06.');
+      enterStep(0, { duration: 1.0, autoSpeak: true });
+      showToast('Chế độ Hướng dẫn kèm thuyết minh & góc quay tự động! Nhấn “Tiếp theo →” để sang từng phòng.');
     } else {
       state.maxUnlockedStep = GUIDED_STEPS.length - 1;
+      stopSpeech();
       showToast('Đã bật chế độ Tham quan tự do – mở toàn bộ 06 phòng!');
+      syncTourModeUI();
     }
-    syncTourModeUI();
   }
 
   function advanceGuided(delta) {
-    if (state.tourMode !== 'guided') return;
     stopSpeech();
+    if (state.autoTour) {
+      const nextIdx = (state.guidedStep + delta + GUIDED_STEPS.length) % GUIDED_STEPS.length;
+      enterStep(nextIdx, { duration: 1.5, autoSpeak: true });
+      return;
+    }
+    if (state.tourMode !== 'guided') return;
     if (delta > 0 && state.guidedStep >= GUIDED_STEPS.length - 1) {
       enterTourMode('free');
       showToast('Chúc mừng! Bạn đã hoàn thành lộ trình 6 phòng — chuyển sang Tham quan tự do.');
       return;
     }
-    state.guidedStep = Math.max(0, Math.min(GUIDED_STEPS.length - 1, state.guidedStep + delta));
-    state.maxUnlockedStep = Math.max(state.maxUnlockedStep, state.guidedStep);
-    teleportTo(GUIDED_STEPS[state.guidedStep].id, 1.15);
-    syncTourModeUI();
+    enterStep(state.guidedStep + delta, { duration: 1.2, autoSpeak: true });
   }
 
   document.getElementById('guidedPrevBtn')?.addEventListener('click', () => advanceGuided(-1));
   document.getElementById('guidedNextBtn')?.addEventListener('click', () => advanceGuided(1));
-  document.getElementById('guidedSwitchFreeBtn')?.addEventListener('click', () => enterTourMode('free'));
-  document.getElementById('guidedSpeakBtn')?.addEventListener('click', () => {
-    if (isSpeaking) { stopSpeech(); return; }
-    const s = GUIDED_STEPS[state.guidedStep];
-    if (s) speakText(`${s.title}. ${s.desc}`);
+  document.getElementById('guidedSwitchFreeBtn')?.addEventListener('click', () => {
+    stopAutoTour();
+    enterTourMode('free');
+  });
+  guidedAutoVoiceBtn?.addEventListener('click', () => {
+    state.autoVoice = !state.autoVoice;
+    if (!state.autoVoice) {
+      stopSpeech();
+      state.tourSpeechDone = true;
+    } else if (state.tourMode === 'guided' || state.autoTour) {
+      narrateCurrentStep();
+    }
+    syncSpeakButtonUI();
+  });
+  guidedSpeakBtn?.addEventListener('click', () => {
+    if (isSpeaking) {
+      stopSpeech();
+      state.tourSpeechDone = true;
+      syncSpeakButtonUI();
+      return;
+    }
+    narrateCurrentStep();
   });
   tourModeBtn?.addEventListener('click', () => enterTourMode(state.tourMode === 'guided' ? 'free' : 'guided'));
 
@@ -3172,30 +3472,37 @@ async function init3D() {
     if (pill && VIEWPOINTS[id]) pill.textContent = VIEWPOINTS[id].label;
   }
 
-  function teleportTo(id, duration = 1.1) {
-    const vp = VIEWPOINTS[id];
-    if (!vp) return;
+  function flyToShot(shot, duration = 1.4, dockId = null) {
+    if (!shot) return;
     clearHover();
-    const targetAng = computeAnglesToward(vp.x, vp.z, vp.lookAt);
+    const targetAng = computeAnglesToward(shot.x, shot.z, shot.lookAt);
     state.tween = {
       startTime: performance.now(),
-      duration: duration * 1000,
+      duration: Math.max(0.3, duration) * 1000,
       fromX: state.x, fromZ: state.z, fromYaw: state.yaw, fromPitch: state.pitch,
-      toX: vp.x, toZ: vp.z,
+      toX: shot.x, toZ: shot.z,
       dYaw: shortestAngleDelta(state.yaw, targetAng.yaw),
       toPitch: targetAng.pitch
     };
-    setActiveDock(id);
+    if (dockId) setActiveDock(dockId);
+  }
+
+  function teleportTo(id, duration = 1.1) {
+    const vp = VIEWPOINTS[id];
+    if (!vp) return;
+    flyToShot(vp, duration, id);
   }
 
   function stopAutoTour() {
     if (!state.autoTour) return;
     state.autoTour = false;
+    stopSpeech();
     const btn = document.getElementById('autoTourBtn');
     if (btn) {
       btn.classList.remove('is-playing');
       btn.textContent = '▶ Tour tự động';
     }
+    syncTourModeUI();
   }
 
   function toggleAutoTour() {
@@ -3204,15 +3511,13 @@ async function init3D() {
       return;
     }
     state.autoTour = true;
-    state.tourIndex = 0;
-    state.tourHold = 0;
     const btn = document.getElementById('autoTourBtn');
     if (btn) {
       btn.classList.add('is-playing');
       btn.textContent = '⏸ Dừng tour';
     }
-    teleportTo(TOUR_ORDER[0], 1.5);
-    showToast('Đang tự động tham quan – chạm hoặc kéo chuột để dừng.');
+    enterStep(0, { duration: 1.4, autoSpeak: true });
+    showToast('Đang tự động thuyết minh & xoay góc quay theo từng phòng — kéo chuột để dừng.');
   }
 
   // -------------------- VA CHẠM HỖ TRỢ CỔNG CHÀO, SẢNH & 06 PHÒNG CHUYÊN ĐỀ --------------------
@@ -3295,6 +3600,7 @@ async function init3D() {
   document.getElementById('vrVidCloseBtn')?.addEventListener('click', () => {
     vrVidPlayer?.pause();
     vrVidModal?.classList.remove('is-open');
+    if (window.__vrMusicResume) window.__vrMusicResume();
   });
 
   const vrDeckModal = document.getElementById('vrDeckModal');
@@ -3628,6 +3934,7 @@ async function init3D() {
     vrNarrModal?.classList.remove('is-open');
     if (vrNarrFrame) vrNarrFrame.src = 'about:blank';
     if (xrNarrAudio) { try { xrNarrAudio.pause(); } catch (_) {} }
+    if (window.__vrMusicResume) window.__vrMusicResume();
   }
   vrNarrFrame?.addEventListener('load', () => {
     if (vrNarrFrame.src && vrNarrFrame.src !== 'about:blank') {
@@ -5218,8 +5525,9 @@ async function init3D() {
           showToast('Chế độ Hướng dẫn: hãy bấm “Tiếp theo →” để đi tuần tự từng phòng!');
           return;
         }
-        state.guidedStep = Math.max(0, idx);
-        syncTourModeUI();
+        stopAutoTour();
+        enterStep(Math.max(0, idx), { duration: 1.15, autoSpeak: true });
+        return;
       }
       stopAutoTour();
       teleportTo(targetId);
@@ -5410,13 +5718,27 @@ async function init3D() {
         state.pitch = state.tween.fromPitch + (state.tween.toPitch - state.tween.fromPitch) * ease;
         if (t >= 1) state.tween = null;
       } else {
-        // Tự động tham quan lướt qua lần lượt Khu 1 -> 6 -> Sảnh
+        // Tự động lướt qua các góc quay khớp lời thuyết minh, sau khi đọc xong mới chuyển sang phòng tiếp theo
         if (state.autoTour) {
-          state.tourHold += dt;
-          if (state.tourHold >= 4.2) {
-            state.tourHold = 0;
-            state.tourIndex = (state.tourIndex + 1) % TOUR_ORDER.length;
-            teleportTo(TOUR_ORDER[state.tourIndex], 1.8);
+          const curStep = GUIDED_STEPS[state.guidedStep];
+          const shots = (curStep && curStep.shots) || [];
+          const curShot = shots[state.currentShotIdx];
+          state.tourShotTimer += dt;
+          if (curShot && state.currentShotIdx < shots.length - 1 && state.tourShotTimer >= (curShot.hold || 5.2)) {
+            state.tourShotTimer = 0;
+            state.currentShotIdx += 1;
+            const nextShot = shots[state.currentShotIdx];
+            flyToShot(nextShot, nextShot.duration || 1.9, curStep.id);
+            renderGuidedShotUI(curStep);
+          } else if (state.currentShotIdx >= shots.length - 1) {
+            const minHoldDone = state.tourShotTimer >= (curShot ? curShot.hold || 5.0 : 5.0);
+            if (state.tourSpeechDone) {
+              state.tourSpeechWait += dt;
+            }
+            if (minHoldDone && (state.tourSpeechDone ? state.tourSpeechWait >= 1.2 : state.tourShotTimer >= 28)) {
+              const nextIdx = (state.guidedStep + 1) % GUIDED_STEPS.length;
+              enterStep(nextIdx, { duration: 1.7, autoSpeak: true });
+            }
           }
         }
 
@@ -5481,8 +5803,8 @@ async function init3D() {
       state.started = true;
       document.getElementById('vrLanding')?.classList.add('is-hidden');
       joyZone?.classList.add('is-enabled');
+      if (window.__vrMusicAutoStart) window.__vrMusicAutoStart(true);
       enterTourMode('guided');
-      if (window.__vrMusicAutoStart) window.__vrMusicAutoStart();
     });
   }
   if (startBtn) {
@@ -5491,9 +5813,9 @@ async function init3D() {
       state.started = true;
       document.getElementById('vrLanding')?.classList.add('is-hidden');
       joyZone?.classList.add('is-enabled');
+      if (window.__vrMusicAutoStart) window.__vrMusicAutoStart(true);
       enterTourMode('free');
       teleportTo('gate', 0.5);
-      if (window.__vrMusicAutoStart) window.__vrMusicAutoStart();
     });
   }
 
@@ -5515,10 +5837,12 @@ function setupVrMusicPlayer() {
   let idx = Number.isInteger(saved.trackIndex) && saved.trackIndex >= 0 && saved.trackIndex < tracks.length
     ? saved.trackIndex : 0;
   let vol = typeof saved.volume === 'number' && saved.volume >= 0 && saved.volume <= 1 ? saved.volume : 0.34;
-  let userPaused = Boolean(saved.userPaused);
+  let userPaused = false;
+  let pausedByModal = false;
+  let unlockArmed = false;
 
   const audio = new Audio();
-  audio.preload = 'metadata';
+  audio.preload = 'auto';
   audio.volume = vol;
   audio.src = tracks[idx].src;
 
@@ -5570,11 +5894,37 @@ function setupVrMusicPlayer() {
     renderList();
   };
 
+  const armGestureUnlock = () => {
+    if (unlockArmed) return;
+    unlockArmed = true;
+    const onFirstGesture = e => {
+      if (e.target && e.target.closest && (e.target.closest('#vrMusicPanel') || e.target.closest('#toggleMusicBtn') || e.target.closest('video'))) {
+        return;
+      }
+      if (!userPaused && !pausedByModal && audio.paused) {
+        playSafe(false);
+      }
+      ['pointerdown', 'keydown'].forEach(ev => window.removeEventListener(ev, onFirstGesture));
+      unlockArmed = false;
+    };
+    ['pointerdown', 'keydown'].forEach(ev => window.addEventListener(ev, onFirstGesture, { passive: true }));
+  };
+
   const playSafe = fromUser => {
-    if (fromUser) { userPaused = false; persist(); }
+    if (fromUser) {
+      userPaused = false;
+      pausedByModal = false;
+      persist();
+    }
     const p = audio.play();
-    if (p && typeof p.then === 'function') p.then(sync).catch(sync);
-    else sync();
+    if (p && typeof p.then === 'function') {
+      p.then(sync).catch(() => {
+        if (!userPaused && !pausedByModal) armGestureUnlock();
+        sync();
+      });
+    } else {
+      sync();
+    }
   };
 
   const loadTrack = (newIdx, autoPlay) => {
@@ -5633,14 +5983,28 @@ function setupVrMusicPlayer() {
   audio.addEventListener('pause', sync);
   audio.addEventListener('ended', () => loadTrack(idx + 1, true));
 
-  window.__vrMusicAutoStart = () => {
-    if (!userPaused && audio.paused) playSafe(false);
+  window.__vrMusicAutoStart = (force = false) => {
+    pausedByModal = false;
+    if (force) userPaused = false;
+    if (!userPaused && audio.paused) playSafe(force);
   };
   window.__vrMusicPause = () => {
-    if (!audio.paused) { audio.pause(); sync(); }
+    if (!audio.paused) {
+      pausedByModal = true;
+      audio.pause();
+      sync();
+    }
+  };
+  window.__vrMusicResume = () => {
+    if (pausedByModal && !userPaused) {
+      pausedByModal = false;
+      if (audio.paused) playSafe(false);
+    }
   };
 
   sync();
+  // Tự động bật nhạc ngay khi vào trang VR 3D (kèm dự phòng mở khóa âm thanh ở cú chạm đầu tiên)
+  playSafe(false);
 }
 setupVrMusicPlayer();
 
