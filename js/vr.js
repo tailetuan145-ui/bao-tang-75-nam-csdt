@@ -2303,14 +2303,23 @@ async function init3D() {
     { src: './assets/images/vr-p5/p5-08-kien-tap-hvcsnd.webp', group: 'C5-03 • Ứng dụng KH&CN', title: 'Nâng cao năng lực KH&CN trong điều tra hình sự', caption: 'Tập huấn phần mềm điều tra hình sự phiên bản tái cấu trúc tại Học viện CSND.', source: 'Học viện CSND', year: '2025', imageType: 'press-photo' }
   ];
   const P6_GALLERY = [
-    { src: './assets/images/vr-p6/p6-01-hvcsnd-t32.webp', group: 'C5-05 • Đào tạo HVCSND', title: 'Mô hình “cử nhân chất lượng cao T32”', caption: 'Đào tạo nguồn nhân lực điều tra chất lượng cao tại Học viện Cảnh sát nhân dân.', source: 'Học viện CSND', year: '2025', imageType: 'press-photo' },
-    { src: './assets/images/vr-p6/p6-02-hvcsnd-thong-minh.webp', group: 'C5-05 • Học viện thông minh', title: '“Học viện CSND thông minh” – Đột phá đại học trọng điểm', caption: 'Ứng dụng công nghệ số trong giảng dạy, quản lý và nghiên cứu tại Học viện CSND.', source: 'Học viện CSND', year: '2025', imageType: 'press-photo' },
-    { src: './assets/images/vr-p6/p6-03-nckh-chau-a.webp', group: 'C5-05 • Nghiên cứu khoa học', title: 'Giải Ba NCKH sinh viên Cảnh sát châu Á 2025', caption: 'Học viên HVCSND khẳng định tư duy phân tích và năng lực hội nhập quốc tế.', source: 'Học viện CSND', year: '2025', imageType: 'press-photo' },
-    { src: './assets/images/vr-p6/p6-04-thuc-hanh-dieu-tra.webp', group: 'C5-05 • Thực hành nghiệp vụ', title: 'Sinh viên Cảnh sát “học và hành” như người lính chuyên nghiệp', caption: 'Chuyển hóa lý luận thành kỹ năng điều tra và xử lý tình huống thực tế.', source: 'Học viện CSND', year: '2025–2026', imageType: 'press-photo' },
-    { src: './assets/images/vr-p6/p6-05-phien-toa-gia-dinh.webp', group: 'C5-05 • Phiên tòa giả định', title: 'Phiên tòa giả định chuyên ngành Tư pháp hình sự', caption: 'Gắn lý luận pháp luật với thực tiễn xét xử, tranh tụng và bảo đảm công lý.', source: 'Học viện CSND', year: '2025', imageType: 'press-photo' },
-    { src: './assets/images/vr-p6/p6-06-dieu-lenh-vo-thuat.webp', group: 'C5-06 • Rèn luyện kỷ luật', title: 'Rèn luyện bơi vũ trang, bắn súng & võ thuật', caption: 'Xây dựng thể lực tinh nhuệ, ý thức tổ chức kỷ luật cho thế hệ sĩ quan trẻ.', source: 'Báo Tin tức / HVCSND', year: '2025', imageType: 'press-photo' },
-    { src: './assets/images/vr-p6/p6-07-ve-nguon-6-dieu.webp', group: 'C5-06 • Về nguồn & giáo dục truyền thống', title: 'Tham quan Khu lưu niệm Sáu điều Bác Hồ dạy CAND', caption: 'Học viên khóa LT40 tham gia hoạt động về nguồn, bồi đắp lý tưởng cách mạng.', source: 'Học viện CSND', year: '2025', imageType: 'press-photo' },
-    { src: './assets/images/vr-p6/p6-08-tot-nghiep-d46.webp', group: 'C5-06 • Thế hệ kế cận', title: 'Lễ tốt nghiệp Khóa D46 – Tiếp bước truyền thống', caption: '1.272 tân cử nhân đại học chính quy Khóa D46 sẵn sàng nhận nhiệm vụ bảo vệ ANTT.', source: 'Học viện CSND', year: '2025', imageType: 'historical-original' }
+    { src: './assets/images/vr-p6/p6-01-hvcsnd-t32.webp', group: 'C6-01 • Đào tạo HVCSND', title: 'Mô hình “cử nhân chất lượng cao T32”', caption: 'Đào tạo nguồn nhân lực điều tra chất lượng cao tại Học viện Cảnh sát nhân dân.', source: 'Học viện CSND', year: '2025', imageType: 'press-photo' },
+    { src: './assets/images/vr-p6/p6-02-hvcsnd-thong-minh.webp', group: 'C6-01 • Học viện thông minh', title: '“Học viện CSND thông minh” – Đột phá đại học trọng điểm', caption: 'Ứng dụng công nghệ số trong giảng dạy, quản lý và nghiên cứu tại Học viện CSND.', source: 'Học viện CSND', year: '2025', imageType: 'press-photo' },
+    { src: './assets/images/vr-p6/p6-03-nckh-chau-a.webp', group: 'C6-01 • Nghiên cứu khoa học', title: 'Giải Ba NCKH sinh viên Cảnh sát châu Á 2025', caption: 'Học viên HVCSND khẳng định tư duy phân tích và năng lực hội nhập quốc tế.', source: 'Học viện CSND', year: '2025', imageType: 'press-photo' },
+    { src: './assets/images/vr-p6/p6-04-thuc-hanh-dieu-tra.webp', group: 'C6-01 • Thực hành nghiệp vụ', title: 'Sinh viên Cảnh sát “học và hành” như người lính chuyên nghiệp', caption: 'Chuyển hóa lý luận thành kỹ năng điều tra và xử lý tình huống thực tế.', source: 'Học viện CSND', year: '2025–2026', imageType: 'press-photo' },
+    { src: './assets/images/vr-p6/p6-05-phien-toa-gia-dinh.webp', group: 'C6-02 • Phiên tòa giả định', title: 'Phiên tòa giả định chuyên ngành Tư pháp hình sự', caption: 'Gắn lý luận pháp luật với thực tiễn xét xử, tranh tụng và bảo đảm công lý.', source: 'Học viện CSND', year: '2025', imageType: 'press-photo' },
+    { src: './assets/images/vr-p6/p6-06-dieu-lenh-vo-thuat.webp', group: 'C6-02 • Rèn luyện kỷ luật', title: 'Rèn luyện bơi vũ trang, bắn súng & võ thuật', caption: 'Xây dựng thể lực tinh nhuệ, ý thức tổ chức kỷ luật cho thế hệ sĩ quan trẻ.', source: 'Báo Tin tức / HVCSND', year: '2025', imageType: 'press-photo' },
+    { src: './assets/images/vr-p6/p6-07-ve-nguon-6-dieu.webp', group: 'C6-02 • Về nguồn', title: 'Tham quan Khu lưu niệm Sáu điều Bác Hồ dạy CAND', caption: 'Học viên khóa LT40 tham gia hoạt động về nguồn, bồi đắp lý tưởng cách mạng.', source: 'Học viện CSND', year: '2025', imageType: 'press-photo' },
+    { src: './assets/images/vr-p6/p6-08-tot-nghiep-d46.webp', group: 'C6-02 • Thế hệ kế cận', title: 'Lễ tốt nghiệp Khóa D46 – Tiếp bước truyền thống', caption: '1.272 tân cử nhân đại học chính quy Khóa D46 sẵn sàng nhận nhiệm vụ bảo vệ ANTT.', source: 'Học viện CSND', year: '2025', imageType: 'historical-original' },
+    { src: './assets/images/vr-p6/p6-09-toa-dam-d48.webp', group: 'C6-03 • Tọa đàm nghề nghiệp', title: 'Tọa đàm định hướng nghề nghiệp khóa D48', caption: 'Phương pháp học tốt môn Chiến thuật điều tra và Phương pháp điều tra, nâng cao kỹ năng thực hành cho học viên khóa D48.', source: 'hvcsnd.edu.vn', year: '2026', imageType: 'press-photo' },
+    { src: './assets/images/vr-p6/p6-10-phoi-hop-trinh-sat.webp', group: 'C6-03 • Tọa đàm khoa học', title: 'Phối hợp hoạt động trinh sát với điều tra tố tụng', caption: 'Tọa đàm khoa học nâng cao hiệu quả phối hợp hoạt động trinh sát với điều tra tố tụng trong điều tra vụ án hình sự.', source: 'hvcsnd.edu.vn', year: '2023', imageType: 'press-photo' },
+    { src: './assets/images/vr-p6/p6-11-hoi-thao-dths.webp', group: 'C6-03 • Hội thao chuyên ngành', title: 'Khai mạc Hội thao chuyên ngành Nghiệp vụ ĐTHS', caption: 'Hoạt động rèn luyện thể lực, tinh thần đồng đội và bản lĩnh cho học viên chuyên ngành Điều tra hình sự.', source: 'hvcsnd.edu.vn', year: '2025', imageType: 'press-photo' },
+    { src: './assets/images/vr-p6/p6-12-chao-mung-75nam.webp', group: 'C6-04 • Kỷ niệm 75 năm', title: 'Chào mừng 75 năm Ngày truyền thống VP CQCSĐT', caption: 'Báo cáo chuyên đề hoạt động điều tra tội phạm sử dụng công nghệ cao chào mừng 75 năm lực lượng VP CQCSĐT.', source: 'hvcsnd.bocongan.gov.vn', year: '2026', imageType: 'historical-original' },
+    { src: './assets/images/vr-p6/p6-13-hoi-thi-hoi-cung.webp', group: 'C6-03 • Hội thi thực hành', title: 'Hội thi hỏi cung bị can, lấy lời khai, đối chất', caption: 'Khoa Nghiệp vụ điều tra hình sự bế mạc Hội thi học tốt thực hành nghiệp vụ hỏi cung, lấy lời khai và đối chất.', source: 'hvcsnd.edu.vn', year: '2026', imageType: 'press-photo' },
+    { src: './assets/images/vr-p6/p6-14-hoi-thi-clc.webp', group: 'C6-03 • Thực hành CLC', title: 'Hội thi thực hành nghiệp vụ lớp chất lượng cao & CSĐT', caption: 'Hội thi học tốt thực hành nghiệp vụ điều tra dành cho sinh viên lớp chất lượng cao và chuyên ngành Cảnh sát điều tra.', source: 'hvcsnd.bocongan.gov.vn', year: '2018', imageType: 'press-photo' },
+    { src: './assets/images/vr-p6/p6-15-du-thao-luat-dths.webp', group: 'C6-04 • Pháp luật & cải cách', title: 'Hội nghị tuyên truyền dự thảo Luật Tổ chức CQĐT hình sự (sửa đổi)', caption: 'Cập nhật, trao đổi những điểm mới của dự thảo Luật Tổ chức cơ quan điều tra hình sự (sửa đổi) tại ĐH Cảnh sát nhân dân.', source: 'dhcsnd.edu.vn', year: '2025', imageType: 'press-photo' },
+    { src: './assets/images/vr-p6/p6-16-thi-tuyen-dtv-2026.webp', group: 'C6-04 • Tuyển chọn cán bộ', title: 'Kỳ thi tuyển Điều tra viên Bộ Công an đợt 2 năm 2026', caption: 'Lễ khai mạc kỳ thi tuyển Điều tra viên Bộ Công an đợt 2 năm 2026 tổ chức nghiêm túc, đúng quy định.', source: 'dhcsnd.edu.vn', year: '2026', imageType: 'historical-original' },
+    { src: './assets/images/vr-p6/p6-17-olympic-dieu-tra-v.webp', group: 'C6-04 • Olympic Điều tra', title: 'Chung kết cuộc thi Olympic Điều tra lần thứ V', caption: 'Vòng thi Điều tra viên tài năng — sân chơi trí tuệ rèn luyện tư duy và kỹ năng xử lý tình huống thực tiễn.', source: 'dhcsnd.edu.vn', year: '2025', imageType: 'press-photo' }
   ];
 
   // -------------------- HỆ THỐNG 06 PHÒNG CHUYÊN ĐỀ KHÉP KÍN MỞ RỘNG --------------------
@@ -2347,9 +2356,9 @@ async function init3D() {
       accent: '#0284C7', floorTint: '#EAF2F8', wallPhotos: []
     },
     {
-      id: 'phong-6', num: 'PHÒNG 06', short: 'P.06', side: 1, cz: 8.5, rd: 10.5, rw: 8.0, rh: 5.8,
-      title: 'Học viện CSND tiếp bước truyền thống',
-      guide: 'Phòng mở rộng 84 m² tôn vinh thế hệ kế cận Học viện Cảnh sát nhân dân với 08 ảnh chính thức: mô hình T32, HVCSND thông minh, giải Ba NCKH châu Á 2025, thực hành điều tra, phiên tòa giả định, rèn luyện kỷ luật, về nguồn và Lễ tốt nghiệp Khóa D46.',
+      id: 'phong-6', num: 'PHÒNG 06', short: 'P.06', side: 1, cz: 8.5, rd: 12.5, rw: 8.0, rh: 5.8,
+      title: 'Tiếp nối truyền thống – Hướng đến tương lai',
+      guide: 'Phòng mở rộng 100 m² trình bày Chương 6 (Chuyển đổi số – Đổi mới sáng tạo – Tầm nhìn 2030), Bục sách lật thuyết minh Chương 6, bảng 04 phẩm chất thế hệ mới cùng 17 ảnh chính thức từ HVCSND & ĐH CSND: Tọa đàm khóa D48, phối hợp trinh sát – điều tra, Hội thao ĐTHS, hoạt động chào mừng 75 năm, Hội thi hỏi cung – lấy lời khai, dự thảo Luật Tổ chức CQĐT hình sự (sửa đổi), thi tuyển Điều tra viên 2026 và chung kết Olympic Điều tra lần thứ V.',
       accent: '#92400E', floorTint: '#F2ECE1', wallPhotos: []
     }
   ];
@@ -3049,41 +3058,79 @@ async function init3D() {
         registerCustomAction(pm, `open-p5:${idx}`, `${it.group} — ${it.title}`);
       });
     } else if (rm.id === 'phong-6') {
-      // PHÒNG 06 (84 m²): HỌC VIỆN CSND TIẾP BƯỚC TRUYỀN THỐNG (8 ẢNH CHÍNH THỨC HVCSND)
+      // PHÒNG 06 (100 m²): CHƯƠNG 6 – TIẾP NỐI TRUYỀN THỐNG, HƯỚNG ĐẾN TƯƠNG LAI (17 ẢNH CHÍNH THỨC HVCSND & ĐH CSND + BỤC THUYẾT MINH CHƯƠNG 6)
       const hvSign = new THREE.Mesh(
-        new THREE.PlaneGeometry(3.4, 2.1),
-        new THREE.MeshBasicMaterial({ map: makeActionPosterCanvas('HỌC VIỆN CẢNH SÁT NHÂN DÂN', '04 PHẨM CHẤT THẾ HỆ MỚI', 'Bản lĩnh chính trị • Thể lực tinh nhuệ • Trí tuệ sắc bén • Làm chủ công nghệ', '#102340', '#8B1E24') })
+        new THREE.PlaneGeometry(3.26, 2.04),
+        new THREE.MeshBasicMaterial({ map: makeActionPosterCanvas('CHƯƠNG 6 • TẦM NHÌN 2030', '04 PHẨM CHẤT THẾ HỆ MỚI', 'Bản lĩnh chính trị • Thể lực tinh nhuệ • Trí tuệ sắc bén • Làm chủ công nghệ', '#102340', '#8B1E24') })
       );
       hvSign.position.set(farInX - rm.side * 0.09, 2.55, 0);
       hvSign.rotation.y = farFaceRotY;
       grp.add(hvSign);
-      const hvRim = new THREE.Mesh(new THREE.BoxGeometry(0.10, 2.24, 3.56), matGold);
+      const hvRim = new THREE.Mesh(new THREE.BoxGeometry(0.10, 2.18, 3.42), matGold);
       hvRim.position.set(farInX, 2.55, 0);
       grp.add(hvRim);
+      registerCustomAction(hvSign, 'open-script-6', 'Đọc & nghe Thuyết minh Chương 6 (Tầm nhìn 2030)');
 
-      // Standee nữ CS 1m55 trưng bày trang trọng trong Phòng 06
+      const addP6Photo = (idx, x, y, z, rotY, w, h) => {
+        const it = P6_GALLERY[idx];
+        if (!it) return;
+        const fr = new THREE.Mesh(new THREE.BoxGeometry(w + 0.11, h + 0.11, 0.06), matGold);
+        fr.position.set(x, y, z); fr.rotation.y = rotY; grp.add(fr);
+        const pm = new THREE.Mesh(
+          new THREE.PlaneGeometry(w, h),
+          new THREE.MeshBasicMaterial({ map: loadRealTex(it.src) })
+        );
+        pm.position.set(x + Math.sin(rotY) * 0.04, y, z + Math.cos(rotY) * 0.04);
+        pm.rotation.y = rotY;
+        grp.add(pm);
+        registerCustomAction(pm, `open-p6:${idx}`, `${it.group} — ${it.title}`);
+      };
+
+      // 2 ảnh điểm nhấn hai bên bảng 04 phẩm chất trên tường hậu (Chào mừng 75 năm & Olympic Điều tra V)
+      addP6Photo(11, farInX - rm.side * 0.04, 2.55, -2.82, farFaceRotY, 1.92, 1.28);
+      addP6Photo(16, farInX - rm.side * 0.04, 2.55, 2.82, farFaceRotY, 1.92, 1.28);
+
+      // Tường Bắc: 8 ảnh đầu (2 hàng × 4 cột)
+      for (let i = 0; i < 8; i++) {
+        const col = i % 4;
+        const row = Math.floor(i / 4);
+        addP6Photo(i, -4.35 + col * 2.90, row === 0 ? 3.55 : 1.72, -RW / 2 + 0.16, 0, 2.16, 1.38);
+      }
+
+      // Tường Nam: 7 ảnh mới (hàng trên 4, hàng dưới 3 cân đối)
+      const p6South = [8, 9, 10, 12, 13, 14, 15];
+      p6South.slice(0, 4).forEach((pid, ci) => addP6Photo(pid, -4.35 + ci * 2.90, 3.55, RW / 2 - 0.16, Math.PI, 2.16, 1.38));
+      p6South.slice(4, 7).forEach((pid, ci) => addP6Photo(pid, -2.90 + ci * 2.90, 1.72, RW / 2 - 0.16, Math.PI, 2.16, 1.38));
+
+      // Bục Thuyết minh Chương 6 (trái thảm đỏ) đối xứng Standee nữ CS (phải thảm đỏ)
+      const ch6Grp = new THREE.Group();
+      ch6Grp.position.set(-1.65, 0, -2.28);
+      ch6Grp.rotation.y = -Math.PI / 2 + 0.24;
+      grp.add(ch6Grp);
+      const ch6Ped = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.96, 0.80), matNavy);
+      ch6Ped.position.set(0, 0.48, 0);
+      ch6Grp.add(ch6Ped);
+      const ch6Rim = new THREE.Mesh(new THREE.BoxGeometry(1.32, 0.05, 0.88), matGoldLight);
+      ch6Rim.position.set(0, 0.98, 0);
+      ch6Grp.add(ch6Rim);
+      const ch6Plaque = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.18, 0.74),
+        new THREE.MeshBasicMaterial({ map: makeActionPosterCanvas('THUYẾT MINH CHƯƠNG 6', 'Tiếp nối & Tương lai', 'Chạm để mở sách lật 3D (Tầm nhìn 2030)', '#661217', '#102340') })
+      );
+      ch6Plaque.position.set(0, 1.40, 0.04);
+      ch6Grp.add(ch6Plaque);
+      registerCustomAction(ch6Ped, 'open-script-6', 'Đọc & nghe Thuyết minh Chương 6 (Tầm nhìn 2030)');
+      registerCustomAction(ch6Plaque, 'open-script-6', 'Đọc & nghe Thuyết minh Chương 6 (Tầm nhìn 2030)');
+
+      // Standee nữ CS 1m55 trưng bày đối xứng bên phải thảm đỏ
       const miniNu = new THREE.Mesh(
         new THREE.PlaneGeometry(0.95, 1.82),
         new THREE.MeshBasicMaterial({ map: loadRealTex('./assets/images/vr/standee-nu-cs.webp'), transparent: true, alphaTest: 0.2, side: THREE.DoubleSide })
       );
-      miniNu.position.set(0.45, 0.96, 0);
-      miniNu.rotation.y = farFaceRotY;
+      miniNu.position.set(-1.65, 0.96, 2.28);
+      miniNu.rotation.y = farFaceRotY - 0.22;
       grp.add(miniNu);
       registerInteractive(miniNu, exObj);
-
-      // 8 ảnh hoạt động Học viện CSND dọc 2 tường Bắc – Nam
-      P6_GALLERY.forEach((it, idx) => {
-        const isNorth = idx < 4;
-        const col = idx % 4;
-        const px = -3.45 + col * 2.30;
-        const pz = isNorth ? -RW / 2 + 0.16 : RW / 2 - 0.16;
-        const ry = isNorth ? 0 : Math.PI;
-        const fr = new THREE.Mesh(new THREE.BoxGeometry(2.06, 1.46, 0.06), matGold);
-        fr.position.set(px, 2.65, pz); fr.rotation.y = ry; grp.add(fr);
-        const pm = new THREE.Mesh(new THREE.PlaneGeometry(1.94, 1.34), new THREE.MeshBasicMaterial({ map: loadRealTex(it.src) }));
-        pm.position.set(px, 2.65, pz + (isNorth ? 0.04 : -0.04)); pm.rotation.y = ry; grp.add(pm);
-        registerCustomAction(pm, `open-p6:${idx}`, `${it.group} — ${it.title}`);
-      });
     }
   });
 
@@ -3151,7 +3198,7 @@ async function init3D() {
     'phong-3': { x: -10.9, z: -8.5, lookAt: { x: -22.3, y: 2.35, z: -8.5 }, label: 'Phòng 03: Bản lĩnh – Chiến công (100 m²)' },
     'phong-4': { x: 10.9, z: -8.5, lookAt: { x: 22.3, y: 2.38, z: -8.5 }, label: 'Phòng 04: Dấu ấn & Chuyển đổi số (100 m²)' },
     'phong-5': { x: 10.9, z: 0.0, lookAt: { x: 20.1, y: 1.92, z: 0.0 }, label: 'Phòng 05: Sáu điều Bác dạy & Trải nghiệm số (84 m²)' },
-    'phong-6': { x: 10.9, z: 8.5, lookAt: { x: 20.1, y: 2.15, z: 8.5 }, label: 'Phòng 06: Học viện CSND tiếp bước (84 m²)' }
+    'phong-6': { x: 10.9, z: 8.5, lookAt: { x: 22.3, y: 2.35, z: 8.5 }, label: 'Phòng 06: Tiếp nối truyền thống – Tầm nhìn 2030 (100 m²)' }
   };
 
   const GUIDED_STEPS = [
@@ -3233,13 +3280,13 @@ async function init3D() {
     },
     {
       id: 'phong-6',
-      title: 'Phòng 06: Học viện CSND tiếp bước truyền thống',
-      desc: 'Tôn vinh 04 phẩm chất thế hệ mới cùng 08 ảnh chính thức Học viện Cảnh sát nhân dân: mô hình T32, NCKH châu Á 2025, phiên tòa giả định và tốt nghiệp Khóa D46.',
-      narration: 'Điểm dừng cuối cùng trong hành trình là Phòng số 6: Học viện Cảnh sát nhân dân tiếp bước truyền thống. Phòng tôn vinh bốn phẩm chất của thế hệ cán bộ điều tra trẻ: Bản lĩnh chính trị, Thể lực tinh nhuệ, Trí tuệ sắc bén và Làm chủ công nghệ. Tám bức ảnh chính thức dọc hai bên tường tái hiện nhịp sống học tập, nghiên cứu khoa học đạt giải Ba châu Á 2025, thực hành điều tra, phiên tòa giả định và lễ tốt nghiệp Khóa D46. Cảm ơn bạn đã đồng hành cùng Bảo tàng Lịch sử 75 năm!',
+      title: 'Phòng 06: Tiếp nối truyền thống – Tầm nhìn 2030',
+      desc: 'Chương 6 trình bày Chuyển đổi số (QĐ 422/QĐ-TTg), chủ động phòng ngừa tội phạm 2027–2030, Bốn phẩm chất thế hệ mới cùng 17 ảnh chính thức của HVCSND & ĐH CSND.',
+      narration: 'Điểm dừng cuối cùng trong hành trình là Phòng số 6 — Chương 6: Tiếp nối truyền thống, hướng đến tương lai với phương châm Chuyển đổi số, Đổi mới sáng tạo, Tầm nhìn 2030. Phòng giới thiệu định hướng triển khai Quyết định 422 ngày 10 tháng 3 năm 2026 của Thủ tướng Chính phủ, chuyển mạnh sang chủ động phòng ngừa tội phạm giai đoạn 2027 đến 2030, cùng bốn phẩm chất của người cán bộ điều tra thời đại mới: Bản lĩnh chính trị, Thể lực tinh nhuệ, Trí tuệ sắc bén và Làm chủ công nghệ. Dọc hai bên tường là 17 bức ảnh chính thức của Học viện Cảnh sát nhân dân và Đại học Cảnh sát nhân dân, từ tọa đàm khóa D48, hội thao nghiệp vụ, hội thi hỏi cung, dự thảo Luật Tổ chức cơ quan điều tra hình sự sửa đổi, kỳ thi tuyển Điều tra viên 2026 đến chung kết Olympic Điều tra lần thứ năm. Phát huy truyền thống — Đổi mới sáng tạo — Vững bước tương lai!',
       shots: [
-        { label: 'Toàn cảnh & 04 phẩm chất mới', x: 10.9, z: 8.5, lookAt: { x: 20.1, y: 2.15, z: 8.5 }, duration: 1.5, hold: 6.0 },
-        { label: 'Standee & hoạt động HVCSND', x: 12.8, z: 7.4, lookAt: { x: 17.5, y: 1.95, z: 8.6 }, duration: 2.0, hold: 5.2 },
-        { label: 'Ảnh lễ tốt nghiệp & rèn luyện', x: 15.2, z: 7.8, lookAt: { x: 15.6, y: 2.5, z: 12.2 }, duration: 2.0, hold: 5.0 }
+        { label: 'Toàn cảnh & 04 phẩm chất mới', x: 10.9, z: 8.5, lookAt: { x: 22.3, y: 2.35, z: 8.5 }, duration: 1.5, hold: 6.0 },
+        { label: 'Bục Chương 6 & ảnh chào mừng 75 năm', x: 13.0, z: 7.4, lookAt: { x: 19.6, y: 1.9, z: 5.9 }, duration: 2.0, hold: 5.0 },
+        { label: 'Olympic Điều tra V & hoạt động ĐH CSND', x: 14.8, z: 8.2, lookAt: { x: 18.2, y: 2.45, z: 12.2 }, duration: 2.0, hold: 5.0 }
       ]
     }
   ];
@@ -3954,6 +4001,7 @@ async function init3D() {
     else if (act === 'open-quiz') openVrQuizModal();
     else if (act === 'open-script') openVr3DScriptBook('ch1');
     else if (act === 'open-script-2') openVr3DScriptBook('ch2');
+    else if (act === 'open-script-6') openVr3DScriptBook('ch6');
     else if (act === 'open-tranh1-web') openVr3DScriptBook('p57');
     else if (act === 'open-tranh2-web') openVr3DScriptBook('p58');
     else if (act === 'open-tranh3-web') openVr3DScriptBook('p59');
@@ -4065,6 +4113,38 @@ async function init3D() {
       accent1: '#102340',
       accent2: '#5B1218',
       pages: CH2_SECTIONS
+    },
+    ch6: {
+      badge: 'PHÒNG 06 • CHƯƠNG 6',
+      title: 'Tiếp nối truyền thống, hướng đến tương lai',
+      subtitle: 'Chuyển đổi số – Đổi mới sáng tạo – Tầm nhìn 2030',
+      coverImg: './assets/images/vr-p6/p6-12-chao-mung-75nam.webp',
+      audioUrl: '',
+      narrPage: null,
+      accent1: '#102340',
+      accent2: '#661217',
+      pages: [
+        {
+          heading: '6.1. Chuyển đổi số – Động lực đổi mới hoạt động điều tra',
+          text: 'Trong bối cảnh khoa học, công nghệ phát triển mạnh mẽ, chuyển đổi số đang trở thành yêu cầu tất yếu đối với hoạt động của các cơ quan tiến hành tố tụng. Việc triển khai Đề án chuyển đổi số trong hoạt động tố tụng hình sự theo Quyết định số 422/QĐ-TTg ngày 10/3/2026 của Thủ tướng Chính phủ mở ra định hướng quan trọng trong đổi mới phương thức quản lý, xử lý và khai thác thông tin phục vụ công tác điều tra.\n\nỨng dụng công nghệ số, cơ sở dữ liệu và các giải pháp phân tích thông tin góp phần nâng cao chất lượng tham mưu, chỉ đạo, điều hành; hỗ trợ phát hiện, đánh giá và xử lý những vấn đề phức tạp trong thực tiễn. Đây cũng là cơ sở để lực lượng Văn phòng Cơ quan Cảnh sát điều tra tiếp tục đổi mới tư duy, phương pháp làm việc, đáp ứng yêu cầu nhiệm vụ trong tình hình mới.'
+        },
+        {
+          heading: '6.2. Chủ động phòng ngừa tội phạm – Hướng tới xã hội an toàn',
+          text: 'Trước sự xuất hiện của nhiều loại tội phạm mới, đặc biệt là tội phạm sử dụng công nghệ cao, tội phạm trên không gian mạng và tội phạm xuyên quốc gia, công tác điều tra không chỉ dừng lại ở việc phát hiện, xử lý hành vi vi phạm mà còn phải chú trọng phòng ngừa từ sớm, từ xa.\n\nThông qua công tác nắm tình hình, phân tích, dự báo và tổng kết thực tiễn điều tra, lực lượng Văn phòng Cơ quan Cảnh sát điều tra tiếp tục phát huy vai trò tham mưu, hướng dẫn, phối hợp, đề xuất các giải pháp khắc phục sơ hở trong quản lý và nâng cao hiệu quả phòng, chống tội phạm.\n\nTầm nhìn xây dựng xã hội an toàn, giảm thiểu và từng bước ngăn ngừa các điều kiện phát sinh tội phạm trong giai đoạn 2027–2030 thể hiện quyết tâm chuyển mạnh từ tư duy xử lý sang chủ động phòng ngừa, lấy sự bình yên và hạnh phúc của Nhân dân làm mục tiêu cao nhất.'
+        },
+        {
+          heading: '6.3. Học viện CSND – Cái nôi đào tạo thế hệ tương lai',
+          text: 'Trong hành trình tiếp nối truyền thống vẻ vang của lực lượng Công an nhân dân, Học viện Cảnh sát nhân dân giữ vai trò quan trọng trong đào tạo, bồi dưỡng nguồn nhân lực có bản lĩnh chính trị, phẩm chất đạo đức và trình độ nghiệp vụ đáp ứng yêu cầu công tác.\n\nThông qua các hoạt động giảng dạy, tọa đàm khoa học, nghiên cứu chuyên ngành và thực hành nghiệp vụ, học viên được tiếp cận những vấn đề thực tiễn của hoạt động điều tra hình sự. Tiêu biểu là các chương trình tọa đàm về định hướng nghề nghiệp, phương pháp học tập các môn Chiến thuật điều tra và Phương pháp điều tra; nghiên cứu nâng cao hiệu quả phối hợp giữa hoạt động trinh sát với hoạt động điều tra tố tụng; cũng như hoạt động tiếp nhận, giải quyết tố giác, tin báo về tội phạm và kiến nghị khởi tố.\n\nBên cạnh đó, các hội thao chuyên ngành, hội thi học tốt thực hành nghiệp vụ, phiên tòa giả định và cuộc thi Olympic Điều tra tạo môi trường để học viên vận dụng kiến thức, rèn luyện tư duy, kỹ năng nghề nghiệp và khả năng xử lý tình huống thực tiễn.'
+        },
+        {
+          heading: '6.4. Bốn phẩm chất của thế hệ cán bộ điều tra thời đại mới',
+          text: '• Bản lĩnh chính trị vững vàng: Tuyệt đối trung thành với Đảng, Tổ quốc và Nhân dân; kiên định mục tiêu, lý tưởng, có lập trường và trách nhiệm trong thực thi nhiệm vụ.\n• Thể lực tinh nhuệ, kỷ luật nghiêm: Có sức khỏe, ý chí, tác phong chính quy và khả năng đáp ứng yêu cầu công tác trong mọi điều kiện.\n• Trí tuệ sắc bén: Nắm vững pháp luật, tinh thông nghiệp vụ, có tư duy phân tích, tổng hợp, đánh giá chứng cứ và giải quyết vấn đề khoa học.\n• Làm chủ công nghệ: Chủ động tiếp cận, ứng dụng thành tựu khoa học kỹ thuật, dữ liệu số và công nghệ mới trong hoạt động chuyên môn.\n\nĐây không chỉ là những yêu cầu về năng lực nghề nghiệp mà còn là định hướng rèn luyện lâu dài đối với mỗi học viên, mỗi cán bộ chiến sĩ trên con đường phụng sự Tổ quốc và Nhân dân.'
+        },
+        {
+          heading: 'Thông điệp kết chương',
+          text: 'PHÁT HUY TRUYỀN THỐNG – ĐỔI MỚI SÁNG TẠO – VỮNG BƯỚC TƯƠNG LAI.\n\nBảy mươi lăm năm là hành trình của bản lĩnh, trí tuệ, chiến công và sự cống hiến. Tiếp nối những giá trị ấy, lực lượng Văn phòng Cơ quan Cảnh sát điều tra cùng các thế hệ cán bộ, chiến sĩ hôm nay tiếp tục đổi mới, nâng cao năng lực, làm chủ khoa học công nghệ, quyết tâm xây dựng lực lượng chính quy, tinh nhuệ, hiện đại, hoàn thành xuất sắc nhiệm vụ bảo vệ an ninh, trật tự và cuộc sống bình yên của Nhân dân.'
+        }
+      ]
     },
     p57: {
       badge: 'TRANH TRƯNG BÀY SỐ 1 • TRANG 57',
