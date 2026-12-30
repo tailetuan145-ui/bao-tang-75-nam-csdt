@@ -968,6 +968,10 @@ function activate2DFallback(reasonMsg) {
     );
   });
 
+  document.getElementById('fbRetry3DBtn')?.addEventListener('click', () => {
+    window.location.reload();
+  });
+
   renderSlide(0);
 }
 
@@ -1023,13 +1027,22 @@ function renderExhibitModal() {
 }
 
 // -------------------- KHỞI TẠO CẢNH 3D THREE.JS --------------------
-function hasWebGL() {
-  try {
-    const c = document.createElement('canvas');
-    return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
-  } catch (_) {
-    return false;
+function createResilientRenderer(THREE, canvas) {
+  const attempts = [
+    { antialias: true, powerPreference: 'default', failIfMajorPerformanceCaveat: false },
+    { antialias: false, powerPreference: 'low-power', failIfMajorPerformanceCaveat: false },
+    { antialias: false, failIfMajorPerformanceCaveat: false }
+  ];
+  let lastErr = null;
+  for (const opts of attempts) {
+    try {
+      const r = new THREE.WebGLRenderer({ canvas, ...opts });
+      if (r && r.getContext && r.getContext()) return r;
+    } catch (err) {
+      lastErr = err;
+    }
   }
+  throw lastErr || new Error('WebGL context unavailable');
 }
 
 async function init3D() {
@@ -1042,8 +1055,8 @@ async function init3D() {
     if (status && msg) status.textContent = msg;
   };
 
-  if (!hasWebGL()) {
-    activate2DFallback('Trình duyệt hoặc thiết bị hiện không hỗ trợ tăng tốc WebGL 3D. Đang hiển thị phiên bản tham quan 2D trang trọng.');
+  if (!window.WebGLRenderingContext) {
+    activate2DFallback('Trình duyệt hiện tại không hỗ trợ WebGLRenderingContext. Vui lòng cập nhật Microsoft Edge / Chrome hoặc bật tăng tốc đồ họa.');
     return;
   }
 
@@ -1052,7 +1065,7 @@ async function init3D() {
   try {
     THREE = await Promise.race([
       import('three'),
-      new Promise((_, reject) => setTimeout(() => reject(new Error('CDN timeout')), 12000))
+      new Promise((_, reject) => setTimeout(() => reject(new Error('CDN timeout')), 15000))
     ]);
   } catch (_) {
     activate2DFallback('Không thể nạp thư viện Three.js từ CDN (có thể do mất mạng hoặc bị chặn). Hệ thống đã chuyển sang chế độ tham quan trượt 2D.');
@@ -1062,8 +1075,21 @@ async function init3D() {
   setProgress(42, 'Đang dựng kiến trúc sảnh Bảo tàng 20×26m...');
 
   const canvas = document.getElementById('vrCanvas');
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  let renderer;
+  try {
+    renderer = createResilientRenderer(THREE, canvas);
+  } catch (err) {
+    const reason = err && err.message ? ` (${err.message})` : '';
+    activate2DFallback(`Không thể khởi tạo ngữ cảnh WebGL 3D trên trình duyệt này${reason}. Vui lòng bật tăng tốc phần cứng trong cài đặt Edge/Chrome hoặc đóng bớt tab khác rồi bấm “Thử lại 3D”.`);
+    return;
+  }
+
+  canvas.addEventListener('webglcontextlost', e => {
+    e.preventDefault();
+    showToast('Kết nối đồ họa 3D tạm gián đoạn — đang cố gắng khôi phục...');
+  }, false);
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1071,7 +1097,7 @@ async function init3D() {
   renderer.xr.enabled = true;
   renderer.xr.setReferenceSpaceType('local-floor');
 
-  const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy() || 1);
+  const maxAniso = Math.min(4, renderer.capabilities.getMaxAnisotropy() || 1);
   const textureLoader = new THREE.TextureLoader();
 
   const scene = new THREE.Scene();
@@ -1587,10 +1613,13 @@ async function init3D() {
   }
 
   // -------------------- TRUNG TÂM: KHÔNG GIAN TRIỂN LÃM 75 NĂM (ĐÚNG PHỐI CẢNH & FILE IN GỐC 1:1) --------------------
+  const realTexCache = new Map();
   function loadRealTex(path) {
+    if (realTexCache.has(path)) return realTexCache.get(path);
     const t = texLoaderAlpha.load(path);
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = maxAniso;
+    realTexCache.set(path, t);
     return t;
   }
 
