@@ -3263,12 +3263,27 @@ async function init3D() {
     {
       id: 'phong-4',
       title: 'Phòng 04: Dấu ấn trọng đại – Chuyển đổi số 2030',
-      desc: 'Không gian 100 m² quy tụ Tranh 3, bảng 03 Phẩm chất người cán bộ điều tra, trục 05 mốc trọng đại (2016–2026) và 14 ảnh chính thống đã kiểm duyệt.',
-      narration: 'Bước sang cánh phải là Phòng số 4: Dấu ấn trọng đại và Chuyển đổi số tầm nhìn 2030. Tại trung tâm tường hậu là bức Tranh số 3, đối xứng hai bên là bảng khắc ghi Ba phẩm chất người cán bộ điều tra: Cái đầu lạnh, Trái tim nóng, Hai bàn tay trong sạch — cùng trục năm mốc trọng đại từ lễ kỷ niệm 65 năm, 70 năm, cất nóc trụ sở mới tại Mỹ Hưng, hội nghị INTERPOL lần thứ 8 cho đến lễ kỷ niệm 75 năm đón nhận phần thưởng cao quý ngày 20 tháng 12 năm 2026.',
+      desc: 'Không gian 100 m² quy tụ Tranh 3, bảng 03 Phẩm chất người cán bộ điều tra, trục 05 mốc trọng đại (2016–2026) và 14 ảnh chính thống kèm 03 audio thuyết minh theo góc quay.',
+      narration: 'Kính mời các đồng chí đến với Phòng số 4: Dấu ấn trọng đại – Chuyển đổi số 2030. Không gian này tái hiện những sự kiện, dấu mốc tiêu biểu trong quá trình xây dựng và phát triển của lực lượng Văn phòng Cơ quan Cảnh sát điều tra.',
       shots: [
-        { label: 'Toàn cảnh Tranh 3 & 02 bục số', x: 10.9, z: -8.5, lookAt: { x: 22.3, y: 2.38, z: -8.5 }, duration: 1.5, hold: 6.0 },
-        { label: '03 phẩm chất & Tranh 3', x: 16.6, z: -9.3, lookAt: { x: 22.3, y: 2.5, z: -9.8 }, duration: 2.0, hold: 5.0 },
-        { label: 'Trục 05 dấu mốc (2016–2026)', x: 16.6, z: -7.6, lookAt: { x: 22.3, y: 2.5, z: -6.4 }, duration: 2.0, hold: 5.0 }
+        {
+          label: 'Toàn cảnh Tranh 3 & hai bục trưng bày',
+          x: 10.9, z: -8.5, lookAt: { x: 22.3, y: 2.38, z: -8.5 }, duration: 1.5, hold: 12.8,
+          audioUrl: './assets/audio/p4-goc-1.mp3',
+          narration: 'Kính mời các đồng chí đến với Phòng số 4: Dấu ấn trọng đại – Chuyển đổi số 2030. Không gian này tái hiện những sự kiện, dấu mốc tiêu biểu trong quá trình xây dựng và phát triển của lực lượng Văn phòng Cơ quan Cảnh sát điều tra.'
+        },
+        {
+          label: 'Bảng Ba phẩm chất & Tranh số 3',
+          x: 16.6, z: -9.3, lookAt: { x: 22.3, y: 2.5, z: -9.8 }, duration: 1.9, hold: 13.8,
+          audioUrl: './assets/audio/p4-goc-2.mp3',
+          narration: 'Điểm nhấn tại trung tâm là Tranh số 3, cùng bảng khắc ghi ba phẩm chất của người cán bộ điều tra: Cái đầu lạnh, Trái tim nóng, Hai bàn tay trong sạch – thể hiện bản lĩnh, trách nhiệm và sự liêm chính trong thực thi nhiệm vụ.'
+        },
+        {
+          label: 'Trục 5 dấu mốc & ảnh tư liệu',
+          x: 16.6, z: -7.6, lookAt: { x: 22.3, y: 2.5, z: -6.4 }, duration: 2.0, hold: 24.8,
+          audioUrl: './assets/audio/p4-goc-3.mp3',
+          narration: 'Dọc không gian trưng bày là năm dấu mốc trọng đại, từ lễ kỷ niệm 65 năm, 70 năm Ngày truyền thống, sự kiện cất nóc trụ sở mới tại Mỹ Hưng, Hội nghị INTERPOL song phương Việt Nam – Hàn Quốc lần thứ 8, đến lễ kỷ niệm 75 năm và đón nhận những phần thưởng cao quý. Những dấu ấn ấy khẳng định chặng đường phát triển vẻ vang, đồng thời mở ra tầm nhìn đổi mới, chuyển đổi số và xây dựng lực lượng ngày càng chính quy, tinh nhuệ, hiện đại.'
+        }
       ]
     },
     {
