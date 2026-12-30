@@ -2192,6 +2192,24 @@ async function init3D() {
     { src: './assets/images/vr-p3/p3-16-tong-ket-giao-ban.webp', group: 'Tổng kết • Tham mưu điều phối', title: 'Giao ban Cơ quan CSĐT các cấp', caption: 'Ảnh minh họa hoạt động phối hợp, chỉ đạo và hướng dẫn nghiệp vụ trong hệ lực lượng.', source: 'Báo Công an Nghệ An', year: '2024', imageType: 'illustration' }
   ];
 
+  // -------------------- DỮ LIỆU 14 ẢNH DẤU ẤN TRỌNG ĐẠI CHƯƠNG 4 (PHÒNG 04 – ĐÃ KIỂM DUYỆT ĐÚNG ĐƠN VỊ) --------------------
+  const P4_GALLERY = [
+    { src: './assets/images/vr-p4/p4-01-65nam-2016.webp', group: 'C4-01 • Kỷ niệm 65 năm', title: 'Lễ kỷ niệm 65 năm & đón nhận Huân chương Chiến công hạng Nhất', caption: 'Lễ kỷ niệm 65 năm Ngày truyền thống lực lượng Văn phòng Cơ quan CSĐT (31/12/1951 – 31/12/2016).', source: 'Báo CAND / Thư viện Pháp luật', year: '2016', imageType: 'historical-original' },
+    { src: './assets/images/vr-p4/p4-02-70nam-2021.webp', group: 'C4-02 • Kỷ niệm 70 năm', title: 'Lễ kỷ niệm 70 năm lực lượng Điều tra CAND (30/12/2021)', caption: 'Đại tướng Tô Lâm, Bộ trưởng Bộ Công an dự Lễ kỷ niệm 70 năm Ngày truyền thống lực lượng Điều tra CAND.', source: 'Học viện An ninh nhân dân', year: '2021', imageType: 'press-photo' },
+    { src: './assets/images/vr-p4/p4-03-tham-muu-cand.webp', group: 'C4-02 • Kỷ niệm 70 năm', title: 'Đổi mới toàn diện công tác tham mưu CAND', caption: 'Hình ảnh công tác tham mưu, chỉ đạo trong lực lượng Công an nhân dân đáp ứng yêu cầu tình hình mới.', source: 'Cổng TTĐT Bộ Công an', year: '2021', imageType: 'illustration' },
+    { src: './assets/images/vr-p4/p4-04-70nam-sonla.webp', group: 'C4-03 • Lời căn dặn 3 phẩm chất', title: 'Kỷ niệm 70 năm lực lượng Điều tra CAND (1951 – 2021)', caption: 'Ghi nhớ lời căn dặn của Bộ trưởng Tô Lâm: “Cái đầu lạnh, trái tim nóng, hai bàn tay thực sự trong sạch”.', source: 'Công an tỉnh Sơn La', year: '2021', imageType: 'press-photo' },
+    { src: './assets/images/vr-p4/p4-05-my-hung-cat-noc.webp', group: 'C4-04 • Trụ sở mới Mỹ Hưng', title: 'Lễ cất nóc dự án Trụ sở Cơ quan CSĐT Bộ Công an', caption: 'Lãnh đạo Bộ Công an và các đơn vị dự Lễ cất nóc công trình trụ sở mới tại Mỹ Hưng, tháng 02/2025.', source: 'Cổng TTĐT Bộ Công an', year: '02/2025', imageType: 'historical-original' },
+    { src: './assets/images/vr-p4/p4-06-truc-ban-tru-so-moi.webp', group: 'C4-04 • Trụ sở mới Mỹ Hưng', title: 'Trực ban hình sự Cơ quan CSĐT về trụ sở mới', caption: 'Bước chuyển đồng bộ về cơ sở vật chất, nâng cao điều kiện làm việc hiện đại cho lực lượng.', source: 'Báo Dân Việt', year: '2025', imageType: 'press-photo' },
+    { src: './assets/images/vr-p4/p4-07-interpol-vn-hq-1.webp', group: 'C4-05 • Hợp tác INTERPOL', title: 'Hội nghị INTERPOL Việt Nam – Hàn Quốc lần thứ 8 (14/5/2025)', caption: 'Thiếu tướng Trần Văn Toản và ông Park Jae Seok đồng chủ trì hội nghị song phương tại Hà Nội ngày 14/5/2025.', source: 'Cổng TTĐT Bộ Công an', year: '14/05/2025', imageType: 'historical-original' },
+    { src: './assets/images/vr-p4/p4-08-interpol-vn-hq-2.webp', group: 'C4-05 • Hợp tác INTERPOL', title: 'Đại biểu Việt Nam – Hàn Quốc tại Hội nghị INTERPOL lần thứ 8', caption: 'Tăng cường hợp tác phòng, chống tội phạm xuyên quốc gia và truy nã quốc tế qua kênh INTERPOL.', source: 'Cổng TTĐT Bộ Công an', year: '14/05/2025', imageType: 'press-photo' },
+    { src: './assets/images/vr-p4/p4-09-aseanapol.webp', group: 'C4-05 • Hợp tác quốc tế', title: 'Tăng cường kết nối khu vực ASEANAPOL', caption: 'Ảnh minh họa hợp tác thực thi pháp luật khu vực ASEAN và INTERPOL.', source: 'Tư liệu báo chí quốc tế', year: '2024', imageType: 'illustration' },
+    { src: './assets/images/vr-p4/p4-10-interpol-hop-tac.webp', group: 'C4-05 • Hợp tác quốc tế', title: 'Trao đổi nghiệp vụ qua cơ chế INTERPOL', caption: 'Ảnh minh họa hoạt động trao đổi thông tin, phối hợp quốc tế về phòng chống tội phạm.', source: 'Tư liệu báo chí CAND', year: '2024', imageType: 'illustration' },
+    { src: './assets/images/timeline-real/moc08-interp.webp', group: 'C4-05 • Truy nã quốc tế', title: 'Bàn giao đối tượng truy nã đỏ INTERPOL', caption: 'Hoạt động phối hợp truy bắt, bàn giao đối tượng truy nã qua kênh INTERPOL Việt Nam.', source: 'Tư liệu Bộ Công an', year: '2024–2025', imageType: 'press-photo' },
+    { src: './assets/images/timeline-real/moc09-bca.webp', group: 'C4-06 • Lễ kỷ niệm 75 năm', title: 'Đón nhận Huân chương Hồ Chí Minh & Anh hùng LLVTND (20/12/2026)', caption: 'Tổng Bí thư, Chủ tịch nước Tô Lâm trao tặng Huân chương Hồ Chí Minh và Danh hiệu Anh hùng LLVTND cho lực lượng Văn phòng Cơ quan CSĐT.', source: 'Cổng TTĐT Bộ Công an', year: '20/12/2026', imageType: 'historical-original' },
+    { src: './assets/images/timeline-real/moc09-bca2.webp', group: 'C4-06 • Lễ kỷ niệm 75 năm', title: 'Tổng Bí thư, Chủ tịch nước Tô Lâm duyệt đội danh dự', caption: 'Nghi lễ trọng thể tại Lễ kỷ niệm 75 năm Ngày truyền thống lực lượng Văn phòng Cơ quan CSĐT tại Hà Nội, ngày 20/12/2026.', source: 'Cổng TTĐT Bộ Công an', year: '20/12/2026', imageType: 'historical-original' },
+    { src: './assets/images/timeline-real/moc09-dv3.webp', group: 'C4-06 • Lễ kỷ niệm 75 năm', title: 'Diễn văn kỷ niệm 75 năm truyền thống vẻ vang', caption: 'Ôn lại chặng đường 31/12/1951 – 31/12/2026 và khẳng định quyết tâm chuyển đổi số, hiện đại hóa lực lượng.', source: 'Cổng TTĐT Bộ Công an', year: '20/12/2026', imageType: 'press-photo' }
+  ];
+
   // -------------------- HỆ THỐNG 06 PHÒNG CHUYÊN ĐỀ KHÉP KÍN MỞ RỘNG --------------------
   const EXT_DATA = window.MUSEUM_EXTENDED || {};
   const ROOM_SPEC = [
@@ -2214,16 +2232,10 @@ async function init3D() {
       accent: '#7F1D1D', floorTint: '#EFE7E3', wallPhotos: []
     },
     {
-      id: 'phong-4', num: 'PHÒNG 04', short: 'P.04', side: 1, cz: -8.5, rd: 9.5, rw: 8.0, rh: 5.8,
-      title: 'Chuyển đổi số – Khát vọng tương lai',
-      guide: 'Cất nóc trụ sở Mỹ Hưng (02/2025), Hội nghị INTERPOL Việt Nam – Hàn Quốc lần thứ 8 (14/05/2025), QĐ 422/QĐ-TTg (10/03/2026) & QĐ 2323/QĐ-TTg (26/11/2026) hướng tới “xã hội không tội phạm” trước 2030. Trưng bày Tranh 3.',
-      accent: '#0369A1', floorTint: '#E5EFF7',
-      wallPhotos: [
-        { img: './assets/images/photos/moc-08-interpol.jpg', title: 'Trụ sở Interpol tại Lyon' },
-        { img: './assets/images/timeline-real/moc08-hanquoc.webp', title: 'Hợp tác Việt Nam – Hàn Quốc' },
-        { img: './assets/images/timeline-real/moc08-interp.webp', title: 'Bàn giao truy nã đỏ Interpol' },
-        { img: './assets/images/timeline-real/moc08-catnoc.webp', title: 'Cất nóc trụ sở Mỹ Hưng (02/2025)' }
-      ]
+      id: 'phong-4', num: 'PHÒNG 04', short: 'P.04', side: 1, cz: -8.5, rd: 12.5, rw: 8.0, rh: 5.8,
+      title: 'Dấu ấn trọng đại – Chuyển đổi số 2030',
+      guide: 'Phòng mở rộng 100 m² trưng bày Tranh 3 (bấm lật sách thuyết minh 3D + audio page-59.mp3), bảng “03 Phẩm chất người cán bộ điều tra”, trục 5 mốc trọng đại (2016 → 2021 → 02/2025 → 14/5/2025 → 20/12/2026) và 14 ảnh chính thống đã kiểm duyệt đúng đơn vị (Huân chương Hồ Chí Minh & Anh hùng LLVTND 20/12/2026).',
+      accent: '#0369A1', floorTint: '#E5EFF7', wallPhotos: []
     },
     {
       id: 'phong-5', num: 'PHÒNG 05', short: 'P.05', side: 1, cz: 0.0, rd: 9.5, rw: 8.0, rh: 5.8,
@@ -2359,7 +2371,7 @@ async function init3D() {
     const rCeil = new THREE.Mesh(new THREE.PlaneGeometry(RD, RW), matCeiling);
     rCeil.rotation.x = Math.PI / 2; rCeil.position.y = RH; grp.add(rCeil);
 
-    const lightOffsets = (rm.id === 'phong-2' || rm.id === 'phong-3') ? [-3.8, 0, 3.8] : (rm.id === 'phong-1' ? [-3.4, 0, 3.4] : [-2.4, 2.4]);
+    const lightOffsets = (rm.id === 'phong-2' || rm.id === 'phong-3' || rm.id === 'phong-4') ? [-3.8, 0, 3.8] : (rm.id === 'phong-1' ? [-3.4, 0, 3.4] : [-2.4, 2.4]);
     lightOffsets.forEach(lx => {
       const lp = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.15), matLightPanel);
       lp.rotation.x = Math.PI / 2; lp.position.set(lx, RH - 0.02, 0); grp.add(lp);
@@ -2713,31 +2725,163 @@ async function init3D() {
         registerCustomAction(dp, dk.action, dk.label);
       });
     } else if (rm.id === 'phong-4') {
-      // PHÒNG 04: TRANH 3 (CHUYỂN ĐỔI SỐ – TẦM NHÌN 2030)
-      const t3Frame = new THREE.Mesh(new THREE.BoxGeometry(0.12, 3.16, 2.16), matGold);
-      t3Frame.position.set(farInX, 2.45, 0);
+      // PHÒNG 04 (100 m²): TRANH 3 + BẢNG 3 PHẨM CHẤT + TRỤC 5 MỐC TRỌNG ĐẠI + 14 ẢNH ĐÃ KIỂM DUYỆT ĐÚNG ĐƠN VỊ
+      const makeP4QualitiesCanvas = () => {
+        const c = document.createElement('canvas');
+        c.width = 960; c.height = 600;
+        const ctx = c.getContext('2d');
+        const g = ctx.createLinearGradient(0, 0, 960, 600);
+        g.addColorStop(0, '#0D1F3C'); g.addColorStop(1, '#5D1218');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, 960, 600);
+        ctx.strokeStyle = '#E5C466'; ctx.lineWidth = 8; ctx.strokeRect(14, 14, 932, 572);
+        drawDongSonOnCtx(ctx, 480, 300, 220, 'rgba(229,196,102,0.08)');
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#E5C466'; ctx.font = '800 22px "Be Vietnam Pro", Arial, sans-serif';
+        ctx.fillText('LỜI CĂN DẶN CỦA BỘ TRƯỞNG TÔ LÂM (30/12/2021)', 480, 68);
+        ctx.fillStyle = '#FFFFFF'; ctx.font = '800 34px "Playfair Display", Georgia, serif';
+        ctx.fillText('03 PHẨM CHẤT NGƯỜI CÁN BỘ ĐIỀU TRA', 480, 122);
+        const cols = [
+          { x: 185, bg: '#1E3A8A', t: '“CÁI ĐẦU LẠNH”', s1: 'Tỉnh táo • Khách quan', s2: 'Bản lĩnh vững vàng' },
+          { x: 480, bg: '#8B1E24', t: '“TRÁI TIM NÓNG”', s1: 'Trách nhiệm • Nhân văn', s2: 'Tận tụy vì Nhân dân' },
+          { x: 775, bg: '#0F4C5C', t: '“HAI BÀN TAY', t2: 'TRONG SẠCH”', s1: 'Liêm chính • Công tâm', s2: 'Thượng tôn pháp luật' }
+        ];
+        cols.forEach(cl => {
+          ctx.fillStyle = cl.bg; ctx.fillRect(cl.x - 130, 195, 260, 310);
+          ctx.strokeStyle = '#E5C466'; ctx.lineWidth = 4; ctx.strokeRect(cl.x - 130, 195, 260, 310);
+          ctx.fillStyle = '#FDE68A'; ctx.font = '800 24px "Be Vietnam Pro", Arial, sans-serif';
+          if (cl.t2) { ctx.fillText(cl.t, cl.x, 265); ctx.fillText(cl.t2, cl.x, 298); }
+          else ctx.fillText(cl.t, cl.x, 280);
+          ctx.fillStyle = '#FFFFFF'; ctx.font = '600 20px "Be Vietnam Pro", Arial, sans-serif';
+          ctx.fillText(cl.s1, cl.x, 385); ctx.fillText(cl.s2, cl.x, 422);
+        });
+        const t = new THREE.CanvasTexture(c);
+        t.colorSpace = THREE.SRGBColorSpace;
+        t.anisotropy = maxAniso;
+        return t;
+      };
+      const makeP4TimelineCanvas = () => {
+        const c = document.createElement('canvas');
+        c.width = 960; c.height = 600;
+        const ctx = c.getContext('2d');
+        const g = ctx.createLinearGradient(0, 0, 960, 600);
+        g.addColorStop(0, '#0B1E38'); g.addColorStop(1, '#0369A1');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, 960, 600);
+        ctx.strokeStyle = '#E5C466'; ctx.lineWidth = 8; ctx.strokeRect(14, 14, 932, 572);
+        drawDongSonOnCtx(ctx, 480, 300, 220, 'rgba(229,196,102,0.08)');
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#E5C466'; ctx.font = '800 24px "Be Vietnam Pro", Arial, sans-serif';
+        ctx.fillText('TRỤC 05 DẤU MỐC TRỌNG ĐẠI CHƯƠNG 4', 480, 74);
+        ctx.strokeStyle = '#E5C466'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(85, 310); ctx.lineTo(875, 310); ctx.stroke();
+        const ms = [
+          { x: 120, yr: '2016', l1: 'Kỷ niệm 65 năm', l2: 'HCCC hạng Nhất', up: true },
+          { x: 300, yr: '30/12/2021', l1: 'Kỷ niệm 70 năm', l2: 'HCCC Nhì & Cờ CP', up: false },
+          { x: 480, yr: '02/2025', l1: 'Cất nóc trụ sở', l2: 'mới tại Mỹ Hưng', up: true },
+          { x: 660, yr: '14/5/2025', l1: 'INTERPOL lần 8', l2: 'VN – Hàn Quốc', up: false },
+          { x: 840, yr: '20/12/2026', l1: '75 năm: HCHCM', l2: '& AH LLVTND', up: true }
+        ];
+        ms.forEach(m => {
+          ctx.fillStyle = '#E5C466'; ctx.beginPath(); ctx.arc(m.x, 310, 14, 0, Math.PI * 2); ctx.fill();
+          const dy = m.up ? -92 : 92;
+          ctx.fillStyle = '#FDE68A'; ctx.font = '800 22px "Be Vietnam Pro", Arial, sans-serif';
+          ctx.fillText(m.yr, m.x, 310 + dy - 18);
+          ctx.fillStyle = '#FFFFFF'; ctx.font = '600 18px "Be Vietnam Pro", Arial, sans-serif';
+          ctx.fillText(m.l1, m.x, 310 + dy + 12);
+          ctx.fillText(m.l2, m.x, 310 + dy + 36);
+        });
+        ctx.fillStyle = '#E2E8F0'; ctx.font = 'italic 18px "Be Vietnam Pro", Arial, sans-serif';
+        ctx.fillText('Tất cả mốc 2016, 2021, 02/2025, 14/5/2025 & 20/12/2026 đã đối chiếu nguồn chính thức.', 480, 540);
+        const t = new THREE.CanvasTexture(c);
+        t.colorSpace = THREE.SRGBColorSpace;
+        t.anisotropy = maxAniso;
+        return t;
+      };
+
+      // Tường hậu: Tranh 3 ở giữa + 2 bảng đồ họa đối xứng (03 Phẩm chất & Trục 5 mốc)
+      const t3Frame = new THREE.Mesh(new THREE.BoxGeometry(0.14, 3.24, 2.22), matGold);
+      t3Frame.position.set(farInX, 2.52, 0);
       grp.add(t3Frame);
       const t3Mesh = new THREE.Mesh(
-        new THREE.PlaneGeometry(1.98, 2.97),
+        new THREE.PlaneGeometry(2.04, 3.06),
         new THREE.MeshStandardMaterial({ map: loadRealTex('./assets/images/vr/tranh-02.webp'), roughness: 0.42 })
       );
-      t3Mesh.position.set(farInX - rm.side * 0.08, 2.45, 0);
+      t3Mesh.position.set(farInX - rm.side * 0.09, 2.52, 0);
       t3Mesh.rotation.y = farFaceRotY;
       grp.add(t3Mesh);
       registerCustomAction(t3Mesh, 'open-tranh3-web', 'Tranh 3: Mở sách lật thuyết minh 3D (Trang 59)');
 
-      // Bảng điểm nhấn chuyển đổi số QĐ 422 & QĐ 2323 ở giữa phòng
-      const techPed = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.96, 1.25), matNavy);
-      techPed.position.set(-0.15, 0.48, 0);
-      grp.add(techPed);
-      const techSign = new THREE.Mesh(
-        new THREE.PlaneGeometry(1.22, 0.76),
-        new THREE.MeshBasicMaterial({ map: makeActionPosterCanvas('ĐỀ ÁN CHUYỂN ĐỔI SỐ', 'QĐ 422 & 2323/QĐ-TTg', 'CSDL tập trung hết 06/2027 • Toàn quốc hết 2027', '#0F172A', '#0369A1') })
+      [
+        { z: -2.62, tex: makeP4QualitiesCanvas(), lbl: 'Xem Tranh 3 & 03 phẩm chất người cán bộ điều tra' },
+        { z: 2.62, tex: makeP4TimelineCanvas(), lbl: 'Xem Trục 5 mốc trọng đại Chương 4' }
+      ].forEach(pf => {
+        const fr = new THREE.Mesh(new THREE.BoxGeometry(0.10, 1.56, 2.40), matGold);
+        fr.position.set(farInX, 2.52, pf.z);
+        grp.add(fr);
+        const pm = new THREE.Mesh(new THREE.PlaneGeometry(2.26, 1.41), new THREE.MeshBasicMaterial({ map: pf.tex }));
+        pm.position.set(farInX - rm.side * 0.07, 2.52, pf.z);
+        pm.rotation.y = farFaceRotY;
+        grp.add(pm);
+        registerCustomAction(pm, 'open-tranh3-web', pf.lbl);
+      });
+
+      // Helper gắn ảnh tư liệu Chương 4 bấm phóng to + phân loại nguồn/năm
+      const addP4Photo = (idx, x, y, z, rotY, w, h) => {
+        const it = P4_GALLERY[idx];
+        if (!it) return;
+        const fr = new THREE.Mesh(new THREE.BoxGeometry(w + 0.11, h + 0.11, 0.06), matGold);
+        fr.position.set(x, y, z); fr.rotation.y = rotY; grp.add(fr);
+        const pm = new THREE.Mesh(
+          new THREE.PlaneGeometry(w, h),
+          new THREE.MeshStandardMaterial({ map: loadRealTex(it.src), roughness: 0.45 })
+        );
+        pm.position.set(x + Math.sin(rotY) * 0.04, y, z + Math.cos(rotY) * 0.04);
+        pm.rotation.y = rotY;
+        grp.add(pm);
+        registerCustomAction(pm, `open-p4:${idx}`, `${it.group} — ${it.title}`);
+      };
+
+      // 14 ảnh chính thống dọc 2 tường Bắc – Nam (7 ảnh mỗi bên: hàng trên 4, hàng dưới 3)
+      const p4North = [0, 1, 2, 3, 4, 5, 6];
+      const p4South = [7, 8, 9, 10, 11, 12, 13];
+      const placeP4Wall = (ids, wallZ, rotY) => {
+        ids.slice(0, 4).forEach((pid, ci) => addP4Photo(pid, 4.35 - ci * 2.90, 3.55, wallZ, rotY, 2.16, 1.38));
+        ids.slice(4, 7).forEach((pid, ci) => addP4Photo(pid, 2.90 - ci * 2.90, 1.72, wallZ, rotY, 2.16, 1.38));
+      };
+      placeP4Wall(p4North, -RW / 2 + 0.16, 0);
+      placeP4Wall(p4South, RW / 2 - 0.16, Math.PI);
+
+      // 02 bục đối xứng 2 bên thảm đỏ (thông thoáng lối giữa!)
+      const p4Left = new THREE.Group();
+      p4Left.position.set(-1.35, 0, -2.35);
+      p4Left.rotation.y = -Math.PI / 2 + 0.24;
+      grp.add(p4Left);
+      const tPed = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.96, 0.80), matNavy);
+      tPed.position.set(0, 0.48, 0);
+      p4Left.add(tPed);
+      const tSign = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.18, 0.73),
+        new THREE.MeshBasicMaterial({ map: makeActionPosterCanvas('ĐỀ ÁN CHUYỂN ĐỔI SỐ', 'QĐ 422 & 2323/QĐ-TTg', 'CSDL hết 06/2027 • Toàn quốc hết 2027', '#0F172A', '#0369A1') })
       );
-      techSign.position.set(-0.56, 1.38, 0);
-      techSign.rotation.set(0, farFaceRotY, 0);
-      grp.add(techSign);
-      registerInteractive(techSign, exObj);
+      tSign.position.set(0, 1.36, 0.04);
+      p4Left.add(tSign);
+      registerInteractive(tSign, exObj);
+      registerInteractive(tPed, exObj);
+
+      const p4Right = new THREE.Group();
+      p4Right.position.set(-1.35, 0, 2.35);
+      p4Right.rotation.y = -Math.PI / 2 - 0.24;
+      grp.add(p4Right);
+      const sPed = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.96, 0.80), matCrimson);
+      sPed.position.set(0, 0.48, 0);
+      p4Right.add(sPed);
+      const sSign = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.18, 0.73),
+        new THREE.MeshBasicMaterial({ map: makeActionPosterCanvas('THUYẾT MINH TRANH 3', 'Tầm nhìn 2030', 'Lật sách 3D & nghe audio page-59.mp3', '#661217', '#102340') })
+      );
+      sSign.position.set(0, 1.36, 0.04);
+      p4Right.add(sSign);
+      registerCustomAction(sSign, 'open-tranh3-web', 'Tranh 3: Mở sách lật thuyết minh 3D (Trang 59)');
+      registerCustomAction(sPed, 'open-tranh3-web', 'Tranh 3: Mở sách lật thuyết minh 3D (Trang 59)');
     } else if (rm.id === 'phong-5') {
       // PHÒNG 05: TRẢI NGHIỆM SỐ – KẾT NỐI TRI THỨC WEB – HỘP MICA CÂU HỎI
       const infoPosterFrame = new THREE.Mesh(new THREE.BoxGeometry(0.12, 3.06, 2.08), matGold);
@@ -2887,7 +3031,7 @@ async function init3D() {
     'phong-1': { x: -11.4, z: 8.5, lookAt: { x: -21.2, y: 2.35, z: 8.5 }, label: 'Phòng 01: Cội nguồn lịch sử (92 m²)' },
     'phong-2': { x: -11.2, z: 0.0, lookAt: { x: -22.2, y: 2.25, z: 0.0 }, label: 'Phòng 02: Hành trình 75 năm (100 m²)' },
     'phong-3': { x: -11.2, z: -8.5, lookAt: { x: -22.2, y: 2.25, z: -8.5 }, label: 'Phòng 03: Bản lĩnh – Chiến công (100 m²)' },
-    'phong-4': { x: 11.4, z: -8.5, lookAt: { x: 19.2, y: 2.25, z: -8.5 }, label: 'Phòng 04: Chuyển đổi số (76 m²)' },
+    'phong-4': { x: 11.2, z: -8.5, lookAt: { x: 22.2, y: 2.25, z: -8.5 }, label: 'Phòng 04: Dấu ấn & Chuyển đổi số (100 m²)' },
     'phong-5': { x: 11.4, z: 0.0, lookAt: { x: 19.2, y: 1.95, z: 0.0 }, label: 'Phòng 05: Trải nghiệm số – Hộp mica (76 m²)' },
     'phong-6': { x: 11.4, z: 8.5, lookAt: { x: 19.2, y: 2.25, z: 8.5 }, label: 'Phòng 06: Học viện CSND (76 m²)' }
   };
@@ -3490,6 +3634,9 @@ async function init3D() {
     }
     else if (typeof act === 'string' && act.startsWith('open-p3:')) {
       openVrPhotoModal(Number(act.slice(8)) || 0, P3_GALLERY);
+    }
+    else if (typeof act === 'string' && act.startsWith('open-p4:')) {
+      openVrPhotoModal(Number(act.slice(8)) || 0, P4_GALLERY);
     }
     else if (act === 'open-web') window.location.href = './index.html';
     else if (act === 'open-ai') window.location.href = './ai-huong-dan.html';
@@ -4958,8 +5105,8 @@ async function init3D() {
     const w = mapCanvas.width;
     const h = mapCanvas.height;
     const pad = 14;
-    // Toàn mặt bằng mở rộng: x ∈ [-23.6, +20.7] (44.3m), z ∈ [-13.8, +26.4] (40.2m)
-    const minX = -23.6; const spanX = 44.3;
+    // Toàn mặt bằng mở rộng cả 2 cánh: x ∈ [-23.6, +23.6] (47.2m), z ∈ [-13.8, +26.4] (40.2m)
+    const minX = -23.6; const spanX = 47.2;
     const minZ = -13.8; const spanZ = 40.4;
     const scale = Math.min((w - pad * 2) / spanX, (h - pad * 2) / spanZ);
     const ox = (w - spanX * scale) / 2;
