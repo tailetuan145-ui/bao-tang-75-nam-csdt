@@ -2172,6 +2172,26 @@ async function init3D() {
     { src: './assets/images/vr-p2/p2-48-74-nam-vp.webp', group: '11 • Dấu ấn VP CQCSĐT', title: 'Đại hội Đảng bộ VP CQCSĐT nhiệm kỳ 2025 – 2030', caption: 'Các thế hệ cán bộ, chiến sĩ đoàn kết, kế thừa truyền thống 75 năm vẻ vang.' }
   ];
 
+  // -------------------- DỮ LIỆU 16 ẢNH TƯ LIỆU CHƯƠNG 3 (PHÒNG 03 – PHÂN LOẠI GỐC / BÁO CHÍ / MINH HỌA) --------------------
+  const P3_GALLERY = [
+    { src: './assets/images/vr-p3/p3-01-k596-khanh-trang.webp', group: 'C3-01 • Chuyên án K596', title: 'Phiên tòa xét xử băng nhóm Khánh “Trắng” (05/9/1997)', caption: 'Dương Văn Khánh và các bị cáo tại phiên tòa xét xử ngày 05/9/1997.', source: 'Minh Điền / TTXVN – Dân trí', year: '1997', imageType: 'historical-original' },
+    { src: './assets/images/vr-p3/p3-02-z501-nam-cam.webp', group: 'C3-02 • Chuyên án Z501', title: 'Chuyên án triệt phá băng nhóm Năm Cam', caption: 'Tư liệu về chuyên án Z501 triệt phá băng nhóm tội phạm có tổ chức do Trương Văn Cam cầm đầu.', source: 'Znews / Tư liệu CAND', year: '2001–2003', imageType: 'historical-original' },
+    { src: './assets/images/vr-p3/p3-03-la-thi-kim-oanh.webp', group: 'C3-03 • Vụ án Lã Thị Kim Oanh', title: 'Phiên tòa xét xử Lã Thị Kim Oanh (12/2003)', caption: 'Bị cáo Lã Thị Kim Oanh tại phiên tòa xét xử vụ án xảy ra tại Công ty Tiếp thị đầu tư nông nghiệp và phát triển nông thôn.', source: 'Ảnh báo chí tư liệu truyền hình', year: '2003', imageType: 'press-photo' },
+    { src: './assets/images/vr-p3/p3-04-pmu18-bui-tien-dung.webp', group: 'C3-04 • Vụ án PMU18', title: 'Tố tụng đối với Bùi Tiến Dũng (PMU18)', caption: 'Tư liệu báo chí về quá trình xử lý vụ án liên quan đến nguyên Tổng Giám đốc PMU18 Bùi Tiến Dũng.', source: 'Ảnh báo chí tư liệu', year: '2006–2007', imageType: 'press-photo' },
+    { src: './assets/images/vr-p3/p3-05-pvn-pvc-phien-toa.webp', group: 'C3-05 • Vụ án PVN – PVC', title: 'Bị cáo Đinh La Thăng và đồng phạm tại phiên tòa', caption: 'Các bị cáo trong vụ án xảy ra tại Tập đoàn Dầu khí Việt Nam (PVN) và PVC tại phiên tòa xét xử tháng 01/2018.', source: 'TTXVN / VietnamPlus', year: '2018', imageType: 'press-photo' },
+    { src: './assets/images/vr-p3/p3-06-nhiet-dien-tb2.webp', group: 'C3-05 • Bối cảnh PVN – PVC', title: 'Nhà máy Nhiệt điện Thái Bình 2', caption: 'Ảnh minh họa địa điểm công trình trọng điểm liên quan đến vụ án PVN – PVC (không phải ảnh hoạt động điều tra).', source: 'Bộ Công Thương (moit.gov.vn)', year: '2022', imageType: 'illustration' },
+    { src: './assets/images/vr-p3/p3-07-8-12-le-duan-khu-dat.webp', group: 'C3-06 • Vụ án 8–12 Lê Duẩn', title: 'Khu đất số 8–12 Lê Duẩn (TP. Hồ Chí Minh)', caption: 'Ảnh bối cảnh địa điểm liên quan đến vụ án vi phạm quy định về quản lý, sử dụng tài sản Nhà nước.', source: 'Báo Kinh tế & Đô thị', year: '2020', imageType: 'illustration' },
+    { src: './assets/images/vr-p3/p3-08-8-12-le-duan-toa.webp', group: 'C3-06 • Vụ án 8–12 Lê Duẩn', title: 'Phiên tòa xét xử vụ án 8–12 Lê Duẩn', caption: 'Phiên tòa xét xử ông Nguyễn Thành Tài và các bị cáo liên quan đến khu đất 8–12 Lê Duẩn.', source: 'Báo Pháp Luật TP.HCM', year: '2020', imageType: 'press-photo' },
+    { src: './assets/images/vr-p3/p3-09-vu-nhom.webp', group: 'C3-07 • Vụ án Vũ “Nhôm”', title: 'Phan Văn Anh Vũ tại phiên tòa xét xử', caption: 'Tư liệu báo chí về phiên tòa xét xử bị cáo Phan Văn Anh Vũ liên quan đến các sai phạm công sản và bí mật Nhà nước.', source: 'Báo Tiền Phong', year: '2018–2019', imageType: 'press-photo' },
+    { src: './assets/images/vr-p3/p3-10-flc-kham-xet.webp', group: 'C3-08 • Vụ án FLC', title: 'Khám xét trụ sở Tập đoàn FLC (29/3/2022)', caption: 'Lực lượng chức năng làm việc, thu giữ tài liệu tại trụ sở Tập đoàn FLC trong vụ án thao túng thị trường chứng khoán.', source: 'Báo Gia đình & Xã hội', year: '2022', imageType: 'press-photo' },
+    { src: './assets/images/vr-p3/p3-11-kera-san-pham.webp', group: 'C3-09 • Vụ án kẹo Kera', title: 'Sản phẩm kẹo rau củ Kera (SuperGreens Gummies)', caption: 'Sản phẩm liên quan đến vụ án sản xuất hàng giả là thực phẩm và lừa dối khách hàng khởi tố tháng 4/2025.', source: '24h.com.vn', year: '2025', imageType: 'press-photo' },
+    { src: './assets/images/vr-p3/p3-12-kera-hop-bao-bca.webp', group: 'C3-09 • Vụ án kẹo Kera', title: 'Họp báo Bộ Công an thông tin về vụ án Kera', caption: 'Đại diện Bộ Công an cung cấp kết quả điều tra ban đầu vụ án kẹo rau củ Kera (khởi tố vụ án 03/4/2025).', source: 'Báo Tuổi Trẻ', year: '2025', imageType: 'press-photo' },
+    { src: './assets/images/vr-p3/p3-13-rance-pharma-sua-gia.webp', group: 'C3-10 • Rance Pharma – Hacofood', title: 'Kiểm tra, thu giữ sữa bột giả Rance Pharma – Hacofood', caption: 'Lực lượng chức năng kiểm tra, thu giữ các lô sữa bột liên quan vụ án tại Rance Pharma và Hacofood Group.', source: 'VietNamNet / Bộ Công an', year: '2025', imageType: 'press-photo' },
+    { src: './assets/images/vr-p3/p3-14-tong-ket-nu-dtv.webp', group: 'Tổng kết • Bản lĩnh điều tra', title: 'Công tác nghiên cứu hồ sơ', caption: 'Ảnh minh họa hoạt động chung về phân tích, đánh giá tài liệu và chứng cứ điều tra.', source: 'Tư liệu báo chí CAND', year: '2024', imageType: 'illustration' },
+    { src: './assets/images/vr-p3/p3-15-tong-ket-so-hoa.webp', group: 'Tổng kết • Bản lĩnh điều tra', title: 'Đấu tranh tội phạm trên môi trường số', caption: 'Ảnh minh họa yêu cầu ứng dụng công nghệ và hợp tác quốc tế phòng chống tội phạm mạng.', source: 'Tư liệu minh họa', year: '2024', imageType: 'illustration' },
+    { src: './assets/images/vr-p3/p3-16-tong-ket-giao-ban.webp', group: 'Tổng kết • Tham mưu điều phối', title: 'Giao ban Cơ quan CSĐT các cấp', caption: 'Ảnh minh họa hoạt động phối hợp, chỉ đạo và hướng dẫn nghiệp vụ trong hệ lực lượng.', source: 'Báo Công an Nghệ An', year: '2024', imageType: 'illustration' }
+  ];
+
   // -------------------- HỆ THỐNG 06 PHÒNG CHUYÊN ĐỀ KHÉP KÍN MỞ RỘNG --------------------
   const EXT_DATA = window.MUSEUM_EXTENDED || {};
   const ROOM_SPEC = [
@@ -2188,16 +2208,10 @@ async function init3D() {
       accent: PALETTE.navy, floorTint: '#E8ECF2', wallPhotos: []
     },
     {
-      id: 'phong-3', num: 'PHÒNG 03', short: 'P.03', side: -1, cz: -8.5, rd: 9.5, rw: 8.0, rh: 5.8,
+      id: 'phong-3', num: 'PHÒNG 03', short: 'P.03', side: -1, cz: -8.5, rd: 12.5, rw: 8.0, rh: 5.8,
       title: 'Bản lĩnh – Chiến công – Cống hiến',
-      guide: 'Khắc họa K596 Khánh “Trắng” (24 bị cáo), Z501 Năm Cam, Lã Thị Kim Oanh, PMU18, PVN/PVC, 8–12 Lê Duẩn, Vũ Nhôm, FLC (>723 tỷ), Kera (135.325 hộp) và Rance Pharma – Hacofood – TSL (26.740 hộp/lon). Trưng bày Tranh 2 & 02 bộ thẻ 72 cặp.',
-      accent: '#7F1D1D', floorTint: '#EFE7E3',
-      wallPhotos: [
-        { img: './assets/images/timeline-real/moc07-phu1.webp', title: 'Xét xử vụ Phan Văn Anh Vũ' },
-        { img: './assets/images/timeline-real/moc08-vtp.webp', title: 'Đại án Vạn Thịnh Phát – SCB' },
-        { img: './assets/images/timeline-real/moc08-vtp2.webp', title: 'Phiên tòa SCB (04/2024)' },
-        { img: './assets/images/timeline-real/moc09-bca.webp', title: 'Trao Huân chương Hồ Chí Minh' }
-      ]
+      guide: 'Phòng mở rộng 100 m² trưng bày Tranh 2 (bấm lật sách thuyết minh 3D + audio gốc page-58.mp3), 02 bộ thẻ 72 cặp (đã sửa lỗi hiển thị đầy đủ) hai bên thảm đỏ và 16 ảnh tư liệu chuyên án K596, Z501, Lã Thị Kim Oanh, PMU18, PVN–PVC, 8–12 Lê Duẩn, Vũ Nhôm, FLC, Kera & Rance Pharma – Hacofood có phân loại rõ ảnh gốc / ảnh báo chí / ảnh minh họa.',
+      accent: '#7F1D1D', floorTint: '#EFE7E3', wallPhotos: []
     },
     {
       id: 'phong-4', num: 'PHÒNG 04', short: 'P.04', side: 1, cz: -8.5, rd: 9.5, rw: 8.0, rh: 5.8,
@@ -2345,7 +2359,7 @@ async function init3D() {
     const rCeil = new THREE.Mesh(new THREE.PlaneGeometry(RD, RW), matCeiling);
     rCeil.rotation.x = Math.PI / 2; rCeil.position.y = RH; grp.add(rCeil);
 
-    const lightOffsets = rm.id === 'phong-2' ? [-3.8, 0, 3.8] : (rm.id === 'phong-1' ? [-3.4, 0, 3.4] : [-2.4, 2.4]);
+    const lightOffsets = (rm.id === 'phong-2' || rm.id === 'phong-3') ? [-3.8, 0, 3.8] : (rm.id === 'phong-1' ? [-3.4, 0, 3.4] : [-2.4, 2.4]);
     lightOffsets.forEach(lx => {
       const lp = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.15), matLightPanel);
       lp.rotation.x = Math.PI / 2; lp.position.set(lx, RH - 0.02, 0); grp.add(lp);
@@ -2623,39 +2637,77 @@ async function init3D() {
       registerCustomAction(r2Book, 'open-book', 'Mở Sách ảnh 56 trang (FlipHTML5 / Lật 3D)');
       registerCustomAction(b2Plaque, 'open-book', 'Mở Sách ảnh 56 trang (FlipHTML5 / Lật 3D)');
     } else if (rm.id === 'phong-3') {
-      // PHÒNG 03: TRANH 2 (BẢN LĨNH – CHIẾN CÔNG) + 02 BỘ THẺ (36 Chiến công + 36 Lãnh đạo)
-      const t2Frame = new THREE.Mesh(new THREE.BoxGeometry(0.12, 3.16, 2.16), matGold);
-      t2Frame.position.set(farInX, 2.45, 0);
+      // PHÒNG 03 (100 m²): TRANH 2 TƯỜNG HẬU + 02 BỘ THẺ 2 BÊN THẢM ĐỎ + 16 ẢNH CHUYÊN ÁN CÓ PHÂN LOẠI NGUỒN
+      const t2Frame = new THREE.Mesh(new THREE.BoxGeometry(0.14, 3.24, 2.22), matGold);
+      t2Frame.position.set(farInX, 2.52, 0);
       grp.add(t2Frame);
       const t2Mesh = new THREE.Mesh(
-        new THREE.PlaneGeometry(1.98, 2.97),
+        new THREE.PlaneGeometry(2.04, 3.06),
         new THREE.MeshStandardMaterial({ map: loadRealTex('./assets/images/vr/tranh-03.webp'), roughness: 0.42 })
       );
-      t2Mesh.position.set(farInX - rm.side * 0.08, 2.45, 0);
+      t2Mesh.position.set(farInX - rm.side * 0.09, 2.52, 0);
       t2Mesh.rotation.y = farFaceRotY;
       grp.add(t2Mesh);
       registerCustomAction(t2Mesh, 'open-tranh2-web', 'Tranh 2: Mở sách lật thuyết minh 3D (Trang 58)');
 
-      // 02 bục trưng bày 2 bộ thẻ (Chiến công & Lãnh đạo)
+      // Helper gắn ảnh tư liệu Chương 3 bấm phóng to + phân loại nguồn/năm
+      const addP3Photo = (idx, x, y, z, rotY, w, h) => {
+        const it = P3_GALLERY[idx];
+        if (!it) return;
+        const fr = new THREE.Mesh(new THREE.BoxGeometry(w + 0.11, h + 0.11, 0.06), matGold);
+        fr.position.set(x, y, z); fr.rotation.y = rotY; grp.add(fr);
+        const pm = new THREE.Mesh(
+          new THREE.PlaneGeometry(w, h),
+          new THREE.MeshStandardMaterial({ map: loadRealTex(it.src), roughness: 0.45 })
+        );
+        pm.position.set(x + Math.sin(rotY) * 0.04, y, z + Math.cos(rotY) * 0.04);
+        pm.rotation.y = rotY;
+        grp.add(pm);
+        registerCustomAction(pm, `open-p3:${idx}`, `${it.group} — ${it.title}`);
+      };
+
+      // 2 ảnh điểm nhấn hai bên Tranh 2 trên tường hậu (K596 & FLC)
+      addP3Photo(0, farInX - rm.side * 0.04, 2.52, -2.55, farFaceRotY, 1.98, 1.24); // K596 Khánh Trắng 1997
+      addP3Photo(9, farInX - rm.side * 0.04, 2.52, 2.55, farFaceRotY, 1.98, 1.24);  // FLC khám xét 2022
+
+      // 14 ảnh chuyên án & tổng kết dọc 2 tường Bắc – Nam (7 ảnh mỗi bên: hàng trên 4, hàng dưới 3)
+      const northIds = [1, 2, 3, 4, 5, 6, 7];
+      const southIds = [8, 10, 11, 12, 13, 14, 15];
+      const placeWall7 = (ids, wallZ, rotY) => {
+        ids.slice(0, 4).forEach((pid, ci) => {
+          addP3Photo(pid, -4.35 + ci * 2.90, 3.55, wallZ, rotY, 2.16, 1.38);
+        });
+        ids.slice(4, 7).forEach((pid, ci) => {
+          addP3Photo(pid, -2.90 + ci * 2.90, 1.72, wallZ, rotY, 2.16, 1.38);
+        });
+      };
+      placeWall7(northIds, -RW / 2 + 0.16, 0);
+      placeWall7(southIds, RW / 2 - 0.16, Math.PI);
+
+      // 02 bục trưng bày 2 bộ thẻ đặt đối xứng 2 bên thảm đỏ (thông thoáng lối giữa!)
       [
-        { z: -1.35, action: 'open-deck-battle', label: 'Mở Bộ 36 Thẻ Chiến công (72 mặt)', img: './assets/images/real-cards/chien-cong/09-front.webp', back: './assets/images/real-cards/chien-cong/19-front.webp', color: PALETTE.red },
-        { z: 1.35, action: 'open-deck-leader', label: 'Mở Bộ 36 Thẻ Lời chỉ đạo Lãnh đạo', img: './assets/images/real-cards/lanh-dao/14-front.webp', back: './assets/images/real-cards/lanh-dao/01-front.webp', color: PALETTE.navy }
+        { z: 2.38, ry: 0.24, action: 'open-deck-battle', label: 'Mở Bộ 36 Thẻ Chiến công (72 mặt)', img: './assets/images/real-cards/chien-cong/09-front.webp', back: './assets/images/real-cards/chien-cong/19-front.webp', color: PALETTE.red },
+        { z: -2.38, ry: -0.24, action: 'open-deck-leader', label: 'Mở Bộ 36 Thẻ Lời chỉ đạo Lãnh đạo', img: './assets/images/real-cards/lanh-dao/14-front.webp', back: './assets/images/real-cards/lanh-dao/01-front.webp', color: PALETTE.navy }
       ].forEach(dk => {
+        const dGrp = new THREE.Group();
+        dGrp.position.set(1.35, 0, dk.z);
+        dGrp.rotation.y = dk.ry;
+        grp.add(dGrp);
         const dp = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.96, 1.15), new THREE.MeshStandardMaterial({ color: dk.color, roughness: 0.5 }));
-        dp.position.set(0.35, 0.48, dk.z);
-        grp.add(dp);
+        dp.position.set(0, 0.48, 0);
+        dGrp.add(dp);
         const dt = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.06, 1.24), matGoldLight);
-        dt.position.set(0.35, 0.98, dk.z);
-        grp.add(dt);
-        // Xòe 2 thẻ trưng bày đứng trên bục
-        const c1 = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.56, 0.78), new THREE.MeshStandardMaterial({ map: loadRealTex(dk.img), roughness: 0.42 }));
-        c1.position.set(0.35, 1.32, dk.z - 0.12);
-        c1.rotation.set(0, 0.25, 0.08);
-        grp.add(c1);
-        const c2 = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.52, 0.72), new THREE.MeshStandardMaterial({ map: loadRealTex(dk.back), roughness: 0.42 }));
-        c2.position.set(0.18, 1.28, dk.z + 0.18);
-        c2.rotation.set(0, -0.32, 0.08);
-        grp.add(c2);
+        dt.position.set(0, 0.98, 0);
+        dGrp.add(dt);
+        // Xòe 2 thẻ trưng bày đứng trên bục (tỷ lệ đúng 148:105 landscape!)
+        const c1 = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.56, 0.79), new THREE.MeshStandardMaterial({ map: loadRealTex(dk.img), roughness: 0.42 }));
+        c1.position.set(0, 1.32, -0.10);
+        c1.rotation.set(0, 0.22, 0.08);
+        dGrp.add(c1);
+        const c2 = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.52, 0.73), new THREE.MeshStandardMaterial({ map: loadRealTex(dk.back), roughness: 0.42 }));
+        c2.position.set(-0.14, 1.28, 0.16);
+        c2.rotation.set(0, -0.28, 0.08);
+        dGrp.add(c2);
         registerCustomAction(c1, dk.action, dk.label);
         registerCustomAction(c2, dk.action, dk.label);
         registerCustomAction(dp, dk.action, dk.label);
@@ -2834,7 +2886,7 @@ async function init3D() {
     lobby: { x: 0, z: 8.8, lookAt: { x: 0, y: 1.85, z: -0.4 }, label: 'Sảnh trung tâm – Mô hình 75 năm' },
     'phong-1': { x: -11.4, z: 8.5, lookAt: { x: -21.2, y: 2.35, z: 8.5 }, label: 'Phòng 01: Cội nguồn lịch sử (92 m²)' },
     'phong-2': { x: -11.2, z: 0.0, lookAt: { x: -22.2, y: 2.25, z: 0.0 }, label: 'Phòng 02: Hành trình 75 năm (100 m²)' },
-    'phong-3': { x: -11.4, z: -8.5, lookAt: { x: -19.2, y: 2.15, z: -8.5 }, label: 'Phòng 03: Bản lĩnh – Chiến công (76 m²)' },
+    'phong-3': { x: -11.2, z: -8.5, lookAt: { x: -22.2, y: 2.25, z: -8.5 }, label: 'Phòng 03: Bản lĩnh – Chiến công (100 m²)' },
     'phong-4': { x: 11.4, z: -8.5, lookAt: { x: 19.2, y: 2.25, z: -8.5 }, label: 'Phòng 04: Chuyển đổi số (76 m²)' },
     'phong-5': { x: 11.4, z: 0.0, lookAt: { x: 19.2, y: 1.95, z: 0.0 }, label: 'Phòng 05: Trải nghiệm số – Hộp mica (76 m²)' },
     'phong-6': { x: 11.4, z: 8.5, lookAt: { x: 19.2, y: 2.25, z: 8.5 }, label: 'Phòng 06: Học viện CSND (76 m²)' }
@@ -3320,14 +3372,21 @@ async function init3D() {
   function renderVrPhoto() {
     const it = activePhotoGallery[vrPhotoIdx];
     if (!it || !vrPhotoModal) return;
+    const typeLabels = {
+      'historical-original': 'Ảnh tư liệu gốc',
+      'press-photo': 'Ảnh báo chí',
+      'illustration': 'Ảnh minh họa bối cảnh'
+    };
     const gEl = document.getElementById('vrPhotoGroup');
     const tEl = document.getElementById('vrPhotoTitle');
     const iEl = document.getElementById('vrPhotoImg');
     const cEl = document.getElementById('vrPhotoCaption');
-    if (gEl) gEl.textContent = `${it.group}  •  Ảnh ${vrPhotoIdx + 1} / ${activePhotoGallery.length}`;
+    const metaTag = it.imageType ? `  •  ${typeLabels[it.imageType] || it.imageType}` : '';
+    const yrTag = it.year ? ` (${it.year})` : '';
+    if (gEl) gEl.textContent = `${it.group}${metaTag}  •  Ảnh ${vrPhotoIdx + 1} / ${activePhotoGallery.length}`;
     if (tEl) tEl.textContent = it.title;
     if (iEl) { iEl.src = it.src; iEl.alt = it.title; }
-    if (cEl) cEl.textContent = it.caption;
+    if (cEl) cEl.textContent = it.source ? `${it.caption} Nguồn: ${it.source}${yrTag}.` : it.caption;
   }
   function openVrPhotoModal(idx = 0, list = P1_GALLERY) {
     if (!list.length || !vrPhotoModal) return;
@@ -3428,6 +3487,9 @@ async function init3D() {
     }
     else if (typeof act === 'string' && act.startsWith('open-p2:')) {
       openVrPhotoModal(Number(act.slice(8)) || 0, P2_GALLERY);
+    }
+    else if (typeof act === 'string' && act.startsWith('open-p3:')) {
+      openVrPhotoModal(Number(act.slice(8)) || 0, P3_GALLERY);
     }
     else if (act === 'open-web') window.location.href = './index.html';
     else if (act === 'open-ai') window.location.href = './ai-huong-dan.html';

@@ -1360,6 +1360,12 @@ body {
   flex-shrink: 0;
 }
 
+#vrDeckGrid {
+  grid-auto-rows: max-content;
+  align-content: start;
+  min-height: 0;
+}
+
 .vr-deck-card {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(229, 196, 102, 0.32);
@@ -1370,14 +1376,18 @@ body {
   flex-direction: column;
   gap: 0.45rem;
   cursor: pointer;
+  flex-shrink: 0;
+  min-height: 0;
 }
 
 .vr-deck-card img {
   width: 100%;
+  height: auto;
   aspect-ratio: 148 / 105;
   object-fit: cover;
   border-radius: 0.55rem;
   background: #0a1528;
+  flex-shrink: 0;
 }
 
 #miniMapCanvas {
