@@ -67,9 +67,13 @@ if ('speechSynthesis' in window) {
   }
 }
 
+let tourAudioEl = null;
 function stopSpeech() {
   if ('speechSynthesis' in window) {
     try { window.speechSynthesis.cancel(); } catch (_) {}
+  }
+  if (tourAudioEl) {
+    try { tourAudioEl.pause(); tourAudioEl.currentTime = 0; } catch (_) {}
   }
   isSpeaking = false;
   const lbl = document.getElementById('exhibitSpeakLabel');
@@ -2351,7 +2355,7 @@ async function init3D() {
     },
     {
       id: 'phong-5', num: 'PHÒNG 05', short: 'P.05', side: 1, cz: 0.0, rd: 10.5, rw: 8.0, rh: 5.8,
-      title: 'Sáu điều Bác Hồ dạy – Trải nghiệm số',
+      title: 'Trải nghiệm số – Kết nối tri thức',
       guide: 'Phòng mở rộng 84 m² trưng bày Hộp mica 10 câu hỏi trắc nghiệm, 02 trạm kết nối Web & AI Đại úy Hiền Anh (506-914) cùng 08 ảnh tư liệu Chương 5: Thư Bác Hồ (11/3/1948), chuyển đổi số QĐ 422 & 2323 và phòng ngừa tội phạm từ cơ sở.',
       accent: '#0284C7', floorTint: '#EAF2F8', wallPhotos: []
     },
@@ -3197,7 +3201,7 @@ async function init3D() {
     'phong-2': { x: -10.9, z: 0.0, lookAt: { x: -22.3, y: 2.35, z: 0.0 }, label: 'Phòng 02: Hành trình 75 năm (100 m²)' },
     'phong-3': { x: -10.9, z: -8.5, lookAt: { x: -22.3, y: 2.35, z: -8.5 }, label: 'Phòng 03: Bản lĩnh – Chiến công (100 m²)' },
     'phong-4': { x: 10.9, z: -8.5, lookAt: { x: 22.3, y: 2.38, z: -8.5 }, label: 'Phòng 04: Dấu ấn & Chuyển đổi số (100 m²)' },
-    'phong-5': { x: 10.9, z: 0.0, lookAt: { x: 20.1, y: 1.92, z: 0.0 }, label: 'Phòng 05: Sáu điều Bác dạy & Trải nghiệm số (84 m²)' },
+    'phong-5': { x: 10.9, z: 0.0, lookAt: { x: 20.1, y: 1.92, z: 0.0 }, label: 'Phòng 05: Trải nghiệm số – Kết nối tri thức (84 m²)' },
     'phong-6': { x: 10.9, z: 8.5, lookAt: { x: 22.3, y: 2.35, z: 8.5 }, label: 'Phòng 06: Tiếp nối truyền thống – Tầm nhìn 2030 (100 m²)' }
   };
 
@@ -3269,9 +3273,9 @@ async function init3D() {
     },
     {
       id: 'phong-5',
-      title: 'Phòng 05: Sáu điều Bác Hồ dạy – Trải nghiệm số',
+      title: 'Phòng 05: Trải nghiệm số – Kết nối tri thức',
       desc: 'Điểm dừng tương tác với Hộp mica 10 câu hỏi trắc nghiệm, 02 kiosk kết nối Web Tư liệu & AI Đại úy Hiền Anh (506-914) cùng 08 ảnh tư liệu Chương 5.',
-      narration: 'Mời bạn đến Phòng số 5: Sáu điều Bác Hồ dạy — Trải nghiệm số và kết nối tri thức. Ở chính giữa là Hộp mica trong suốt chứa 10 câu hỏi trắc nghiệm nhanh để bạn thử tài hiểu biết về 75 năm truyền thống. Ngay phía sau là hai trạm kết nối trực tiếp tới Web Tư liệu và Trợ lý ảo Đại úy Nguyễn Phan Hiền Anh, số hiệu 506-914. Dọc hai bên tường là tám bức ảnh về thư Bác Hồ ngày 11 tháng 3 năm 1948, công tác chuyển đổi số và phòng ngừa tội phạm từ cơ sở.',
+      narration: 'Mời bạn đến Phòng số 5: Trải nghiệm số — Kết nối tri thức. Ở chính giữa là Hộp mica trong suốt chứa 10 câu hỏi trắc nghiệm nhanh để bạn thử tài hiểu biết về 75 năm truyền thống. Ngay phía sau là hai trạm kết nối trực tiếp tới Web Tư liệu và Trợ lý ảo Đại úy Nguyễn Phan Hiền Anh, số hiệu 506-914. Dọc hai bên tường là tám bức ảnh về thư Bác Hồ ngày 11 tháng 3 năm 1948, công tác chuyển đổi số và phòng ngừa tội phạm từ cơ sở.',
       shots: [
         { label: 'Toàn cảnh Hộp mica & Kiosk', x: 10.9, z: 0.0, lookAt: { x: 20.1, y: 1.92, z: 0.0 }, duration: 1.5, hold: 6.0 },
         { label: 'Hộp mica & trạm AI 506-914', x: 13.0, z: 0.9, lookAt: { x: 16.0, y: 1.45, z: 1.0 }, duration: 1.9, hold: 5.0 },
@@ -3281,12 +3285,25 @@ async function init3D() {
     {
       id: 'phong-6',
       title: 'Phòng 06: Tiếp nối truyền thống – Tầm nhìn 2030',
-      desc: 'Chương 6 trình bày Chuyển đổi số (QĐ 422/QĐ-TTg), chủ động phòng ngừa tội phạm 2027–2030, Bốn phẩm chất thế hệ mới cùng 17 ảnh chính thức của HVCSND & ĐH CSND.',
-      narration: 'Điểm dừng cuối cùng trong hành trình là Phòng số 6 — Chương 6: Tiếp nối truyền thống, hướng đến tương lai với phương châm Chuyển đổi số, Đổi mới sáng tạo, Tầm nhìn 2030. Phòng giới thiệu định hướng triển khai Quyết định 422 ngày 10 tháng 3 năm 2026 của Thủ tướng Chính phủ, chuyển mạnh sang chủ động phòng ngừa tội phạm giai đoạn 2027 đến 2030, cùng bốn phẩm chất của người cán bộ điều tra thời đại mới: Bản lĩnh chính trị, Thể lực tinh nhuệ, Trí tuệ sắc bén và Làm chủ công nghệ. Dọc hai bên tường là 17 bức ảnh chính thức của Học viện Cảnh sát nhân dân và Đại học Cảnh sát nhân dân, từ tọa đàm khóa D48, hội thao nghiệp vụ, hội thi hỏi cung, dự thảo Luật Tổ chức cơ quan điều tra hình sự sửa đổi, kỳ thi tuyển Điều tra viên 2026 đến chung kết Olympic Điều tra lần thứ năm. Phát huy truyền thống — Đổi mới sáng tạo — Vững bước tương lai!',
+      desc: 'Chương 6 với audio thuyết minh gốc (0:54) đồng bộ 03 góc quay: Bốn phẩm chất thế hệ mới, hình ảnh hoạt động Học viện CSND và thực hành nghiệp vụ – lễ tốt nghiệp.',
+      audioUrl: './assets/audio/phong-6-thuyet-minh.mp3',
+      narration: 'Kính mời quý khách quan sát không gian trưng bày trung tâm. Bốn phẩm chất của thế hệ cán bộ điều tra trẻ được nhấn mạnh tại đây gồm: bản lĩnh chính trị, thể lực tinh nhuệ, trí tuệ sắc bén và làm chủ công nghệ. Hai bên không gian là những hình ảnh phản ánh hoạt động đào tạo, nghiên cứu khoa học, tọa đàm chuyên môn, hội thi thực hành nghiệp vụ, phiên tòa giả định và lễ tốt nghiệp của Học viện Cảnh sát nhân dân.',
       shots: [
-        { label: 'Toàn cảnh & 04 phẩm chất mới', x: 10.9, z: 8.5, lookAt: { x: 22.3, y: 2.35, z: 8.5 }, duration: 1.5, hold: 6.0 },
-        { label: 'Bục Chương 6 & ảnh chào mừng 75 năm', x: 13.0, z: 7.4, lookAt: { x: 19.6, y: 1.9, z: 5.9 }, duration: 2.0, hold: 5.0 },
-        { label: 'Olympic Điều tra V & hoạt động ĐH CSND', x: 14.8, z: 8.2, lookAt: { x: 18.2, y: 2.45, z: 12.2 }, duration: 2.0, hold: 5.0 }
+        {
+          label: 'Toàn cảnh và bốn phẩm chất',
+          x: 10.9, z: 8.5, lookAt: { x: 22.3, y: 2.35, z: 8.5 }, duration: 1.5, hold: 18.0,
+          narration: 'Kính mời quý khách quan sát không gian trưng bày trung tâm. Bốn phẩm chất của thế hệ cán bộ điều tra trẻ được nhấn mạnh tại đây gồm: bản lĩnh chính trị, thể lực tinh nhuệ, trí tuệ sắc bén và làm chủ công nghệ. Đây là những yêu cầu quan trọng trong xây dựng đội ngũ cán bộ Công an đáp ứng nhiệm vụ thời kỳ mới.'
+        },
+        {
+          label: 'Hình ảnh hoạt động Học viện CSND',
+          x: 13.0, z: 7.4, lookAt: { x: 19.6, y: 2.15, z: 5.2 }, duration: 2.0, hold: 18.0,
+          narration: 'Hai bên không gian là những hình ảnh phản ánh hoạt động đào tạo và nghiên cứu của Học viện Cảnh sát nhân dân. Từ các buổi tọa đàm khoa học, trao đổi chuyên môn đến hoạt động học tập, nghiên cứu, mỗi chương trình đều góp phần gắn lý luận với thực tiễn, bồi dưỡng tư duy và bản lĩnh nghề nghiệp cho học viên.'
+        },
+        {
+          label: 'Thực hành nghiệp vụ và lễ tốt nghiệp',
+          x: 14.8, z: 8.2, lookAt: { x: 18.2, y: 2.45, z: 12.2 }, duration: 2.0, hold: 18.5,
+          narration: 'Đặc biệt, hình ảnh hội thi thực hành nghiệp vụ, phiên tòa giả định và lễ tốt nghiệp thể hiện quá trình trưởng thành của người học qua từng giai đoạn. Từ giảng đường đến thực tiễn công tác, mỗi học viên đều mang theo trách nhiệm tiếp nối truyền thống, không ngừng học tập và rèn luyện để cống hiến cho sự nghiệp bảo vệ an ninh, trật tự.'
+        }
       ]
     }
   ];
@@ -3328,6 +3345,10 @@ async function init3D() {
     if (guidedShotLabel) {
       guidedShotLabel.textContent = cur ? `Góc ${state.currentShotIdx + 1}/${shots.length}: ${cur.label}` : '';
     }
+    const descEl = document.getElementById('guidedDesc');
+    if (descEl && step) {
+      descEl.textContent = (cur && cur.narration) ? cur.narration : (step.narration || step.desc);
+    }
     if (guidedShotChips) {
       guidedShotChips.innerHTML = shots.map((sh, i) => `
         <button type="button" data-shot-idx="${i}" class="guided-shot-chip ${i === state.currentShotIdx ? 'is-active' : ''}" title="${escapeHtml(sh.label)}">Góc ${i + 1}</button>
@@ -3350,6 +3371,45 @@ async function init3D() {
     if (!step) { if (onDoneCallback) onDoneCallback(); return; }
     state.tourSpeechDone = false;
     state.tourSpeechWait = 0;
+
+    // Ưu tiên phát file audio thuyết minh thu âm thật (VD: Phòng 06)
+    if (step.audioUrl) {
+      stopSpeech();
+      if (!tourAudioEl) tourAudioEl = new Audio();
+      tourAudioEl.src = step.audioUrl;
+      tourAudioEl.currentTime = 0;
+      tourAudioEl.volume = 1.0;
+      tourAudioEl.onplay = () => { isSpeaking = true; syncSpeakButtonUI(); };
+      tourAudioEl.onpause = () => { isSpeaking = false; syncSpeakButtonUI(); };
+      tourAudioEl.onended = () => {
+        isSpeaking = false;
+        state.tourSpeechDone = true;
+        syncSpeakButtonUI();
+        if (onDoneCallback) onDoneCallback();
+      };
+      tourAudioEl.onerror = () => {
+        isSpeaking = false;
+        // Fallback đọc TTS nếu không tải được file MP3
+        const fbText = step.narration || `${step.title}. ${step.desc}`;
+        speakText(fbText, () => syncSpeakButtonUI(), () => {
+          state.tourSpeechDone = true;
+          syncSpeakButtonUI();
+          if (onDoneCallback) onDoneCallback();
+        });
+      };
+      isSpeaking = true;
+      syncSpeakButtonUI();
+      const pr = tourAudioEl.play();
+      if (pr && typeof pr.catch === 'function') {
+        pr.catch(() => {
+          isSpeaking = false;
+          state.tourSpeechDone = true;
+          syncSpeakButtonUI();
+        });
+      }
+      return;
+    }
+
     const text = step.narration || `${step.title}. ${step.desc}`;
     if (!('speechSynthesis' in window)) {
       state.tourSpeechDone = true;
@@ -4119,7 +4179,7 @@ async function init3D() {
       title: 'Tiếp nối truyền thống, hướng đến tương lai',
       subtitle: 'Chuyển đổi số – Đổi mới sáng tạo – Tầm nhìn 2030',
       coverImg: './assets/images/vr-p6/p6-12-chao-mung-75nam.webp',
-      audioUrl: '',
+      audioUrl: './assets/audio/phong-6-thuyet-minh.mp3',
       narrPage: null,
       accent1: '#102340',
       accent2: '#661217',
@@ -5814,7 +5874,8 @@ async function init3D() {
             if (state.tourSpeechDone) {
               state.tourSpeechWait += dt;
             }
-            if (minHoldDone && (state.tourSpeechDone ? state.tourSpeechWait >= 1.2 : state.tourShotTimer >= 28)) {
+            const maxSpeechWait = (curStep && curStep.audioUrl) ? 62 : 28;
+            if (minHoldDone && (state.tourSpeechDone ? state.tourSpeechWait >= 1.2 : state.tourShotTimer >= maxSpeechWait)) {
               const nextIdx = (state.guidedStep + 1) % GUIDED_STEPS.length;
               enterStep(nextIdx, { duration: 1.7, autoSpeak: true });
             }
