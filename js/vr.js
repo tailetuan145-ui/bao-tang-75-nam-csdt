@@ -2535,58 +2535,59 @@ async function init3D() {
         addP2Photo(10 + i, px, py, RW / 2 - 0.16, Math.PI, 1.88, 1.30);
       }
 
-      // ---- ĐIỂM NHẤN TRUNG TÂM: TRANH 1 ĐẶT Ở GIỮA PHÒNG (2 MẶT, VIỀN VÀNG ĐỎ ĐÔ) ----
-      const t1Ped = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.56, 2.52), matCrimson);
-      t1Ped.position.set(-0.35, 0.28, 0);
-      grp.add(t1Ped);
-      const t1PedTrim = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.06, 2.60), matGoldLight);
-      t1PedTrim.position.set(-0.35, 0.58, 0);
-      grp.add(t1PedTrim);
-      const t1Frame = new THREE.Mesh(new THREE.BoxGeometry(0.16, 3.30, 2.26), matGold);
-      t1Frame.position.set(-0.35, 2.26, 0);
-      grp.add(t1Frame);
+      // ---- ĐẶT TRANH 1 & SÁCH ẢNH ĐỐI XỨNG 2 BÊN THẢM ĐỎ (LỐI GIỮA THÔNG THOÁNG!) ----
+      // Bên TRÁI thảm đỏ (z = +2.46): TRANH 1 hai mặt viền vàng, bấm mở thẳng web thuyết minh ?page=57
+      const t1Grp = new THREE.Group();
+      t1Grp.position.set(1.55, 0, 2.46);
+      t1Grp.rotation.y = Math.PI / 2 + 0.28; // hướng vào khách bước từ Sảnh, hơi chếch về thảm đỏ
+      grp.add(t1Grp);
+      const t1Ped = new THREE.Mesh(new THREE.BoxGeometry(1.94, 0.44, 0.66), matCrimson);
+      t1Ped.position.set(0, 0.22, 0);
+      t1Grp.add(t1Ped);
+      const t1PedTrim = new THREE.Mesh(new THREE.BoxGeometry(2.02, 0.05, 0.72), matGoldLight);
+      t1PedTrim.position.set(0, 0.465, 0);
+      t1Grp.add(t1PedTrim);
+      const t1Frame = new THREE.Mesh(new THREE.BoxGeometry(1.80, 2.66, 0.14), matGold);
+      t1Frame.position.set(0, 1.82, 0);
+      t1Grp.add(t1Frame);
       const t1Mat = new THREE.MeshStandardMaterial({ map: loadRealTex('./assets/images/vr/tranh-01.webp'), roughness: 0.4 });
-      const t1Front = new THREE.Mesh(new THREE.PlaneGeometry(2.08, 3.12), t1Mat);
-      t1Front.position.set(-0.26, 2.26, 0);
-      t1Front.rotation.y = Math.PI / 2; // hướng về phía cửa Sảnh đón khách
-      grp.add(t1Front);
-      const t1Back = new THREE.Mesh(new THREE.PlaneGeometry(2.08, 3.12), t1Mat);
-      t1Back.position.set(-0.44, 2.26, 0);
-      t1Back.rotation.y = -Math.PI / 2; // xem rõ cả khi đi ra phía sau!
-      grp.add(t1Back);
-      const t1Label = 'Tranh 1: Dòng chảy tổ chức • Mở bài thuyết minh (?page=57)';
-      registerCustomAction(t1Front, 'open-script-2', t1Label);
-      registerCustomAction(t1Back, 'open-script-2', t1Label);
+      const t1Front = new THREE.Mesh(new THREE.PlaneGeometry(1.66, 2.49), t1Mat);
+      t1Front.position.set(0, 1.82, 0.08);
+      t1Grp.add(t1Front);
+      const t1Back = new THREE.Mesh(new THREE.PlaneGeometry(1.66, 2.49), t1Mat);
+      t1Back.position.set(0, 1.82, -0.08);
+      t1Back.rotation.y = Math.PI;
+      t1Grp.add(t1Back);
+      const t1Label = 'Tranh 1: Mở trang web thuyết minh (?page=57) ↗';
+      registerCustomAction(t1Front, 'open-tranh1-web', t1Label);
+      registerCustomAction(t1Back, 'open-tranh1-web', t1Label);
 
-      // Bục đọc Sách ảnh 56 trang (bên trái lối vào Phòng 02)
-      const ped = new THREE.Mesh(new THREE.BoxGeometry(0.86, 1.02, 1.16), matNavy);
-      ped.position.set(3.25, 0.51, -2.15);
-      grp.add(ped);
-      const pedTop = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.06, 1.26), matGoldLight);
-      pedTop.position.set(3.25, 1.04, -2.15);
-      grp.add(pedTop);
+      // Bên PHẢI thảm đỏ (z = -2.46): BỤC SÁCH ẢNH 56 TRANG đối xứng gọn đẹp
+      const b2Grp = new THREE.Group();
+      b2Grp.position.set(1.55, 0, -2.46);
+      b2Grp.rotation.y = Math.PI / 2 - 0.28; // hướng vào khách bước từ Sảnh, hơi chếch về thảm đỏ
+      grp.add(b2Grp);
+      const ped = new THREE.Mesh(new THREE.BoxGeometry(1.24, 1.02, 0.88), matNavy);
+      ped.position.set(0, 0.51, 0);
+      b2Grp.add(ped);
+      const pedTop = new THREE.Mesh(new THREE.BoxGeometry(1.34, 0.06, 0.98), matGoldLight);
+      pedTop.position.set(0, 1.04, 0);
+      b2Grp.add(pedTop);
       const r2Book = new THREE.Mesh(
-        new THREE.BoxGeometry(0.68, 0.06, 0.96),
-        new THREE.MeshStandardMaterial({ map: loadRealTex('./assets/images/sach-anh/trang-01.webp'), roughness: 0.5 })
+        new THREE.BoxGeometry(1.06, 0.06, 0.76),
+        new THREE.MeshStandardMaterial({ map: loadRealTex('./assets/images/sach-anh/trang-01.webp'), roughness: 0.48 })
       );
-      r2Book.position.set(3.25, 1.14, -2.15);
-      r2Book.rotation.z = -0.28;
-      grp.add(r2Book);
+      r2Book.position.set(0, 1.24, 0.02);
+      r2Book.rotation.x = 0.36;
+      b2Grp.add(r2Book);
+      const b2Plaque = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.08, 0.67),
+        new THREE.MeshBasicMaterial({ map: makeActionPosterCanvas('SÁCH ẢNH 56 TRANG', 'Biên niên Hình ảnh', 'Chạm để mở lật trang', '#661217', '#102340') })
+      );
+      b2Plaque.position.set(0, 0.54, 0.45);
+      b2Grp.add(b2Plaque);
       registerCustomAction(r2Book, 'open-book', 'Mở Sách ảnh 56 trang (FlipHTML5 / Lật 3D)');
-
-      // Bục Thuyết minh Chương 2 & Tranh 1 (bên phải lối vào Phòng 02, tích hợp audio gốc ?page=57)
-      const sc2Ped = new THREE.Mesh(new THREE.BoxGeometry(0.82, 1.02, 1.24), matNavy);
-      sc2Ped.position.set(3.25, 0.51, 2.15);
-      grp.add(sc2Ped);
-      const sc2Plaque = new THREE.Mesh(
-        new THREE.PlaneGeometry(1.22, 0.78),
-        new THREE.MeshBasicMaterial({ map: makeActionPosterCanvas('THUYẾT MINH CHƯƠNG 2', 'Tranh 1 • ?page=57', 'Nghe audio gốc & đọc toàn văn', '#102340', '#8B1E24') })
-      );
-      sc2Plaque.position.set(2.82, 1.44, 2.15);
-      sc2Plaque.rotation.y = farFaceRotY;
-      grp.add(sc2Plaque);
-      registerCustomAction(sc2Ped, 'open-script-2', 'Đọc & nghe Thuyết minh Chương 2 + Tranh 1 (?page=57)');
-      registerCustomAction(sc2Plaque, 'open-script-2', 'Đọc & nghe Thuyết minh Chương 2 + Tranh 1 (?page=57)');
+      registerCustomAction(b2Plaque, 'open-book', 'Mở Sách ảnh 56 trang (FlipHTML5 / Lật 3D)');
     } else if (rm.id === 'phong-3') {
       // PHÒNG 03: TRANH 2 (BẢN LĨNH – CHIẾN CÔNG) + 02 BỘ THẺ (36 Chiến công + 36 Lãnh đạo)
       const t2Frame = new THREE.Mesh(new THREE.BoxGeometry(0.12, 3.16, 2.16), matGold);
@@ -2798,7 +2799,7 @@ async function init3D() {
     gate: { x: 0, z: 26.2, lookAt: { x: 0, y: 5.2, z: 13.8 }, label: 'Cổng chào Bảo tàng' },
     lobby: { x: 0, z: 8.8, lookAt: { x: 0, y: 1.85, z: -0.4 }, label: 'Sảnh trung tâm – Mô hình 75 năm' },
     'phong-1': { x: -11.4, z: 8.5, lookAt: { x: -21.2, y: 2.35, z: 8.5 }, label: 'Phòng 01: Cội nguồn lịch sử (92 m²)' },
-    'phong-2': { x: -11.4, z: 0.0, lookAt: { x: -16.6, y: 2.25, z: 0.0 }, label: 'Phòng 02: Hành trình 75 năm (100 m²)' },
+    'phong-2': { x: -11.2, z: 0.0, lookAt: { x: -22.2, y: 2.25, z: 0.0 }, label: 'Phòng 02: Hành trình 75 năm (100 m²)' },
     'phong-3': { x: -11.4, z: -8.5, lookAt: { x: -19.2, y: 2.15, z: -8.5 }, label: 'Phòng 03: Bản lĩnh – Chiến công (76 m²)' },
     'phong-4': { x: 11.4, z: -8.5, lookAt: { x: 19.2, y: 2.25, z: -8.5 }, label: 'Phòng 04: Chuyển đổi số (76 m²)' },
     'phong-5': { x: 11.4, z: 0.0, lookAt: { x: 19.2, y: 1.95, z: 0.0 }, label: 'Phòng 05: Trải nghiệm số – Hộp mica (76 m²)' },
@@ -3323,6 +3324,11 @@ async function init3D() {
     else if (act === 'open-quiz') openVrQuizModal();
     else if (act === 'open-script') openVrScriptModal('ch1');
     else if (act === 'open-script-2') openVrScriptModal('ch2');
+    else if (act === 'open-tranh1-web') {
+      const url = 'https://tailetuan145-ui.github.io/thuyet-minh-sach-anh/?page=57';
+      const w = window.open(url, '_blank', 'noopener,noreferrer');
+      if (!w) window.location.href = url;
+    }
     else if (typeof act === 'string' && act.startsWith('open-p1:')) {
       openVrPhotoModal(Number(act.slice(8)) || 0, P1_GALLERY);
     }
