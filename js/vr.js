@@ -3252,12 +3252,27 @@ async function init3D() {
     {
       id: 'phong-3',
       title: 'Phòng 03: Bản lĩnh – Chiến công – Cống hiến',
-      desc: 'Trưng bày Tranh 2, hai bục 72 cặp thẻ chiến công & lời chỉ đạo hai mặt đối xứng hai bên thảm đỏ cùng 16 ảnh tư liệu chuyên án lớn đã phân loại rõ nguồn.',
-      narration: 'Chào mừng đến Phòng số 3: Bản lĩnh — Chiến công — Cống hiến. Nổi bật hai bên thảm đỏ là hai bục trưng bày trọn bộ 72 cặp thẻ hai mặt: 36 thẻ chiến công hiển hách và 36 thẻ lời chỉ đạo sâu sắc của lãnh đạo Bộ Công an. Trên các mảng tường là 16 ảnh tư liệu những đại án khắc sâu bản lĩnh người chiến sĩ điều tra, từ K596, Z501, PMU18 đến PVN — PVC, FLC và các vụ hàng giả năm 2025, quy tụ về bức Tranh số 2 ở chính diện tường hậu.',
+      desc: 'Trưng bày Tranh 2, hai bục 72 cặp thẻ hai mặt đối xứng hai bên thảm đỏ cùng 16 ảnh tư liệu chuyên án lớn kèm 03 audio thuyết minh theo góc quay.',
+      narration: 'Kính mời các đồng chí đến với Phòng số 3: Bản lĩnh – Chiến công – Cống hiến. Đây là không gian tôn vinh những chiến công, thành tích tiêu biểu và dấu ấn cống hiến của lực lượng Văn phòng Cơ quan Cảnh sát điều tra trong suốt chặng đường xây dựng và trưởng thành.',
       shots: [
-        { label: 'Toàn cảnh Tranh 2 & hai bộ thẻ', x: -10.9, z: -8.5, lookAt: { x: -22.3, y: 2.35, z: -8.5 }, duration: 1.5, hold: 6.0 },
-        { label: 'Bục 36 thẻ chiến công', x: -12.3, z: -8.1, lookAt: { x: -14.9, y: 1.25, z: -6.12 }, duration: 1.9, hold: 4.8 },
-        { label: 'Tranh 2 & chuyên án K596, FLC', x: -16.8, z: -8.5, lookAt: { x: -22.3, y: 2.45, z: -8.5 }, duration: 2.0, hold: 5.2 }
+        {
+          label: 'Toàn cảnh Tranh 2 & hai bục trưng bày',
+          x: -10.9, z: -8.5, lookAt: { x: -22.3, y: 2.35, z: -8.5 }, duration: 1.5, hold: 13.8,
+          audioUrl: './assets/audio/p3-goc-1.mp3',
+          narration: 'Kính mời các đồng chí đến với Phòng số 3: Bản lĩnh – Chiến công – Cống hiến. Đây là không gian tôn vinh những chiến công, thành tích tiêu biểu và dấu ấn cống hiến của lực lượng Văn phòng Cơ quan Cảnh sát điều tra trong suốt chặng đường xây dựng và trưởng thành.'
+        },
+        {
+          label: 'Bục trưng bày 72 cặp thẻ hai mặt',
+          x: -12.3, z: -8.1, lookAt: { x: -14.9, y: 1.25, z: -6.12 }, duration: 1.9, hold: 16.8,
+          audioUrl: './assets/audio/p3-goc-2.mp3',
+          narration: 'Điểm nhấn tại hai bên thảm đỏ là hệ thống 72 cặp thẻ trưng bày hai mặt, gồm 36 thẻ ghi nhận những chiến công tiêu biểu và 36 thẻ thể hiện sự quan tâm, chỉ đạo sâu sát của lãnh đạo Bộ Công an. Mỗi thẻ là một dấu ấn, góp phần tái hiện hành trình phấn đấu và trưởng thành của lực lượng.'
+        },
+        {
+          label: 'Tranh 2 & 16 ảnh chuyên án tiêu biểu',
+          x: -16.8, z: -8.5, lookAt: { x: -22.3, y: 2.45, z: -8.5 }, duration: 2.0, hold: 20.8,
+          audioUrl: './assets/audio/p3-goc-3.mp3',
+          narration: 'Trên các mảng tường là 16 bức ảnh tư liệu về những chuyên án, vụ án tiêu biểu như K596, Z501, PMU18, PVN – PVC, FLC và các vụ án hàng giả năm 2025. Tất cả cùng hội tụ trong Tranh số 2, khắc họa tinh thần bản lĩnh, kiên quyết, mưu trí và trách nhiệm của người chiến sĩ điều tra.'
+        }
       ]
     },
     {
