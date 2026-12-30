@@ -1750,17 +1750,16 @@ async function init3D() {
       new THREE.PlaneGeometry(frameW - 0.04, frameH - 0.04),
       new THREE.MeshBasicMaterial({ map: getEaselBackTex() })
     );
-    backPanel.position.set(0, boardCy - 0.002, boardCz - 0.023);
-    backPanel.rotation.set(-tilt, Math.PI, 0);
-    grp.add(backPanel);
+    backPanel.position.set(0, 0, -0.023);
+    backPanel.rotation.y = Math.PI;
+    boardFrame.add(backPanel);
 
     const posterMat = new THREE.MeshBasicMaterial({
       map: loadRealTex(imgPath)
     });
     const posterMesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), posterMat);
-    posterMesh.position.set(0, boardCy, boardCz + 0.024);
-    posterMesh.rotation.x = tilt;
-    grp.add(posterMesh);
+    posterMesh.position.set(0, 0, 0.023);
+    boardFrame.add(posterMesh);
 
     if (actionId) {
       const hl = new THREE.Mesh(
