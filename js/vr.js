@@ -3032,8 +3032,8 @@ async function init3D() {
 
       // Kiosk kết nối Web & AI bên cạnh
       [
-        { z: -1.65, action: 'open-web', badge: 'KẾT NỐI WEB', title: 'Web Tư liệu', sub: 'Mở trang index.html', c1: '#102340', c2: '#0369A1' },
-        { z: 1.65, action: 'open-ai', badge: 'HỎI ĐÁP AI', title: 'Đại úy Hiền Anh', sub: 'Số hiệu 506-914', c1: '#661217', c2: '#1B365D' }
+        { z: -1.65, action: 'open-web', badge: 'KẾT NỐI WEB', title: 'Web Tư liệu', sub: 'Mở bảng nổi ngay trong VR', c1: '#102340', c2: '#0369A1' },
+        { z: 1.65, action: 'open-ai', badge: 'HỎI ĐÁP AI', title: 'Đại úy Hiền Anh', sub: 'Số hiệu 506-914 • Bảng nổi VR', c1: '#661217', c2: '#1B365D' }
       ].forEach(kk => {
         const kBody = new THREE.Mesh(new THREE.BoxGeometry(0.35, 1.3, 0.92), matNavy);
         kBody.position.set(0.7, 0.65, kk.z);
@@ -3274,12 +3274,27 @@ async function init3D() {
     {
       id: 'phong-5',
       title: 'Phòng 05: Trải nghiệm số – Kết nối tri thức',
-      desc: 'Điểm dừng tương tác với Hộp mica 10 câu hỏi trắc nghiệm, 02 kiosk kết nối Web Tư liệu & AI Đại úy Hiền Anh (506-914) cùng 08 ảnh tư liệu Chương 5.',
-      narration: 'Mời bạn đến Phòng số 5: Trải nghiệm số — Kết nối tri thức. Ở chính giữa là Hộp mica trong suốt chứa 10 câu hỏi trắc nghiệm nhanh để bạn thử tài hiểu biết về 75 năm truyền thống. Ngay phía sau là hai trạm kết nối trực tiếp tới Web Tư liệu và Trợ lý ảo Đại úy Nguyễn Phan Hiền Anh, số hiệu 506-914. Dọc hai bên tường là tám bức ảnh về thư Bác Hồ ngày 11 tháng 3 năm 1948, công tác chuyển đổi số và phòng ngừa tội phạm từ cơ sở.',
+      desc: 'Điểm dừng tương tác với Hộp mica 10 câu hỏi trắc nghiệm, 02 bảng nổi VR kết nối Web Tư liệu & Trợ lý ảo AI Đại úy Hiền Anh (506-914) cùng 08 ảnh tư liệu Chương 5.',
+      narration: 'Kính mời các đồng chí đến với Phòng số 5: Trải nghiệm số – Kết nối tri thức. Đây là không gian ứng dụng công nghệ hiện đại nhằm đổi mới phương thức tìm hiểu lịch sử và giáo dục truyền thống của lực lượng Văn phòng Cơ quan Cảnh sát điều tra.',
       shots: [
-        { label: 'Toàn cảnh Hộp mica & Kiosk', x: 10.9, z: 0.0, lookAt: { x: 20.1, y: 1.92, z: 0.0 }, duration: 1.5, hold: 6.0 },
-        { label: 'Hộp mica & trạm AI 506-914', x: 13.0, z: 0.9, lookAt: { x: 16.0, y: 1.45, z: 1.0 }, duration: 1.9, hold: 5.0 },
-        { label: 'Tư liệu Sáu điều Bác dạy', x: 14.8, z: 0.8, lookAt: { x: 14.8, y: 2.55, z: -3.8 }, duration: 2.0, hold: 5.0 }
+        {
+          label: 'Toàn cảnh hộp mica & hai trạm kết nối',
+          x: 10.9, z: 0.0, lookAt: { x: 20.1, y: 1.92, z: 0.0 }, duration: 1.5, hold: 11.8,
+          audioUrl: './assets/audio/p5-goc-1.mp3',
+          narration: 'Kính mời các đồng chí đến với Phòng số 5: Trải nghiệm số – Kết nối tri thức. Đây là không gian ứng dụng công nghệ hiện đại nhằm đổi mới phương thức tìm hiểu lịch sử và giáo dục truyền thống của lực lượng Văn phòng Cơ quan Cảnh sát điều tra.'
+        },
+        {
+          label: 'Hộp mica & trạm Web – AI 506-914',
+          x: 12.8, z: 0.0, lookAt: { x: 16.0, y: 1.42, z: 0.0 }, duration: 1.8, hold: 16.8,
+          audioUrl: './assets/audio/p5-goc-2.mp3',
+          narration: 'Tại trung tâm là hộp trưng bày với những câu hỏi trắc nghiệm về hành trình 75 năm. Phía sau là hai trạm kết nối Web Tư liệu và Trợ lý ảo AI Đại úy Nguyễn Phan Hiền Anh, hỗ trợ các đồng chí tra cứu thông tin, khám phá tư liệu và tìm hiểu lịch sử của lực lượng.'
+        },
+        {
+          label: 'Hệ thống ảnh truyền thống & chuyển đổi số',
+          x: 14.5, z: 1.0, lookAt: { x: 15.8, y: 2.55, z: -3.8 }, duration: 2.0, hold: 11.0,
+          audioUrl: './assets/audio/p5-goc-3.mp3',
+          narration: 'Cùng với hệ thống hình ảnh về truyền thống, chuyển đổi số và phòng ngừa tội phạm, không gian này truyền tải thông điệp: Kết nối truyền thống, lan tỏa tri thức, chủ động làm chủ công nghệ trong thời đại mới.'
+        }
       ]
     },
     {
@@ -3361,6 +3376,9 @@ async function init3D() {
           state.tourShotTimer = 0;
           flyToShot(step.shots[i], step.shots[i].duration || 1.4, step.id);
           renderGuidedShotUI(step);
+          if (state.autoVoice && step.shots[i].audioUrl) {
+            narrateCurrentStep();
+          }
         });
       });
     }
@@ -3369,14 +3387,16 @@ async function init3D() {
   function narrateCurrentStep(onDoneCallback) {
     const step = GUIDED_STEPS[state.guidedStep];
     if (!step) { if (onDoneCallback) onDoneCallback(); return; }
+    const shot = (step.shots && step.shots[state.currentShotIdx]) || null;
     state.tourSpeechDone = false;
     state.tourSpeechWait = 0;
 
-    // Ưu tiên phát file audio thuyết minh thu âm thật (VD: Phòng 06)
-    if (step.audioUrl) {
+    // Ưu tiên phát file audio thuyết minh thu âm thật theo từng góc (Phòng 05) hoặc cả phòng (Phòng 06)
+    const audioPath = (shot && shot.audioUrl) ? shot.audioUrl : step.audioUrl;
+    if (audioPath) {
       stopSpeech();
       if (!tourAudioEl) tourAudioEl = new Audio();
-      tourAudioEl.src = step.audioUrl;
+      tourAudioEl.src = audioPath;
       tourAudioEl.currentTime = 0;
       tourAudioEl.volume = 1.0;
       tourAudioEl.onplay = () => { isSpeaking = true; syncSpeakButtonUI(); };
@@ -3390,7 +3410,7 @@ async function init3D() {
       tourAudioEl.onerror = () => {
         isSpeaking = false;
         // Fallback đọc TTS nếu không tải được file MP3
-        const fbText = step.narration || `${step.title}. ${step.desc}`;
+        const fbText = (shot && shot.narration) || step.narration || `${step.title}. ${step.desc}`;
         speakText(fbText, () => syncSpeakButtonUI(), () => {
           state.tourSpeechDone = true;
           syncSpeakButtonUI();
@@ -3410,7 +3430,7 @@ async function init3D() {
       return;
     }
 
-    const text = step.narration || `${step.title}. ${step.desc}`;
+    const text = (shot && shot.narration) || step.narration || `${step.title}. ${step.desc}`;
     if (!('speechSynthesis' in window)) {
       state.tourSpeechDone = true;
       if (onDoneCallback) onDoneCallback();
@@ -4053,6 +4073,63 @@ async function init3D() {
     btn.addEventListener('click', () => openVrNarratorModal(Number(btn.dataset.narrPage)));
   });
 
+  // -------------------- BẢNG NỔI HOLOGRAM VR (WEB TƯ LIỆU & TRỢ LÝ AI) --------------------
+  const vrPortalModal = document.getElementById('vrPortalModal');
+  const vrPortalFrame = document.getElementById('vrPortalFrame');
+  const vrPortalTitle = document.getElementById('vrPortalTitle');
+  const vrPortalExt = document.getElementById('vrPortalExtLink');
+  const vrPortalLoader = document.getElementById('vrPortalLoader');
+
+  function openVrPortalModal(url = './index.html', title = 'Web Tư liệu Bảo tàng 75 năm') {
+    clearHover();
+    stopSpeech();
+    if (!vrPortalModal || !vrPortalFrame) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    if (vrPortalTitle) vrPortalTitle.textContent = title;
+    if (vrPortalExt) vrPortalExt.href = url;
+    if (vrPortalLoader) vrPortalLoader.classList.remove('hidden');
+    vrPortalModal.querySelectorAll('.vr-portal-tab').forEach(btn => {
+      const match = btn.dataset.portalUrl === url || (url.includes('ai-huong-dan') && btn.dataset.portalUrl.includes('ai-huong-dan')) || (url.includes('index.html') && btn.dataset.portalUrl.includes('index.html'));
+      btn.className = match
+        ? 'vr-portal-tab px-2.5 py-1 rounded-lg text-[11px] font-bold bg-cand-gold text-cand-navy-dark transition'
+        : 'vr-portal-tab px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/10 text-white hover:bg-white/20 transition';
+    });
+    vrPortalFrame.src = url;
+    vrPortalModal.classList.add('is-open');
+  }
+
+  function closeVrPortalModal() {
+    vrPortalModal?.classList.remove('is-open');
+    if (vrPortalFrame) vrPortalFrame.src = 'about:blank';
+    if (window.__vrMusicResume) window.__vrMusicResume();
+  }
+
+  vrPortalFrame?.addEventListener('load', () => {
+    if (vrPortalFrame.src && vrPortalFrame.src !== 'about:blank') {
+      vrPortalLoader?.classList.add('hidden');
+    }
+  });
+  document.getElementById('vrPortalCloseBtn')?.addEventListener('click', closeVrPortalModal);
+  vrPortalModal?.addEventListener('click', e => { if (e.target === vrPortalModal) closeVrPortalModal(); });
+  vrPortalModal?.querySelectorAll('.vr-portal-tab').forEach(btn => {
+    btn.addEventListener('click', () => openVrPortalModal(btn.dataset.portalUrl, btn.dataset.portalTitle));
+  });
+
+  // Giữ người dùng trong không gian VR khi bấm "Hỏi AI" trên thanh trên hoặc trong panel hiện vật
+  document.getElementById('topAiLink')?.addEventListener('click', e => {
+    if (!vrPortalModal) return;
+    e.preventDefault();
+    openVrPortalModal('./ai-huong-dan.html', 'Trợ lý AI – Đại úy Nguyễn Phan Hiền Anh (506-914)');
+  });
+  document.getElementById('exhibitAskAiBtn')?.addEventListener('click', e => {
+    if (!vrPortalModal) return;
+    e.preventDefault();
+    const href = e.currentTarget.getAttribute('href') || './ai-huong-dan.html';
+    openVrPortalModal(href, 'Trợ lý AI – Đại úy Nguyễn Phan Hiền Anh (506-914)');
+  });
+
   function handleCustomAction(act) {
     if (act === 'open-video') openVrVideoModal(0);
     else if (act === 'open-book') openBookSmart(vrLastBookPage);
@@ -4083,8 +4160,8 @@ async function init3D() {
     else if (typeof act === 'string' && act.startsWith('open-p6:')) {
       openVrPhotoModal(Number(act.slice(8)) || 0, P6_GALLERY);
     }
-    else if (act === 'open-web') window.location.href = './index.html';
-    else if (act === 'open-ai') window.location.href = './ai-huong-dan.html';
+    else if (act === 'open-web') openVrPortalModal('./index.html', 'Web Tư liệu Bảo tàng 75 năm');
+    else if (act === 'open-ai') openVrPortalModal('./ai-huong-dan.html', 'Trợ lý AI – Đại úy Nguyễn Phan Hiền Anh (506-914)');
   }
 
   // -------------------- SÁCH ẢNH 3D NỔI (HIỆU ỨNG LẬT CONG CHO KÍNH VR SBS) --------------------
@@ -5495,6 +5572,7 @@ async function init3D() {
       if (e.key === 'ArrowLeft') { e.preventDefault(); stepVrPhoto(-1); return; }
     }
     if (e.key === 'Escape') {
+      if (vrPortalModal?.classList.contains('is-open')) { closeVrPortalModal(); return; }
       if (vrNarrModal?.classList.contains('is-open')) { closeVrNarratorModal(); return; }
       if (vrScriptModal?.classList.contains('is-open')) { closeVrScriptModal(); return; }
       if (vrVidModal?.classList.contains('is-open')) { vrVidPlayer?.pause(); vrVidModal.classList.remove('is-open'); return; }
@@ -5863,18 +5941,25 @@ async function init3D() {
           const shots = (curStep && curStep.shots) || [];
           const curShot = shots[state.currentShotIdx];
           state.tourShotTimer += dt;
-          if (curShot && state.currentShotIdx < shots.length - 1 && state.tourShotTimer >= (curShot.hold || 5.2)) {
-            state.tourShotTimer = 0;
-            state.currentShotIdx += 1;
-            const nextShot = shots[state.currentShotIdx];
-            flyToShot(nextShot, nextShot.duration || 1.9, curStep.id);
-            renderGuidedShotUI(curStep);
+          if (curShot && state.currentShotIdx < shots.length - 1) {
+            const shotHasAudio = Boolean(curShot.audioUrl);
+            const shotReady = shotHasAudio ? (state.tourSpeechDone || state.tourShotTimer >= (curShot.hold || 12.0)) : (state.tourShotTimer >= (curShot.hold || 5.2));
+            if (shotReady && state.tourShotTimer >= 2.6) {
+              state.tourShotTimer = 0;
+              state.currentShotIdx += 1;
+              const nextShot = shots[state.currentShotIdx];
+              flyToShot(nextShot, nextShot.duration || 1.9, curStep.id);
+              renderGuidedShotUI(curStep);
+              if (state.autoVoice && nextShot.audioUrl) {
+                narrateCurrentStep();
+              }
+            }
           } else if (state.currentShotIdx >= shots.length - 1) {
-            const minHoldDone = state.tourShotTimer >= (curShot ? curShot.hold || 5.0 : 5.0);
+            const minHoldDone = curShot && curShot.audioUrl ? (state.tourShotTimer >= 3.0) : (state.tourShotTimer >= (curShot ? curShot.hold || 5.0 : 5.0));
             if (state.tourSpeechDone) {
               state.tourSpeechWait += dt;
             }
-            const maxSpeechWait = (curStep && curStep.audioUrl) ? 62 : 28;
+            const maxSpeechWait = (curStep && (curStep.audioUrl || (curShot && curShot.audioUrl))) ? 62 : 28;
             if (minHoldDone && (state.tourSpeechDone ? state.tourSpeechWait >= 1.2 : state.tourShotTimer >= maxSpeechWait)) {
               const nextIdx = (state.guidedStep + 1) % GUIDED_STEPS.length;
               enterStep(nextIdx, { duration: 1.7, autoSpeak: true });

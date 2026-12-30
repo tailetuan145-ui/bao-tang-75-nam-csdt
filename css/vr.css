@@ -380,8 +380,9 @@ body {
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: rgba(7, 14, 28, 0.78);
-  backdrop-filter: blur(6px);
+  background: rgba(6, 14, 28, 0.28);
+  backdrop-filter: blur(2px);
+  pointer-events: auto;
 }
 
 #exhibitModal.is-open {
@@ -389,16 +390,23 @@ body {
 }
 
 .exhibit-panel {
-  width: 100%;
-  max-width: 720px;
-  max-height: 90vh;
+  position: relative;
+  width: min(680px, 86vw);
+  max-height: 76dvh;
   display: flex;
   flex-direction: column;
   border-radius: 1.25rem;
   overflow: hidden;
   background: var(--cand-cream);
   color: #1E293B;
-  border: 2px solid rgba(197, 155, 39, 0.65);
+  border: 1.5px solid rgba(229, 196, 102, 0.78);
+  box-shadow:
+    0 0 0 1px rgba(14, 165, 233, 0.35),
+    0 0 34px rgba(14, 165, 233, 0.22),
+    0 24px 56px -14px rgba(0, 0, 0, 0.62);
+  transform-origin: center center;
+  animation: vrHoloIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
   box-shadow: 0 28px 70px -16px rgba(0, 0, 0, 0.75);
   user-select: text;
 }
@@ -1370,7 +1378,18 @@ body {
   cursor: not-allowed;
 }
 
-/* -------------------- SUB-MODALS (VIDEO P1, DECK P3, QUIZ P5) -------------------- */
+/* -------------------- BẢNG NỔI HOLOGRAM VR (TẤT CẢ TƯƠNG TÁC TRONG KHÔNG GIAN 3D) -------------------- */
+@keyframes vrHoloIn {
+  from {
+    opacity: 0;
+    transform: perspective(1100px) translateY(14px) rotateX(4deg) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1100px) translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
 .vr-sub-modal {
   position: fixed;
   inset: 0;
@@ -1379,8 +1398,8 @@ body {
   align-items: center;
   justify-content: center;
   padding: 1rem;
-  background: rgba(6, 12, 24, 0.84);
-  backdrop-filter: blur(8px);
+  background: rgba(6, 14, 28, 0.28);
+  backdrop-filter: blur(2px);
 }
 
 .vr-sub-modal.is-open {
@@ -1388,14 +1407,49 @@ body {
 }
 
 .vr-sub-panel {
-  width: 100%;
+  position: relative;
+  width: min(860px, 88vw);
+  max-height: 78dvh;
   display: flex;
   flex-direction: column;
-  border-radius: 1.15rem;
+  border-radius: 1.2rem;
   overflow: hidden;
-  border: 1.5px solid rgba(229, 196, 102, 0.65);
-  background: var(--cand-navy-dark);
-  box-shadow: 0 28px 60px -16px rgba(0, 0, 0, 0.8);
+  border: 1.5px solid rgba(229, 196, 102, 0.78);
+  background: rgba(16, 35, 64, 0.94);
+  box-shadow:
+    0 0 0 1px rgba(14, 165, 233, 0.36),
+    0 0 38px rgba(14, 165, 233, 0.24),
+    0 28px 60px -16px rgba(0, 0, 0, 0.65);
+  animation: vrHoloIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vr-holo-panel::before,
+.vr-holo-panel::after {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: rgba(125, 211, 252, 0.85);
+  border-style: solid;
+  pointer-events: none;
+  z-index: 25;
+}
+.vr-holo-panel::before {
+  top: 6px; left: 6px;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 8px;
+}
+.vr-holo-panel::after {
+  bottom: 6px; right: 6px;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: 8px;
+}
+
+#vrNarratorModal .vr-sub-panel,
+#vrPortalModal .vr-sub-panel {
+  width: min(940px, 90vw);
+  height: min(76dvh, 660px);
+  max-height: 78dvh;
 }
 
 .vr-sub-head {
