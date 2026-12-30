@@ -1089,15 +1089,15 @@ async function init3D() {
     showToast('Kết nối đồ họa 3D tạm gián đoạn — đang cố gắng khôi phục...');
   }, false);
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.35));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.06;
+  renderer.toneMappingExposure = 1.12;
   renderer.xr.enabled = true;
   renderer.xr.setReferenceSpaceType('local-floor');
 
-  const maxAniso = Math.min(4, renderer.capabilities.getMaxAnisotropy() || 1);
+  const maxAniso = 1; // Tối ưu VRAM & chống lag/đen texture trên mobile & Edge/Chrome
   const textureLoader = new THREE.TextureLoader();
 
   const scene = new THREE.Scene();
@@ -1136,25 +1136,12 @@ async function init3D() {
     snapTurnReady: true
   };
 
-  // -------------------- ÁNH SÁNG BẢO TÀNG DỊU ẤM --------------------
-  scene.add(new THREE.HemisphereLight('#FFF8EC', '#6F6353', 1.15));
-  scene.add(new THREE.AmbientLight('#FFF6E8', 0.48));
-
-  const mainSpot = new THREE.SpotLight('#FFF2D6', 18, 22, Math.PI / 3.2, 0.55, 1.3);
-  mainSpot.position.set(0, 5.75, 2.2);
-  mainSpot.target.position.set(0, 1.2, 0);
-  scene.add(mainSpot, mainSpot.target);
-
-  const wallLightPositions = [
-    [-6.5, 4.8, 7.0], [-6.5, 4.8, 0.0], [-6.5, 4.8, -7.0],
-    [6.5, 4.8, -7.0], [6.5, 4.8, 0.0], [6.5, 4.8, 7.0],
-    [0, 5.0, -9.8], [0, 5.0, 9.8]
-  ];
-  wallLightPositions.forEach(([lx, ly, lz]) => {
-    const pl = new THREE.PointLight('#FFF0D4', 9.5, 13, 1.5);
-    pl.position.set(lx, ly, lz);
-    scene.add(pl);
-  });
+  // -------------------- ÁNH SÁNG BẢO TÀNG NHẸ, SÁNG ĐỀU (CHỈ 3 ĐÈN -> CHỐNG LAG & ĐEN SHADER!) --------------------
+  scene.add(new THREE.HemisphereLight('#FFFDF8', '#9CA3AF', 1.45));
+  scene.add(new THREE.AmbientLight('#FFF9F0', 0.72));
+  const keyDir = new THREE.DirectionalLight('#FFF6E6', 0.95);
+  keyDir.position.set(12, 18, 16);
+  scene.add(keyDir);
 
   // Helper tạo texture thông minh: CanvasTexture ngay lập tức -> thay bằng ảnh thật (giữ nguyên tỷ lệ, không kéo dãn/cắt mặt)
   function createSmartTexture(imagePath, fallbackOpts, targetMat) {
@@ -1163,7 +1150,9 @@ async function init3D() {
     const fbCanvas = makeExhibitFallbackCanvas(fallbackOpts);
     const fbTex = new THREE.CanvasTexture(fbCanvas);
     fbTex.colorSpace = THREE.SRGBColorSpace;
-    fbTex.anisotropy = maxAniso;
+    fbTex.minFilter = THREE.LinearFilter;
+    fbTex.magFilter = THREE.LinearFilter;
+    fbTex.generateMipmaps = false;
     targetMat.map = fbTex;
     targetMat.needsUpdate = true;
 
@@ -1571,10 +1560,7 @@ async function init3D() {
     gateFlags.push(flagM);
   });
 
-  // Đèn rọi mặt tiền cổng chào
-  const porticoLight = new THREE.PointLight('#FFF4DF', 22, 26, 1.1);
-  porticoLight.position.set(0, 6.2, 21.0);
-  gateGroup.add(porticoLight);
+  // Bỏ PointLight ngoài cổng chào để giữ tổng số đèn = 3 (chống quá tải shader)
 
   // -------------------- TƯỜNG CHÍNH DIỆN PHÍA SAU (HONOR WALL) --------------------
   const honorBack = new THREE.Mesh(new THREE.BoxGeometry(10.8, 4.6, 0.18), matWainscot);
@@ -1635,26 +1621,52 @@ async function init3D() {
   function loadRealTex(path) {
     if (realTexCache.has(path)) return realTexCache.get(path);
     const isCutout = /(model-wings|model-75-ribbon|model-emblem-flags|award-|standee-nu)/i.test(path);
+    const finalize = tex => {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.minFilter = THREE.LinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.generateMipmaps = false;
+      tex.anisotropy = 1;
+      return tex;
+    };
     if (isCutout) {
-      const t = texLoaderAlpha.load(path);
-      t.colorSpace = THREE.SRGBColorSpace;
-      t.anisotropy = maxAniso;
+      const t = finalize(texLoaderAlpha.load(path, tex => { finalize(tex); tex.needsUpdate = true; }));
       realTexCache.set(path, t);
       return t;
     }
-    const t = new THREE.Texture(getSharedFallbackCanvas());
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = maxAniso;
+    const t = finalize(new THREE.Texture(getSharedFallbackCanvas()));
     t.needsUpdate = true;
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => {
-      t.image = img;
-      t.needsUpdate = true;
-    };
-    img.src = path;
     realTexCache.set(path, t);
+    // Hàng đợi tối đa 6 ảnh đồng thời tránh nghẽn mạng / VRAM mobile -> không bị đen texture!
+    realImgQueue.push({ path, tex: t, retried: false });
+    pumpRealImgQueue();
     return t;
+  }
+  const realImgQueue = [];
+  let realImgActive = 0;
+  function pumpRealImgQueue() {
+    while (realImgActive < 6 && realImgQueue.length > 0) {
+      const job = realImgQueue.shift();
+      realImgActive++;
+      const img = new Image();
+      img.decoding = 'async';
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        job.tex.image = img;
+        job.tex.needsUpdate = true;
+        realImgActive--;
+        pumpRealImgQueue();
+      };
+      img.onerror = () => {
+        realImgActive--;
+        if (!job.retried) {
+          job.retried = true;
+          realImgQueue.push({ path: `${job.path}${job.path.includes('?') ? '&' : '?'}r=1`, tex: job.tex, retried: true });
+        }
+        pumpRealImgQueue();
+      };
+      img.src = job.path;
+    }
   }
 
   function addEaselPoster(opts) {
@@ -2210,6 +2222,28 @@ async function init3D() {
     { src: './assets/images/timeline-real/moc09-dv3.webp', group: 'C4-06 • Lễ kỷ niệm 75 năm', title: 'Diễn văn kỷ niệm 75 năm truyền thống vẻ vang', caption: 'Ôn lại chặng đường 31/12/1951 – 31/12/2026 và khẳng định quyết tâm chuyển đổi số, hiện đại hóa lực lượng.', source: 'Cổng TTĐT Bộ Công an', year: '20/12/2026', imageType: 'press-photo' }
   ];
 
+  // -------------------- DỮ LIỆU ẢNH CHƯƠNG 5 (PHÒNG 05 & PHÒNG 06 – 680px WEBP SIÊU NHẸ) --------------------
+  const P5_GALLERY = [
+    { src: './assets/images/vr-p5/p5-01-thu-bac-ho-1948.webp', group: 'C5-01 • Sáu điều Bác Hồ dạy', title: 'Thư Chủ tịch Hồ Chí Minh gửi đồng chí Hoàng Mai (11/3/1948)', caption: 'Bức thư nêu Sáu điều về “Tư cách người Công an cách mệnh” – hệ giá trị gốc của văn hóa CAND.', source: 'Thế giới Di sản / Tư liệu lịch sử', year: '11/03/1948', imageType: 'historical-original' },
+    { src: './assets/images/vr-p5/p5-02-bac-ho-tham-cand.webp', group: 'C5-01 • Sáu điều Bác Hồ dạy', title: 'Bác Hồ với cán bộ, chiến sĩ CAND', caption: 'Tư liệu lịch sử thể hiện sự quan tâm sâu sắc của Chủ tịch Hồ Chí Minh đối với lực lượng Công an nhân dân.', source: 'Học viện CSND', year: 'Tư liệu', imageType: 'historical-original' },
+    { src: './assets/images/vr-p5/p5-03-phuc-vu-nhan-dan.webp', group: 'C5-02 • Đạo đức công vụ', title: 'Gần gũi, thân thiện, tận tụy phục vụ Nhân dân', caption: 'Ảnh minh họa tinh thần “trọng dân, gần dân, hiểu dân và có trách nhiệm với Nhân dân”.', source: 'Báo chí CAND (Công an Lạng Sơn)', year: '2024', imageType: 'illustration' },
+    { src: './assets/images/vr-p5/p5-04-tap-huan-phan-mem.webp', group: 'C5-03 • Chuyển đổi số', title: 'Tập huấn phần mềm nghiệp vụ điều tra hình sự', caption: 'Triển khai ứng dụng công nghệ số trong quản lý hồ sơ, nghiệp vụ điều tra.', source: 'Tư liệu báo chí CAND', year: '2025', imageType: 'press-photo' },
+    { src: './assets/images/vr-p5/p5-05-so-hoa-ho-so.webp', group: 'C5-03 • Chuyển đổi số', title: 'Số hóa hồ sơ nghiệp vụ hướng tới Đề án QĐ 422 & 2323', caption: 'Chuyển đổi số giúp hiện đại hóa công tác lưu trữ, khai thác và liên thông dữ liệu tố tụng.', source: 'Tư liệu báo chí CAND', year: '2025', imageType: 'illustration' },
+    { src: './assets/images/vr-p5/p5-06-camera-an-ninh.webp', group: 'C5-04 • Phòng ngừa tội phạm', title: 'Mô hình camera an ninh tại cơ sở', caption: 'Nâng cao hiệu quả nắm tình hình, phòng ngừa và phát hiện vi phạm từ sớm, từ xa.', source: 'Tư liệu Công an cơ sở', year: '2025', imageType: 'illustration' },
+    { src: './assets/images/vr-p5/p5-07-tuyen-truyen-phap-luat.webp', group: 'C5-04 • Phòng ngừa tội phạm', title: 'Tuyên truyền, phổ biến pháp luật cho học sinh', caption: 'Phát huy sức mạnh cộng đồng trong phòng ngừa tội phạm, xây dựng xã hội an toàn.', source: 'Tư liệu Công an cơ sở', year: '2025', imageType: 'illustration' },
+    { src: './assets/images/vr-p5/p5-08-kien-tap-hvcsnd.webp', group: 'C5-03 • Ứng dụng KH&CN', title: 'Nâng cao năng lực KH&CN trong điều tra hình sự', caption: 'Tập huấn phần mềm điều tra hình sự phiên bản tái cấu trúc tại Học viện CSND.', source: 'Học viện CSND', year: '2025', imageType: 'press-photo' }
+  ];
+  const P6_GALLERY = [
+    { src: './assets/images/vr-p6/p6-01-hvcsnd-t32.webp', group: 'C5-05 • Đào tạo HVCSND', title: 'Mô hình “cử nhân chất lượng cao T32”', caption: 'Đào tạo nguồn nhân lực điều tra chất lượng cao tại Học viện Cảnh sát nhân dân.', source: 'Học viện CSND', year: '2025', imageType: 'press-photo' },
+    { src: './assets/images/vr-p6/p6-02-hvcsnd-thong-minh.webp', group: 'C5-05 • Học viện thông minh', title: '“Học viện CSND thông minh” – Đột phá đại học trọng điểm', caption: 'Ứng dụng công nghệ số trong giảng dạy, quản lý và nghiên cứu tại Học viện CSND.', source: 'Học viện CSND', year: '2025', imageType: 'press-photo' },
+    { src: './assets/images/vr-p6/p6-03-nckh-chau-a.webp', group: 'C5-05 • Nghiên cứu khoa học', title: 'Giải Ba NCKH sinh viên Cảnh sát châu Á 2025', caption: 'Học viên HVCSND khẳng định tư duy phân tích và năng lực hội nhập quốc tế.', source: 'Học viện CSND', year: '2025', imageType: 'press-photo' },
+    { src: './assets/images/vr-p6/p6-04-thuc-hanh-dieu-tra.webp', group: 'C5-05 • Thực hành nghiệp vụ', title: 'Sinh viên Cảnh sát “học và hành” như người lính chuyên nghiệp', caption: 'Chuyển hóa lý luận thành kỹ năng điều tra và xử lý tình huống thực tế.', source: 'Học viện CSND', year: '2025–2026', imageType: 'press-photo' },
+    { src: './assets/images/vr-p6/p6-05-phien-toa-gia-dinh.webp', group: 'C5-05 • Phiên tòa giả định', title: 'Phiên tòa giả định chuyên ngành Tư pháp hình sự', caption: 'Gắn lý luận pháp luật với thực tiễn xét xử, tranh tụng và bảo đảm công lý.', source: 'Học viện CSND', year: '2025', imageType: 'press-photo' },
+    { src: './assets/images/vr-p6/p6-06-dieu-lenh-vo-thuat.webp', group: 'C5-06 • Rèn luyện kỷ luật', title: 'Rèn luyện bơi vũ trang, bắn súng & võ thuật', caption: 'Xây dựng thể lực tinh nhuệ, ý thức tổ chức kỷ luật cho thế hệ sĩ quan trẻ.', source: 'Báo Tin tức / HVCSND', year: '2025', imageType: 'press-photo' },
+    { src: './assets/images/vr-p6/p6-07-ve-nguon-6-dieu.webp', group: 'C5-06 • Về nguồn & giáo dục truyền thống', title: 'Tham quan Khu lưu niệm Sáu điều Bác Hồ dạy CAND', caption: 'Học viên khóa LT40 tham gia hoạt động về nguồn, bồi đắp lý tưởng cách mạng.', source: 'Học viện CSND', year: '2025', imageType: 'press-photo' },
+    { src: './assets/images/vr-p6/p6-08-tot-nghiep-d46.webp', group: 'C5-06 • Thế hệ kế cận', title: 'Lễ tốt nghiệp Khóa D46 – Tiếp bước truyền thống', caption: '1.272 tân cử nhân đại học chính quy Khóa D46 sẵn sàng nhận nhiệm vụ bảo vệ ANTT.', source: 'Học viện CSND', year: '2025', imageType: 'historical-original' }
+  ];
+
   // -------------------- HỆ THỐNG 06 PHÒNG CHUYÊN ĐỀ KHÉP KÍN MỞ RỘNG --------------------
   const EXT_DATA = window.MUSEUM_EXTENDED || {};
   const ROOM_SPEC = [
@@ -2238,28 +2272,16 @@ async function init3D() {
       accent: '#0369A1', floorTint: '#E5EFF7', wallPhotos: []
     },
     {
-      id: 'phong-5', num: 'PHÒNG 05', short: 'P.05', side: 1, cz: 0.0, rd: 9.5, rw: 8.0, rh: 5.8,
-      title: 'Trải nghiệm số – Kết nối tri thức web',
-      guide: 'Phòng 05 đặt Hộp mica câu hỏi trắc nghiệm ở trung tâm cùng 02 trạm kết nối Web tư liệu & AI Đại úy Nguyễn Phan Hiền Anh (506-914). Chạm Hộp mica để trả lời 10 câu hỏi 75 năm!',
-      accent: '#0284C7', floorTint: '#EAF2F8',
-      wallPhotos: [
-        { img: './assets/images/book/chuong-06.jpg', title: 'Chuyển đổi số toàn trình' },
-        { img: './assets/images/gallery/khu-04.jpg', title: 'Bước tiến công nghệ' },
-        { img: './assets/images/gallery/khu-05.jpg', title: 'Xã hội không tội phạm 2030' },
-        { img: './assets/images/timeline-real/moc09-dv1.webp', title: '05 nhiệm vụ chiến lược mới' }
-      ]
+      id: 'phong-5', num: 'PHÒNG 05', short: 'P.05', side: 1, cz: 0.0, rd: 10.5, rw: 8.0, rh: 5.8,
+      title: 'Sáu điều Bác Hồ dạy – Trải nghiệm số',
+      guide: 'Phòng mở rộng 84 m² trưng bày Hộp mica 10 câu hỏi trắc nghiệm, 02 trạm kết nối Web & AI Đại úy Hiền Anh (506-914) cùng 08 ảnh tư liệu Chương 5: Thư Bác Hồ (11/3/1948), chuyển đổi số QĐ 422 & 2323 và phòng ngừa tội phạm từ cơ sở.',
+      accent: '#0284C7', floorTint: '#EAF2F8', wallPhotos: []
     },
     {
-      id: 'phong-6', num: 'PHÒNG 06', short: 'P.06', side: 1, cz: 8.5, rd: 9.5, rw: 8.0, rh: 5.8,
+      id: 'phong-6', num: 'PHÒNG 06', short: 'P.06', side: 1, cz: 8.5, rd: 10.5, rw: 8.0, rh: 5.8,
       title: 'Học viện CSND tiếp bước truyền thống',
-      guide: 'Tôn vinh các hoạt động đào tạo, thực hành, phiên tòa giả định, điều lệnh, võ thuật & địa chỉ đỏ của Học viện Cảnh sát nhân dân với 04 phẩm chất thế hệ mới.',
-      accent: '#92400E', floorTint: '#F2ECE1',
-      wallPhotos: [
-        { img: './assets/images/photos/khu-06-hvcsnd.jpg', title: 'Biểu trưng Học viện CSND' },
-        { img: './assets/images/gallery/khu-06.jpg', title: 'Học viện CSND tiếp bước' },
-        { img: './assets/images/timeline-real/moc09-bca2.webp', title: 'Lễ kỷ niệm 75 năm (20/12/2026)' },
-        { img: './assets/images/timeline-real/moc09-dv3.webp', title: 'Diễn văn kỷ niệm 75 năm' }
-      ]
+      guide: 'Phòng mở rộng 84 m² tôn vinh thế hệ kế cận Học viện Cảnh sát nhân dân với 08 ảnh chính thức: mô hình T32, HVCSND thông minh, giải Ba NCKH châu Á 2025, thực hành điều tra, phiên tòa giả định, rèn luyện kỷ luật, về nguồn và Lễ tốt nghiệp Khóa D46.',
+      accent: '#92400E', floorTint: '#F2ECE1', wallPhotos: []
     }
   ];
 
@@ -2295,7 +2317,7 @@ async function init3D() {
     frame.position.set(x, y, z);
     frame.rotation.y = rotY;
     parent.add(frame);
-    const mat = new THREE.MeshStandardMaterial({ roughness: 0.45, metalness: 0.05 });
+    const mat = new THREE.MeshBasicMaterial({ color: '#FFFFFF' });
     createSmartTexture(imgPath, { width: 800, height: 600, badge: 'TƯ LIỆU', title: caption, sub: '' }, mat);
     const art = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
     art.position.set(x + Math.sin(rotY) * 0.05, y, z + Math.cos(rotY) * 0.05);
@@ -2375,9 +2397,7 @@ async function init3D() {
     lightOffsets.forEach(lx => {
       const lp = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.15), matLightPanel);
       lp.rotation.x = Math.PI / 2; lp.position.set(lx, RH - 0.02, 0); grp.add(lp);
-      const pl = new THREE.PointLight('#FFF5E2', 12, 18, 1.2);
-      pl.position.set(lx, RH - 0.65, 0); grp.add(pl);
-    });
+    }); // Không tạo PointLight động trong từng phòng -> hết lag & hết đen ảnh trên GPU yếu!
 
     const roomWallMat = new THREE.MeshStandardMaterial({ color: '#FAF8F5', roughness: 0.88 });
     const farX = rm.side * (RD / 2);
@@ -2458,7 +2478,7 @@ async function init3D() {
         fr.position.set(x, y, z); fr.rotation.y = rotY; grp.add(fr);
         const pm = new THREE.Mesh(
           new THREE.PlaneGeometry(w, h),
-          new THREE.MeshStandardMaterial({ map: loadRealTex(it.src), roughness: 0.45 })
+          new THREE.MeshBasicMaterial({ map: loadRealTex(it.src) })
         );
         pm.position.set(x + Math.sin(rotY) * 0.04, y, z + Math.cos(rotY) * 0.04);
         pm.rotation.y = rotY;
@@ -2567,7 +2587,7 @@ async function init3D() {
         fr.position.set(x, y, z); fr.rotation.y = rotY; grp.add(fr);
         const pm = new THREE.Mesh(
           new THREE.PlaneGeometry(w, h),
-          new THREE.MeshStandardMaterial({ map: loadRealTex(it.src), roughness: 0.45 })
+          new THREE.MeshBasicMaterial({ map: loadRealTex(it.src) })
         );
         pm.position.set(x + Math.sin(rotY) * 0.04, y, z + Math.cos(rotY) * 0.04);
         pm.rotation.y = rotY;
@@ -2610,7 +2630,7 @@ async function init3D() {
       const t1Frame = new THREE.Mesh(new THREE.BoxGeometry(1.80, 2.66, 0.14), matGold);
       t1Frame.position.set(0, 1.82, 0);
       t1Grp.add(t1Frame);
-      const t1Mat = new THREE.MeshStandardMaterial({ map: loadRealTex('./assets/images/vr/tranh-01.webp'), roughness: 0.4 });
+      const t1Mat = new THREE.MeshBasicMaterial({ map: loadRealTex('./assets/images/vr/tranh-01.webp') });
       const t1Front = new THREE.Mesh(new THREE.PlaneGeometry(1.66, 2.49), t1Mat);
       t1Front.position.set(0, 1.82, 0.08);
       t1Grp.add(t1Front);
@@ -2655,7 +2675,7 @@ async function init3D() {
       grp.add(t2Frame);
       const t2Mesh = new THREE.Mesh(
         new THREE.PlaneGeometry(2.04, 3.06),
-        new THREE.MeshStandardMaterial({ map: loadRealTex('./assets/images/vr/tranh-03.webp'), roughness: 0.42 })
+        new THREE.MeshBasicMaterial({ map: loadRealTex('./assets/images/vr/tranh-03.webp') })
       );
       t2Mesh.position.set(farInX - rm.side * 0.09, 2.52, 0);
       t2Mesh.rotation.y = farFaceRotY;
@@ -2670,7 +2690,7 @@ async function init3D() {
         fr.position.set(x, y, z); fr.rotation.y = rotY; grp.add(fr);
         const pm = new THREE.Mesh(
           new THREE.PlaneGeometry(w, h),
-          new THREE.MeshStandardMaterial({ map: loadRealTex(it.src), roughness: 0.45 })
+          new THREE.MeshBasicMaterial({ map: loadRealTex(it.src) })
         );
         pm.position.set(x + Math.sin(rotY) * 0.04, y, z + Math.cos(rotY) * 0.04);
         pm.rotation.y = rotY;
@@ -2803,7 +2823,7 @@ async function init3D() {
       grp.add(t3Frame);
       const t3Mesh = new THREE.Mesh(
         new THREE.PlaneGeometry(2.04, 3.06),
-        new THREE.MeshStandardMaterial({ map: loadRealTex('./assets/images/vr/tranh-02.webp'), roughness: 0.42 })
+        new THREE.MeshBasicMaterial({ map: loadRealTex('./assets/images/vr/tranh-02.webp') })
       );
       t3Mesh.position.set(farInX - rm.side * 0.09, 2.52, 0);
       t3Mesh.rotation.y = farFaceRotY;
@@ -2832,7 +2852,7 @@ async function init3D() {
         fr.position.set(x, y, z); fr.rotation.y = rotY; grp.add(fr);
         const pm = new THREE.Mesh(
           new THREE.PlaneGeometry(w, h),
-          new THREE.MeshStandardMaterial({ map: loadRealTex(it.src), roughness: 0.45 })
+          new THREE.MeshBasicMaterial({ map: loadRealTex(it.src) })
         );
         pm.position.set(x + Math.sin(rotY) * 0.04, y, z + Math.cos(rotY) * 0.04);
         pm.rotation.y = rotY;
@@ -2889,7 +2909,7 @@ async function init3D() {
       grp.add(infoPosterFrame);
       const infoPoster = new THREE.Mesh(
         new THREE.PlaneGeometry(1.90, 2.86),
-        new THREE.MeshStandardMaterial({ map: loadRealTex('./assets/images/vr/infor-dong-chay.webp'), roughness: 0.42 })
+        new THREE.MeshBasicMaterial({ map: loadRealTex('./assets/images/vr/infor-dong-chay.webp') })
       );
       infoPoster.position.set(farInX - rm.side * 0.08, 2.45, 0);
       infoPoster.rotation.y = farFaceRotY;
@@ -2944,8 +2964,22 @@ async function init3D() {
         grp.add(kScr);
         registerCustomAction(kScr, kk.action, kk.title);
       });
+
+      // 8 ảnh Chương 5 (C5-01..C5-04: Sáu điều Bác dạy, Chuyển đổi số, Phòng ngừa) dọc 2 vách dài
+      P5_GALLERY.forEach((it, idx) => {
+        const isNorth = idx < 4;
+        const col = idx % 4;
+        const px = -3.45 + col * 2.30;
+        const pz = isNorth ? -RW / 2 + 0.16 : RW / 2 - 0.16;
+        const ry = isNorth ? 0 : Math.PI;
+        const fr = new THREE.Mesh(new THREE.BoxGeometry(2.06, 1.46, 0.06), matGold);
+        fr.position.set(px, 2.65, pz); fr.rotation.y = ry; grp.add(fr);
+        const pm = new THREE.Mesh(new THREE.PlaneGeometry(1.94, 1.34), new THREE.MeshBasicMaterial({ map: loadRealTex(it.src) }));
+        pm.position.set(px, 2.65, pz + (isNorth ? 0.04 : -0.04)); pm.rotation.y = ry; grp.add(pm);
+        registerCustomAction(pm, `open-p5:${idx}`, `${it.group} — ${it.title}`);
+      });
     } else if (rm.id === 'phong-6') {
-      // PHÒNG 06: HỌC VIỆN CSND TIẾP BƯỚC TRUYỀN THỐNG
+      // PHÒNG 06 (84 m²): HỌC VIỆN CSND TIẾP BƯỚC TRUYỀN THỐNG (8 ẢNH CHÍNH THỨC HVCSND)
       const hvSign = new THREE.Mesh(
         new THREE.PlaneGeometry(3.4, 2.1),
         new THREE.MeshBasicMaterial({ map: makeActionPosterCanvas('HỌC VIỆN CẢNH SÁT NHÂN DÂN', '04 PHẨM CHẤT THẾ HỆ MỚI', 'Bản lĩnh chính trị • Thể lực tinh nhuệ • Trí tuệ sắc bén • Làm chủ công nghệ', '#102340', '#8B1E24') })
@@ -2960,12 +2994,26 @@ async function init3D() {
       // Standee nữ CS 1m55 trưng bày trang trọng trong Phòng 06
       const miniNu = new THREE.Mesh(
         new THREE.PlaneGeometry(0.95, 1.82),
-        new THREE.MeshStandardMaterial({ map: loadRealTex('./assets/images/vr/standee-nu-cs.webp'), transparent: true, alphaTest: 0.2, side: THREE.DoubleSide })
+        new THREE.MeshBasicMaterial({ map: loadRealTex('./assets/images/vr/standee-nu-cs.webp'), transparent: true, alphaTest: 0.2, side: THREE.DoubleSide })
       );
       miniNu.position.set(0.45, 0.96, 0);
       miniNu.rotation.y = farFaceRotY;
       grp.add(miniNu);
       registerInteractive(miniNu, exObj);
+
+      // 8 ảnh hoạt động Học viện CSND dọc 2 tường Bắc – Nam
+      P6_GALLERY.forEach((it, idx) => {
+        const isNorth = idx < 4;
+        const col = idx % 4;
+        const px = -3.45 + col * 2.30;
+        const pz = isNorth ? -RW / 2 + 0.16 : RW / 2 - 0.16;
+        const ry = isNorth ? 0 : Math.PI;
+        const fr = new THREE.Mesh(new THREE.BoxGeometry(2.06, 1.46, 0.06), matGold);
+        fr.position.set(px, 2.65, pz); fr.rotation.y = ry; grp.add(fr);
+        const pm = new THREE.Mesh(new THREE.PlaneGeometry(1.94, 1.34), new THREE.MeshBasicMaterial({ map: loadRealTex(it.src) }));
+        pm.position.set(px, 2.65, pz + (isNorth ? 0.04 : -0.04)); pm.rotation.y = ry; grp.add(pm);
+        registerCustomAction(pm, `open-p6:${idx}`, `${it.group} — ${it.title}`);
+      });
     }
   });
 
@@ -3032,8 +3080,8 @@ async function init3D() {
     'phong-2': { x: -11.2, z: 0.0, lookAt: { x: -22.2, y: 2.25, z: 0.0 }, label: 'Phòng 02: Hành trình 75 năm (100 m²)' },
     'phong-3': { x: -11.2, z: -8.5, lookAt: { x: -22.2, y: 2.25, z: -8.5 }, label: 'Phòng 03: Bản lĩnh – Chiến công (100 m²)' },
     'phong-4': { x: 11.2, z: -8.5, lookAt: { x: 22.2, y: 2.25, z: -8.5 }, label: 'Phòng 04: Dấu ấn & Chuyển đổi số (100 m²)' },
-    'phong-5': { x: 11.4, z: 0.0, lookAt: { x: 19.2, y: 1.95, z: 0.0 }, label: 'Phòng 05: Trải nghiệm số – Hộp mica (76 m²)' },
-    'phong-6': { x: 11.4, z: 8.5, lookAt: { x: 19.2, y: 2.25, z: 8.5 }, label: 'Phòng 06: Học viện CSND (76 m²)' }
+    'phong-5': { x: 11.2, z: 0.0, lookAt: { x: 20.2, y: 1.95, z: 0.0 }, label: 'Phòng 05: Sáu điều Bác dạy & Trải nghiệm số (84 m²)' },
+    'phong-6': { x: 11.2, z: 8.5, lookAt: { x: 20.2, y: 2.25, z: 8.5 }, label: 'Phòng 06: Học viện CSND tiếp bước (84 m²)' }
   };
   const GUIDED_STEPS = [
     { id: 'gate', title: 'Cổng chào Bảo tàng 75 năm', desc: 'Chào mừng bạn đến Bảo tàng Lịch sử 75 năm Văn phòng Cơ quan CSĐT (1951 – 2026), thiết kế lấy cảm hứng từ kiến trúc trụ sở Bộ Công an.' },
@@ -3638,6 +3686,12 @@ async function init3D() {
     else if (typeof act === 'string' && act.startsWith('open-p4:')) {
       openVrPhotoModal(Number(act.slice(8)) || 0, P4_GALLERY);
     }
+    else if (typeof act === 'string' && act.startsWith('open-p5:')) {
+      openVrPhotoModal(Number(act.slice(8)) || 0, P5_GALLERY);
+    }
+    else if (typeof act === 'string' && act.startsWith('open-p6:')) {
+      openVrPhotoModal(Number(act.slice(8)) || 0, P6_GALLERY);
+    }
     else if (act === 'open-web') window.location.href = './index.html';
     else if (act === 'open-ai') window.location.href = './ai-huong-dan.html';
   }
@@ -3982,10 +4036,7 @@ async function init3D() {
   spineMesh.position.set(0, 0, -0.026);
   vr3DBookSlide.add(spineMesh);
 
-  // Đèn rọi nhẹ riêng theo sách 3D để trang sách rõ ràng kể cả khi quay lưng về đèn sảnh
-  const bookLight = new THREE.PointLight('#FFF9EE', 2.4, 4.5, 1.2);
-  bookLight.position.set(0, 0.45, 1.05);
-  vr3DBookGroup.add(bookLight);
+  // Bỏ PointLight riêng trên sách 3D (đã đủ sáng nhờ Hemisphere + AmbientLight!)
 
   // 2 trang tĩnh nền (trái & phải)
   const leftPageMat = new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: 0.62, metalness: 0.02 });
@@ -5279,6 +5330,7 @@ async function init3D() {
   const leftCam = new THREE.PerspectiveCamera();
   const rightCam = new THREE.PerspectiveCamera();
   let lastFrame = performance.now();
+  let lastMiniMapTime = 0;
   let rafId = 0;
 
   function renderScene() {
@@ -5429,7 +5481,10 @@ async function init3D() {
     }
 
     renderScene();
-    if (!state.inXR) drawMiniMap();
+    if (!state.inXR && tNow - lastMiniMapTime > 100) {
+      lastMiniMapTime = tNow;
+      drawMiniMap();
+    }
   }
 
   // Giải phóng tài nguyên GPU khi rời trang
