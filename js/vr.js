@@ -3230,12 +3230,27 @@ async function init3D() {
     {
       id: 'phong-1',
       title: 'Phòng 01: Cội nguồn lịch sử (1945 – 1979)',
-      desc: 'Từ Cách mạng Tháng Tám, ba tổ chức tiền thân, dấu mốc Phòng Chấp pháp 31/12/1951 đến 22 ảnh tư liệu quý, bục thuyết minh Chương 1 và màn hình phim CAND.',
-      narration: 'Rời sảnh chính sang cánh trái, mời bạn đến Phòng số 1: Cội nguồn lịch sử — Những dấu mốc đầu tiên. Phòng trưng bày 22 bức ảnh tư liệu quý ghi lại từ mùa Thu Cách mạng Tháng Tám 1945, ba tổ chức tiền thân Sở Liêm phóng, Sở Trinh sát, Quốc gia Tự vệ cuộc, cho đến dấu mốc lịch sử ngày 31 tháng 12 năm 1951 thành lập Phòng Chấp pháp. Phía trước là màn hình chiếu phim tư liệu CAND, bên cạnh là bục thuyết minh Chương 1 và mô hình thu nhỏ để bạn tương tác trực tiếp.',
+      desc: 'Từ Cách mạng Tháng Tám, ba tổ chức tiền thân, dấu mốc Phòng Chấp pháp 31/12/1951 đến 22 ảnh tư liệu quý, bục thuyết minh Chương 1 và màn hình phim CAND kèm 03 audio thuyết minh theo góc quay.',
+      narration: 'Kính mời các đồng chí đến với Phòng số 1: Cội nguồn lịch sử – Những dấu mốc đầu tiên. Đây là không gian mở đầu hành trình tìm hiểu lịch sử 75 năm xây dựng và trưởng thành của lực lượng Văn phòng Cơ quan Cảnh sát điều tra, từ những ngày đầu của chính quyền cách mạng đến quá trình hình thành tổ chức điều tra trong Công an nhân dân.',
       shots: [
-        { label: 'Toàn cảnh & màn hình phim', x: -10.8, z: 8.5, lookAt: { x: -21.3, y: 2.55, z: 8.5 }, duration: 1.5, hold: 6.0 },
-        { label: 'Bục thuyết minh Chương 1', x: -11.4, z: 6.2, lookAt: { x: -13.6, y: 1.45, z: 6.55 }, duration: 2.0, hold: 5.0 },
-        { label: 'Dãy ảnh tư liệu tường Nam', x: -15.6, z: 6.6, lookAt: { x: -16.8, y: 2.4, z: 12.2 }, duration: 2.2, hold: 5.0 }
+        {
+          label: 'Toàn cảnh & màn hình phim tư liệu',
+          x: -10.8, z: 8.5, lookAt: { x: -21.3, y: 2.55, z: 8.5 }, duration: 1.5, hold: 18.8,
+          audioUrl: './assets/audio/p1-goc-1.mp3',
+          narration: 'Kính mời các đồng chí đến với Phòng số 1: Cội nguồn lịch sử – Những dấu mốc đầu tiên. Đây là không gian mở đầu hành trình tìm hiểu lịch sử 75 năm xây dựng và trưởng thành của lực lượng Văn phòng Cơ quan Cảnh sát điều tra, từ những ngày đầu của chính quyền cách mạng đến quá trình hình thành tổ chức điều tra trong Công an nhân dân.'
+        },
+        {
+          label: 'Bục thuyết minh Chương 1 (1945–1951)',
+          x: -11.4, z: 6.2, lookAt: { x: -13.6, y: 1.45, z: 6.55 }, duration: 2.0, hold: 24.8,
+          audioUrl: './assets/audio/p1-goc-2.mp3',
+          narration: 'Sau thắng lợi của Cách mạng tháng Tám năm 1945, các tổ chức Công an cách mạng lần lượt được hình thành, trong đó có Sở Liêm phóng, Sở Trinh sát và Quốc gia Tự vệ cuộc. Đây chính là những tổ chức tiền thân, đặt nền móng cho quá trình xây dựng lực lượng Công an nhân dân. Một dấu mốc đặc biệt quan trọng là ngày 31 tháng 12 năm 1951, khi Phòng Chấp pháp được thành lập, đánh dấu bước phát triển trong tổ chức và hoạt động điều tra của lực lượng.'
+        },
+        {
+          label: 'Dãy 22 ảnh tư liệu lịch sử (1945–1979)',
+          x: -15.6, z: 6.6, lookAt: { x: -16.8, y: 2.4, z: 12.2 }, duration: 2.2, hold: 23.8,
+          audioUrl: './assets/audio/p1-goc-3.mp3',
+          narration: 'Dọc theo không gian trưng bày là 22 bức ảnh tư liệu quý, tái hiện những sự kiện, hoạt động và dấu ấn tiêu biểu từ năm 1945 đến năm 1979. Mỗi hình ảnh là một lát cắt lịch sử, phản ánh tinh thần kiên trung, mưu trí, dũng cảm của các thế hệ cán bộ Công an trong sự nghiệp bảo vệ chính quyền cách mạng, giữ gìn an ninh, trật tự và đấu tranh phòng, chống tội phạm. Những dấu ấn từ buổi đầu ấy đã đặt nền móng vững chắc cho hành trình 75 năm vẻ vang của lực lượng Văn phòng Cơ quan Cảnh sát điều tra.'
+        }
       ]
     },
     {
