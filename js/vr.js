@@ -2112,6 +2112,32 @@ async function init3D() {
     { src: './assets/images/vr-p1/p1-39-thanh-nga-1978.webp', group: '08 • Điểm nhấn 1978–1979', title: 'Khám nghiệm hiện trường vụ án NS Thanh Nga (1978)', caption: 'Công an TP.HCM khám nghiệm hiện trường năm 1978 – dấu mốc điều tra trọng án. Nguồn: Znews.' }
   ];
 
+  // -------------------- DỮ LIỆU 22 ẢNH TƯ LIỆU CHƯƠNG 2 (PHÒNG 02 – TẢI CỤC BỘ WEBP) --------------------
+  const P2_GALLERY = [
+    { src: './assets/images/vr-p2/p2-02-tran-quoc-hoan.webp', group: '01 • Kiện toàn tổ chức 1953', title: 'Đồng chí Trần Quốc Hoàn – Bộ trưởng Bộ Công an', caption: 'Người đặt nền móng tổ chức ngành Công an trong giai đoạn Sắc lệnh 141/SL (16/02/1953) và thành lập Vụ Chấp pháp.' },
+    { src: './assets/images/vr-p2/p2-05-nghien-cuu-ho-so-cm12.webp', group: '01 • Công tác hồ sơ', title: 'Nghiên cứu, xử lý hồ sơ nghiệp vụ', caption: 'Ảnh minh họa bối cảnh lịch sử công tác phân tích, thẩm tra tài liệu trong quá trình điều tra.' },
+    { src: './assets/images/vr-p2/p2-06-hoi-nghi-dao-tao.webp', group: '02 • Cục Chấp pháp 1961', title: 'Hội nghị cán bộ Công an kiện toàn tổ chức', caption: 'Giai đoạn chuyển Vụ Chấp pháp thành Cục Chấp pháp theo Nghị định số 132/CP năm 1961. Nguồn: Báo CAND.' },
+    { src: './assets/images/vr-p2/p2-08-cand-hai-mien.webp', group: '02 • Cục Chấp pháp 1961', title: 'CAND bảo vệ ANTT hai miền Nam – Bắc', caption: 'Hoạt động công tác của lực lượng CAND trong giai đoạn mở rộng quy mô chỉ đạo cấp Cục. Nguồn: Báo CAND.' },
+    { src: './assets/images/vr-p2/p2-10-tham-muu-1980.webp', group: '03 • Phân định 1981', title: 'Cán bộ Công an giai đoạn đầu thập niên 1980', caption: 'Bối cảnh trước và sau Nghị định số 250/CP (12/6/1981) tách Cục ANĐT và Cục CSĐT xét hỏi. Nguồn: Công an TP Cần Thơ.' },
+    { src: './assets/images/vr-p2/p2-11-chuan-bi-tai-lieu-1980.webp', group: '03 • Phân định 1981', title: 'Chuẩn bị tài liệu trước nhiệm vụ năm 1980', caption: 'Ảnh tư liệu năm 1980 minh họa tinh thần bám sát thực tiễn của lực lượng Công an. Nguồn: Công an TP Cần Thơ.' },
+    { src: './assets/images/vr-p2/p2-12-hoi-nghi-nghiep-vu-84.webp', group: '03 • Phân định 1981', title: 'Hội nghị nghiệp vụ Công an thập niên 1980', caption: 'Minh họa công tác bồi dưỡng, trao đổi nghiệp vụ sau khi phân định chuyên sâu.' },
+    { src: './assets/images/vr-p2/p2-16-bltths-1988.webp', group: '04 • Pháp luật 1988–1989', title: 'Bộ luật Tố tụng hình sự năm 1988', caption: 'Bìa ấn phẩm Luật Tố tụng hình sự Việt Nam năm 1988 (bản lưu truyền, dùng tham khảo hình thức). Nguồn: Oreka.vn.' },
+    { src: './assets/images/vr-p2/p2-19-trien-khai-dieu-tra.webp', group: '04 • Pháp luật 1988–1989', title: 'Triển khai quy định lấy lời khai, hỏi cung', caption: 'Hội nghị quán triệt quy định tố tụng và hướng dẫn nghiệp vụ điều tra hình sự.' },
+    { src: './assets/images/vr-p2/p2-20-hoi-nghi-1990s.webp', group: '05 • Hệ thống Cục–Phòng–Đội 1992', title: 'Hội nghị triển khai nhiệm vụ đầu thập niên 1990', caption: 'Giai đoạn thực hiện quyết định ngày 27/3/1992 kiện toàn mô hình 3 cấp Cục – Phòng – Đội CSĐT.' },
+    { src: './assets/images/vr-p2/p2-21-can-bo-csdt-90s.webp', group: '05 • Hệ thống Cục–Phòng–Đội 1992', title: 'Cán bộ lãnh đạo lực lượng CSĐT thời kỳ đổi mới', caption: 'Tư liệu về thế hệ chỉ huy lực lượng Cảnh sát điều tra. Nguồn: Báo An ninh Thủ đô.' },
+    { src: './assets/images/vr-p2/p2-25-dtv-go-nut-that.webp', group: '06 • Văn phòng CQCSĐT 2004', title: 'Điều tra viên gỡ nút thắt các vụ án', caption: 'Ảnh minh họa công tác xác minh, làm rõ bản chất vụ án của lực lượng điều tra. Nguồn: Báo CAND.' },
+    { src: './assets/images/vr-p2/p2-29-luat-99-2015.webp', group: '07 • Luật 99/2015 & 2018', title: 'Luật Tổ chức CQĐT hình sự số 99/2015/QH13', caption: 'Văn bản ngày 26/11/2015 (hiệu lực 01/07/2016) hoàn thiện cơ sở pháp lý hệ lực lượng điều tra.' },
+    { src: './assets/images/vr-p2/p2-30-nghi-quyet-22.webp', group: '07 • Luật 99/2015 & 2018', title: 'Quán triệt Nghị quyết 22 sắp xếp bộ máy Bộ Công an', caption: 'Triển khai chủ trương kiện toàn bộ máy tinh gọn, hiệu lực, hiệu quả năm 2018. Nguồn: HVCSND.' },
+    { src: './assets/images/vr-p2/p2-33-phan-mem-csdt.webp', group: '07 • Hiện đại hóa quản lý', title: 'Cập nhật phần mềm nghiệp vụ điều tra', caption: 'Cán bộ Văn phòng Cơ quan CSĐT ứng dụng công nghệ số nâng cao hiệu quả tham mưu, quản lý án.' },
+    { src: './assets/images/vr-p2/p2-35-la-co-dau.webp', group: '08 • Tham mưu & điều phối', title: 'Giữ vững danh hiệu Lá cờ đầu phong trào thi đua', caption: 'Biểu dương tập thể, cá nhân tiêu biểu của Văn phòng Cơ quan CSĐT Bộ Công an. Nguồn: Bộ Công an.' },
+    { src: './assets/images/vr-p2/p2-36-quy-dinh-moi-csdt.webp', group: '08 • Tham mưu & điều phối', title: 'Cán bộ Cơ quan CSĐT nghiên cứu, trao đổi hồ sơ', caption: 'Phối hợp nghiệp vụ, kiểm soát tiến độ và nâng cao chất lượng điều tra. Nguồn: Cổng TT Chính phủ.' },
+    { src: './assets/images/vr-p2/p2-37-antv-tong-ket-2025.webp', group: '08 • Tham mưu & điều phối', title: 'Toàn cảnh Hội nghị tổng kết công tác năm 2025', caption: 'Văn phòng Cơ quan CSĐT Bộ Công an tổng kết công tác năm 2025. Nguồn: ANTV.' },
+    { src: './assets/images/vr-p2/p2-38-boi-duong-hvcsnd.webp', group: '09 • Xây dựng lực lượng', title: 'Bồi dưỡng nghiệp vụ điều tra hình sự tại HVCSND', caption: 'Phối hợp đào tạo, nâng cao trình độ chuyên môn cho đội ngũ điều tra viên. Nguồn: HVCSND.' },
+    { src: './assets/images/vr-p2/p2-44-hien-mau-cand.webp', group: '10 • Xây dựng Đảng & an sinh', title: 'Tuổi trẻ Công an tham gia hiến máu nhân đạo', caption: 'Ảnh minh họa phong trào an sinh xã hội, gắn bó với Nhân dân của lực lượng CAND. Nguồn: Bộ Công an.' },
+    { src: './assets/images/vr-p2/p2-34-hoi-nghi-vp-2025.webp', group: '11 • Dấu ấn VP CQCSĐT', title: 'Tập thể VP CQCSĐT tại Hội nghị tổng kết 2024–2025', caption: 'Tập thể lãnh đạo, cán bộ Văn phòng Cơ quan Cảnh sát điều tra Bộ Công an. Nguồn: Bộ Công an.' },
+    { src: './assets/images/vr-p2/p2-48-74-nam-vp.webp', group: '11 • Dấu ấn VP CQCSĐT', title: 'Đại hội Đảng bộ VP CQCSĐT nhiệm kỳ 2025 – 2030', caption: 'Các thế hệ cán bộ, chiến sĩ đoàn kết, kế thừa truyền thống 75 năm vẻ vang.' }
+  ];
+
   // -------------------- HỆ THỐNG 06 PHÒNG CHUYÊN ĐỀ KHÉP KÍN MỞ RỘNG --------------------
   const EXT_DATA = window.MUSEUM_EXTENDED || {};
   const ROOM_SPEC = [
@@ -2122,16 +2148,10 @@ async function init3D() {
       accent: PALETTE.red, floorTint: '#ECE6DA', wallPhotos: []
     },
     {
-      id: 'phong-2', num: 'PHÒNG 02', short: 'P.02', side: -1, cz: 0.0, rd: 9.5, rw: 8.0, rh: 5.8,
-      title: 'Hành trình 75 năm',
-      guide: 'Từ Sắc lệnh 141-SL (16/02/1953), Nghị định 132/CP (1961), Nghị định 250/CP (12/06/1981), BLTTHS (1988), Pháp lệnh 23/2004 (20/08/2004) đến Luật Tổ chức CQĐT 99/2015/QH13 (hiệu lực 01/07/2016). Trưng bày Tranh 1 & Sách ảnh 56 trang.',
-      accent: PALETTE.navy, floorTint: '#E8ECF2',
-      wallPhotos: [
-        { img: './assets/images/photos/moc-05-law.jpg', title: 'Nhà Quốc hội Việt Nam' },
-        { img: './assets/images/timeline-real/moc05-cothidua.webp', title: 'Đón nhận Cờ thi đua Chính phủ' },
-        { img: './assets/images/timeline-real/moc06-cover.webp', title: 'Tư liệu Chuyên án Năm Cam' },
-        { img: './assets/images/timeline-real/moc07-cover.webp', title: 'Phiên tòa đại án PVN/PVC' }
-      ]
+      id: 'phong-2', num: 'PHÒNG 02', short: 'P.02', side: -1, cz: 0.0, rd: 12.5, rw: 8.0, rh: 5.8,
+      title: 'Hành trình 75 năm – Dòng chảy tổ chức',
+      guide: 'Phòng mở rộng 100 m² đặt chính giữa bức Tranh 1 (“75 năm – Dòng chảy tổ chức qua các thời kỳ”), Bục Thuyết minh Chương 2 (kèm audio gốc ?page=57), Bục Sách ảnh 56 trang, Sơ đồ tổ chức 3 cấp 1992 – Trục pháp lý 1988→1989 và 22 ảnh tư liệu từ Sắc lệnh 141/SL (1953) đến nay.',
+      accent: PALETTE.navy, floorTint: '#E8ECF2', wallPhotos: []
     },
     {
       id: 'phong-3', num: 'PHÒNG 03', short: 'P.03', side: -1, cz: -8.5, rd: 9.5, rw: 8.0, rh: 5.8,
@@ -2291,7 +2311,7 @@ async function init3D() {
     const rCeil = new THREE.Mesh(new THREE.PlaneGeometry(RD, RW), matCeiling);
     rCeil.rotation.x = Math.PI / 2; rCeil.position.y = RH; grp.add(rCeil);
 
-    const lightOffsets = rm.id === 'phong-1' ? [-3.4, 0, 3.4] : [-2.4, 2.4];
+    const lightOffsets = rm.id === 'phong-2' ? [-3.8, 0, 3.8] : (rm.id === 'phong-1' ? [-3.4, 0, 3.4] : [-2.4, 2.4]);
     lightOffsets.forEach(lx => {
       const lp = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.15), matLightPanel);
       lp.rotation.x = Math.PI / 2; lp.position.set(lx, RH - 0.02, 0); grp.add(lp);
@@ -2407,34 +2427,166 @@ async function init3D() {
         addP1Photo(10 + i, px, py, RW / 2 - 0.16, Math.PI, 1.76, 1.24);
       }
     } else if (rm.id === 'phong-2') {
-      // PHÒNG 02: TRANH 1 (Dòng chảy tổ chức) + SÁCH ẢNH 56 TRANG
-      const t1Frame = new THREE.Mesh(new THREE.BoxGeometry(0.12, 3.16, 2.16), matGold);
-      t1Frame.position.set(farInX, 2.45, 0);
-      grp.add(t1Frame);
-      const t1Mesh = new THREE.Mesh(
-        new THREE.PlaneGeometry(1.98, 2.97),
-        new THREE.MeshStandardMaterial({ map: loadRealTex('./assets/images/vr/tranh-01.webp'), roughness: 0.42 })
-      );
-      t1Mesh.position.set(farInX - rm.side * 0.08, 2.45, 0);
-      t1Mesh.rotation.y = farFaceRotY;
-      grp.add(t1Mesh);
-      registerInteractive(t1Mesh, exObj);
+      // PHÒNG 02 (100 m²): TRANH 1 Ở GIỮA + SƠ ĐỒ 3 CẤP 1992 + SÁCH ẢNH 56 TRANG + BỤC THUYẾT MINH CHƯƠNG 2 (?page=57) + 22 ẢNH TƯ LIỆU
+      // Helper vẽ bảng Sơ đồ tổ chức 3 cấp 1992 & Trục pháp lý 1988 -> 1989 trên tường hậu
+      function makeP2OrgChartCanvas() {
+        const c = document.createElement('canvas');
+        c.width = 1400; c.height = 820;
+        const ctx = c.getContext('2d');
+        const g = ctx.createLinearGradient(0, 0, 1400, 820);
+        g.addColorStop(0, '#0D1E38'); g.addColorStop(1, '#1B365D');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, 1400, 820);
+        ctx.strokeStyle = '#E5C466'; ctx.lineWidth = 10; ctx.strokeRect(18, 18, 1364, 784);
+        drawDongSonOnCtx(ctx, 700, 410, 290, 'rgba(229,196,102,0.08)');
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#E5C466'; ctx.font = '800 32px "Be Vietnam Pro", Arial, sans-serif';
+        ctx.fillText('MÔ HÌNH TỔ CHỨC 3 CẤP (27/3/1992) & TRỤC PHÁP LÝ (1988 – 1989)', 700, 88);
 
-      // Bục đọc Sách ảnh 56 trang trung tâm phòng 02
+        // 3 hộp tổ chức xếp dọc có mũi tên nối
+        const tiers = [
+          { y: 195, w: 680, bg: '#8B1E24', label: 'CỤC CẢNH SÁT ĐIỀU TRA', sub: 'Cấp Trung ương' },
+          { y: 345, w: 680, bg: '#1E3A8A', label: 'PHÒNG CẢNH SÁT ĐIỀU TRA', sub: 'Cấp tỉnh' },
+          { y: 495, w: 680, bg: '#0F4C5C', label: 'ĐỘI CẢNH SÁT ĐIỀU TRA', sub: 'Cấp huyện' }
+        ];
+        tiers.forEach((tr, ti) => {
+          const x = 700 - tr.w / 2;
+          ctx.fillStyle = tr.bg; ctx.fillRect(x, tr.y - 48, tr.w, 96);
+          ctx.strokeStyle = '#E5C466'; ctx.lineWidth = 4; ctx.strokeRect(x, tr.y - 48, tr.w, 96);
+          ctx.fillStyle = '#FFFFFF'; ctx.font = '800 34px "Be Vietnam Pro", Arial, sans-serif';
+          ctx.fillText(tr.label, 700, tr.y - 11);
+          ctx.fillStyle = '#FDE68A'; ctx.font = '600 24px "Be Vietnam Pro", Arial, sans-serif';
+          ctx.fillText(tr.sub, 700, tr.y + 26);
+          if (ti < 2) {
+            ctx.fillStyle = '#E5C466'; ctx.font = '800 38px Arial, sans-serif';
+            ctx.fillText('↓', 700, tr.y + 75);
+          }
+        });
+
+        // Trục thời gian pháp lý 1988 -> 1989 -> 2004 -> 2015 ở phía dưới
+        ctx.strokeStyle = '#E5C466'; ctx.lineWidth = 5;
+        ctx.beginPath(); ctx.moveTo(140, 675); ctx.lineTo(1260, 675); ctx.stroke();
+        const nodes = [
+          { x: 190, yr: '28/6/1988', txt: 'BLTTHS đầu tiên' },
+          { x: 520, yr: '04/4/1989', txt: 'Pháp lệnh ĐTHS' },
+          { x: 860, yr: '20/8/2004', txt: 'Pháp lệnh 23/2004' },
+          { x: 1200, yr: '26/11/2015', txt: 'Luật 99/2015/QH13' }
+        ];
+        nodes.forEach(nd => {
+          ctx.fillStyle = '#E5C466'; ctx.beginPath(); ctx.arc(nd.x, 675, 13, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#FFFFFF'; ctx.font = '800 25px "Be Vietnam Pro", Arial, sans-serif';
+          ctx.fillText(nd.yr, nd.x, 634);
+          ctx.fillStyle = '#CBD5E1'; ctx.font = '600 22px "Be Vietnam Pro", Arial, sans-serif';
+          ctx.fillText(nd.txt, nd.x, 720);
+        });
+        ctx.fillStyle = '#94A3B8'; ctx.font = 'italic 20px "Be Vietnam Pro", Arial, sans-serif';
+        ctx.fillText('Minh họa mô hình tổ chức lịch sử; không phải sơ đồ tổ chức hiện hành.', 700, 772);
+        const t = new THREE.CanvasTexture(c);
+        t.colorSpace = THREE.SRGBColorSpace;
+        t.anisotropy = maxAniso;
+        return t;
+      }
+
+      // Bảng Sơ đồ 3 cấp trên tường hậu + 2 ảnh đặc biệt hai bên (p2-34 & p2-48)
+      const orgFrame = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.66, 4.44), matGold);
+      orgFrame.position.set(farInX, 2.75, 0);
+      grp.add(orgFrame);
+      const orgMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(4.20, 2.46),
+        new THREE.MeshBasicMaterial({ map: makeP2OrgChartCanvas() })
+      );
+      orgMesh.position.set(farInX - rm.side * 0.09, 2.75, 0);
+      orgMesh.rotation.y = farFaceRotY;
+      grp.add(orgMesh);
+      registerCustomAction(orgMesh, 'open-script-2', 'Xem Sơ đồ & Thuyết minh Chương 2 (Tranh 1 • ?page=57)');
+
+      // Helper gắn ảnh tư liệu Chương 2 bấm phóng to + chú thích
+      const addP2Photo = (idx, x, y, z, rotY, w, h) => {
+        const it = P2_GALLERY[idx];
+        if (!it) return;
+        const fr = new THREE.Mesh(new THREE.BoxGeometry(w + 0.11, h + 0.11, 0.06), matGold);
+        fr.position.set(x, y, z); fr.rotation.y = rotY; grp.add(fr);
+        const pm = new THREE.Mesh(
+          new THREE.PlaneGeometry(w, h),
+          new THREE.MeshStandardMaterial({ map: loadRealTex(it.src), roughness: 0.45 })
+        );
+        pm.position.set(x + Math.sin(rotY) * 0.04, y, z + Math.cos(rotY) * 0.04);
+        pm.rotation.y = rotY;
+        grp.add(pm);
+        registerCustomAction(pm, `open-p2:${idx}`, `${it.group} — ${it.title}`);
+      };
+
+      // 2 ảnh tập thể VP CQCSĐT đặc biệt hai bên tường hậu
+      addP2Photo(20, farInX - rm.side * 0.04, 2.75, -3.05, farFaceRotY, 1.54, 1.06); // Hội nghị tổng kết 2024–2025
+      addP2Photo(21, farInX - rm.side * 0.04, 2.75, 3.05, farFaceRotY, 1.54, 1.06);  // Đại hội Đảng bộ VP 2025–2030
+
+      // 10 ảnh tường Bắc (2×5) + 10 ảnh tường Nam (2×5) trải dọc chiều sâu 12.5m
+      for (let i = 0; i < 10; i++) {
+        const col = i % 5;
+        const row = Math.floor(i / 5);
+        const px = -4.60 + col * 2.30;
+        const py = row === 0 ? 3.55 : 1.72;
+        addP2Photo(i, px, py, -RW / 2 + 0.16, 0, 1.88, 1.30);
+      }
+      for (let i = 0; i < 10; i++) {
+        const col = i % 5;
+        const row = Math.floor(i / 5);
+        const px = -4.60 + col * 2.30;
+        const py = row === 0 ? 3.55 : 1.72;
+        addP2Photo(10 + i, px, py, RW / 2 - 0.16, Math.PI, 1.88, 1.30);
+      }
+
+      // ---- ĐIỂM NHẤN TRUNG TÂM: TRANH 1 ĐẶT Ở GIỮA PHÒNG (2 MẶT, VIỀN VÀNG ĐỎ ĐÔ) ----
+      const t1Ped = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.56, 2.52), matCrimson);
+      t1Ped.position.set(-0.35, 0.28, 0);
+      grp.add(t1Ped);
+      const t1PedTrim = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.06, 2.60), matGoldLight);
+      t1PedTrim.position.set(-0.35, 0.58, 0);
+      grp.add(t1PedTrim);
+      const t1Frame = new THREE.Mesh(new THREE.BoxGeometry(0.16, 3.30, 2.26), matGold);
+      t1Frame.position.set(-0.35, 2.26, 0);
+      grp.add(t1Frame);
+      const t1Mat = new THREE.MeshStandardMaterial({ map: loadRealTex('./assets/images/vr/tranh-01.webp'), roughness: 0.4 });
+      const t1Front = new THREE.Mesh(new THREE.PlaneGeometry(2.08, 3.12), t1Mat);
+      t1Front.position.set(-0.26, 2.26, 0);
+      t1Front.rotation.y = Math.PI / 2; // hướng về phía cửa Sảnh đón khách
+      grp.add(t1Front);
+      const t1Back = new THREE.Mesh(new THREE.PlaneGeometry(2.08, 3.12), t1Mat);
+      t1Back.position.set(-0.44, 2.26, 0);
+      t1Back.rotation.y = -Math.PI / 2; // xem rõ cả khi đi ra phía sau!
+      grp.add(t1Back);
+      const t1Label = 'Tranh 1: Dòng chảy tổ chức • Mở bài thuyết minh (?page=57)';
+      registerCustomAction(t1Front, 'open-script-2', t1Label);
+      registerCustomAction(t1Back, 'open-script-2', t1Label);
+
+      // Bục đọc Sách ảnh 56 trang (bên trái lối vào Phòng 02)
       const ped = new THREE.Mesh(new THREE.BoxGeometry(0.86, 1.02, 1.16), matNavy);
-      ped.position.set(0.35, 0.51, 0);
+      ped.position.set(3.25, 0.51, -2.15);
       grp.add(ped);
       const pedTop = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.06, 1.26), matGoldLight);
-      pedTop.position.set(0.35, 1.04, 0);
+      pedTop.position.set(3.25, 1.04, -2.15);
       grp.add(pedTop);
       const r2Book = new THREE.Mesh(
         new THREE.BoxGeometry(0.68, 0.06, 0.96),
         new THREE.MeshStandardMaterial({ map: loadRealTex('./assets/images/sach-anh/trang-01.webp'), roughness: 0.5 })
       );
-      r2Book.position.set(0.35, 1.14, 0);
+      r2Book.position.set(3.25, 1.14, -2.15);
       r2Book.rotation.z = -0.28;
       grp.add(r2Book);
       registerCustomAction(r2Book, 'open-book', 'Mở Sách ảnh 56 trang (FlipHTML5 / Lật 3D)');
+
+      // Bục Thuyết minh Chương 2 & Tranh 1 (bên phải lối vào Phòng 02, tích hợp audio gốc ?page=57)
+      const sc2Ped = new THREE.Mesh(new THREE.BoxGeometry(0.82, 1.02, 1.24), matNavy);
+      sc2Ped.position.set(3.25, 0.51, 2.15);
+      grp.add(sc2Ped);
+      const sc2Plaque = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.22, 0.78),
+        new THREE.MeshBasicMaterial({ map: makeActionPosterCanvas('THUYẾT MINH CHƯƠNG 2', 'Tranh 1 • ?page=57', 'Nghe audio gốc & đọc toàn văn', '#102340', '#8B1E24') })
+      );
+      sc2Plaque.position.set(2.82, 1.44, 2.15);
+      sc2Plaque.rotation.y = farFaceRotY;
+      grp.add(sc2Plaque);
+      registerCustomAction(sc2Ped, 'open-script-2', 'Đọc & nghe Thuyết minh Chương 2 + Tranh 1 (?page=57)');
+      registerCustomAction(sc2Plaque, 'open-script-2', 'Đọc & nghe Thuyết minh Chương 2 + Tranh 1 (?page=57)');
     } else if (rm.id === 'phong-3') {
       // PHÒNG 03: TRANH 2 (BẢN LĨNH – CHIẾN CÔNG) + 02 BỘ THẺ (36 Chiến công + 36 Lãnh đạo)
       const t2Frame = new THREE.Mesh(new THREE.BoxGeometry(0.12, 3.16, 2.16), matGold);
@@ -2646,7 +2798,7 @@ async function init3D() {
     gate: { x: 0, z: 26.2, lookAt: { x: 0, y: 5.2, z: 13.8 }, label: 'Cổng chào Bảo tàng' },
     lobby: { x: 0, z: 8.8, lookAt: { x: 0, y: 1.85, z: -0.4 }, label: 'Sảnh trung tâm – Mô hình 75 năm' },
     'phong-1': { x: -11.4, z: 8.5, lookAt: { x: -21.2, y: 2.35, z: 8.5 }, label: 'Phòng 01: Cội nguồn lịch sử (92 m²)' },
-    'phong-2': { x: -11.4, z: 0.0, lookAt: { x: -19.2, y: 2.25, z: 0.0 }, label: 'Phòng 02: Hành trình 75 năm (76 m²)' },
+    'phong-2': { x: -11.4, z: 0.0, lookAt: { x: -16.6, y: 2.25, z: 0.0 }, label: 'Phòng 02: Hành trình 75 năm (100 m²)' },
     'phong-3': { x: -11.4, z: -8.5, lookAt: { x: -19.2, y: 2.15, z: -8.5 }, label: 'Phòng 03: Bản lĩnh – Chiến công (76 m²)' },
     'phong-4': { x: 11.4, z: -8.5, lookAt: { x: 19.2, y: 2.25, z: -8.5 }, label: 'Phòng 04: Chuyển đổi số (76 m²)' },
     'phong-5': { x: 11.4, z: 0.0, lookAt: { x: 19.2, y: 1.95, z: 0.0 }, label: 'Phòng 05: Trải nghiệm số – Hộp mica (76 m²)' },
@@ -3007,26 +3159,102 @@ async function init3D() {
   ];
   const CH1_SPEAK_FULL = CH1_SECTIONS.map(s => `${s.heading}. ${s.text}`).join(' ');
 
+  const CH2_SECTIONS = [
+    {
+      heading: 'Thuyết minh gốc – Tranh trưng bày số 1 (?page=57): 75 năm – Dòng chảy tổ chức qua các thời kỳ',
+      text: 'Bức tranh đầu tiên đưa chúng ta đi dọc hành trình 75 năm xây dựng, chiến đấu và trưởng thành của lực lượng Văn phòng Cơ quan Cảnh sát điều tra. Dòng chảy xuyên suốt ở trung tâm kết nối các dấu mốc lịch sử qua từng thời kỳ – dù tên gọi và mô hình tổ chức nhiều lần thay đổi theo yêu cầu nhiệm vụ, mạch nguồn truyền thống vẫn luôn được gìn giữ, kế thừa và phát huy.'
+    },
+    {
+      heading: 'Giai đoạn 1951 – 1961: Thành lập Phòng Chấp pháp, Vụ & Cục Chấp pháp',
+      text: 'Mở ra ngày 31/12/1951 khi Bộ Nội vụ quyết nghị thành lập Phòng Chấp pháp thuộc Ty Bảo vệ chính trị, Nha Công an Trung ương. Ngày 16/02/1953, theo Sắc lệnh số 141/SL của Chủ tịch Hồ Chí Minh, Nha Công an đổi thành Thứ Bộ Công an; hình thành Vụ Chấp pháp (sau là Vụ Chấp pháp và Lao cải). Năm 1955 tách thành Phòng Chấp pháp làm nhiệm vụ điều tra và Vụ Lao cải quản lý trại giam. Tháng 4/1957 trực thuộc Bộ Công an, nâng lên Vụ Chấp pháp (28/8/1959) và chuyển thành Cục Chấp pháp theo Nghị định số 132/CP (29/9/1961).'
+    },
+    {
+      heading: 'Giai đoạn 1981 – 2004: Phân định, pháp chế hóa & xác lập Văn phòng CQCSĐT',
+      text: 'Ngày 12/6/1981, Nghị định số 250/CP tách Cục Chấp pháp thành Cục An ninh điều tra xét hỏi và Cục Cảnh sát điều tra xét hỏi. Hệ thống pháp luật hoàn thiện với Bộ luật Tố tụng hình sự đầu tiên (28/6/1988) và Pháp lệnh Tổ chức điều tra hình sự (04/4/1989). Ngày 27/3/1992 kiện toàn mô hình 3 cấp Cục – Phòng – Đội Cảnh sát điều tra. Ngày 20/8/2004 ban hành Pháp lệnh số 23/2004/PL-UBTVQH11; từ 01/10/2004 đổi tên thành Văn phòng Cơ quan Cảnh sát điều tra.'
+    },
+    {
+      heading: 'Giai đoạn 2015 – 2026: Hội nhập, đổi mới & vinh danh Anh hùng LLVTND',
+      text: 'Luật Tổ chức cơ quan điều tra hình sự số 99/2015/QH13 (26/11/2015, hiệu lực 01/07/2016) tiếp tục hoàn thiện cơ sở pháp lý. Ngày 06/8/2018 (Nghị định 01/2018), Văn phòng Cơ quan CSĐT trực thuộc Bộ Công an đồng thời đảm nhiệm Văn phòng INTERPOL Việt Nam. Ngày 01/3/2025 kiện toàn mô hình hai cấp (Bộ – tỉnh). Ngày 05/12/2026 vinh dự được Chủ tịch nước tặng danh hiệu Anh hùng LLVTND, nối tiếp bảng vàng 2015–2025: 2 Huân chương Quân công, 4 Huân chương Chiến công hạng Nhất, 6 Cờ thi đua Chính phủ và 10 Cờ thi đua Bộ Công an.'
+    },
+    {
+      heading: 'Vai trò tham mưu, xây dựng lực lượng & hoạt động an sinh xã hội',
+      text: 'Bên cạnh công tác tham mưu, tổng hợp, hướng dẫn, kiểm tra và điều phối hoạt động điều tra trên toàn quốc, lực lượng luôn chú trọng rèn luyện bản lĩnh chính trị, trình độ chuyên môn, kỷ luật công tác, xây dựng Đảng, hiến máu nhân đạo và chăm lo an sinh xã hội – luôn đoàn kết, trách nhiệm và gắn bó mật thiết với Nhân dân.'
+    }
+  ];
+  const SCRIPT_DATA = {
+    ch1: {
+      badge: 'Phòng 01 • Toàn văn tóm tắt theo thuyết minh gốc',
+      title: 'Chương 1: Cội nguồn lịch sử (1945 – 1979)',
+      sections: CH1_SECTIONS,
+      audioUrl: '',
+      extUrl: ''
+    },
+    ch2: {
+      badge: 'Phòng 02 • Chương 2 & Tranh trưng bày số 1 (page=57)',
+      title: '75 năm – Dòng chảy tổ chức qua các thời kỳ',
+      sections: CH2_SECTIONS,
+      audioUrl: 'https://tailetuan145-ui.github.io/thuyet-minh-sach-anh/assets/audio/page-57.mp3',
+      extUrl: 'https://tailetuan145-ui.github.io/thuyet-minh-sach-anh/?page=57'
+    }
+  };
+
   const vrScriptModal = document.getElementById('vrScriptModal');
+  const vrScriptBadge = document.getElementById('vrScriptBadge');
+  const vrScriptTitle = document.getElementById('vrScriptTitle');
+  const vrScriptAudioWrap = document.getElementById('vrScriptAudioWrap');
+  const vrScriptAudio = document.getElementById('vrScriptAudio');
+  const vrScriptExtLink = document.getElementById('vrScriptExtLink');
   const vrScriptBody = document.getElementById('vrScriptBody');
   const vrScriptSpeakBtn = document.getElementById('vrScriptSpeakBtn');
+  let activeScriptKey = 'ch1';
 
-  function openVrScriptModal() {
+  vrScriptAudio?.addEventListener('play', () => {
+    stopSpeech();
+    if (vrScriptSpeakBtn) vrScriptSpeakBtn.textContent = '🔊 Nghe thuyết minh';
+    if (window.__vrMusicPause) window.__vrMusicPause();
+  });
+
+  function openVrScriptModal(key = 'ch1') {
     if (!vrScriptModal) return;
     clearHover();
-    if (vrScriptBody && !vrScriptBody.dataset.loaded) {
-      vrScriptBody.innerHTML = CH1_SECTIONS.map(s => `
+    activeScriptKey = SCRIPT_DATA[key] ? key : 'ch1';
+    const d = SCRIPT_DATA[activeScriptKey];
+    if (vrScriptBadge) vrScriptBadge.textContent = d.badge;
+    if (vrScriptTitle) vrScriptTitle.textContent = d.title;
+    if (vrScriptBody) {
+      vrScriptBody.innerHTML = d.sections.map(s => `
         <section class="rounded-xl bg-white border border-cand-gold/35 p-4 shadow-sm">
           <h4 class="font-serif font-bold text-cand-navy text-base mb-1.5">${escapeHtml(s.heading)}</h4>
           <p class="text-slate-700 leading-relaxed">${escapeHtml(s.text)}</p>
         </section>
       `).join('');
-      vrScriptBody.dataset.loaded = '1';
+      vrScriptBody.scrollTop = 0;
     }
+    if (vrScriptAudioWrap && vrScriptAudio) {
+      if (d.audioUrl) {
+        vrScriptAudio.src = d.audioUrl;
+        vrScriptAudioWrap.classList.remove('hidden');
+      } else {
+        vrScriptAudio.pause();
+        vrScriptAudio.removeAttribute('src');
+        vrScriptAudioWrap.classList.add('hidden');
+      }
+    }
+    if (vrScriptExtLink) {
+      if (d.extUrl) {
+        vrScriptExtLink.href = d.extUrl;
+        vrScriptExtLink.classList.remove('hidden');
+      } else {
+        vrScriptExtLink.classList.add('hidden');
+      }
+    }
+    stopSpeech();
+    if (vrScriptSpeakBtn) vrScriptSpeakBtn.textContent = '🔊 Nghe thuyết minh';
     vrScriptModal.classList.add('is-open');
   }
   function closeVrScriptModal() {
     stopSpeech();
+    if (vrScriptAudio) { vrScriptAudio.pause(); }
     if (vrScriptSpeakBtn) vrScriptSpeakBtn.textContent = '🔊 Nghe thuyết minh';
     vrScriptModal?.classList.remove('is-open');
   }
@@ -3034,44 +3262,49 @@ async function init3D() {
   document.getElementById('vrScriptOkBtn')?.addEventListener('click', closeVrScriptModal);
   vrScriptModal?.addEventListener('click', e => { if (e.target === vrScriptModal) closeVrScriptModal(); });
   vrScriptSpeakBtn?.addEventListener('click', () => {
+    if (vrScriptAudio && !vrScriptAudio.paused) vrScriptAudio.pause();
     if (isSpeaking) {
       stopSpeech();
       vrScriptSpeakBtn.textContent = '🔊 Nghe thuyết minh';
       return;
     }
+    const d = SCRIPT_DATA[activeScriptKey] || SCRIPT_DATA.ch1;
+    const textAll = d.sections.map(s => `${s.heading}. ${s.text}`).join(' ');
     speakText(
-      `Chương 1: Cội nguồn lịch sử (1945 đến 1979). ${CH1_SPEAK_FULL}`,
+      `${d.title}. ${textAll}`,
       () => { vrScriptSpeakBtn.textContent = '⏹ Dừng đọc'; },
       () => { vrScriptSpeakBtn.textContent = '🔊 Nghe thuyết minh'; }
     );
   });
 
-  // ---- MODAL PHÓNG TO 22 ẢNH TƯ LIỆU (PHÒNG 01) ----
+  // ---- MODAL PHÓNG TO ẢNH TƯ LIỆU (DÙNG CHUNG PHÒNG 01 & PHÒNG 02) ----
   const vrPhotoModal = document.getElementById('vrPhotoModal');
+  let activePhotoGallery = P1_GALLERY;
   let vrPhotoIdx = 0;
 
   function renderVrPhoto() {
-    const it = P1_GALLERY[vrPhotoIdx];
+    const it = activePhotoGallery[vrPhotoIdx];
     if (!it || !vrPhotoModal) return;
     const gEl = document.getElementById('vrPhotoGroup');
     const tEl = document.getElementById('vrPhotoTitle');
     const iEl = document.getElementById('vrPhotoImg');
     const cEl = document.getElementById('vrPhotoCaption');
-    if (gEl) gEl.textContent = `${it.group}  •  Ảnh ${vrPhotoIdx + 1} / ${P1_GALLERY.length}`;
+    if (gEl) gEl.textContent = `${it.group}  •  Ảnh ${vrPhotoIdx + 1} / ${activePhotoGallery.length}`;
     if (tEl) tEl.textContent = it.title;
     if (iEl) { iEl.src = it.src; iEl.alt = it.title; }
     if (cEl) cEl.textContent = it.caption;
   }
-  function openVrPhotoModal(idx = 0) {
-    if (!P1_GALLERY.length || !vrPhotoModal) return;
+  function openVrPhotoModal(idx = 0, list = P1_GALLERY) {
+    if (!list.length || !vrPhotoModal) return;
     clearHover();
-    vrPhotoIdx = ((idx % P1_GALLERY.length) + P1_GALLERY.length) % P1_GALLERY.length;
+    activePhotoGallery = list;
+    vrPhotoIdx = ((idx % list.length) + list.length) % list.length;
     renderVrPhoto();
     vrPhotoModal.classList.add('is-open');
   }
   function stepVrPhoto(delta) {
-    if (!P1_GALLERY.length) return;
-    vrPhotoIdx = (vrPhotoIdx + delta + P1_GALLERY.length) % P1_GALLERY.length;
+    if (!activePhotoGallery.length) return;
+    vrPhotoIdx = (vrPhotoIdx + delta + activePhotoGallery.length) % activePhotoGallery.length;
     renderVrPhoto();
   }
   function closeVrPhotoModal() {
@@ -3088,9 +3321,13 @@ async function init3D() {
     else if (act === 'open-deck-battle') openVrDeckModal('battle');
     else if (act === 'open-deck-leader') openVrDeckModal('leader');
     else if (act === 'open-quiz') openVrQuizModal();
-    else if (act === 'open-script') openVrScriptModal();
+    else if (act === 'open-script') openVrScriptModal('ch1');
+    else if (act === 'open-script-2') openVrScriptModal('ch2');
     else if (typeof act === 'string' && act.startsWith('open-p1:')) {
-      openVrPhotoModal(Number(act.slice(8)) || 0);
+      openVrPhotoModal(Number(act.slice(8)) || 0, P1_GALLERY);
+    }
+    else if (typeof act === 'string' && act.startsWith('open-p2:')) {
+      openVrPhotoModal(Number(act.slice(8)) || 0, P2_GALLERY);
     }
     else if (act === 'open-web') window.location.href = './index.html';
     else if (act === 'open-ai') window.location.href = './ai-huong-dan.html';
@@ -4165,8 +4402,8 @@ async function init3D() {
     const w = mapCanvas.width;
     const h = mapCanvas.height;
     const pad = 14;
-    // Toàn mặt bằng mở rộng: x ∈ [-22.4, +20.4] (42.8m), z ∈ [-13.8, +26.4] (40.2m)
-    const minX = -22.5; const spanX = 43.2;
+    // Toàn mặt bằng mở rộng: x ∈ [-23.6, +20.7] (44.3m), z ∈ [-13.8, +26.4] (40.2m)
+    const minX = -23.6; const spanX = 44.3;
     const minZ = -13.8; const spanZ = 40.4;
     const scale = Math.min((w - pad * 2) / spanX, (h - pad * 2) / spanZ);
     const ox = (w - spanX * scale) / 2;

@@ -497,19 +497,26 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL THUYẾT MINH CHƯƠNG 1 (PHÒNG 01) ==================== -->
-  <div id="vrScriptModal" class="vr-sub-modal" role="dialog" aria-modal="true" aria-label="Thuyết minh Chương 1 – Cội nguồn lịch sử">
+  <!-- ==================== MODAL THUYẾT MINH CHƯƠNG 1 & CHƯƠNG 2 (PHÒNG 01 & PHÒNG 02) ==================== -->
+  <div id="vrScriptModal" class="vr-sub-modal" role="dialog" aria-modal="true" aria-label="Thuyết minh bảo tàng">
     <div class="vr-sub-panel max-w-3xl max-h-[88dvh]">
       <div class="vr-sub-head">
-        <div>
-          <span class="text-[10px] font-extrabold uppercase tracking-wider text-cand-gold-light">Phòng 01 • Toàn văn tóm tắt theo thuyết minh gốc</span>
-          <h3 class="font-serif text-base sm:text-lg font-bold text-white">Chương 1: Cội nguồn lịch sử (1945 – 1979)</h3>
+        <div class="min-w-0">
+          <span id="vrScriptBadge" class="text-[10px] font-extrabold uppercase tracking-wider text-cand-gold-light">Phòng 01 • Toàn văn tóm tắt theo thuyết minh gốc</span>
+          <h3 id="vrScriptTitle" class="font-serif text-base sm:text-lg font-bold text-white truncate">Chương 1: Cội nguồn lịch sử (1945 – 1979)</h3>
         </div>
         <button id="vrScriptCloseBtn" type="button" class="vr-music-close" aria-label="Đóng thuyết minh">✕</button>
       </div>
+      <div id="vrScriptAudioWrap" class="hidden px-5 py-3 bg-[#102340] border-b border-cand-gold/30 flex flex-col sm:flex-row sm:items-center gap-2 shrink-0">
+        <span class="text-xs font-bold text-cand-gold-light shrink-0">🎧 Audio gốc Tranh 1:</span>
+        <audio id="vrScriptAudio" controls preload="none" class="w-full h-9"></audio>
+      </div>
       <div id="vrScriptBody" class="p-5 overflow-y-auto flex-1 bg-cand-cream text-slate-800 text-sm leading-relaxed space-y-3"></div>
-      <div class="px-5 py-3 bg-white border-t border-slate-200 flex items-center justify-between gap-2 shrink-0">
-        <button id="vrScriptSpeakBtn" type="button" class="px-4 py-2 rounded-xl bg-cand-red hover:bg-red-800 text-white text-xs sm:text-sm font-bold transition">🔊 Nghe thuyết minh</button>
+      <div class="px-5 py-3 bg-white border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="vrScriptSpeakBtn" type="button" class="px-4 py-2 rounded-xl bg-cand-red hover:bg-red-800 text-white text-xs sm:text-sm font-bold transition">🔊 Nghe thuyết minh</button>
+          <a id="vrScriptExtLink" href="https://tailetuan145-ui.github.io/thuyet-minh-sach-anh/?page=57" target="_blank" rel="noopener noreferrer" class="hidden px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-cand-navy border border-cand-gold/60 text-xs sm:text-sm font-bold transition">Mở bài gốc (?page=57) ↗</a>
+        </div>
         <button id="vrScriptOkBtn" type="button" class="px-4 py-2 rounded-xl bg-cand-navy text-white text-xs sm:text-sm font-bold hover:bg-cand-navy-dark transition">Đóng</button>
       </div>
     </div>
@@ -545,6 +552,6 @@
   <script src="./js/data.js"></script>
   <script src="./js/extended-data.js"></script>
   <script src="./js/vendor/page-flip.browser.js"></script>
-  <script type="module" src="./js/vr.js?v=20261230f"></script>
+  <script type="module" src="./js/vr.js?v=20261230g"></script>
 </body>
 </html>
