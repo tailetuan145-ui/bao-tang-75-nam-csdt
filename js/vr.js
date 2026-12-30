@@ -1075,8 +1075,8 @@ async function init3D() {
   const textureLoader = new THREE.TextureLoader();
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#E9E4DA');
-  scene.fog = new THREE.Fog('#E9E4DA', 24, 42);
+  scene.background = new THREE.Color('#CBE0F4');
+  scene.fog = new THREE.Fog('#DCE8F4', 28, 58);
 
   // CameraRig bọc camera để tương thích hoàn toàn 6DoF WebXR trên Meta Quest 2
   const cameraRig = new THREE.Group();
@@ -1282,55 +1282,272 @@ async function init3D() {
     }
   }
 
-  // 4 bức tường + len chân tường Navy + phào vàng đồng
-  const wallGeoSide = new THREE.PlaneGeometry(ROOM.D, ROOM.H);
-  const wallGeoEnd = new THREE.PlaneGeometry(ROOM.W, ROOM.H);
-
-  const leftWall = new THREE.Mesh(wallGeoSide, matWall);
-  leftWall.position.set(-ROOM.halfW, ROOM.H / 2, 0);
-  leftWall.rotation.y = Math.PI / 2;
-  scene.add(leftWall);
-
-  const rightWall = new THREE.Mesh(wallGeoSide, matWall);
-  rightWall.position.set(ROOM.halfW, ROOM.H / 2, 0);
-  rightWall.rotation.y = -Math.PI / 2;
-  scene.add(rightWall);
-
-  const backWall = new THREE.Mesh(wallGeoEnd, matWall);
-  backWall.position.set(0, ROOM.H / 2, -ROOM.halfD);
-  scene.add(backWall);
-
-  const frontWall = new THREE.Mesh(wallGeoEnd, matWall);
-  frontWall.position.set(0, ROOM.H / 2, ROOM.halfD);
-  frontWall.rotation.y = Math.PI;
-  scene.add(frontWall);
-
-  // Len chân tường (Wainscoting) & viền vàng
+  // -------------------- TƯỜNG CHÍNH TRUNG TÂM CÓ CỬA MỞ SANG 6 PHÒNG & CỔNG CHÀO --------------------
   const addTrim = (w, h, d, x, y, z, mat) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
     m.position.set(x, y, z);
     scene.add(m);
+    return m;
   };
-  // Tường trái & phải
-  [-ROOM.halfW + 0.04, ROOM.halfW - 0.04].forEach(wx => {
-    addTrim(0.08, 0.72, ROOM.D, wx, 0.36, 0, matWainscot);
-    addTrim(0.11, 0.06, ROOM.D, wx, 0.74, 0, matGold);
-    addTrim(0.14, 0.14, ROOM.D, wx, ROOM.H - 0.07, 0, matWainscot);
-    addTrim(0.16, 0.05, ROOM.D, wx, ROOM.H - 0.16, 0, matGold);
-    // Trụ cột chia khoang
-    [-10.4, -3.5, 3.5, 10.4].forEach(pz => {
-      addTrim(0.32, ROOM.H, 0.38, wx > 0 ? wx - 0.12 : wx + 0.12, ROOM.H / 2, pz, matWainscot);
-      addTrim(0.36, 0.12, 0.44, wx > 0 ? wx - 0.12 : wx + 0.12, 0.76, pz, matGold);
-      addTrim(0.36, 0.12, 0.44, wx > 0 ? wx - 0.12 : wx + 0.12, ROOM.H - 0.25, pz, matGold);
+
+  // Tường hậu (z = -13) liền mạch
+  const backWall = new THREE.Mesh(new THREE.PlaneGeometry(ROOM.W, ROOM.H), matWall);
+  backWall.position.set(0, ROOM.H / 2, -ROOM.halfD);
+  scene.add(backWall);
+  addTrim(ROOM.W, 0.72, 0.08, 0, 0.36, -ROOM.halfD + 0.04, matWainscot);
+  addTrim(ROOM.W, 0.06, 0.11, 0, 0.74, -ROOM.halfD + 0.04, matGold);
+  addTrim(ROOM.W, 0.14, 0.14, 0, ROOM.H - 0.07, -ROOM.halfD + 0.04, matWainscot);
+  addTrim(ROOM.W, 0.05, 0.16, 0, ROOM.H - 0.16, -ROOM.halfD + 0.04, matGold);
+
+  // Tường trái (x=-10) & phải (x=+10) chừa 3 cửa vòm thông sang 6 phòng (z = +7.9, 0.0, -7.9; rộng 2.8m, cao 3.85m)
+  const PORTAL_Z = [7.9, 0.0, -7.9];
+  const PORTAL_W = 2.8;
+  const PORTAL_H = 3.85;
+  const SIDE_SEGS = [
+    [-13.0, -9.3],
+    [-6.5, -1.4],
+    [1.4, 6.5],
+    [9.3, 13.0]
+  ];
+  const wallThick = 0.24;
+  [-1, 1].forEach(sideSign => {
+    const wx = sideSign * ROOM.halfW;
+    SIDE_SEGS.forEach(([z0, z1]) => {
+      const len = z1 - z0;
+      const cz = (z0 + z1) / 2;
+      addTrim(wallThick, ROOM.H, len, wx, ROOM.H / 2, cz, matWall);
+      addTrim(wallThick + 0.04, 0.72, len, wx, 0.36, cz, matWainscot);
+      addTrim(wallThick + 0.07, 0.06, len, wx, 0.74, cz, matGold);
     });
+    // Dải tường trên đầu mỗi cửa + phào viền vàng
+    PORTAL_Z.forEach(pz => {
+      const lh = ROOM.H - PORTAL_H;
+      addTrim(wallThick, lh, PORTAL_W, wx, PORTAL_H + lh / 2, pz, matWall);
+      addTrim(wallThick + 0.12, 0.14, PORTAL_W + 0.38, wx, PORTAL_H + 0.05, pz, matGoldLight);
+      [-PORTAL_W / 2 - 0.08, PORTAL_W / 2 + 0.08].forEach(dz => {
+        addTrim(wallThick + 0.12, PORTAL_H, 0.16, wx, PORTAL_H / 2, pz + dz, matCrimson);
+        addTrim(wallThick + 0.16, PORTAL_H, 0.05, wx, PORTAL_H / 2, pz + dz + (dz > 0 ? -0.08 : 0.08), matGold);
+      });
+    });
+    // Phào trần dọc tường
+    addTrim(0.28, 0.16, ROOM.D, wx, ROOM.H - 0.08, 0, matWainscot);
+    addTrim(0.32, 0.05, ROOM.D, wx, ROOM.H - 0.17, 0, matGold);
   });
-  // Tường hậu & tiền
-  [-ROOM.halfD + 0.04, ROOM.halfD - 0.04].forEach(wz => {
-    addTrim(ROOM.W, 0.72, 0.08, 0, 0.36, wz, matWainscot);
-    addTrim(ROOM.W, 0.06, 0.11, 0, 0.74, wz, matGold);
-    addTrim(ROOM.W, 0.14, 0.14, 0, ROOM.H - 0.07, wz, matWainscot);
-    addTrim(ROOM.W, 0.05, 0.16, 0, ROOM.H - 0.16, wz, matGold);
+
+  // Tường mặt tiền (z = +13) chừa CỔNG VÀO LỚN (rộng 5.0m, cao 4.2m) nối ra Cổng chào
+  const GATE_W = 5.0;
+  const GATE_H = 4.2;
+  [-1, 1].forEach(s => {
+    const segW = (ROOM.W - GATE_W) / 2;
+    const cx = s * (GATE_W / 2 + segW / 2);
+    addTrim(segW, ROOM.H, 0.36, cx, ROOM.H / 2, ROOM.halfD, matWall);
+    addTrim(segW, 0.72, 0.40, cx, 0.36, ROOM.halfD, matWainscot);
+    addTrim(segW, 0.06, 0.44, cx, 0.74, ROOM.halfD, matGold);
   });
+  addTrim(GATE_W, ROOM.H - GATE_H, 0.36, 0, GATE_H + (ROOM.H - GATE_H) / 2, ROOM.halfD, matWall);
+  addTrim(GATE_W + 0.6, 0.2, 0.5, 0, GATE_H + 0.06, ROOM.halfD, matGoldLight);
+  [-GATE_W / 2 - 0.18, GATE_W / 2 + 0.18].forEach(gx => {
+    addTrim(0.36, GATE_H, 0.48, gx, GATE_H / 2, ROOM.halfD, matCrimson);
+  });
+
+  // -------------------- CỔNG CHÀO HOÀNH TRÁNG (THAM KHẢO TRỤ SỞ CƠ QUAN CSĐT BỘ CÔNG AN) --------------------
+  const gateGroup = new THREE.Group();
+  const texLoaderAlpha = new THREE.TextureLoader();
+  scene.add(gateGroup);
+
+  const matWhiteMarble = new THREE.MeshStandardMaterial({ color: '#F5F6F8', roughness: 0.38, metalness: 0.06 });
+  const matGlassFacade = new THREE.MeshStandardMaterial({ color: '#1B2D47', roughness: 0.14, metalness: 0.72 });
+  const matStepStone = new THREE.MeshStandardMaterial({ color: '#D7DCE4', roughness: 0.65, metalness: 0.05 });
+
+  // Sân trước & bầu trời sáng phía ngoài cổng chào
+  const plazaFloor = new THREE.Mesh(new THREE.PlaneGeometry(34, 16), matStepStone);
+  plazaFloor.rotation.x = -Math.PI / 2;
+  plazaFloor.position.set(0, -0.005, 20.6);
+  gateGroup.add(plazaFloor);
+
+  // Thảm đỏ đón tiếp chạy thẳng từ bậc tam cấp qua cổng vào tận giữa Sảnh
+  const welcomeCarpet = new THREE.Mesh(new THREE.PlaneGeometry(4.0, 12.2), matCarpet);
+  welcomeCarpet.rotation.x = -Math.PI / 2;
+  welcomeCarpet.position.set(0, 0.015, 16.5);
+  gateGroup.add(welcomeCarpet);
+  [-2.05, 2.05].forEach(bx => {
+    const trimLine = new THREE.Mesh(new THREE.PlaneGeometry(0.10, 12.2), matGoldLight);
+    trimLine.rotation.x = -Math.PI / 2;
+    trimLine.position.set(bx, 0.018, 16.5);
+    gateGroup.add(trimLine);
+  });
+
+  // Khối mặt tiền trắng tân cổ điển hai bên + kính xanh sẫm chia ô
+  const makeWindowBay = (bx, by, bz) => {
+    const glass = new THREE.Mesh(new THREE.BoxGeometry(1.75, 2.85, 0.08), matGlassFacade);
+    glass.position.set(bx, by, bz);
+    gateGroup.add(glass);
+    // Khung đố cửa trắng sắc nét
+    [-0.88, 0, 0.88].forEach(ox => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.9, 0.13), matWhiteMarble);
+      m.position.set(bx + ox, by, bz + 0.01);
+      gateGroup.add(m);
+    });
+    [-1.44, 0, 1.44].forEach(oy => {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(1.84, 0.08, 0.13), matWhiteMarble);
+      m.position.set(bx, by + oy, bz + 0.01);
+      gateGroup.add(m);
+    });
+  };
+
+  // Tầng cao mặt tiền (y = 0 -> 10.2) ôm trọn sảnh trước
+  [-8.6, 8.6].forEach(wx => {
+    const wing = new THREE.Mesh(new THREE.BoxGeometry(7.2, 10.2, 0.55), matWhiteMarble);
+    wing.position.set(wx, 5.1, 13.45);
+    gateGroup.add(wing);
+    // Ô kính tầng trệt & tầng lầu đúng kiểu kiến trúc tòa nhà trong ảnh mẫu
+    makeWindowBay(wx - 1.85, 2.6, 13.76);
+    makeWindowBay(wx + 1.85, 2.6, 13.76);
+    makeWindowBay(wx - 1.85, 7.1, 13.76);
+    makeWindowBay(wx + 1.85, 7.1, 13.76);
+  });
+  // Mảng mái trung tâm phía trên cổng
+  const upperCenter = new THREE.Mesh(new THREE.BoxGeometry(10.4, 4.4, 0.55), matWhiteMarble);
+  upperCenter.position.set(0, 8.0, 13.45);
+  gateGroup.add(upperCenter);
+  const roofCornice = new THREE.Mesh(new THREE.BoxGeometry(25.2, 0.55, 1.4), matWhiteMarble);
+  roofCornice.position.set(0, 10.35, 13.7);
+  gateGroup.add(roofCornice);
+
+  // Sảnh mái hiên vươn ra phía trước + 4 trụ cột vuông lớn trắng (giống ảnh mẫu!)
+  const porticoRoof = new THREE.Mesh(new THREE.BoxGeometry(10.8, 1.05, 5.2), matWhiteMarble);
+  porticoRoof.position.set(0, 6.25, 15.85);
+  gateGroup.add(porticoRoof);
+  const porticoCornice = new THREE.Mesh(new THREE.BoxGeometry(11.6, 0.36, 5.8), matWhiteMarble);
+  porticoCornice.position.set(0, 6.95, 15.85);
+  gateGroup.add(porticoCornice);
+  // Gờ vàng tinh tế chạy quanh mái hiên
+  const porticoTrim = new THREE.Mesh(new THREE.BoxGeometry(11.75, 0.10, 5.9), matGoldLight);
+  porticoTrim.position.set(0, 6.72, 15.85);
+  gateGroup.add(porticoTrim);
+
+  [
+    [-4.3, 17.75], [4.3, 17.75],
+    [-4.3, 14.35], [4.3, 14.35]
+  ].forEach(([cx, cz]) => {
+    const col = new THREE.Mesh(new THREE.BoxGeometry(0.95, 5.85, 0.95), matWhiteMarble);
+    col.position.set(cx, 2.92, cz);
+    gateGroup.add(col);
+    const colBase = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.38, 1.18), matWhiteMarble);
+    colBase.position.set(cx, 0.19, cz);
+    gateGroup.add(colBase);
+    const colCap = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.34, 1.22), matWhiteMarble);
+    colCap.position.set(cx, 5.75, cz);
+    gateGroup.add(colCap);
+  });
+
+  // Bảng pano đỏ đô – vàng kim khổng lồ trên trán cổng chào (kiểu ảnh mẫu!)
+  function makeGateBannerCanvas() {
+    const c = document.createElement('canvas');
+    c.width = 1600; c.height = 380;
+    const ctx = c.getContext('2d');
+    const g = ctx.createLinearGradient(0, 0, 1600, 380);
+    g.addColorStop(0, '#661217'); g.addColorStop(0.5, '#9F1F27'); g.addColorStop(1, '#661217');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, c.width, c.height);
+    // Hai ngôi sao chìm hai bên
+    ctx.fillStyle = 'rgba(229,196,102,0.16)';
+    [135, 1465].forEach(sx => {
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const ang = -Math.PI / 2 + i * (Math.PI / 5);
+        const rr = i % 2 === 0 ? 110 : 44;
+        const x = sx + Math.cos(ang) * rr;
+        const y = 190 + Math.sin(ang) * rr;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath(); ctx.fill();
+    });
+    ctx.strokeStyle = '#E5C466'; ctx.lineWidth = 10;
+    ctx.strokeRect(14, 14, 1572, 352);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '800 54px "Be Vietnam Pro", Arial, sans-serif';
+    ctx.fillText('BẢO TÀNG LỊCH SỬ 75 NĂM', 800, 108);
+    ctx.fillStyle = '#E5C466';
+    ctx.font = '800 42px "Be Vietnam Pro", Arial, sans-serif';
+    ctx.fillText('VĂN PHÒNG CƠ QUAN CẢNH SÁT ĐIỀU TRA BỘ CÔNG AN', 800, 198);
+    ctx.fillStyle = '#F8FAFC';
+    ctx.font = '700 32px "Be Vietnam Pro", Arial, sans-serif';
+    ctx.fillText('CHÀO MỪNG KỶ NIỆM 75 NĂM NGÀY TRUYỀN THỐNG (31/12/1951 – 31/12/2026)', 800, 286);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = maxAniso;
+    return t;
+  }
+  const gateBanner = new THREE.Mesh(
+    new THREE.PlaneGeometry(11.1, 2.55),
+    new THREE.MeshStandardMaterial({ map: makeGateBannerCanvas(), roughness: 0.38, metalness: 0.08 })
+  );
+  gateBanner.position.set(0, 8.42, 18.65);
+  gateGroup.add(gateBanner);
+  const gateBannerBack = new THREE.Mesh(new THREE.BoxGeometry(11.25, 2.68, 0.22), matCrimson);
+  gateBannerBack.position.set(0, 8.42, 18.50);
+  gateGroup.add(gateBannerBack);
+
+  // Cụm ngôi sao 5 cánh đỏ viền vàng + cánh chim/cánh hoa đỏ + huy hiệu 75 năm nổi bật ngay dưới mái hiên (đúng tinh thần ảnh mẫu!)
+  const starCrestGrp = new THREE.Group();
+  starCrestGrp.position.set(0, 5.15, 18.25);
+  gateGroup.add(starCrestGrp);
+
+  const wingsGate = new THREE.Mesh(
+    new THREE.PlaneGeometry(3.8, 2.7),
+    new THREE.MeshStandardMaterial({ map: texLoaderAlpha.load('./assets/images/vr/model-wings.webp'), transparent: true, alphaTest: 0.22, side: THREE.DoubleSide })
+  );
+  wingsGate.position.set(0, 0.15, -0.10);
+  starCrestGrp.add(wingsGate);
+
+  const ribGate = new THREE.Mesh(
+    new THREE.PlaneGeometry(2.1, 1.44),
+    new THREE.MeshStandardMaterial({ map: texLoaderAlpha.load('./assets/images/vr/model-75-ribbon.webp'), transparent: true, alphaTest: 0.15, side: THREE.DoubleSide })
+  );
+  ribGate.position.set(0, 0.12, 0.08);
+  starCrestGrp.add(ribGate);
+
+  const flagsGate = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.85, 0.96),
+    new THREE.MeshStandardMaterial({ map: texLoaderAlpha.load('./assets/images/vr/model-emblem-flags.webp'), transparent: true, alphaTest: 0.15, side: THREE.DoubleSide })
+  );
+  flagsGate.position.set(0, 1.32, 0.12);
+  starCrestGrp.add(flagsGate);
+
+  // Hai hàng cột cờ đỏ sao vàng tung bay hai bên bậc tam cấp
+  const gateFlags = [];
+  [-6.8, -5.7, 5.7, 6.8].forEach((fx, fi) => {
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.045, 5.4, 8), matGoldLight);
+    pole.position.set(fx, 2.7, 18.9);
+    gateGroup.add(pole);
+    const fCanvas = document.createElement('canvas');
+    fCanvas.width = 240; fCanvas.height = 160;
+    const fctx = fCanvas.getContext('2d');
+    fctx.fillStyle = '#B91C1C'; fctx.fillRect(0, 0, 240, 160);
+    fctx.fillStyle = '#FACC15';
+    fctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const a = -Math.PI / 2 + i * (Math.PI / 5);
+      const r = i % 2 === 0 ? 44 : 17;
+      if (i === 0) fctx.moveTo(120 + Math.cos(a) * r, 80 + Math.sin(a) * r);
+      else fctx.lineTo(120 + Math.cos(a) * r, 80 + Math.sin(a) * r);
+    }
+    fctx.closePath(); fctx.fill();
+    const fTex = new THREE.CanvasTexture(fCanvas);
+    fTex.colorSpace = THREE.SRGBColorSpace;
+    const flagM = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 0.78), new THREE.MeshStandardMaterial({ map: fTex, side: THREE.DoubleSide, roughness: 0.6 }));
+    flagM.position.set(fx + (fx < 0 ? -0.58 : 0.58), 4.95, 18.9);
+    flagM.userData.baseRotY = fi * 0.4;
+    gateGroup.add(flagM);
+    gateFlags.push(flagM);
+  });
+
+  // Đèn rọi mặt tiền cổng chào
+  const porticoLight = new THREE.PointLight('#FFF4DF', 22, 26, 1.1);
+  porticoLight.position.set(0, 6.2, 21.0);
+  gateGroup.add(porticoLight);
 
   // -------------------- TƯỜNG CHÍNH DIỆN PHÍA SAU (HONOR WALL) --------------------
   const honorBack = new THREE.Mesh(new THREE.BoxGeometry(10.8, 4.6, 0.18), matWainscot);
@@ -1353,11 +1570,6 @@ async function init3D() {
     addTrim(0.62, 0.1, 0.48, px, 5.22, -ROOM.halfD + 0.22, matGoldLight);
   });
 
-  // Cổng chào mặt sau (tường lối vào phía Z = +13)
-  addTrim(4.8, 3.6, 0.22, 0, 1.8, ROOM.halfD - 0.11, matCrimson);
-  addTrim(4.2, 3.2, 0.26, 0, 1.6, ROOM.halfD - 0.12, matWainscot);
-  addTrim(5.1, 0.16, 0.34, 0, 3.66, ROOM.halfD - 0.14, matGoldLight);
-
   setProgress(62, 'Đang dựng bục lục giác 75 năm & 04 phần thưởng cao quý...');
 
   // -------------------- RAYCASTING REGISTRY --------------------
@@ -1374,7 +1586,6 @@ async function init3D() {
   }
 
   // -------------------- TRUNG TÂM: KHÔNG GIAN TRIỂN LÃM 75 NĂM (ĐÚNG PHỐI CẢNH & FILE IN GỐC 1:1) --------------------
-  const texLoaderAlpha = new THREE.TextureLoader();
   function loadRealTex(path) {
     const t = texLoaderAlpha.load(path);
     t.colorSpace = THREE.SRGBColorSpace;
@@ -1843,84 +2054,432 @@ async function init3D() {
   addPlant(-5.65, -0.5);
   addPlant(5.65, -0.5);
 
-  setProgress(80, 'Đang treo tranh & dữ liệu 06 khu vực trưng bày...');
+  setProgress(78, 'Đang xây dựng 06 phòng chuyên đề & nội dung tương tác...');
 
-  // -------------------- 06 KHU VỰC TRƯNG BÀY DỌC TƯỜNG --------------------
-  ZONE_EXHIBITS.forEach(zone => {
-    const pl = zone.placement;
-    const bay = new THREE.Group();
-    bay.position.set(pl.x, 0, pl.z);
-    bay.rotation.y = pl.rotY;
-    scene.add(bay);
+  // -------------------- HỆ THỐNG 06 PHÒNG CHUYÊN ĐỀ KHÉP KÍN --------------------
+  const EXT_DATA = window.MUSEUM_EXTENDED || {};
+  const ROOM_SPEC = [
+    {
+      id: 'phong-1', num: 'PHÒNG 01', short: 'P.01', side: -1, cz: 7.9,
+      title: 'Cội nguồn lịch sử – Những dấu mốc đầu tiên',
+      guide: 'Phòng 01 tái hiện cội nguồn 1945 – 1954 với mô hình lục giác 75 năm cỡ lớn, bộ ảnh tư liệu kháng chiến và màn hình phim tư liệu CAND (chạm màn hình để xem video).',
+      accent: PALETTE.red, floorTint: '#ECE6DA',
+      wallPhotos: [
+        { img: './assets/images/timeline-real/moc01-cover.webp', title: 'Bắc Bộ phủ 19/08/1945' },
+        { img: './assets/images/timeline-real/moc01-phu1.webp', title: 'Bảo vệ Lễ Tuyên ngôn 02/09/1945' },
+        { img: './assets/images/timeline-real/moc02-cover.webp', title: 'Đổi tên thành Bộ Công an (1953)' },
+        { img: './assets/images/timeline-real/moc02-phu2.webp', title: 'Phục vụ Chiến dịch Điện Biên Phủ' }
+      ]
+    },
+    {
+      id: 'phong-2', num: 'PHÒNG 02', short: 'P.02', side: -1, cz: 0.0,
+      title: 'Hành trình 75 năm',
+      guide: 'Phòng 02 trưng bày Tranh 1 “Dòng chảy tổ chức qua các thời kỳ” cùng Sách ảnh 56 trang trên bục đọc trung tâm (chạm sách để lật trang FlipHTML5 hoặc lật 3D trong Kính VR).',
+      accent: PALETTE.navy, floorTint: '#E8ECF2',
+      wallPhotos: [
+        { img: './assets/images/photos/moc-05-law.jpg', title: 'Nhà Quốc hội Việt Nam' },
+        { img: './assets/images/timeline-real/moc05-cothidua.webp', title: 'Đón nhận Cờ thi đua Chính phủ' },
+        { img: './assets/images/timeline-real/moc06-cover.webp', title: 'Tư liệu Chuyên án Năm Cam' },
+        { img: './assets/images/timeline-real/moc07-cover.webp', title: 'Phiên tòa đại án PVN/PVC' }
+      ]
+    },
+    {
+      id: 'phong-3', num: 'PHÒNG 03', short: 'P.03', side: -1, cz: -7.9,
+      title: 'Bản lĩnh – Chiến công – Cống hiến',
+      guide: 'Phòng 03 nổi bật với Tranh 2 “Bản lĩnh – Chiến công” và 02 bộ thẻ trưng bày (36 Thẻ Chiến công + 36 Thẻ Lãnh đạo — chạm bục thẻ để lật xem trọn bộ 144 mặt ảnh & video vụ án).',
+      accent: '#7F1D1D', floorTint: '#EFE7E3',
+      wallPhotos: [
+        { img: './assets/images/timeline-real/moc07-phu1.webp', title: 'Xét xử vụ Phan Văn Anh Vũ' },
+        { img: './assets/images/timeline-real/moc08-vtp.webp', title: 'Đại án Vạn Thịnh Phát – SCB' },
+        { img: './assets/images/timeline-real/moc08-vtp2.webp', title: 'Phiên tòa SCB (04/2024)' },
+        { img: './assets/images/timeline-real/moc09-bca.webp', title: 'Trao Huân chương Hồ Chí Minh' }
+      ]
+    },
+    {
+      id: 'phong-4', num: 'PHÒNG 04', short: 'P.04', side: 1, cz: -7.9,
+      title: 'Chuyển đổi số – Khát vọng tương lai',
+      guide: 'Phòng 04 giới thiệu Tranh 3 “Chuyển đổi số – Tầm nhìn 2030”, QĐ 422/QĐ-TTg, QĐ 2323/QĐ-TTg, trụ sở Mỹ Hưng và dấu ấn hợp tác quốc tế Interpol Việt Nam.',
+      accent: '#0369A1', floorTint: '#E5EFF7',
+      wallPhotos: [
+        { img: './assets/images/photos/moc-08-interpol.jpg', title: 'Trụ sở Interpol tại Lyon' },
+        { img: './assets/images/timeline-real/moc08-hanquoc.webp', title: 'Hợp tác Việt Nam – Hàn Quốc' },
+        { img: './assets/images/timeline-real/moc08-interp.webp', title: 'Bàn giao truy nã đỏ Interpol' },
+        { img: './assets/images/timeline-real/moc08-catnoc.webp', title: 'Cất nóc trụ sở Mỹ Hưng (02/2025)' }
+      ]
+    },
+    {
+      id: 'phong-5', num: 'PHÒNG 05', short: 'P.05', side: 1, cz: 0.0,
+      title: 'Trải nghiệm số – Kết nối tri thức web',
+      guide: 'Phòng 05 đặt Hộp mica câu hỏi trắc nghiệm ở giữa cùng trạm kết nối Web tư liệu & AI Đại úy Nguyễn Phan Hiền Anh. Chạm Hộp mica để trả lời 10 câu hỏi 75 năm!',
+      accent: '#0284C7', floorTint: '#EAF2F8',
+      wallPhotos: [
+        { img: './assets/images/book/chuong-06.jpg', title: 'Chuyển đổi số toàn trình' },
+        { img: './assets/images/gallery/khu-04.jpg', title: 'Bước tiến công nghệ' },
+        { img: './assets/images/gallery/khu-05.jpg', title: 'Xã hội không tội phạm 2030' },
+        { img: './assets/images/timeline-real/moc09-dv1.webp', title: '05 nhiệm vụ chiến lược mới' }
+      ]
+    },
+    {
+      id: 'phong-6', num: 'PHÒNG 06', short: 'P.06', side: 1, cz: 7.9,
+      title: 'Học viện CSND tiếp bước truyền thống',
+      guide: 'Phòng 06 tôn vinh các hoạt động học tập, rèn luyện của Học viện Cảnh sát nhân dân với 04 phẩm chất: Bản lĩnh chính trị – Thể lực tinh nhuệ – Trí tuệ sắc bén – Làm chủ công nghệ.',
+      accent: '#92400E', floorTint: '#F2ECE1',
+      wallPhotos: [
+        { img: './assets/images/photos/khu-06-hvcsnd.jpg', title: 'Biểu trưng Học viện CSND' },
+        { img: './assets/images/gallery/khu-06.jpg', title: 'Học viện CSND tiếp bước' },
+        { img: './assets/images/timeline-real/moc09-bca2.webp', title: 'Lễ kỷ niệm 75 năm (20/12/2026)' },
+        { img: './assets/images/timeline-real/moc09-dv3.webp', title: 'Diễn văn kỷ niệm 75 năm' }
+      ]
+    }
+  ];
 
-    // Mảng tường nhấn phía sau mỗi khu
-    const backing = new THREE.Mesh(new THREE.BoxGeometry(6.3, 4.35, 0.08), matWainscot);
-    backing.position.set(0, 2.9, 0.04);
-    bay.add(backing);
+  // Hàm tạo biển tên phòng treo trên cửa vòm (hướng vào Sảnh trung tâm)
+  function makePortalSignCanvas(numText, titleText, accent) {
+    const c = document.createElement('canvas');
+    c.width = 768; c.height = 176;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = PALETTE.navyDark;
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.fillStyle = accent || PALETTE.red;
+    ctx.fillRect(0, 0, 180, c.height);
+    ctx.strokeStyle = PALETTE.goldLight;
+    ctx.lineWidth = 7;
+    ctx.strokeRect(6, 6, c.width - 12, c.height - 12);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = PALETTE.goldLight;
+    ctx.font = '800 30px "Be Vietnam Pro", Arial, sans-serif';
+    ctx.fillText(numText, 90, 88);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '700 30px "Be Vietnam Pro", Arial, sans-serif';
+    const lines = wrapLines(ctx, titleText, 535).slice(0, 2);
+    if (lines.length === 1) ctx.fillText(lines[0], 470, 88);
+    else { ctx.fillText(lines[0], 470, 62); ctx.fillText(lines[1], 470, 114); }
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = maxAniso;
+    return t;
+  }
 
-    // Bảng tiêu đề Khu nổi phía trên
-    const headerTex = new THREE.CanvasTexture(makeHeaderSignCanvas(zone.badge, zone.title));
-    headerTex.colorSpace = THREE.SRGBColorSpace;
-    headerTex.anisotropy = maxAniso;
-    const headerMesh = new THREE.Mesh(
-      new THREE.PlaneGeometry(4.4, 0.78),
-      new THREE.MeshStandardMaterial({ map: headerTex, roughness: 0.4, metalness: 0.12 })
-    );
-    headerMesh.position.set(0, 4.55, 0.13);
-    bay.add(headerMesh);
-
-    const headerRim = new THREE.Mesh(new THREE.BoxGeometry(4.52, 0.88, 0.06), matGold);
-    headerRim.position.set(0, 4.55, 0.09);
-    bay.add(headerRim);
-
-    // Khung tranh chính (4:3) ở giữa
-    const mainFrame = new THREE.Mesh(new THREE.BoxGeometry(3.46, 2.66, 0.10), matGold);
-    mainFrame.position.set(0, 2.48, 0.11);
-    bay.add(mainFrame);
-
-    const mainHighlightMat = new THREE.MeshBasicMaterial({ color: PALETTE.goldLight, transparent: true, opacity: 0 });
-    const mainHighlight = new THREE.Mesh(new THREE.BoxGeometry(3.64, 2.84, 0.06), mainHighlightMat);
-    mainHighlight.position.set(0, 2.48, 0.09);
-    bay.add(mainHighlight);
-
-    const mainArtMat = new THREE.MeshStandardMaterial({ roughness: 0.48, metalness: 0.05 });
-    createSmartTexture(
-      zone.image,
-      { width: 1024, height: 768, badge: zone.badge, title: zone.title, sub: zone.period, color: zone.color },
-      mainArtMat
-    );
-    const mainArt = new THREE.Mesh(new THREE.PlaneGeometry(3.26, 2.445), mainArtMat);
-    mainArt.position.set(0, 2.48, 0.17);
-    bay.add(mainArt);
-    registerInteractive(mainArt, zone, mainHighlight);
-
-    // 02 tranh tư liệu phụ nhỏ hai bên
-    const compOffsets = [-2.42, 2.42];
-    (zone.companions || []).slice(0, 2).forEach((cp, ci) => {
-      const cf = new THREE.Mesh(new THREE.BoxGeometry(1.26, 1.56, 0.08), matGold);
-      cf.position.set(compOffsets[ci], 2.40, 0.10);
-      bay.add(cf);
-
-      const cpMat = new THREE.MeshStandardMaterial({ roughness: 0.55, metalness: 0.04 });
-      createSmartTexture(
-        cp.img,
-        { width: 720, height: 900, badge: cp.badge, title: cp.title, sub: cp.sub, color: zone.color },
-        cpMat
+  function addRoomWallPhoto(parent, imgPath, caption, x, y, z, rotY, w = 1.65, h = 1.24, clickExhibit = null) {
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(w + 0.14, h + 0.14, 0.08), matGold);
+    frame.position.set(x, y, z);
+    frame.rotation.y = rotY;
+    parent.add(frame);
+    const mat = new THREE.MeshStandardMaterial({ roughness: 0.45, metalness: 0.05 });
+    createSmartTexture(imgPath, { width: 800, height: 600, badge: 'TƯ LIỆU', title: caption, sub: '' }, mat);
+    const art = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+    art.position.set(x + Math.sin(rotY) * 0.05, y, z + Math.cos(rotY) * 0.05);
+    art.rotation.y = rotY;
+    parent.add(art);
+    if (clickExhibit) {
+      const hl = new THREE.Mesh(
+        new THREE.BoxGeometry(w + 0.22, h + 0.22, 0.06),
+        new THREE.MeshBasicMaterial({ color: PALETTE.goldLight, wireframe: true, transparent: true, opacity: 0 })
       );
-      const cpArt = new THREE.Mesh(new THREE.PlaneGeometry(1.12, 1.42), cpMat);
-      cpArt.position.set(compOffsets[ci], 2.40, 0.15);
-      bay.add(cpArt);
-      registerInteractive(cpArt, zone, mainHighlight);
+      hl.position.copy(frame.position);
+      hl.rotation.y = rotY;
+      parent.add(hl);
+      registerInteractive(art, clickExhibit, hl);
+    }
+  }
+
+  function registerCustomAction(mesh, actionId, tooltipLabel, outlineMesh) {
+    mesh.userData.customAction = actionId;
+    mesh.userData.exhibitTitle = tooltipLabel;
+    interactiveMeshes.push(mesh);
+    if (outlineMesh) highlightMap.set(mesh, outlineMesh);
+  }
+
+  function makeActionPosterCanvas(badge, title, subtitle, bg1, bg2) {
+    const c = document.createElement('canvas');
+    c.width = 900; c.height = 560;
+    const ctx = c.getContext('2d');
+    const g = ctx.createLinearGradient(0, 0, 900, 560);
+    g.addColorStop(0, bg1); g.addColorStop(1, bg2);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 900, 560);
+    ctx.strokeStyle = '#E5C466'; ctx.lineWidth = 10; ctx.strokeRect(18, 18, 864, 524);
+    drawDongSonOnCtx(ctx, 450, 280, 200, 'rgba(229,196,102,0.13)');
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#E5C466'; ctx.font = '800 30px "Be Vietnam Pro", Arial, sans-serif';
+    ctx.fillText(badge, 450, 120);
+    ctx.fillStyle = '#FFFFFF'; ctx.font = '800 48px "Playfair Display", Georgia, serif';
+    wrapLines(ctx, title, 760).slice(0, 2).forEach((ln, i) => ctx.fillText(ln, 450, 238 + i * 62));
+    ctx.fillStyle = '#E2E8F0'; ctx.font = '600 26px "Be Vietnam Pro", Arial, sans-serif';
+    wrapLines(ctx, subtitle, 760).slice(0, 2).forEach((ln, i) => ctx.fillText(ln, 450, 415 + i * 38));
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = maxAniso;
+    return t;
+  }
+
+  // Dựng vỏ 06 phòng (sàn, trần, 3 tường bao, đèn, biển cửa vòm) và nội dung riêng từng phòng
+  const RD = 6.2; // chiều sâu dọc trục X
+  const RW = 6.4; // chiều rộng dọc trục Z
+  const RH = 5.2;
+
+  ROOM_SPEC.forEach((rm, rIdx) => {
+    const grp = new THREE.Group();
+    const cx = rm.side * (ROOM.halfW + RD / 2); // -13.1 hoặc +13.1
+    grp.position.set(cx, 0, rm.cz);
+    scene.add(grp);
+
+    // Biển tên phòng treo trên cửa phía trong Sảnh trung tâm
+    const doorSign = new THREE.Mesh(
+      new THREE.PlaneGeometry(3.2, 0.74),
+      new THREE.MeshStandardMaterial({ map: makePortalSignCanvas(rm.num, rm.title, rm.accent), roughness: 0.35 })
+    );
+    doorSign.position.set(rm.side * (ROOM.halfW - 0.22), 4.65, rm.cz);
+    doorSign.rotation.y = rm.side < 0 ? Math.PI / 2 : -Math.PI / 2;
+    scene.add(doorSign);
+
+    // Sàn, trần, 3 tường khép kín của phòng
+    const rFloor = new THREE.Mesh(new THREE.PlaneGeometry(RD, RW), new THREE.MeshStandardMaterial({ color: rm.floorTint, roughness: 0.48, metalness: 0.05 }));
+    rFloor.rotation.x = -Math.PI / 2; rFloor.position.y = 0.006; grp.add(rFloor);
+
+    const rCarpet = new THREE.Mesh(new THREE.PlaneGeometry(RD - 1.2, 2.2), matCarpet);
+    rCarpet.rotation.x = -Math.PI / 2; rCarpet.position.y = 0.014; grp.add(rCarpet);
+
+    const rCeil = new THREE.Mesh(new THREE.PlaneGeometry(RD, RW), matCeiling);
+    rCeil.rotation.x = Math.PI / 2; rCeil.position.y = RH; grp.add(rCeil);
+
+    const rLightP = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.3), matLightPanel);
+    rLightP.rotation.x = Math.PI / 2; rLightP.position.y = RH - 0.02; grp.add(rLightP);
+    const rLamp = new THREE.PointLight('#FFF5E2', 14, 14, 1.3);
+    rLamp.position.set(0, RH - 0.6, 0);
+    grp.add(rLamp);
+
+    const roomWallMat = new THREE.MeshStandardMaterial({ color: '#FAF8F5', roughness: 0.88 });
+    const farX = rm.side * (RD / 2); // mặt tường xa cửa
+    const farWall = new THREE.Mesh(new THREE.BoxGeometry(0.22, RH, RW), roomWallMat);
+    farWall.position.set(farX, RH / 2, 0); grp.add(farWall);
+    const farAccent = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.72, RW), new THREE.MeshStandardMaterial({ color: rm.accent, roughness: 0.6 }));
+    farAccent.position.set(farX, 0.36, 0); grp.add(farAccent);
+
+    [-RW / 2, RW / 2].forEach(sz => {
+      const sw = new THREE.Mesh(new THREE.BoxGeometry(RD, RH, 0.22), roomWallMat);
+      sw.position.set(0, RH / 2, sz); grp.add(sw);
+      const sb = new THREE.Mesh(new THREE.BoxGeometry(RD, 0.72, 0.26), matWainscot);
+      sb.position.set(0, 0.36, sz); grp.add(sb);
     });
 
-    // Bục chú thích nhỏ phía trước khu
-    const lecternPole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.92, 10), matNavy);
-    lecternPole.position.set(0, 0.46, 0.95);
-    bay.add(lecternPole);
-    const lecternTop = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.05, 0.42), matGold);
-    lecternTop.position.set(0, 0.93, 0.95);
-    lecternTop.rotation.x = 0.45;
-    bay.add(lecternTop);
+    // Hệ tọa độ trong phòng: farWallFacing = góc nhìn quay về cửa sảnh
+    const farFaceRotY = rm.side < 0 ? Math.PI / 2 : -Math.PI / 2;
+    const farInX = farX - rm.side * 0.16;
+    const exObj = ZONE_EXHIBITS[rIdx];
+
+    // 4 ảnh tư liệu treo dọc 2 vách bên của phòng
+    const wp = rm.wallPhotos;
+    addRoomWallPhoto(grp, wp[0].img, wp[0].title, -1.15, 2.35, -RW / 2 + 0.15, 0, 1.8, 1.25, exObj);
+    addRoomWallPhoto(grp, wp[1].img, wp[1].title, 1.15, 2.35, -RW / 2 + 0.15, 0, 1.8, 1.25, exObj);
+    addRoomWallPhoto(grp, wp[2].img, wp[2].title, -1.15, 2.35, RW / 2 - 0.15, Math.PI, 1.8, 1.25, exObj);
+    addRoomWallPhoto(grp, wp[3].img, wp[3].title, 1.15, 2.35, RW / 2 - 0.15, Math.PI, 1.8, 1.25, exObj);
+
+    // ---- NỘI DUNG RIÊNG ĐÚNG YÊU CẦU TỪNG PHÒNG ----
+    if (rm.id === 'phong-1') {
+      // PHÒNG 01: MÔ HÌNH TO + PHIM TƯ LIỆU CAND
+      const bigModel = modelGrp.clone(true);
+      bigModel.position.set(0.35, 0.02, 1.55);
+      bigModel.rotation.y = Math.PI / 2;
+      bigModel.scale.setScalar(0.86);
+      grp.add(bigModel);
+
+      // Màn hình chiếu phim tư liệu CAND lớn ở tường hậu phòng 01
+      const screenFrame = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.26, 3.86), matGold);
+      screenFrame.position.set(farInX, 2.55, -0.2);
+      grp.add(screenFrame);
+      const vidPosterMat = new THREE.MeshBasicMaterial({ map: loadRealTex('./assets/videos/le-ky-niem-75-nam-poster.webp') });
+      const vidScreen = new THREE.Mesh(new THREE.PlaneGeometry(3.62, 2.04), vidPosterMat);
+      vidScreen.position.set(farInX - rm.side * 0.09, 2.55, -0.2);
+      vidScreen.rotation.y = farFaceRotY;
+      grp.add(vidScreen);
+      // Nút Play vàng trên màn hình
+      const playBadge = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.68, 0.68),
+        new THREE.MeshBasicMaterial({ map: make3DBookBtnCanvas('▶', 'rgba(139,30,36,0.92)', '#E5C466', '#FFFFFF'), transparent: true })
+      );
+      playBadge.position.set(farInX - rm.side * 0.12, 2.55, -0.2);
+      playBadge.rotation.y = farFaceRotY;
+      grp.add(playBadge);
+      registerCustomAction(vidScreen, 'open-video', 'Xem Phim tư liệu CAND (02 video MP4)');
+      registerCustomAction(playBadge, 'open-video', 'Xem Phim tư liệu CAND (02 video MP4)');
+    } else if (rm.id === 'phong-2') {
+      // PHÒNG 02: TRANH 1 (Dòng chảy tổ chức) + SÁCH ẢNH 56 TRANG
+      const t1Frame = new THREE.Mesh(new THREE.BoxGeometry(0.12, 3.16, 2.16), matGold);
+      t1Frame.position.set(farInX, 2.45, 0);
+      grp.add(t1Frame);
+      const t1Mesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.98, 2.97),
+        new THREE.MeshStandardMaterial({ map: loadRealTex('./assets/images/vr/tranh-01.webp'), roughness: 0.42 })
+      );
+      t1Mesh.position.set(farInX - rm.side * 0.08, 2.45, 0);
+      t1Mesh.rotation.y = farFaceRotY;
+      grp.add(t1Mesh);
+      registerInteractive(t1Mesh, exObj);
+
+      // Bục đọc Sách ảnh 56 trang trung tâm phòng 02
+      const ped = new THREE.Mesh(new THREE.BoxGeometry(0.86, 1.02, 1.16), matNavy);
+      ped.position.set(0.35, 0.51, 0);
+      grp.add(ped);
+      const pedTop = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.06, 1.26), matGoldLight);
+      pedTop.position.set(0.35, 1.04, 0);
+      grp.add(pedTop);
+      const r2Book = new THREE.Mesh(
+        new THREE.BoxGeometry(0.68, 0.06, 0.96),
+        new THREE.MeshStandardMaterial({ map: loadRealTex('./assets/images/sach-anh/trang-01.webp'), roughness: 0.5 })
+      );
+      r2Book.position.set(0.35, 1.14, 0);
+      r2Book.rotation.z = -0.28;
+      grp.add(r2Book);
+      registerCustomAction(r2Book, 'open-book', 'Mở Sách ảnh 56 trang (FlipHTML5 / Lật 3D)');
+    } else if (rm.id === 'phong-3') {
+      // PHÒNG 03: TRANH 2 (BẢN LĨNH – CHIẾN CÔNG) + 02 BỘ THẺ (36 Chiến công + 36 Lãnh đạo)
+      const t2Frame = new THREE.Mesh(new THREE.BoxGeometry(0.12, 3.16, 2.16), matGold);
+      t2Frame.position.set(farInX, 2.45, 0);
+      grp.add(t2Frame);
+      const t2Mesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.98, 2.97),
+        new THREE.MeshStandardMaterial({ map: loadRealTex('./assets/images/vr/tranh-03.webp'), roughness: 0.42 })
+      );
+      t2Mesh.position.set(farInX - rm.side * 0.08, 2.45, 0);
+      t2Mesh.rotation.y = farFaceRotY;
+      grp.add(t2Mesh);
+      registerInteractive(t2Mesh, exObj);
+
+      // 02 bục trưng bày 2 bộ thẻ (Chiến công & Lãnh đạo)
+      [
+        { z: -1.35, action: 'open-deck-battle', label: 'Mở Bộ 36 Thẻ Chiến công (72 mặt)', img: './assets/images/real-cards/chien-cong/09-front.webp', back: './assets/images/real-cards/chien-cong/19-front.webp', color: PALETTE.red },
+        { z: 1.35, action: 'open-deck-leader', label: 'Mở Bộ 36 Thẻ Lời chỉ đạo Lãnh đạo', img: './assets/images/real-cards/lanh-dao/14-front.webp', back: './assets/images/real-cards/lanh-dao/01-front.webp', color: PALETTE.navy }
+      ].forEach(dk => {
+        const dp = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.96, 1.15), new THREE.MeshStandardMaterial({ color: dk.color, roughness: 0.5 }));
+        dp.position.set(0.35, 0.48, dk.z);
+        grp.add(dp);
+        const dt = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.06, 1.24), matGoldLight);
+        dt.position.set(0.35, 0.98, dk.z);
+        grp.add(dt);
+        // Xòe 2 thẻ trưng bày đứng trên bục
+        const c1 = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.56, 0.78), new THREE.MeshStandardMaterial({ map: loadRealTex(dk.img), roughness: 0.42 }));
+        c1.position.set(0.35, 1.32, dk.z - 0.12);
+        c1.rotation.set(0, 0.25, 0.08);
+        grp.add(c1);
+        const c2 = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.52, 0.72), new THREE.MeshStandardMaterial({ map: loadRealTex(dk.back), roughness: 0.42 }));
+        c2.position.set(0.18, 1.28, dk.z + 0.18);
+        c2.rotation.set(0, -0.32, 0.08);
+        grp.add(c2);
+        registerCustomAction(c1, dk.action, dk.label);
+        registerCustomAction(c2, dk.action, dk.label);
+        registerCustomAction(dp, dk.action, dk.label);
+      });
+    } else if (rm.id === 'phong-4') {
+      // PHÒNG 04: TRANH 3 (CHUYỂN ĐỔI SỐ – TẦM NHÌN 2030)
+      const t3Frame = new THREE.Mesh(new THREE.BoxGeometry(0.12, 3.16, 2.16), matGold);
+      t3Frame.position.set(farInX, 2.45, 0);
+      grp.add(t3Frame);
+      const t3Mesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.98, 2.97),
+        new THREE.MeshStandardMaterial({ map: loadRealTex('./assets/images/vr/tranh-02.webp'), roughness: 0.42 })
+      );
+      t3Mesh.position.set(farInX - rm.side * 0.08, 2.45, 0);
+      t3Mesh.rotation.y = farFaceRotY;
+      grp.add(t3Mesh);
+      registerInteractive(t3Mesh, exObj);
+
+      // Bảng điểm nhấn chuyển đổi số QĐ 422 & QĐ 2323 ở giữa phòng
+      const techPed = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.96, 1.25), matNavy);
+      techPed.position.set(-0.15, 0.48, 0);
+      grp.add(techPed);
+      const techSign = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.22, 0.76),
+        new THREE.MeshBasicMaterial({ map: makeActionPosterCanvas('ĐỀ ÁN CHUYỂN ĐỔI SỐ', 'QĐ 422 & 2323/QĐ-TTg', 'CSDL tập trung hết 06/2027 • Toàn quốc hết 2027', '#0F172A', '#0369A1') })
+      );
+      techSign.position.set(-0.56, 1.38, 0);
+      techSign.rotation.set(0, farFaceRotY, 0);
+      grp.add(techSign);
+      registerInteractive(techSign, exObj);
+    } else if (rm.id === 'phong-5') {
+      // PHÒNG 05: TRẢI NGHIỆM SỐ – KẾT NỐI TRI THỨC WEB – HỘP MICA CÂU HỎI
+      const infoPosterFrame = new THREE.Mesh(new THREE.BoxGeometry(0.12, 3.06, 2.08), matGold);
+      infoPosterFrame.position.set(farInX, 2.45, 0);
+      grp.add(infoPosterFrame);
+      const infoPoster = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.90, 2.86),
+        new THREE.MeshStandardMaterial({ map: loadRealTex('./assets/images/vr/infor-dong-chay.webp'), roughness: 0.42 })
+      );
+      infoPoster.position.set(farInX - rm.side * 0.08, 2.45, 0);
+      infoPoster.rotation.y = farFaceRotY;
+      grp.add(infoPoster);
+
+      // HỘP MICA TRONG SUỐT ĐỰNG CÂU HỎI TRẮC NGHIỆM Ở TRUNG TÂM PHÒNG 05
+      const micaPed = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.94, 1.05), matCrimson);
+      micaPed.position.set(-0.35, 0.47, 0);
+      grp.add(micaPed);
+      const micaRim = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.05, 1.12), matGoldLight);
+      micaRim.position.set(-0.35, 0.96, 0);
+      grp.add(micaRim);
+
+      const micaBox = new THREE.Mesh(
+        new THREE.BoxGeometry(0.84, 0.72, 0.84),
+        new THREE.MeshPhysicalMaterial({ color: '#E0F2FE', transparent: true, opacity: 0.32, roughness: 0.08, metalness: 0.1 })
+      );
+      micaBox.position.set(-0.35, 1.34, 0);
+      grp.add(micaBox);
+      // Viền khung vàng sắc nét cho hộp mica
+      const micaWire = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(0.84, 0.72, 0.84)),
+        new THREE.LineBasicMaterial({ color: '#E5C466' })
+      );
+      micaWire.position.copy(micaBox.position);
+      grp.add(micaWire);
+      // Thẻ câu hỏi vàng nổi bên trong hộp mica
+      const qCard = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.56, 0.38),
+        new THREE.MeshBasicMaterial({ map: makeActionPosterCanvas('HỘP MICA', '10 CÂU HỎI', 'Chạm để trả lời trắc nghiệm!', '#8B1E24', '#1B365D'), side: THREE.DoubleSide })
+      );
+      qCard.position.set(-0.35, 1.34, 0);
+      qCard.rotation.y = farFaceRotY;
+      grp.add(qCard);
+      registerCustomAction(micaBox, 'open-quiz', 'Mở Hộp mica – 10 câu hỏi trắc nghiệm 75 năm');
+      registerCustomAction(qCard, 'open-quiz', 'Mở Hộp mica – 10 câu hỏi trắc nghiệm 75 năm');
+
+      // Kiosk kết nối Web & AI bên cạnh
+      [
+        { z: -1.65, action: 'open-web', badge: 'KẾT NỐI WEB', title: 'Web Tư liệu', sub: 'Mở trang index.html', c1: '#102340', c2: '#0369A1' },
+        { z: 1.65, action: 'open-ai', badge: 'HỎI ĐÁP AI', title: 'Đại úy Hiền Anh', sub: 'Số hiệu 506-914', c1: '#661217', c2: '#1B365D' }
+      ].forEach(kk => {
+        const kBody = new THREE.Mesh(new THREE.BoxGeometry(0.35, 1.3, 0.92), matNavy);
+        kBody.position.set(0.7, 0.65, kk.z);
+        grp.add(kBody);
+        const kScr = new THREE.Mesh(
+          new THREE.PlaneGeometry(0.86, 0.56),
+          new THREE.MeshBasicMaterial({ map: makeActionPosterCanvas(kk.badge, kk.title, kk.sub, kk.c1, kk.c2) })
+        );
+        kScr.position.set(0.49, 1.48, kk.z);
+        kScr.rotation.y = farFaceRotY;
+        grp.add(kScr);
+        registerCustomAction(kScr, kk.action, kk.title);
+      });
+    } else if (rm.id === 'phong-6') {
+      // PHÒNG 06: HỌC VIỆN CSND TIẾP BƯỚC TRUYỀN THỐNG
+      const hvSign = new THREE.Mesh(
+        new THREE.PlaneGeometry(3.4, 2.1),
+        new THREE.MeshBasicMaterial({ map: makeActionPosterCanvas('HỌC VIỆN CẢNH SÁT NHÂN DÂN', '04 PHẨM CHẤT THẾ HỆ MỚI', 'Bản lĩnh chính trị • Thể lực tinh nhuệ • Trí tuệ sắc bén • Làm chủ công nghệ', '#102340', '#8B1E24') })
+      );
+      hvSign.position.set(farInX - rm.side * 0.09, 2.55, 0);
+      hvSign.rotation.y = farFaceRotY;
+      grp.add(hvSign);
+      const hvRim = new THREE.Mesh(new THREE.BoxGeometry(0.10, 2.24, 3.56), matGold);
+      hvRim.position.set(farInX, 2.55, 0);
+      grp.add(hvRim);
+
+      // Standee nữ CS 1m55 trưng bày trang trọng trong Phòng 06
+      const miniNu = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.95, 1.82),
+        new THREE.MeshStandardMaterial({ map: loadRealTex('./assets/images/vr/standee-nu-cs.webp'), transparent: true, alphaTest: 0.2, side: THREE.DoubleSide })
+      );
+      miniNu.position.set(0.45, 0.96, 0);
+      miniNu.rotation.y = farFaceRotY;
+      grp.add(miniNu);
+      registerInteractive(miniNu, exObj);
+    }
   });
 
   // -------------------- ĐẠO CỤ CHIỀU SÂU (GHẾ BĂNG & CHẬU CÂY LOW-POLY) --------------------
@@ -1978,17 +2537,103 @@ async function init3D() {
   addPlant(-8.7, -11.7);
   addPlant(8.7, -11.7);
 
-  // -------------------- ĐIỂM TELEPORT & TỰ ĐỘNG THAM QUAN --------------------
+  // -------------------- ĐIỂM TELEPORT, LỘ TRÌNH HƯỚNG DẪN & THAM QUAN TỰ DO --------------------
   const VIEWPOINTS = {
-    lobby: { x: 0, z: 9.2, lookAt: { x: 0, y: 1.55, z: -0.4 }, label: 'Sảnh trung tâm' },
-    'khu-1': { x: -6.1, z: 7.0, lookAt: { x: -9.82, y: 2.35, z: 7.0 }, label: 'Khu 1: Cội nguồn lịch sử' },
-    'khu-2': { x: -6.3, z: 0.0, lookAt: { x: -9.82, y: 2.35, z: 0.0 }, label: 'Khu 2: Hành trình 75 năm' },
-    'khu-3': { x: -6.1, z: -7.0, lookAt: { x: -9.82, y: 2.35, z: -7.0 }, label: 'Khu 3: Chiến công hiển hách' },
-    'khu-4': { x: 6.1, z: -7.0, lookAt: { x: 9.82, y: 2.35, z: -7.0 }, label: 'Khu 4: Chuyển đổi số' },
-    'khu-5': { x: 6.3, z: 0.0, lookAt: { x: 9.82, y: 2.35, z: 0.0 }, label: 'Khu 5: Tầm nhìn 2030' },
-    'khu-6': { x: 6.1, z: 7.0, lookAt: { x: 9.82, y: 2.35, z: 7.0 }, label: 'Khu 6: Học viện CSND' }
+    gate: { x: 0, z: 24.4, lookAt: { x: 0, y: 4.8, z: 13.5 }, label: 'Cổng chào Bảo tàng' },
+    lobby: { x: 0, z: 8.8, lookAt: { x: 0, y: 1.85, z: -0.4 }, label: 'Sảnh trung tâm – Mô hình 75 năm' },
+    'phong-1': { x: -10.4, z: 7.9, lookAt: { x: -15.4, y: 2.2, z: 7.9 }, label: 'Phòng 01: Cội nguồn lịch sử' },
+    'phong-2': { x: -10.4, z: 0.0, lookAt: { x: -15.4, y: 2.1, z: 0.0 }, label: 'Phòng 02: Hành trình 75 năm' },
+    'phong-3': { x: -10.4, z: -7.9, lookAt: { x: -15.4, y: 2.0, z: -7.9 }, label: 'Phòng 03: Bản lĩnh – Chiến công' },
+    'phong-4': { x: 10.4, z: -7.9, lookAt: { x: 15.4, y: 2.1, z: -7.9 }, label: 'Phòng 04: Chuyển đổi số' },
+    'phong-5': { x: 10.4, z: 0.0, lookAt: { x: 15.4, y: 1.8, z: 0.0 }, label: 'Phòng 05: Trải nghiệm số – Hộp mica' },
+    'phong-6': { x: 10.4, z: 7.9, lookAt: { x: 15.4, y: 2.1, z: 7.9 }, label: 'Phòng 06: Học viện CSND' }
   };
-  const TOUR_ORDER = ['khu-1', 'khu-2', 'khu-3', 'khu-4', 'khu-5', 'khu-6', 'lobby'];
+  const GUIDED_STEPS = [
+    { id: 'gate', title: 'Cổng chào Bảo tàng 75 năm', desc: 'Chào mừng bạn đến Bảo tàng Lịch sử 75 năm Văn phòng Cơ quan CSĐT (1951 – 2026), thiết kế lấy cảm hứng từ kiến trúc trụ sở Bộ Công an.' },
+    { id: 'lobby', title: 'Sảnh trung tâm – Không gian trưng bày 1:1', desc: 'Nổi bật giữa sảnh là mô hình lục giác 75 năm, 04 bảng 60×90, standee 75 năm, standee nữ Cảnh sát, bàn cổ điển và bàn trưng bày sách ảnh.' },
+    ...ROOM_SPEC.map(rm => ({ id: rm.id, title: `${rm.num}: ${rm.title}`, desc: rm.guide }))
+  ];
+  const TOUR_ORDER = GUIDED_STEPS.map(s => s.id);
+  state.tourMode = 'free'; // 'guided' | 'free'
+  state.guidedStep = 0;
+  state.maxUnlockedStep = GUIDED_STEPS.length - 1;
+
+  const guidedHud = document.getElementById('guidedHud');
+  const tourModeBtn = document.getElementById('toggleTourModeBtn');
+  const tourModeIcon = document.getElementById('tourModeIcon');
+  const tourModeLabel = document.getElementById('tourModeLabel');
+
+  function syncTourModeUI() {
+    const isGuided = state.tourMode === 'guided';
+    if (tourModeIcon) tourModeIcon.textContent = isGuided ? '🧭' : '🚶';
+    if (tourModeLabel) tourModeLabel.textContent = isGuided ? 'Hướng dẫn' : 'Tự do';
+    tourModeBtn?.classList.toggle('is-active', isGuided);
+    if (guidedHud) guidedHud.classList.toggle('hidden', !isGuided || !state.started || vr3DBook.isOpen);
+
+    document.querySelectorAll('#vrDock .dock-btn[data-tp]').forEach(btn => {
+      const idx = TOUR_ORDER.indexOf(btn.dataset.tp);
+      const locked = isGuided && idx > state.maxUnlockedStep;
+      btn.classList.toggle('is-locked', locked);
+      const baseLbl = btn.dataset.baseLabel || btn.textContent.replace(/^🔒\s*/, '');
+      btn.dataset.baseLabel = baseLbl;
+      btn.textContent = locked ? `🔒 ${baseLbl}` : baseLbl;
+    });
+
+    if (isGuided) {
+      const step = GUIDED_STEPS[state.guidedStep] || GUIDED_STEPS[0];
+      const badge = document.getElementById('guidedStepBadge');
+      const title = document.getElementById('guidedTitle');
+      const desc = document.getElementById('guidedDesc');
+      const prevBtn = document.getElementById('guidedPrevBtn');
+      const nextBtn = document.getElementById('guidedNextBtn');
+      if (badge) badge.textContent = `Bước ${state.guidedStep + 1} / ${GUIDED_STEPS.length}`;
+      if (title) title.textContent = step.title;
+      if (desc) desc.textContent = step.desc;
+      if (prevBtn) prevBtn.disabled = state.guidedStep <= 0;
+      if (nextBtn) {
+        nextBtn.textContent = state.guidedStep >= GUIDED_STEPS.length - 1 ? '✓ Hoàn thành (Tự do)' : 'Tiếp theo →';
+      }
+    }
+  }
+
+  function enterTourMode(mode) {
+    state.tourMode = mode === 'guided' ? 'guided' : 'free';
+    if (state.tourMode === 'guided') {
+      state.guidedStep = 0;
+      state.maxUnlockedStep = 0;
+      stopAutoTour();
+      teleportTo('gate', 0.9);
+      showToast('Chế độ Hướng dẫn: bấm “Tiếp theo →” để đi lần lượt Cổng chào → Sảnh → P.01 → P.06.');
+    } else {
+      state.maxUnlockedStep = GUIDED_STEPS.length - 1;
+      showToast('Đã bật chế độ Tham quan tự do – mở toàn bộ 06 phòng!');
+    }
+    syncTourModeUI();
+  }
+
+  function advanceGuided(delta) {
+    if (state.tourMode !== 'guided') return;
+    stopSpeech();
+    if (delta > 0 && state.guidedStep >= GUIDED_STEPS.length - 1) {
+      enterTourMode('free');
+      showToast('Chúc mừng! Bạn đã hoàn thành lộ trình 6 phòng — chuyển sang Tham quan tự do.');
+      return;
+    }
+    state.guidedStep = Math.max(0, Math.min(GUIDED_STEPS.length - 1, state.guidedStep + delta));
+    state.maxUnlockedStep = Math.max(state.maxUnlockedStep, state.guidedStep);
+    teleportTo(GUIDED_STEPS[state.guidedStep].id, 1.15);
+    syncTourModeUI();
+  }
+
+  document.getElementById('guidedPrevBtn')?.addEventListener('click', () => advanceGuided(-1));
+  document.getElementById('guidedNextBtn')?.addEventListener('click', () => advanceGuided(1));
+  document.getElementById('guidedSwitchFreeBtn')?.addEventListener('click', () => enterTourMode('free'));
+  document.getElementById('guidedSpeakBtn')?.addEventListener('click', () => {
+    if (isSpeaking) { stopSpeech(); return; }
+    const s = GUIDED_STEPS[state.guidedStep];
+    if (s) speakText(`${s.title}. ${s.desc}`);
+  });
+  tourModeBtn?.addEventListener('click', () => enterTourMode(state.tourMode === 'guided' ? 'free' : 'guided'));
 
   function computeAnglesToward(fromX, fromZ, lookAt) {
     const dx = lookAt.x - fromX;
@@ -2036,7 +2681,7 @@ async function init3D() {
     const btn = document.getElementById('autoTourBtn');
     if (btn) {
       btn.classList.remove('is-playing');
-      btn.textContent = '▶ Tự động tham quan';
+      btn.textContent = '▶ Tour tự động';
     }
   }
 
@@ -2057,12 +2702,38 @@ async function init3D() {
     showToast('Đang tự động tham quan – chạm hoặc kéo chuột để dừng.');
   }
 
-  // -------------------- VA CHẠM GIỮ TRONG LÒNG PHÒNG --------------------
+  // -------------------- VA CHẠM HỖ TRỢ CỔNG CHÀO, SẢNH & 06 PHÒNG CHUYÊN ĐỀ --------------------
   function clampCollision() {
-    state.x = Math.max(-BOUND.x, Math.min(BOUND.x, state.x));
-    state.z = Math.max(-BOUND.z, Math.min(BOUND.z, state.z));
+    // Tổng giới hạn ngoài cùng bao gồm cả sân Cổng chào & 2 cánh phòng
+    state.z = Math.max(-12.2, Math.min(26.5, state.z));
 
-    // Tránh đi xuyên không gian trưng bày trung tâm (thảm đỏ oval rộng)
+    if (state.z > 13.0) {
+      // Khu vực sân Cổng chào ngoài trời
+      state.x = Math.max(-9.0, Math.min(9.0, state.x));
+      if (state.z < 13.55 && Math.abs(state.x) > 2.2) {
+        state.z = 13.55;
+      }
+      return;
+    }
+
+    // Bên trong 06 phòng chuyên đề (|x| > 9.4)
+    if (Math.abs(state.x) > 9.4) {
+      const inRoom = ROOM_SPEC.find(rm =>
+        Math.sign(state.x) === rm.side && Math.abs(state.z - rm.cz) <= 2.95
+      );
+      if (inRoom) {
+        const minX = inRoom.side < 0 ? -15.4 : 9.4;
+        const maxX = inRoom.side < 0 ? -9.4 : 15.4;
+        state.x = Math.max(minX, Math.min(maxX, state.x));
+        state.z = Math.max(inRoom.cz - 2.9, Math.min(inRoom.cz + 2.9, state.z));
+      } else {
+        // Không đứng trên khe tường giữa hai phòng -> kéo về phía Sảnh
+        state.x = Math.sign(state.x) * 9.35;
+      }
+      return;
+    }
+
+    // Khi đang ở Sảnh trung tâm: chặn đi xuyên cụm thảm trưng bày giữa sảnh (oval rộng)
     const rx = 5.45;
     const rz = 3.55;
     const cz = 0.35;
@@ -2074,6 +2745,133 @@ async function init3D() {
       state.x = (d > 0.001 ? nx * s : 0) * rx;
       state.z = cz + (d > 0.001 ? nz * s : 1) * rz;
     }
+  }
+
+  // -------------------- XỬ LÝ TƯƠNG TÁC RIÊNG (VIDEO P1, BỘ THẺ P3, HỘP MICA QUIZ P5) --------------------
+  const vrVidModal = document.getElementById('vrVideoModal');
+  const vrVidPlayer = document.getElementById('vrVidPlayer');
+  const vrVidTitle = document.getElementById('vrVidTitle');
+  const vrVidTabs = document.getElementById('vrVidTabs');
+  const vrVideos = DATA.videoData || [];
+
+  function openVrVideoModal(vIdx = 0) {
+    if (!vrVidModal || !vrVidPlayer || !vrVideos.length) return;
+    const v = vrVideos[vIdx] || vrVideos[0];
+    if (vrVidTitle) vrVidTitle.textContent = v.title;
+    vrVidPlayer.src = v.src;
+    vrVidPlayer.poster = v.poster || '';
+    if (vrVidTabs) {
+      vrVidTabs.innerHTML = vrVideos.map((it, i) => `
+        <button type="button" data-vtab="${i}" class="px-3 py-1.5 rounded-lg text-xs font-bold ${i === vIdx ? 'bg-cand-gold text-cand-navy-dark' : 'bg-white/10 text-white hover:bg-white/20'}">
+          ${escapeHtml(it.source)} (${escapeHtml(it.duration)})
+        </button>
+      `).join('');
+      vrVidTabs.querySelectorAll('[data-vtab]').forEach(btn => {
+        btn.addEventListener('click', () => openVrVideoModal(Number(btn.dataset.vtab)));
+      });
+    }
+    vrVidModal.classList.add('is-open');
+    // Tự tạm dừng nhạc nền khi mở video trong phòng 01
+    if (window.__vrMusicPause) window.__vrMusicPause();
+  }
+  document.getElementById('vrVidCloseBtn')?.addEventListener('click', () => {
+    vrVidPlayer?.pause();
+    vrVidModal?.classList.remove('is-open');
+  });
+
+  const vrDeckModal = document.getElementById('vrDeckModal');
+  const vrDeckGrid = document.getElementById('vrDeckGrid');
+  function openVrDeckModal(kind = 'battle') {
+    if (!vrDeckModal || !vrDeckGrid) return;
+    const isBattle = kind !== 'leader';
+    const bTab = document.getElementById('vrDeckTabBattle');
+    const lTab = document.getElementById('vrDeckTabLeader');
+    if (bTab) bTab.className = isBattle ? 'px-3.5 py-1.5 rounded-lg bg-cand-gold text-cand-navy-dark text-xs font-extrabold' : 'px-3.5 py-1.5 rounded-lg bg-white/10 text-white text-xs font-bold';
+    if (lTab) lTab.className = !isBattle ? 'px-3.5 py-1.5 rounded-lg bg-cand-gold text-cand-navy-dark text-xs font-extrabold' : 'px-3.5 py-1.5 rounded-lg bg-white/10 text-white text-xs font-bold';
+    const list = isBattle ? (EXT_DATA.realBattleCardsData || []) : (EXT_DATA.realLeadershipCardsData || []);
+    vrDeckGrid.innerHTML = list.map((c, i) => `
+      <div class="vr-deck-card" data-dc-idx="${i}" data-side="front">
+        <img src="${escapeHtml(c.front)}" alt="${escapeHtml(c.title || c.name)}" loading="lazy" />
+        <div class="flex items-center justify-between gap-2 text-xs text-white">
+          <span class="font-bold truncate">#${escapeHtml(c.num)} ${escapeHtml(c.title || c.name)}</span>
+          ${c.videoUrl ? `<a href="${escapeHtml(c.videoUrl)}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-2 py-0.5 rounded bg-cand-red text-cand-gold-light text-[10px] font-bold">▶ Video</a>` : ''}
+        </div>
+        <span class="text-[10px] text-slate-300">${escapeHtml(c.time || c.date)} • Chạm để lật mặt sau</span>
+      </div>
+    `).join('');
+    vrDeckGrid.querySelectorAll('.vr-deck-card').forEach(el => {
+      el.addEventListener('click', e => {
+        if (e.target.closest('a')) return;
+        const c = list[Number(el.dataset.dcIdx)];
+        if (!c) return;
+        const nextSide = el.dataset.side === 'front' ? 'back' : 'front';
+        el.dataset.side = nextSide;
+        el.querySelector('img').src = nextSide === 'back' ? c.back : c.front;
+      });
+    });
+    vrDeckModal.classList.add('is-open');
+  }
+  document.getElementById('vrDeckTabBattle')?.addEventListener('click', () => openVrDeckModal('battle'));
+  document.getElementById('vrDeckTabLeader')?.addEventListener('click', () => openVrDeckModal('leader'));
+  document.getElementById('vrDeckCloseBtn')?.addEventListener('click', () => vrDeckModal?.classList.remove('is-open'));
+
+  const vrQuizModal = document.getElementById('vrQuizModal');
+  const quizList = EXT_DATA.quizQuestions || [];
+  let vrQuizIdx = 0; let vrQuizScore = 0; let vrQuizAnswered = false;
+  function renderVrQuiz() {
+    if (!quizList.length) return;
+    const q = quizList[vrQuizIdx];
+    vrQuizAnswered = false;
+    document.getElementById('vrQuizMeta').textContent = `Câu ${vrQuizIdx + 1} / ${quizList.length}`;
+    document.getElementById('vrQuizQuestion').textContent = q.q;
+    document.getElementById('vrQuizScore').textContent = `Điểm: ${vrQuizScore} / ${quizList.length}`;
+    const exp = document.getElementById('vrQuizExplain');
+    if (exp) exp.classList.add('hidden');
+    const opts = document.getElementById('vrQuizOptions');
+    opts.innerHTML = q.options.map((op, i) => `
+      <button type="button" data-qopt="${i}" class="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:border-cand-gold text-sm font-medium transition">
+        <strong class="text-cand-navy mr-1">${String.fromCharCode(65 + i)}.</strong> ${escapeHtml(op)}
+      </button>
+    `).join('');
+    opts.querySelectorAll('[data-qopt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (vrQuizAnswered) return;
+        vrQuizAnswered = true;
+        const pick = Number(btn.dataset.qopt);
+        if (pick === q.answer) {
+          vrQuizScore++;
+          btn.className = 'w-full text-left px-3.5 py-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-900 text-sm font-bold';
+        } else {
+          btn.className = 'w-full text-left px-3.5 py-2.5 rounded-xl border-2 border-red-600 bg-red-50 text-red-900 text-sm font-bold';
+          const right = opts.querySelector(`[data-qopt="${q.answer}"]`);
+          if (right) right.className = 'w-full text-left px-3.5 py-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-900 text-sm font-bold';
+        }
+        document.getElementById('vrQuizScore').textContent = `Điểm: ${vrQuizScore} / ${quizList.length}`;
+        if (exp) { exp.textContent = `Giải thích: ${q.explain}`; exp.classList.remove('hidden'); }
+      });
+    });
+    document.getElementById('vrQuizNextBtn').textContent = vrQuizIdx >= quizList.length - 1 ? 'Làm lại từ đầu ↻' : 'Câu tiếp →';
+  }
+  function openVrQuizModal() {
+    vrQuizIdx = 0; vrQuizScore = 0;
+    renderVrQuiz();
+    vrQuizModal?.classList.add('is-open');
+  }
+  document.getElementById('vrQuizNextBtn')?.addEventListener('click', () => {
+    if (vrQuizIdx >= quizList.length - 1) { vrQuizIdx = 0; vrQuizScore = 0; }
+    else vrQuizIdx++;
+    renderVrQuiz();
+  });
+  document.getElementById('vrQuizCloseBtn')?.addEventListener('click', () => vrQuizModal?.classList.remove('is-open'));
+
+  function handleCustomAction(act) {
+    if (act === 'open-video') openVrVideoModal(0);
+    else if (act === 'open-book') openBookSmart(vrLastBookPage);
+    else if (act === 'open-deck-battle') openVrDeckModal('battle');
+    else if (act === 'open-deck-leader') openVrDeckModal('leader');
+    else if (act === 'open-quiz') openVrQuizModal();
+    else if (act === 'open-web') window.location.href = './index.html';
+    else if (act === 'open-ai') window.location.href = './ai-huong-dan.html';
   }
 
   // -------------------- SÁCH ẢNH 3D NỔI (HIỆU ỨNG LẬT CONG CHO KÍNH VR SBS) --------------------
@@ -2724,11 +3522,13 @@ async function init3D() {
 
       const hits = raycaster.intersectObjects(interactiveMeshes, false);
       if (hits.length > 0 && hits[0].distance < 15) {
-        const exId = hits[0].object.userData.exhibitId;
-        if (exId && exId.startsWith('sach-')) {
+        const ud = hits[0].object.userData;
+        if (ud.customAction) {
+          handleCustomAction(ud.customAction);
+        } else if (ud.exhibitId && ud.exhibitId.startsWith('sach-')) {
           openVr3DBook(vrLastBookPage);
         } else {
-          openVr3DInfoPanel(exId);
+          openVr3DInfoPanel(ud.exhibitId);
         }
       }
     });
@@ -3028,11 +3828,13 @@ async function init3D() {
 
       const hits = raycaster.intersectObjects(interactiveMeshes, false);
       if (hits.length > 0 && hits[0].distance < 15) {
-        const exId = hits[0].object.userData.exhibitId;
-        if (exId && exId.startsWith('sach-')) {
+        const ud = hits[0].object.userData;
+        if (ud.customAction) {
+          handleCustomAction(ud.customAction);
+        } else if (ud.exhibitId && ud.exhibitId.startsWith('sach-')) {
           openBookSmart(vrLastBookPage);
         } else {
-          openExhibitModal(exId);
+          openExhibitModal(ud.exhibitId);
         }
       }
     }
@@ -3053,6 +3855,9 @@ async function init3D() {
       if (e.key === 'ArrowLeft') { e.preventDefault(); flipVr3DBook(-1); return; }
     }
     if (e.key === 'Escape') {
+      if (vrVidModal?.classList.contains('is-open')) { vrVidPlayer?.pause(); vrVidModal.classList.remove('is-open'); return; }
+      if (vrDeckModal?.classList.contains('is-open')) { vrDeckModal.classList.remove('is-open'); return; }
+      if (vrQuizModal?.classList.contains('is-open')) { vrQuizModal.classList.remove('is-open'); return; }
       closeExhibitModal();
       return;
     }
@@ -3131,80 +3936,97 @@ async function init3D() {
     if (!mapCtx || !mapBox || mapBox.classList.contains('is-collapsed')) return;
     const w = mapCanvas.width;
     const h = mapCanvas.height;
-    const pad = 16;
-    const scaleX = (w - pad * 2) / ROOM.W;
-    const scaleZ = (h - pad * 2) / ROOM.D;
-    const tx = wx => pad + (wx + ROOM.halfW) * scaleX;
-    const tz = wz => pad + (wz + ROOM.halfD) * scaleZ;
+    const pad = 14;
+    // Toàn mặt bằng: x ∈ [-16.6, +16.6] (33.2m), z ∈ [-13.5, +26.0] (39.5m)
+    const minX = -16.8; const spanX = 33.6;
+    const minZ = -13.6; const spanZ = 39.8;
+    const scale = Math.min((w - pad * 2) / spanX, (h - pad * 2) / spanZ);
+    const ox = (w - spanX * scale) / 2;
+    const oy = (h - spanZ * scale) / 2;
+    const tx = wx => ox + (wx - minX) * scale;
+    const tz = wz => oy + (wz - minZ) * scale;
 
     mapCtx.clearRect(0, 0, w, h);
     mapCtx.fillStyle = '#0B1930';
     mapCtx.fillRect(0, 0, w, h);
 
-    // Viền phòng
-    mapCtx.strokeStyle = 'rgba(229,196,102,0.5)';
-    mapCtx.lineWidth = 3;
-    mapCtx.strokeRect(pad, pad, ROOM.W * scaleX, ROOM.D * scaleZ);
-
-    // Bục lục giác trung tâm
-    mapCtx.fillStyle = PALETTE.red;
-    mapCtx.beginPath();
-    mapCtx.arc(tx(0), tz(0), 2.55 * scaleX, 0, Math.PI * 2);
-    mapCtx.fill();
-    mapCtx.strokeStyle = PALETTE.goldLight;
+    // Sân Cổng chào phía dưới
+    mapCtx.fillStyle = 'rgba(203,213,225,0.22)';
+    mapCtx.fillRect(tx(-9.2), tz(13.0), 18.4 * scale, 11.8 * scale);
+    mapCtx.strokeStyle = 'rgba(229,196,102,0.55)';
     mapCtx.lineWidth = 2;
-    mapCtx.stroke();
+    mapCtx.strokeRect(tx(-9.2), tz(13.0), 18.4 * scale, 11.8 * scale);
+    mapCtx.fillStyle = '#E5C466';
+    mapCtx.font = 'bold 13px "Be Vietnam Pro", Arial, sans-serif';
+    mapCtx.textAlign = 'center'; mapCtx.textBaseline = 'middle';
+    mapCtx.fillText('CỔNG CHÀO', tx(0), tz(19.0));
 
-    // Tường hậu Honor Wall
-    mapCtx.fillStyle = PALETTE.gold;
-    mapCtx.fillRect(tx(-5.2), tz(-ROOM.halfD) - 2, 10.4 * scaleX, 8);
+    // Sảnh trung tâm
+    mapCtx.fillStyle = 'rgba(27,54,93,0.55)';
+    mapCtx.fillRect(tx(-10), tz(-13), 20 * scale, 26 * scale);
+    mapCtx.strokeStyle = 'rgba(229,196,102,0.65)';
+    mapCtx.lineWidth = 2;
+    mapCtx.strokeRect(tx(-10), tz(-13), 20 * scale, 26 * scale);
 
-    // 6 Khu trưng bày
-    mapCtx.textAlign = 'center';
-    mapCtx.textBaseline = 'middle';
-    mapCtx.font = 'bold 18px "Be Vietnam Pro", Arial, sans-serif';
-    ZONE_EXHIBITS.forEach((z, idx) => {
-      const mx = tx(z.placement.x > 0 ? 8.3 : -8.3);
-      const mz = tz(z.placement.z);
-      mapCtx.fillStyle = PALETTE.navy;
-      mapCtx.beginPath();
-      mapCtx.arc(mx, mz, 14, 0, Math.PI * 2);
-      mapCtx.fill();
-      mapCtx.strokeStyle = PALETTE.goldLight;
-      mapCtx.lineWidth = 2;
-      mapCtx.stroke();
-      mapCtx.fillStyle = '#FFFFFF';
-      mapCtx.fillText(String(idx + 1), mx, mz + 1);
+    // Cụm trung tâm 75 năm giữa sảnh
+    mapCtx.fillStyle = PALETTE.red;
+    mapCtx.fillRect(tx(-5.2), tz(-2.6), 10.4 * scale, 5.8 * scale);
+    mapCtx.strokeStyle = PALETTE.goldLight;
+    mapCtx.strokeRect(tx(-5.2), tz(-2.6), 10.4 * scale, 5.8 * scale);
+
+    // 06 phòng chuyên đề hai bên cánh
+    mapCtx.font = 'bold 15px "Be Vietnam Pro", Arial, sans-serif';
+    ROOM_SPEC.forEach(rm => {
+      const rx = rm.side < 0 ? -16.2 : 10.0;
+      const stepIdx = TOUR_ORDER.indexOf(rm.id);
+      const locked = state.tourMode === 'guided' && stepIdx > state.maxUnlockedStep;
+      mapCtx.fillStyle = locked ? 'rgba(51,65,85,0.65)' : rm.accent;
+      mapCtx.fillRect(tx(rx), tz(rm.cz - 3.2), 6.2 * scale, 6.4 * scale);
+      mapCtx.strokeStyle = locked ? 'rgba(148,163,184,0.5)' : PALETTE.goldLight;
+      mapCtx.lineWidth = 1.6;
+      mapCtx.strokeRect(tx(rx), tz(rm.cz - 3.2), 6.2 * scale, 6.4 * scale);
+      mapCtx.fillStyle = locked ? '#CBD5E1' : '#FFFFFF';
+      mapCtx.fillText(locked ? '🔒' : rm.short.replace('P.0', 'P'), tx(rx + 3.1), tz(rm.cz));
     });
 
-    // Vị trí + nón hướng nhìn người xem
+    // Vị trí & hướng nhìn người xem
     const vx = tx(state.x);
     const vz = tz(state.z);
     const dirX = -Math.sin(state.yaw);
     const dirZ = -Math.cos(state.yaw);
     const ang = Math.atan2(dirZ, dirX);
 
-    mapCtx.fillStyle = 'rgba(14,165,233,0.28)';
+    mapCtx.fillStyle = 'rgba(14,165,233,0.32)';
     mapCtx.beginPath();
     mapCtx.moveTo(vx, vz);
-    mapCtx.arc(vx, vz, 36, ang - 0.48, ang + 0.48);
+    mapCtx.arc(vx, vz, 30, ang - 0.48, ang + 0.48);
     mapCtx.closePath();
     mapCtx.fill();
 
     mapCtx.fillStyle = '#38BDF8';
     mapCtx.beginPath();
-    mapCtx.arc(vx, vz, 8, 0, Math.PI * 2);
+    mapCtx.arc(vx, vz, 6.5, 0, Math.PI * 2);
     mapCtx.fill();
     mapCtx.strokeStyle = '#FFFFFF';
-    mapCtx.lineWidth = 2.5;
+    mapCtx.lineWidth = 2;
     mapCtx.stroke();
   }
 
   // -------------------- NÚT HUD, SBS VR & TOÀN MÀN HÌNH --------------------
   document.querySelectorAll('#vrDock .dock-btn[data-tp]').forEach(btn => {
     btn.addEventListener('click', () => {
+      const targetId = btn.dataset.tp;
+      if (state.tourMode === 'guided') {
+        const idx = TOUR_ORDER.indexOf(targetId);
+        if (idx > state.maxUnlockedStep) {
+          showToast('Chế độ Hướng dẫn: hãy bấm “Tiếp theo →” để đi tuần tự từng phòng!');
+          return;
+        }
+        state.guidedStep = Math.max(0, idx);
+        syncTourModeUI();
+      }
       stopAutoTour();
-      teleportTo(btn.dataset.tp);
+      teleportTo(targetId);
     });
   });
   document.getElementById('autoTourBtn')?.addEventListener('click', toggleAutoTour);
@@ -3341,6 +4163,11 @@ async function init3D() {
       updateQuestControllerRays();
     }
 
+    // Cờ đỏ sao vàng tung bay nhẹ ngoài Cổng chào
+    gateFlags.forEach((f, fi) => {
+      f.rotation.y = Math.sin(tNow * 0.0024 + fi * 0.9) * 0.14;
+    });
+
     // Xoay nhẹ huy chương phần thưởng trong lồng kính
     awardExhibits.forEach((_, idx) => {
       const vit = interactiveMeshes.find(m => m.userData.exhibitId === `thuong-${idx + 1}`);
@@ -3443,15 +4270,27 @@ async function init3D() {
     renderer.dispose();
   });
 
-  // Hoàn tất tải -> kích hoạt nút Bắt đầu
-  setProgress(100, 'Sẵn sàng tham quan không gian 3D!');
+  // Hoàn tất tải -> kích hoạt 2 chế độ: Tham quan theo hướng dẫn & Tham quan tự do
+  setProgress(100, 'Sẵn sàng tham quan Cổng chào, Sảnh trung tâm & 06 phòng!');
+  const startGuidedBtn = document.getElementById('startGuidedVrBtn');
+  if (startGuidedBtn) {
+    startGuidedBtn.disabled = false;
+    startGuidedBtn.addEventListener('click', () => {
+      state.started = true;
+      document.getElementById('vrLanding')?.classList.add('is-hidden');
+      joyZone?.classList.add('is-enabled');
+      enterTourMode('guided');
+      if (window.__vrMusicAutoStart) window.__vrMusicAutoStart();
+    });
+  }
   if (startBtn) {
     startBtn.disabled = false;
     startBtn.addEventListener('click', () => {
       state.started = true;
       document.getElementById('vrLanding')?.classList.add('is-hidden');
       joyZone?.classList.add('is-enabled');
-      teleportTo('lobby', 0.4);
+      enterTourMode('free');
+      teleportTo('gate', 0.5);
       if (window.__vrMusicAutoStart) window.__vrMusicAutoStart();
     });
   }
@@ -3594,6 +4433,9 @@ function setupVrMusicPlayer() {
 
   window.__vrMusicAutoStart = () => {
     if (!userPaused && audio.paused) playSafe(false);
+  };
+  window.__vrMusicPause = () => {
+    if (!audio.paused) { audio.pause(); sync(); }
   };
 
   sync();

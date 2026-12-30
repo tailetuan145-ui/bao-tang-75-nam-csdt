@@ -43,7 +43,7 @@
     };
   </script>
 
-  <link rel="stylesheet" href="./css/vr.css?v=20261230a" />
+  <link rel="stylesheet" href="./css/vr.css?v=20261230b" />
 
   <!-- Import map ghim phiên bản Three.js ổn định từ jsDelivr (không cần npm/build) -->
   <script type="importmap">
@@ -120,6 +120,10 @@
     </div>
 
     <div class="flex items-center gap-1.5">
+      <button id="toggleTourModeBtn" type="button" class="hud-pill hud-icon-btn" title="Chuyển giữa Tham quan theo hướng dẫn và Tham quan tự do" aria-label="Chuyển chế độ tham quan">
+        <span id="tourModeIcon" aria-hidden="true">🚶</span>
+        <span id="tourModeLabel" class="hud-label-hide-sm">Tự do</span>
+      </button>
       <a id="topAiLink" href="./ai-huong-dan.html" class="hud-pill" title="Hỏi AI Đại úy Nguyễn Phan Hiền Anh">
         <span aria-hidden="true">💬</span>
         <span class="hud-label-hide-sm">Hỏi AI</span>
@@ -149,10 +153,10 @@
   <!-- ==================== MINI-MAP MẶT BẰNG 2D ==================== -->
   <aside id="miniMapBox" aria-label="Bản đồ mặt bằng bảo tàng">
     <div class="flex items-center justify-between mb-1 px-1">
-      <span class="text-[10px] font-bold uppercase tracking-wider text-cand-gold-light">Mặt bằng 2D</span>
-      <span class="text-[9px] text-slate-300">20×26m</span>
+      <span class="text-[10px] font-bold uppercase tracking-wider text-cand-gold-light">Sơ đồ 6 phòng</span>
+      <span class="text-[9px] text-slate-300">Cổng → P1–6</span>
     </div>
-    <canvas id="miniMapCanvas" width="280" height="356"></canvas>
+    <canvas id="miniMapCanvas" width="320" height="320"></canvas>
   </aside>
 
   <!-- ==================== BẢNG CHỌN NHẠC TRONG VR ==================== -->
@@ -195,16 +199,32 @@
     <div id="joystickKnob"></div>
   </div>
 
+  <!-- ==================== BẢNG HƯỚNG DẪN TỪNG PHÒNG (GUIDED TOUR HUD) ==================== -->
+  <div id="guidedHud" class="hidden" role="region" aria-label="Hướng dẫn tham quan theo lộ trình">
+    <div class="guided-head">
+      <span id="guidedStepBadge" class="guided-badge">Bước 1 / 8</span>
+      <strong id="guidedTitle" class="guided-title truncate">Cổng chào Bảo tàng</strong>
+      <button id="guidedSpeakBtn" type="button" class="guided-mini-btn" title="Nghe thuyết minh phòng này">🔊 Nghe</button>
+    </div>
+    <p id="guidedDesc" class="guided-desc"></p>
+    <div class="guided-actions">
+      <button id="guidedPrevBtn" type="button" class="guided-btn" disabled>← Bước trước</button>
+      <button id="guidedSwitchFreeBtn" type="button" class="guided-btn is-subtle">Đổi sang Tự do</button>
+      <button id="guidedNextBtn" type="button" class="guided-btn is-gold">Tiếp theo →</button>
+    </div>
+  </div>
+
   <!-- ==================== DOCK ĐIỀU HƯỚNG NHANH (CẠNH DƯỚI) ==================== -->
-  <nav id="vrDock" aria-label="Điều hướng nhanh các khu vực trưng bày">
-    <button type="button" data-tp="lobby" class="dock-btn is-active">Sảnh</button>
-    <button type="button" data-tp="khu-1" class="dock-btn">Khu 1</button>
-    <button type="button" data-tp="khu-2" class="dock-btn">Khu 2</button>
-    <button type="button" data-tp="khu-3" class="dock-btn">Khu 3</button>
-    <button type="button" data-tp="khu-4" class="dock-btn">Khu 4</button>
-    <button type="button" data-tp="khu-5" class="dock-btn">Khu 5</button>
-    <button type="button" data-tp="khu-6" class="dock-btn">Khu 6</button>
-    <button type="button" id="autoTourBtn" class="dock-btn dock-btn-tour">▶ Tự động tham quan</button>
+  <nav id="vrDock" aria-label="Điều hướng nhanh cổng chào, sảnh và 6 phòng trưng bày">
+    <button type="button" data-tp="gate" class="dock-btn is-active">Cổng chào</button>
+    <button type="button" data-tp="lobby" class="dock-btn">Sảnh</button>
+    <button type="button" data-tp="phong-1" class="dock-btn">P.01</button>
+    <button type="button" data-tp="phong-2" class="dock-btn">P.02</button>
+    <button type="button" data-tp="phong-3" class="dock-btn">P.03</button>
+    <button type="button" data-tp="phong-4" class="dock-btn">P.04</button>
+    <button type="button" data-tp="phong-5" class="dock-btn">P.05</button>
+    <button type="button" data-tp="phong-6" class="dock-btn">P.06</button>
+    <button type="button" id="autoTourBtn" class="dock-btn dock-btn-tour">▶ Tour tự động</button>
   </nav>
 
   <!-- ==================== MÀN HÌNH CHÀO (LANDING OVERLAY) ==================== -->
@@ -229,15 +249,18 @@
       </div>
       <p id="vrLoadingStatus" class="text-xs text-cand-gold-light/95 font-medium">Đang khởi tạo không gian 3D bảo tàng...</p>
 
-      <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
-        <button id="startVrBtn" type="button" disabled class="w-full sm:w-auto px-7 py-3 rounded-xl bg-gradient-to-r from-cand-gold to-amber-500 text-cand-navy-dark font-extrabold text-sm shadow-lg hover:brightness-110 transition disabled:opacity-55 disabled:cursor-wait">
-          Bắt đầu tham quan 3D
+      <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-2.5 flex-wrap">
+        <button id="startGuidedVrBtn" type="button" disabled class="w-full sm:w-auto px-5 py-3 rounded-xl bg-gradient-to-r from-cand-gold to-amber-500 text-cand-navy-dark font-extrabold text-sm shadow-lg hover:brightness-110 transition disabled:opacity-55 disabled:cursor-wait">
+          🧭 Tham quan theo hướng dẫn (P.01 → P.06)
+        </button>
+        <button id="startVrBtn" type="button" disabled class="w-full sm:w-auto px-5 py-3 rounded-xl bg-cand-navy hover:bg-cand-navy-dark border border-cand-gold/60 text-white font-extrabold text-sm shadow-lg transition disabled:opacity-55 disabled:cursor-wait">
+          🚶 Tham quan tự do
         </button>
         <button id="startQuestVrBtn" type="button" class="hidden w-full sm:w-auto px-5 py-3 rounded-xl bg-cand-red hover:bg-red-800 border border-cand-gold/70 text-cand-gold-light font-extrabold text-sm shadow-lg transition">
           🕶 Vào Meta Quest 2 (WebXR)
         </button>
         <a href="./index.html" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm transition text-center">
-          Trang tư liệu (index.html)
+          Trang tư liệu
         </a>
       </div>
 
@@ -404,12 +427,79 @@
   <div id="sbsReticleLeft" class="sbs-reticle hidden" aria-hidden="true"></div>
   <div id="sbsReticleRight" class="sbs-reticle hidden" aria-hidden="true"></div>
 
+  <!-- ==================== MODAL PHIM TƯ LIỆU CAND (PHÒNG 01) ==================== -->
+  <div id="vrVideoModal" class="vr-sub-modal" role="dialog" aria-modal="true" aria-label="Phim tư liệu CAND">
+    <div class="vr-sub-panel max-w-4xl">
+      <div class="vr-sub-head">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-cand-gold-light">Phòng 01 • Phim tư liệu CAND</span>
+          <h3 id="vrVidTitle" class="font-serif text-base sm:text-lg font-bold text-white leading-snug"></h3>
+        </div>
+        <button id="vrVidCloseBtn" type="button" class="vr-music-close" aria-label="Đóng video">✕</button>
+      </div>
+      <div class="bg-black aspect-video w-full">
+        <video id="vrVidPlayer" controls playsinline preload="metadata" class="w-full h-full object-contain"></video>
+      </div>
+      <div class="p-3 sm:p-4 bg-cand-navy-dark border-t border-white/15 flex flex-wrap gap-2 items-center justify-between">
+        <div id="vrVidTabs" class="flex flex-wrap gap-2"></div>
+        <span class="text-[11px] text-slate-300">Tự động tạm dừng nhạc nền khi phát video</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 02 BỘ THẺ 72 CẶP (PHÒNG 03) ==================== -->
+  <div id="vrDeckModal" class="vr-sub-modal" role="dialog" aria-modal="true" aria-label="Bộ thẻ Chiến công và Lãnh đạo">
+    <div class="vr-sub-panel max-w-5xl max-h-[88dvh]">
+      <div class="vr-sub-head">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-cand-gold-light">Phòng 03 • Trọn bộ 72 thẻ hai mặt (144 mặt ảnh)</span>
+          <h3 class="font-serif text-base sm:text-lg font-bold text-white">Bộ Thẻ Chiến công &amp; Lời chỉ đạo Lãnh đạo</h3>
+        </div>
+        <button id="vrDeckCloseBtn" type="button" class="vr-music-close" aria-label="Đóng bộ thẻ">✕</button>
+      </div>
+      <div class="p-3 bg-cand-navy border-b border-white/10 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex gap-2">
+          <button id="vrDeckTabBattle" type="button" class="px-3.5 py-1.5 rounded-lg bg-cand-gold text-cand-navy-dark text-xs font-extrabold">36 Thẻ Chiến công</button>
+          <button id="vrDeckTabLeader" type="button" class="px-3.5 py-1.5 rounded-lg bg-white/10 text-white text-xs font-bold">36 Thẻ Lãnh đạo</button>
+        </div>
+        <span class="text-[11px] text-slate-200">Chạm từng thẻ để lật mặt sau • Có nút xem video vụ án</span>
+      </div>
+      <div id="vrDeckGrid" class="p-4 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 flex-1 bg-[#0b182c]"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL TRẮC NGHIỆM HỘP MICA (PHÒNG 05) ==================== -->
+  <div id="vrQuizModal" class="vr-sub-modal" role="dialog" aria-modal="true" aria-label="Câu hỏi trắc nghiệm 75 năm">
+    <div class="vr-sub-panel max-w-2xl">
+      <div class="vr-sub-head">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-cand-gold-light">Phòng 05 • Hộp mica câu hỏi trắc nghiệm</span>
+          <h3 id="vrQuizMeta" class="font-serif text-base sm:text-lg font-bold text-white">Câu 1 / 10</h3>
+        </div>
+        <button id="vrQuizCloseBtn" type="button" class="vr-music-close" aria-label="Đóng trắc nghiệm">✕</button>
+      </div>
+      <div class="p-5 bg-cand-cream text-slate-800 space-y-4">
+        <p id="vrQuizQuestion" class="font-bold text-cand-navy text-base leading-snug"></p>
+        <div id="vrQuizOptions" class="grid grid-cols-1 gap-2.5"></div>
+        <p id="vrQuizExplain" class="hidden rounded-xl bg-white border border-cand-gold/50 p-3 text-xs sm:text-sm text-slate-700"></p>
+        <div class="flex items-center justify-between pt-2 border-t border-slate-200">
+          <span id="vrQuizScore" class="text-xs font-extrabold text-cand-red">Điểm: 0</span>
+          <div class="flex gap-2">
+            <a href="./index.html#quiz" class="px-3 py-1.5 rounded-lg bg-cand-navy/10 text-cand-navy text-xs font-bold hover:bg-cand-navy/20">Mở web tư liệu ↗</a>
+            <button id="vrQuizNextBtn" type="button" class="px-4 py-1.5 rounded-lg bg-cand-navy text-white text-xs font-bold hover:bg-cand-red">Câu tiếp →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast thông báo -->
   <div id="vrToast" class="hidden" role="status" aria-live="polite"></div>
 
-  <!-- Kho dữ liệu dùng chung + StPageFlip (classic script) -> Logic 3D (module) -->
+  <!-- Kho dữ liệu dùng chung + Mở rộng + StPageFlip (classic script) -> Logic 3D (module) -->
   <script src="./js/data.js"></script>
+  <script src="./js/extended-data.js"></script>
   <script src="./js/vendor/page-flip.browser.js"></script>
-  <script type="module" src="./js/vr.js?v=20261230a"></script>
+  <script type="module" src="./js/vr.js?v=20261230c"></script>
 </body>
 </html>
