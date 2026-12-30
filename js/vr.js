@@ -3209,11 +3209,21 @@ async function init3D() {
     {
       id: 'gate',
       title: 'Cổng chào Bảo tàng 75 năm',
-      desc: 'Lấy cảm hứng từ kiến trúc trang trọng của trụ sở Bộ Công an, chào mừng bạn bước vào hành trình 75 năm lực lượng Văn phòng Cơ quan CSĐT (31/12/1951 – 31/12/2026).',
-      narration: 'Nhiệt liệt chào mừng quý thầy cô, ban giám khảo và các bạn đến với Bảo tàng Lịch sử 75 năm Văn phòng Cơ quan Cảnh sát điều tra, giai đoạn 31 tháng 12 năm 1951 đến 31 tháng 12 năm 2026. Trước mắt chúng ta là Cổng chào trang trọng mang đường nét kiến trúc trụ sở Bộ Công an, mở ra không gian trưng bày thực tế ảo gồm Sảnh trung tâm và sáu phòng chuyên đề liền mạch. Xin mời cùng bước qua cổng để bắt đầu hành trình tự hào này.',
+      desc: 'Lấy cảm hứng từ kiến trúc trang trọng của trụ sở Bộ Công an, chào mừng bạn bước vào hành trình 75 năm lực lượng Văn phòng Cơ quan CSĐT (31/12/1951 – 31/12/2026) kèm 02 audio thuyết minh.',
+      narration: 'Kính mời các đồng chí đến với Bảo tàng Lịch sử 75 năm Văn phòng Cơ quan Cảnh sát điều tra, chặng đường từ ngày 31 tháng 12 năm 1951 đến ngày 31 tháng 12 năm 2026. Cổng chào được thiết kế trang trọng, lấy cảm hứng từ đường nét kiến trúc trụ sở Bộ Công an, mở ra không gian trưng bày lịch sử, nơi lưu giữ và tôn vinh những dấu ấn vẻ vang của lực lượng qua 75 năm xây dựng, chiến đấu và trưởng thành.',
       shots: [
-        { label: 'Toàn cảnh cổng chào', x: 0, z: 25.8, lookAt: { x: 0, y: 4.5, z: 13.5 }, duration: 1.4, hold: 7.0 },
-        { label: 'Tiến vào sảnh đón tiếp', x: 0, z: 18.2, lookAt: { x: 0, y: 2.6, z: 12.2 }, duration: 2.2, hold: 5.5 }
+        {
+          label: 'Toàn cảnh cổng chào',
+          x: 0, z: 25.8, lookAt: { x: 0, y: 4.5, z: 13.5 }, duration: 1.4, hold: 23.8,
+          audioUrl: './assets/audio/cong-chao-goc-1.mp3',
+          narration: 'Kính mời các đồng chí đến với Bảo tàng Lịch sử 75 năm Văn phòng Cơ quan Cảnh sát điều tra, chặng đường từ ngày 31 tháng 12 năm 1951 đến ngày 31 tháng 12 năm 2026. Cổng chào được thiết kế trang trọng, lấy cảm hứng từ đường nét kiến trúc trụ sở Bộ Công an, mở ra không gian trưng bày lịch sử, nơi lưu giữ và tôn vinh những dấu ấn vẻ vang của lực lượng qua 75 năm xây dựng, chiến đấu và trưởng thành.'
+        },
+        {
+          label: 'Tiến vào sảnh trung tâm',
+          x: 0, z: 18.2, lookAt: { x: 0, y: 2.6, z: 12.2 }, duration: 2.2, hold: 23.8,
+          audioUrl: './assets/audio/cong-chao-goc-2.mp3',
+          narration: 'Phía trước các đồng chí là Sảnh trung tâm, nơi khái quát hành trình 75 năm và kết nối sáu không gian trưng bày chuyên đề. Tại đây, mỗi hình ảnh, tư liệu và hiện vật đều góp phần tái hiện những chặng đường lịch sử, những chiến công tiêu biểu cùng sự cống hiến thầm lặng của các thế hệ cán bộ, chiến sĩ. Xin kính mời các đồng chí cùng bước vào bên trong, bắt đầu hành trình khám phá truyền thống vẻ vang của lực lượng Văn phòng Cơ quan Cảnh sát điều tra!'
+        }
       ]
     },
     {
