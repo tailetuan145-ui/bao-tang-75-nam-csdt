@@ -62,11 +62,11 @@ window.MUSEUM_EXTENDED = {
     { id: 3, num: '03', title: 'Đánh phỉ tấn công Đồn Pha Long', time: '03–04/09/1959', place: 'Pha Long, Mường Khương, Lào Cai', cat: 'toipham' },
     { id: 4, num: '04', title: 'Dẹp bạo loạn Đồng Văn', time: '1959–1960', place: 'Đồng Văn, Yên Minh, Mèo Vạc (Hà Giang)', cat: 'toipham' },
     { id: 5, num: '05', title: 'Vụ án Trương Việt Hùng', time: '1964', place: 'Bãi Cháy, Quảng Ninh', cat: 'toipham' },
-    { id: 6, num: '06', title: 'Triệt phá băng nhóm Khánh “Trắng”', time: '1996–1998', place: 'TP. Hà Nội', cat: 'toipham' },
+    { id: 6, num: '06', title: 'Triệt phá băng nhóm Khánh “Trắng”', time: '1996–1998', place: 'TP. Hà Nội', cat: 'toipham', videoUrl: 'https://www.youtube.com/live/YwG4BumQGfA', videoSource: 'ANTV' },
     { id: 7, num: '07', title: 'Vụ buôn lậu Tân Trường Sanh', time: '1997–1999', place: 'TP. Hồ Chí Minh', cat: 'kinhte' },
     { id: 8, num: '08', title: 'Đường dây ma túy Nguyễn Văn Tám', time: '1998–2004', place: 'TP. Hà Nội và nhiều tỉnh', cat: 'toipham' },
-    { id: 9, num: '09', title: 'Xóa sổ băng nhóm “Năm Cam”', time: '12/12/2001', place: 'TP. Hồ Chí Minh, tỉnh Tiền Giang', cat: 'toipham' },
-    { id: 10, num: '10', title: 'Vụ án Lã Thị Kim Oanh', time: '2001–2004', place: 'TP. Hà Nội', cat: 'kinhte' },
+    { id: 9, num: '09', title: 'Xóa sổ băng nhóm “Năm Cam”', time: '12/12/2001', place: 'TP. Hồ Chí Minh, tỉnh Tiền Giang', cat: 'toipham', videoUrl: 'https://youtu.be/elGYNbGjwMg', videoSource: 'ANTV' },
+    { id: 10, num: '10', title: 'Vụ án Lã Thị Kim Oanh', time: '2001–2004', place: 'TP. Hà Nội', cat: 'kinhte', videoUrl: 'https://youtube.com/shorts/E8CfXsypdmE', videoSource: 'Hồ Sơ Đêm 247' },
     { id: 11, num: '11', title: 'Vụ buôn lậu, trốn thuế tại Công ty Đông Nam', time: '2003–2006', place: 'TP. Hồ Chí Minh', cat: 'kinhte' },
     { id: 12, num: '12', title: 'Vụ án tại Công ty XNK và xây dựng nông, lâm nghiệp Hà Nội', time: '2005–2009', place: 'TP. Hà Nội, Phú Yên, Đồng Nai', cat: 'thamnhung' },
     { id: 13, num: '13', title: 'Vụ án PMU18', time: '2006–2007', place: 'TP. Hà Nội', cat: 'thamnhung' },
@@ -75,14 +75,14 @@ window.MUSEUM_EXTENDED = {
     { id: 16, num: '16', title: 'Đường dây tội phạm xuyên quốc gia “Mattfeuter”', time: '2009–2013', place: 'TP. Hồ Chí Minh', cat: 'toipham' },
     { id: 17, num: '17', title: 'Vụ buôn lậu tại sân bay Tân Sơn Nhất', time: '2010–2012', place: 'Sân bay Tân Sơn Nhất, TP. Hồ Chí Minh', cat: 'kinhte' },
     { id: 18, num: '18', title: 'Vụ án Vinashin', time: '2010–2012', place: 'TP. Hải Phòng, TP. Hà Nội', cat: 'thamnhung' },
-    { id: 19, num: '19', title: 'Vụ Đinh La Thăng, Trịnh Xuân Thanh (PVN/PVC)', time: '2016–2018', place: 'TP. Hà Nội, tỉnh Thái Bình', cat: 'thamnhung' },
-    { id: 20, num: '20', title: 'Vụ án Phan Văn Anh Vũ và đồng phạm', time: '2017–2020', place: 'TP. Đà Nẵng', cat: 'thamnhung' },
-    { id: 21, num: '21', title: 'Vụ đất 8-12 Lê Duẩn (Nguyễn Thành Tài)', time: '2018–2020', place: 'TP. Hồ Chí Minh', cat: 'thamnhung' },
+    { id: 19, num: '19', title: 'Vụ Đinh La Thăng, Trịnh Xuân Thanh (PVN/PVC)', time: '2016–2018', place: 'TP. Hà Nội, tỉnh Thái Bình', cat: 'thamnhung', videoUrl: 'https://youtu.be/XikbTUr78YU', videoSource: 'Channel - VTH' },
+    { id: 20, num: '20', title: 'Vụ án Phan Văn Anh Vũ và đồng phạm', time: '2017–2020', place: 'TP. Đà Nẵng', cat: 'thamnhung', videoUrl: 'https://youtu.be/s0RabBlKmzk', videoSource: 'Bấu' },
+    { id: 21, num: '21', title: 'Vụ đất 8-12 Lê Duẩn (Nguyễn Thành Tài)', time: '2018–2020', place: 'TP. Hồ Chí Minh', cat: 'thamnhung', videoUrl: 'https://youtube.com/shorts/65en8b9vuTc', videoSource: 'Hồ Sơ Đêm 247' },
     { id: 22, num: '22', title: 'Vụ án Sabeco (đất 2-4-6 Hai Bà Trưng)', time: '2018–2021', place: 'TP. Hồ Chí Minh, TP. Hà Nội', cat: 'thamnhung' },
     { id: 23, num: '23', title: 'Vụ Bệnh viện Mắt TP.HCM', time: '2020–2022', place: 'TP. Hồ Chí Minh', cat: 'congvu' },
-    { id: 24, num: '24', title: 'Vụ án FLC', time: '2022–2024', place: 'TP. Hà Nội, TP. Hồ Chí Minh', cat: 'taichinh' },
+    { id: 24, num: '24', title: 'Vụ án FLC', time: '2022–2024', place: 'TP. Hà Nội, TP. Hồ Chí Minh', cat: 'taichinh', videoUrl: 'https://youtu.be/YfrTYDHW5L8', videoSource: 'VietnamPlus' },
     { id: 25, num: '25', title: 'Vụ án Trần Quí Thanh', time: '2023–2024', place: 'TP. Hồ Chí Minh, TP. Đồng Nai', cat: 'toipham' },
-    { id: 26, num: '26', title: 'Vụ án kẹo rau củ Kera (Công ty Chị Em Rọt)', time: '2025', place: 'TP. Hồ Chí Minh', cat: 'congvu' },
+    { id: 26, num: '26', title: 'Vụ án kẹo rau củ Kera (Công ty Chị Em Rọt)', time: '2025', place: 'TP. Hồ Chí Minh', cat: 'congvu', videoUrl: 'https://youtu.be/XBuJKFnEx1o', videoSource: 'VTV24' },
     { id: 27, num: '27', title: 'Vụ án TSL – Avatek', time: '2025–2026', place: 'TP. Hồ Chí Minh và nhiều địa phương', cat: 'congvu' },
     { id: 28, num: '28', title: 'Vụ án Z Holding (sữa HIUP giả)', time: '2025–2026', place: 'TP. Hà Nội', cat: 'congvu' },
     { id: 29, num: '29', title: 'Vụ án Hoàng Hường', time: '2025–2026', place: 'TP. Hà Nội', cat: 'kinhte' },
@@ -92,11 +92,77 @@ window.MUSEUM_EXTENDED = {
     { id: 33, num: '33', title: 'Vụ án Truyền tải điện quốc gia – PC1', time: 'Tháng 05/2026', place: 'Nhiều địa phương', cat: 'thamnhung' },
     { id: 34, num: '34', title: 'Vụ án Herbitech', time: '2026', place: 'TP. Hà Nội', cat: 'congvu' },
     { id: 35, num: '35', title: 'Vụ án Huấn “Hoa Hồng”, Hải “Sapa TV”, Phú Lê', time: 'Tháng 09/2026', place: 'TP. Hà Nội, tỉnh Lào Cai', cat: 'toipham' },
-    { id: 36, num: '36', title: 'Vụ án sữa giả Rance Pharma – Hacofood Group', time: '2026', place: 'TP. Hà Nội', cat: 'congvu' }
+    { id: 36, num: '36', title: 'Vụ án sữa giả Rance Pharma – Hacofood Group', time: '2026', place: 'TP. Hà Nội', cat: 'congvu', videoUrl: 'https://youtu.be/4ZeivN9_Iv8', videoSource: 'Báo Điện tử VOV' }
   ].map(c => Object.assign({}, c, {
     front: `./assets/images/real-cards/chien-cong/${c.num}-front.webp`,
     back: `./assets/images/real-cards/chien-cong/${c.num}-back.webp`
   })),
+
+  caseVideoLinks: [
+    {
+      ref: 'Mục 19 • Thẻ #06',
+      ytId: 'YwG4BumQGfA',
+      title: 'Chân Dung Trùm Khánh “Trắng” Một Thời Náo Loạn chợ Đồng Xuân | Hồ sơ vụ án',
+      channel: 'ANTV – Truyền hình CAND',
+      url: 'https://www.youtube.com/live/YwG4BumQGfA'
+    },
+    {
+      ref: 'Mục 20 • Thẻ #09',
+      ytId: 'elGYNbGjwMg',
+      title: 'Chiến công triệt phá tập đoàn tội phạm khét tiếng Năm Cam',
+      channel: 'ANTV – Truyền hình CAND',
+      url: 'https://youtu.be/elGYNbGjwMg'
+    },
+    {
+      ref: 'Mục 21–23 • Thẻ #10',
+      ytId: 'E8CfXsypdmE',
+      title: 'Vụ án Lã Thị Kim Oanh (Phần 1) — Nữ giám đốc và những dự án hàng trăm tỷ',
+      channel: 'Hồ Sơ Đêm 247',
+      url: 'https://youtube.com/shorts/E8CfXsypdmE'
+    },
+    {
+      ref: 'Mục 24–25 • Thẻ #19',
+      ytId: 'XikbTUr78YU',
+      title: 'Tóm tắt toàn bộ sai phạm của ông Đinh La Thăng và Trịnh Xuân Thanh',
+      channel: 'Channel - VTH',
+      url: 'https://youtu.be/XikbTUr78YU'
+    },
+    {
+      ref: 'Mục 26 • Thẻ #21',
+      ytId: '65en8b9vuTc',
+      title: 'Vụ án Nguyễn Thành Tài (Phần 1) — Phó Chủ tịch TP.HCM và khu đất vàng 8-12 Lê Duẩn',
+      channel: 'Hồ Sơ Đêm 247',
+      url: 'https://youtube.com/shorts/65en8b9vuTc'
+    },
+    {
+      ref: 'Mục 27 • Thẻ #20',
+      ytId: 's0RabBlKmzk',
+      title: 'Giải thích về đại án Vũ Nhôm trong 20 phút',
+      channel: 'Bấu',
+      url: 'https://youtu.be/s0RabBlKmzk'
+    },
+    {
+      ref: 'Mục 28 • Thẻ #24',
+      ytId: 'YfrTYDHW5L8',
+      title: 'Toàn cảnh vụ Trịnh Văn Quyết bị khởi tố',
+      channel: 'VietnamPlus',
+      url: 'https://youtu.be/YfrTYDHW5L8'
+    },
+    {
+      ref: 'Mục 29 • Thẻ #26',
+      ytId: 'XBuJKFnEx1o',
+      title: 'Vụ kẹo rau củ Kera: Hành vi vi phạm và vai trò của từng đối tượng trong vụ án',
+      channel: 'VTV24',
+      url: 'https://youtu.be/XBuJKFnEx1o'
+    },
+    {
+      ref: 'Mục 30 • Thẻ #36',
+      ytId: '4ZeivN9_Iv8',
+      title: 'NÓNG 24H: Vụ án hơn 500 loại sữa giả: Khởi tố cựu giám đốc Rance Pharma, Hacofood',
+      channel: 'Báo Điện tử Tiếng nói Việt Nam (VOV)',
+      url: 'https://youtu.be/4ZeivN9_Iv8'
+    }
+  ],
 
   // Kho nguồn nguyên văn cho Ngăn kéo "Xem nguồn nguyên văn" (Source Drawer)
   sourceCatalog: {

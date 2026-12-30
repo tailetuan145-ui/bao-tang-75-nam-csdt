@@ -290,7 +290,10 @@
               <p class="text-xs sm:text-sm font-bold text-white truncate">${esc(c.num)}. ${esc(c.name)}</p>
               <p class="text-[11px] text-cand-gold-light/90 truncate">${esc(c.date)} • Chạm để lật</p>
             </div>
-            <button type="button" data-zoom-idx="${idx}" class="shrink-0 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-cand-gold hover:text-cand-navy-dark text-[11px] font-bold text-white border border-white/20 transition">Phóng to</button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${c.videoUrl ? `<a href="${esc(c.videoUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-2 py-1 rounded-lg bg-cand-red hover:bg-red-700 text-[11px] font-bold text-cand-gold-light border border-cand-gold/50 transition" title="Mở phóng sự video vụ án trên YouTube">▶ Video</a>` : ''}
+              <button type="button" data-zoom-idx="${idx}" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-cand-gold hover:text-cand-navy-dark text-[11px] font-bold text-white border border-white/20 transition">Phóng to</button>
+            </div>
           </div>
         </div>
       `).join('');
@@ -336,7 +339,10 @@
               </p>
               <p class="text-[11px] text-slate-300 truncate">${esc(c.time)} • Chạm để lật mặt sau</p>
             </div>
-            <button type="button" data-zoom-idx="${idx}" class="shrink-0 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-cand-gold hover:text-cand-navy-dark text-[11px] font-bold text-white border border-white/20 transition">Phóng to</button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${c.videoUrl ? `<a href="${esc(c.videoUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="px-2 py-1 rounded-lg bg-cand-red hover:bg-red-700 text-[11px] font-bold text-cand-gold-light border border-cand-gold/50 transition" title="Mở phóng sự video vụ án trên YouTube">▶ Video</a>` : ''}
+              <button type="button" data-zoom-idx="${idx}" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-cand-gold hover:text-cand-navy-dark text-[11px] font-bold text-white border border-white/20 transition">Phóng to</button>
+            </div>
           </div>
         </div>
       `;
@@ -412,6 +418,43 @@
         ? 'px-3.5 py-1.5 bg-cand-gold text-cand-navy-dark font-extrabold transition'
         : 'px-3.5 py-1.5 bg-white/10 text-slate-200 hover:bg-white/20 font-semibold transition';
     });
+
+    const vBtn = document.getElementById('clVideoBtn');
+    if (vBtn) {
+      if (c.videoUrl) {
+        vBtn.href = c.videoUrl;
+        vBtn.textContent = `▶ Xem video vụ án (${c.videoSource || 'YouTube'})`;
+        vBtn.classList.remove('hidden');
+      } else {
+        vBtn.classList.add('hidden');
+      }
+    }
+  }
+
+  function renderCaseVideosSection() {
+    const grid = document.getElementById('caseVideosGrid');
+    const items = EXT.caseVideoLinks || [];
+    if (!grid || !items.length) return;
+    grid.innerHTML = items.map(v => `
+      <a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer"
+        class="group museum-paper-card rounded-2xl overflow-hidden border border-cand-gold/35 hover:border-cand-gold shadow-sm hover:shadow-xl transition flex flex-col">
+        <div class="relative aspect-video bg-cand-navy-dark overflow-hidden">
+          <img src="https://i.ytimg.com/vi/${esc(v.ytId)}/hqdefault.jpg" alt="${esc(v.title)}" loading="lazy"
+            class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition flex items-center justify-center">
+            <span class="w-12 h-12 rounded-full bg-cand-red/95 border-2 border-cand-gold-light text-white flex items-center justify-center text-lg shadow-lg group-hover:scale-110 transition">▶</span>
+          </div>
+          <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-cand-navy-dark/90 border border-cand-gold/60 text-cand-gold-light text-[10px] font-bold">${esc(v.ref)}</span>
+        </div>
+        <div class="p-3.5 sm:p-4 flex-1 flex flex-col">
+          <h5 class="font-serif font-bold text-sm sm:text-[15px] text-cand-navy group-hover:text-cand-red transition leading-snug line-clamp-2">${esc(v.title)}</h5>
+          <div class="mt-auto pt-2.5 flex items-center justify-between gap-2 text-[11px]">
+            <span class="font-semibold text-slate-600 truncate">${esc(v.channel)}</span>
+            <span class="shrink-0 font-bold text-cand-red">YouTube ↗</span>
+          </div>
+        </div>
+      </a>
+    `).join('');
   }
 
   function initRealCardsGallery() {
@@ -468,6 +511,7 @@
     renderBattleCategoryPills();
     renderBattleTileMap();
     renderRealCards();
+    renderCaseVideosSection();
   }
 
   // -------------------- 4. TRẮC NGHIỆM NHANH 10 CÂU --------------------
