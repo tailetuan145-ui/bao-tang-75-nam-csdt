@@ -1631,7 +1631,7 @@ async function init3D() {
   }
 
   function addEaselPoster(opts) {
-    const { x, z, rotY, imgPath, w = 1.02, h = 1.53, exhibit } = opts;
+    const { x, z, rotY, imgPath, w = 1.02, h = 1.53, exhibit, actionId, actionLabel } = opts;
     const grp = new THREE.Group();
     grp.position.set(x, 0, z);
     grp.rotation.y = rotY;
@@ -1660,17 +1660,24 @@ async function init3D() {
     boardFrame.rotation.x = -0.06;
     grp.add(boardFrame);
 
-    const posterMat = new THREE.MeshStandardMaterial({
-      map: loadRealTex(imgPath),
-      roughness: 0.45,
-      metalness: 0.04
+    const posterMat = new THREE.MeshBasicMaterial({
+      map: loadRealTex(imgPath)
     });
     const posterMesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), posterMat);
     posterMesh.position.set(0, 0.72 + h / 2 + 0.02, 0.066);
     posterMesh.rotation.x = -0.06;
     grp.add(posterMesh);
 
-    if (exhibit) {
+    if (actionId) {
+      const hl = new THREE.Mesh(
+        new THREE.BoxGeometry(w + 0.12, h + 0.12, 0.07),
+        new THREE.MeshBasicMaterial({ color: PALETTE.goldLight, wireframe: true, transparent: true, opacity: 0 })
+      );
+      hl.position.copy(boardFrame.position);
+      hl.rotation.copy(boardFrame.rotation);
+      grp.add(hl);
+      registerCustomAction(posterMesh, actionId, actionLabel || 'Mở sách lật thuyết minh 3D', hl);
+    } else if (exhibit) {
       const hl = new THREE.Mesh(
         new THREE.BoxGeometry(w + 0.12, h + 0.12, 0.07),
         new THREE.MeshBasicMaterial({ color: PALETTE.goldLight, wireframe: true, transparent: true, opacity: 0 })
@@ -1895,26 +1902,34 @@ async function init3D() {
     modelGrp.add(cardM);
   });
 
-  // ---- 2. BỐN GIÁ VẼ INFOGRAPHIC 60×90cm ĐÚNG FILE GỐC ----
+  // ---- 2. BỐN GIÁ VẼ INFOGRAPHIC 60×90cm ĐÚNG FILE GỐC (GẮN THẲNG THUYẾT MINH LẬT SÁCH 3D & WEB) ----
   addEaselPoster({
     x: -3.28, z: -1.30, rotY: 0.22,
     imgPath: './assets/images/vr/tranh-03.webp',
-    exhibit: ZONE_EXHIBITS[2] // Bản lĩnh – Chiến công
+    exhibit: ZONE_EXHIBITS[2],
+    actionId: 'open-tranh2-web',
+    actionLabel: 'Tranh 2: Bản lĩnh – Chiến công (Thuyết minh 3D • Trang 58)'
   });
   addEaselPoster({
     x: -1.98, z: -1.85, rotY: 0.12,
     imgPath: './assets/images/vr/tranh-01.webp',
-    exhibit: ZONE_EXHIBITS[1] // Dòng chảy tổ chức qua các thời kỳ
+    exhibit: ZONE_EXHIBITS[1],
+    actionId: 'open-tranh1-web',
+    actionLabel: 'Tranh 1: Dòng chảy tổ chức (Thuyết minh 3D • Trang 57)'
   });
   addEaselPoster({
     x: 1.98, z: -1.85, rotY: -0.12,
     imgPath: './assets/images/vr/infor-dong-chay.webp',
-    exhibit: ZONE_EXHIBITS[0] // Bảo tàng Lịch sử Số – Nhóm Sao Vàng
+    exhibit: ZONE_EXHIBITS[0],
+    actionId: 'open-script-2',
+    actionLabel: 'Tổng quan 75 năm – Thuyết minh Chương 2 (Trang 57)'
   });
   addEaselPoster({
     x: 3.28, z: -1.30, rotY: -0.22,
     imgPath: './assets/images/vr/tranh-02.webp',
-    exhibit: ZONE_EXHIBITS[3] // Chuyển đổi số – Tầm nhìn 2030
+    exhibit: ZONE_EXHIBITS[3],
+    actionId: 'open-tranh3-web',
+    actionLabel: 'Tranh 3: Chuyển đổi số – Tầm nhìn 2030 (Thuyết minh 3D • Trang 59)'
   });
 
   // ---- 3. STANDEE CUỐN 80×200cm BÊN TRÁI ----
@@ -2875,6 +2890,7 @@ async function init3D() {
       infoPoster.position.set(farInX - rm.side * 0.08, 2.45, 0);
       infoPoster.rotation.y = farFaceRotY;
       grp.add(infoPoster);
+      registerCustomAction(infoPoster, 'open-tranh1-web', 'Infographic 75 năm: Mở sách thuyết minh 3D (Trang 57)');
 
       // HỘP MICA TRONG SUỐT ĐỰNG CÂU HỎI TRẮC NGHIỆM Ở TRUNG TÂM PHÒNG 05
       const micaPed = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.94, 1.05), matCrimson);
@@ -5630,8 +5646,8 @@ setupVrMusicPlayer();
 
 // -------------------- CỔNG KHÓA TẠM THỜI BẢO TÀNG VR 3D --------------------
 const VR_LOCK_CONFIG = {
-  // Đổi thành false khi muốn mở lại Bảo tàng VR 3D công khai
-  enabled: true,
+  // Đã mở khóa công khai để khách tham quan & quét QR vào thẳng không gian VR 3D
+  enabled: false,
   passHashHex: 'ba997341a7c7608bd68c0b9b3ebae13de3193532917d91e174e6a8b35dcba577',
   storageKey: 'csdt_vr_unlocked_v1'
 };
