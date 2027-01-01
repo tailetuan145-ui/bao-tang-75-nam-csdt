@@ -247,8 +247,14 @@
   syncUI();
   bindVideoCoordination();
 
-  // Cố gắng tự phát nhạc ngay khi vào web tư liệu (nếu người dùng chưa chủ động tắt)
+  // Cố gắng tự phát nhạc ngay khi vào web tư liệu (chỉ sau khi đã mở khóa mật khẩu)
   if (!userPaused) {
-    tryPlay(false);
+    if (window.__SITE_LOCKED__) {
+      window.addEventListener('csdt-site-unlocked', () => {
+        if (!userPaused) tryPlay(false);
+      }, { once: true });
+    } else {
+      tryPlay(false);
+    }
   }
 })();

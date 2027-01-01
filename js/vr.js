@@ -6313,18 +6313,24 @@ function setupVrMusicPlayer() {
   };
 
   sync();
-  // Tự động bật nhạc ngay khi vào trang VR 3D (kèm dự phòng mở khóa âm thanh ở cú chạm đầu tiên)
-  playSafe(false);
+  // Tự động bật nhạc ngay khi vào trang VR 3D (chỉ sau khi mở khóa mật khẩu!)
+  if (!VR_LOCK_CONFIG.enabled || isVrUnlockedInSession()) {
+    playSafe(false);
+  }
 }
-setupVrMusicPlayer();
 
 // -------------------- CỔNG KHÓA TẠM THỜI BẢO TÀNG VR 3D --------------------
 const VR_LOCK_CONFIG = {
-  // Đã mở khóa công khai để khách tham quan & quét QR vào thẳng không gian VR 3D
-  enabled: false,
+  // Đã bật khóa mật khẩu tạm thời theo yêu cầu
+  enabled: true,
   passHashHex: 'ba997341a7c7608bd68c0b9b3ebae13de3193532917d91e174e6a8b35dcba577',
   storageKey: 'csdt_vr_unlocked_v1'
 };
+
+function isVrUnlockedInSession() {
+  try { return sessionStorage.getItem(VR_LOCK_CONFIG.storageKey) === '1'; } catch (_) { return false; }
+}
+setupVrMusicPlayer();
 
 // Pure-JS SHA-256 fallback (hoạt động cả khi mở qua HTTP LAN không có crypto.subtle)
 function sha256Fallback(ascii) {
@@ -6430,6 +6436,7 @@ function setupVrAccessGate() {
       started3D = true;
       init3D();
     }
+    if (window.__vrMusicAutoStart) window.__vrMusicAutoStart(false);
   };
 
   if (form && input) {
